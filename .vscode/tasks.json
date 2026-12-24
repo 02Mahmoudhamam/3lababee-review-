@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Verify references",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/verify.py"
+      ],
+      "windows": {
+        "command": "python"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Validate derived workspace",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/validate_workspace.py"
+      ],
+      "windows": {
+        "command": "python"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Validate workspace (all)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Verify references",
+        "Validate derived workspace"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
