@@ -1,0 +1,107 @@
+# Private material: originals, CEO handoff, source snapshots, workbooks,
+# raw evidence and explorer exports. Never tracked, never force-added.
+/local/
+
+# Original handoff documents and source snapshots, wherever a copy lands
+FLOW_EXPLORER.html
+TEAM_MANUAL_AR.html
+BUSINESS_FLOWS.md
+BUSINESS_RULES.md
+SCREEN_INDEX.md
+DF-[0-9][0-9][0-9].md
+3lababee-new/
+3lababee-cms-portal-only/
+mobile-codex-release-feedback-*/
+
+# Application packages and archives
+*.apk
+*.aab
+*.apks
+*.xapk
+*.ipa
+*.zip
+*.7z
+*.rar
+*.tar
+*.tgz
+*.gz
+
+# Android SDK, emulator and virtual device artifacts
+.android/
+*.avd/
+*.img
+*.qcow2
+
+# Raw logs, traces and network captures
+*.log
+logcat*.txt
+*.hprof
+*.trace
+*.har
+*.pcap
+
+# Build outputs and dependency caches
+build/
+dist/
+out/
+.dart_tool/
+.gradle/
+.next/
+node_modules/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.tmp/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# IDE-local state (the shared VS Code tasks file stays tracked)
+.idea/
+*.iml
+.vscode/*
+!.vscode/tasks.json
+.claude/settings.local.json
+
+# Credentials, environment files, private keys and certificates
+.env*
+*.keystore
+*.jks
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.csr
+*.mobileprovision
+id_rsa*
+id_ecdsa*
+id_ed25519*
+*.secret
+*secrets*
+credentials*.json
+service-account*.json
+google-services*.json
+GoogleService-Info*.plist
+key.properties
+local.properties
+db-local.properties
+
+# Database files and exports
+*.sql
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
