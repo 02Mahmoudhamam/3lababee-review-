@@ -1,0 +1,47 @@
+# 3lababee review instructions
+
+**Review scope.**
+
+- SCOPE.md records the confirmed review scope: Mahmoud Hamam reviews all 29 reviewable flows, the Vendor banking area, and the supporting references DF-023 and DF-030 (direct owner instruction, 2026-12-23). Follow SCOPE.md; do not ask for assignment confirmation again.
+- The original tickets remain Unassigned. Never change that metadata.
+- In local/handoff/FLOW_EXPLORER.html, choose Mahmoud Hamam under Team reviews, Reviewer profile. Profile selection only attributes submissions.
+
+**Decision authority.** Mahmoud owns and approves the engineering review, assessment drafts and recommendations. Final commercial and product decisions belong to the authorized company decision-maker. Never present a recommendation as an approved requirement.
+
+**Drafting authorization (D12, 2026-12-23).** Mahmoud authorized assessment drafts for all 29 flows, the Vendor banking area, the cross-flow analysis and internal reports (Phases 3 to 6). Draft them in the PLAN.md order without asking for approval between flows or sprints. Every decision, finding and answer stays a draft until Mahmoud approves it. Phase 7 (explorer submission) needs Mahmoud's separate approval.
+
+**How to review.**
+
+- Follow PLAN.md and reviews/README.md, which holds progress and the continuation record. Resume at the first unfinished flow; never restart a completed one.
+- Write each flow review in reviews/DF-xxx/REVIEW.md from reviews/TEMPLATE.md. Shared records: Q and CF answers in reviews/QUESTIONS_AND_CONFLICTS.md, cross-flow findings in reviews/SHARED_FINDINGS.md, emulator sessions in reviews/RUNTIME.md. Management reports go in reports/.
+- Explain flows and give progress updates to Mahmoud in Arabic. Write repository documents, reports, records and draft submissions in professional English.
+- Read the relevant local/workbooks/DF-xxx.md and the original ticket. Start from TRACEABILITY.md and review_matrix.csv.
+- Trace each DS and its UI states in sequence through the handoff descriptions, APK observations, Flutter, API, Kotlin, persistence, CMS and device integration where applicable.
+- Cite paths, symbols, line ranges, preconditions, actor, expected outcome, observed outcome, negative paths and handoffs.
+- Mark unavailable evidence unverified. Figma is unavailable: keep node references, never claim visual equivalence, and never downgrade a flow for that reason alone.
+- APK build 19 is the runtime reference. The source declares build 16. Do not assume equivalence.
+- Distinguish design verdicts from implementation findings. Record DR per flow and UI per step. Answer Q and CF separately.
+- Draft findings in reviews using TEMPLATE.md.
+
+**Runtime inspection.**
+
+- Use only the dedicated emulator 3lababee_Review_API36 (serial emulator-5584).
+- Keep it network-isolated until an approved non-production backend and test accounts exist: airplane mode on, Wi-Fi and mobile data off. In every new session, confirm "Network is unreachable" before launching the app.
+- Capture genuine screenshots only, named after what they show. A sign-in screenshot shows an access boundary, never an authenticated flow.
+- Never do any of the following:
+  - sign in with a personal Google account;
+  - use real credentials or customer data;
+  - request OTPs;
+  - place orders or make payments;
+  - operate lockers or contact live boards;
+  - bypass authentication or app protections.
+- Never record inaccessible functionality as missing.
+
+**Without explicit authorization, never:**
+
+- submit, import or export explorer decisions;
+- change the source, originals, the handoff, the APK or references.json;
+- contact live services;
+- publish data, send reports to anyone, or commit and push.
+
+**Evidence and secrets.** Keep raw evidence and exports under local, sanitized with tools/redact.py. Never commit secrets, customer data or binaries.
