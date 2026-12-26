@@ -61,7 +61,7 @@ flowchart TB
 | Subscription-services module | DF-001 to DF-006 | One code base serves six flows, so seven draft findings were repeats and were cited instead of counted. Paid subscriptions can expire during receipt review (DF-001-F001, SYS-F024). Store status is not checked (SYS-F017). A delivery agent's live job survives a cancellation (DF-003-F005). |
 | Locker reservations and door funnel | DF-001, DF-002, DF-007, DF-012, DF-014 to DF-017, DF-020 to DF-022, DF-027 | Custody steps are recorded without a door opening (SYS-F018). Unrestricted openings leave no record (SYS-F021). Door errors lose their code (SYS-F022). A daily job completes uncollected locker orders (DF-022-F004). |
 | Notifications and error messages | Every flow | Server failures reach Arabic users in English or as a bare *Error* (SYS-F025). The language choice is not sent to the server (DF-031-F007). |
-| Administrative APIs and the CMS | 19 flows and Vendor banking | Operators have APIs but no CMS page for many required actions (SYS-F004). |
+| Administrative APIs and the CMS | 21 flows and Vendor banking | Operators have APIs but no CMS page for many required actions (SYS-F004). |
 
 ## 3. Shared findings across the flows
 
@@ -72,7 +72,7 @@ Twenty-five shared findings (SYS) record a root cause once. Each flow instance w
 | SYS-F001 · API traffic defaults to unencrypted HTTP | Critical | 4.2 | All except DF-025 |
 | SYS-F002 · TLS certificate validation is disabled | High | 4.2 | As SYS-F001 |
 | SYS-F003 · Core tables are not created by any migration | Medium | 4.5 | Every flow that stores data |
-| SYS-F004 · The CMS has no page for several administrative APIs | High | 4.7 | 19 flows and Vendor banking |
+| SYS-F004 · The CMS has no page for several administrative APIs | High | 4.7 | 21 flows and Vendor banking |
 | SYS-F005 · Start-up sign-out runs before Firebase is initialized | Low | 4.8 | Every cold start without a session |
 | SYS-F006 · A hard-coded administrator credential is accepted | Critical | 4.1 | Every operator step through the admin API |
 | SYS-F007 · Payout account changes take effect at once | High | 4.3 | Vendor banking and 9 flows |
@@ -172,7 +172,7 @@ The locker purchase has no in-app payment at all (DF-027-F001).
 - dispatch and courier states;
 - from the flow notes, not re-verified at consolidation: captain suspension, gift administration and notification templates.
 
-This affects 19 flows and Vendor banking (SYS-F004). Several findings depend on it for recovery, for example refunds owed after cancellation and stranded parcels.
+This affects 21 flows and Vendor banking (SYS-F004). Several findings depend on it for recovery, for example refunds owed after cancellation and stranded parcels.
 
 **Proposed direction.** Prioritise CMS views for the actions that recover money or goods: refund cases, overdue receipt reviews, stranded parcels and failed notifications.
 

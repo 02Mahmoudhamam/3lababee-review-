@@ -24,7 +24,7 @@ The design package (29 flows with 255 steps, 268 screens and 214 rules) is marke
 | Customer data | Several endpoints expose other people's phone numbers, addresses and locker locations to any account (see section 4) |
 | Physical access | Several paths open a door for the wrong party, or record custody without a door opening (SYS-F018, DF-003-F005) |
 | Legal acceptance | Customers accept a refund policy that no vendor can publish, and acceptance is not recorded (SYS-F020). Terms and privacy pages show placeholder text (DF-024-F007). The app offers no account deletion, although the server has an endpoint for it (DF-031-F008) |
-| Operations | Many operator actions the journeys assume have no CMS page (SYS-F004, 19 flows and Vendor banking) |
+| Operations | Many operator actions the journeys assume have no CMS page (SYS-F004, 21 flows and Vendor banking) |
 | Onboarding | Observed working end to end in build 19, offline, in English and Arabic (DF-025) |
 
 ## 3. Journeys

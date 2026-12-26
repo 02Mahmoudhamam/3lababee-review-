@@ -126,7 +126,7 @@ Which operator actions need a page first is a decision for the authorized compan
 
 | Theme | Records |
 |---|---|
-| Untranslated server errors | [SYS-F025](../reviews/SHARED_FINDINGS.md#sys-f025--server-failures-reach-the-user-as-the-servers-english-sentence-or-an-untranslated-error): DF-024-F008 and 41 literal *Error* fallbacks in 18 files ([SYS-E026](../local/evidence/shared/SYS-E026-error-fallback-search.md)) |
+| Untranslated server errors | [SYS-F025](../reviews/SHARED_FINDINGS.md#sys-f025--server-failures-reach-the-user-as-the-servers-english-sentence-or-an-untranslated-error): DF-024-F008 and 41 literal *Error* fallbacks in 18 files ([SYS-E026](../reviews/SHARED_FINDINGS.md#evidence-register), a private search record summarized in the shared evidence register) |
 | Push and SMS copy language | DF-031-F007 (anchor) |
 | Links opened while signed out | [SYS-F019](../reviews/SHARED_FINDINGS.md#sys-f019--links-opened-while-signed-out-are-not-resumed-after-sign-in): DF-016-F003, DF-026-F006 |
 | Start-up crash without a session | [SYS-F005](../reviews/SHARED_FINDINGS.md#sys-f005--start-up-sign-out-runs-before-firebase-is-initialized) |

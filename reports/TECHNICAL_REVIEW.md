@@ -161,7 +161,7 @@ No board, gateway or simulator was used. Every statement about door behaviour is
 
 ## 8. Errors, localization and client behaviour
 
-- **SYS-F025** (Medium): server failures reach the user as the server's English sentence or a literal *Error*. The consolidation search found 41 such fallbacks in 18 files ([SYS-E026](../local/evidence/shared/SYS-E026-error-fallback-search.md)).
+- **SYS-F025** (Medium): server failures reach the user as the server's English sentence or a literal *Error*. The consolidation search found 41 such fallbacks in 18 files ([SYS-E026](../reviews/SHARED_FINDINGS.md#evidence-register), a private search record summarized in the shared evidence register).
 - Sign-in and recovery have no defined error contract (DF-024-F008). The app accepts passwords the server rejects (DF-024-F003).
 - Start-up sign-out runs before Firebase is ready, an unhandled exception seen in build 19 (SYS-F005).
 - Rules enforced only in the app: the locker eligibility rule (DF-001-F005), required captain documents (DF-011-F004), and store status outside the shop catalogue (SYS-F017).
