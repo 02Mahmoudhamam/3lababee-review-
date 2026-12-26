@@ -1,4 +1,4 @@
-"""Mutation tests for the review rules of tools/validate_workspace.py.
+"""Mutation tests for the review and submission rules of tools/validate_workspace.py.
 
 Usage:
     python3 -I -B tools/test_validate_workspace.py
@@ -19,7 +19,8 @@ REAL_READ = v.read
 inv = v.Inventory()
 _, confirmed = v.check_scope(inv)
 docs = (sorted(ROOT.glob('*.md')) + sorted(v.REVIEWS.rglob('*.md'))
-        + sorted((ROOT / 'reports').glob('*.md')) + sorted(v.WORKBOOKS.glob('*.md')))
+        + sorted((ROOT / 'reports').glob('*.md')) + sorted(v.WORKBOOKS.glob('*.md'))
+        + sorted(v.SUBMISSIONS.glob('*.md')))
 
 def run(mut=None):
     def fake(path):
@@ -34,7 +35,7 @@ def run(mut=None):
     v._anchors.clear()
     try:
         msgs = []
-        for chk in (v.check_links(docs), v.check_reviews(inv, confirmed)):
+        for chk in (v.check_links(docs), v.check_reviews(inv, confirmed), v.check_submissions(inv)):
             for item in getattr(chk, 'fails', getattr(chk, 'failures', [])):
                 msgs.append(str(item))
         return msgs
@@ -46,6 +47,10 @@ R = 'reviews/DF-025/REVIEW.md'
 Q = 'reviews/QUESTIONS_AND_CONFLICTS.md'
 S = 'reviews/SHARED_FINDINGS.md'
 G = 'reports/FINDINGS_REGISTER.csv'
+SJ = 'reviews/DF-025/SUBMISSION.json'
+CJ = 'submissions/Mahmoud-Hamam-Final-Reviews.json'
+CK = 'submissions/CHECKSUMS.sha256'
+RG = 'submissions/SUBMISSION_REGISTER.csv'
 CASES = [
  ('section 14 differs from section 3', (R, '| `DF-025/DS-203` | Approve | Partial Match |', '| `DF-025/DS-203` | Approve | Verified Match |'), 'differs from its assessment'),
  ('missing DS block', (R, '### DS-204 · Read shopping introduction', '### Read shopping introduction'), 'one block per step'),
@@ -62,7 +67,7 @@ CASES = [
  ('undefined finding cited', (R, '| Findings | DF-025-F002 |', '| Findings | DF-025-F009 |'), 'DF-025-F009'),
  ('pair rule: Partial Match without evidence', (R, '| Implementation assessment | Partial Match |\n| Evidence status | Verified |\n| Evidence confidence | High |\n| Evidence IDs | DF-025-E005', '| Implementation assessment | Partial Match |\n| Evidence status | Not Collected |\n| Evidence confidence | High |\n| Evidence IDs | DF-025-E005'), 'Partial Match requires'),
  ('decision without evidence IDs', (R, '| `DF-025/DS-202/UI-191` | Approve | Verified Match | Verified | DF-025-E005, DF-025-E016, DF-025-E022 |', '| `DF-025/DS-202/UI-191` | Approve | Verified Match | Verified | — |'), 'needs evidence IDs'),
- ('whole flow decided while an item is Pending', (R, '| `DF-025/DS-205/UI-170` | Notes only |', '| `DF-025/DS-205/UI-170` | Pending |'), 'whole-flow decision stays Pending'),
+ ('whole flow decided while an item is Pending', (R, '| `DF-025/DS-205` | Notes only |', '| `DF-025/DS-205` | Pending |'), 'whole-flow decision stays Pending'),
  ('vocabulary: bad design decision', (R, '| DS-202 | UI-191 | Sites 1341:637 | Locker access onboarding: Screen | Approve |', '| DS-202 | UI-191 | Sites 1341:637 | Locker access onboarding: Screen | Approved |'), 'value must be one of'),
  ('draft status vocabulary', (R, '| Draft status | Review Draft Complete,', '| Draft status | Done,'), 'draft status must list'),
  ('acceptance criteria count', (R, '| AC-3 | DS-205 exposes Done. | Observed: *Done* (Arabic *تم*) appears on slide 3 only; met | Verified | DF-025-E007, DF-025-E018 |\n', ''), 'acceptance criteria rows'),
@@ -72,7 +77,7 @@ CASES = [
  ('answer status vocabulary', (Q, '| Answer status | Drafted |', '| Answer status | Maybe |'), 'answer status must be one of'),
  ('missing Q anchor', (Q, '<a id="q-018"></a>', ''), 'missing anchor #q-018'),
  ('SYS finding defined outside SHARED_FINDINGS', (R, '### DF-025-F004 ·', '### SYS-F005 · duplicate\n\n### DF-025-F004 ·'), 'defined only in reviews/SHARED_FINDINGS.md'),
- ('whole flow decided while an item is Pending (both sections)', (R, [('| DS-205 | UI-170 | Sites 435:954 | Shopping onboarding: Screen | Notes only |', '| DS-205 | UI-170 | Sites 435:954 | Shopping onboarding: Screen | Pending |'), ('| `DF-025/DS-205/UI-170` | Notes only |', '| `DF-025/DS-205/UI-170` | Pending |')], None), 'whole-flow decision stays Pending'),
+ ('whole flow decided while an item is Pending (both sections)', (R, [('| Design decision | Notes only |', '| Design decision | Pending |'), ('| `DF-025/DS-202` | Notes only |', '| `DF-025/DS-202` | Pending |')], None), 'whole-flow decision stays Pending'),
  ('label "lines" form differs from anchor', ('reviews/DF-031/REVIEW.md', '[`acceptLanguageHeader` in the request interceptor, lines 16-26]', '[`acceptLanguageHeader` in the request interceptor, lines 16-27]'), 'link text lines differ'),
  ('VB: missing rule block', ('reviews/VENDOR_BANKING.md', '### DR-209 · Bank selection', '### Bank selection'), 'one block per Vendor banking rule'),
  ('VB: missing bank-board screen row', ('reviews/VENDOR_BANKING.md', '| UI-266 | Design 4695:861 |', '| UI-999 | Design 4695:861 |'), 'each bank-board screen once'),
@@ -94,6 +99,22 @@ CASES = [
  ('index: review without index row', ('reviews/README.md', '| 1 | DF-025 · Explore the introductory slides |', '| 1 | Explore the introductory slides |'), 'DF-025 needs exactly one flow index row'),
  ('image under local/ does not render', (R, 'src="screenshots/DF-025_PRE_UNMAPPED_01', 'src="../../local/evidence/DF-025/screenshots/DF-025_PRE_UNMAPPED_01'), 'does not render in the repository'),
  ('screenshot copy not embedded in the review', (R, 'src="screenshots/DF-025_PRE_UNMAPPED_01_Notification-Prompt-Over-Splash.png"', 'src="screenshots/DF-025_PRE_UNMAPPED_02_Language-Picker-First-Launch.png"'), 'not embedded in reviews/DF-025/REVIEW.md'),
+ ('submission: decision differs from section 14', (SJ, '"key": "DF-025/DS-204/UI-167",\n      "reviewer": "Mahmoud Hamam",\n      "decision": "approved"', '"key": "DF-025/DS-204/UI-167",\n      "reviewer": "Mahmoud Hamam",\n      "decision": "rejected"'), 'differs from the submitted'),
+ ('submission: reviewer changed', (SJ, '"reviewer": "Mahmoud Hamam",\n  "reviews": [', '"reviewer": "Another Reviewer",\n  "reviews": ['), 'reviewer must be Mahmoud Hamam'),
+ ('submission: scope of another flow', (SJ, '"flowId": "DF-025"', '"flowId": "DF-024"'), 'scope must be'),
+ ('submission: unknown review key', (SJ, '"key": "DF-025/DS-204/UI-167"', '"key": "DF-025/DS-999"'), 'unknown review key'),
+ ('submission: invalid timestamp', (SJ, '"updatedAt": "2026-', '"updatedAt": "26-'), 'updatedAt must be an ISO timestamp'),
+ ('submission: invalid decision', (SJ, '"decision": "approved"', '"decision": "maybe"'), 'decision must be one of'),
+ ('submission: not a native export', (SJ, '"format": "3lababee-flow-reviews"', '"format": "other"'), 'not a native explorer export'),
+ ('consolidated: notes edited', (CJ, '"notes": "', '"notes": "Edited. '), 'differs from reviews/'),
+ ('consolidated: unknown key', (CJ, '"key": "DR-052"', '"key": "DR-999"'), 'unknown review key'),
+ ('checksums: hash differs', (CK, '5d74b58ff453de56021c57e4db1aa619de565684eaec4d268143d00dc86d9c73  reviews/DF-025/SUBMISSION.json', '0d74b58ff453de56021c57e4db1aa619de565684eaec4d268143d00dc86d9c73  reviews/DF-025/SUBMISSION.json'), 'checksum mismatch for reviews/DF-025/SUBMISSION.json'),
+ ('checksums: file not listed', (CK, '  reviews/DF-025/SUBMISSION.json', '  reviews/DF-025/SUBMISSION.jsonx'), 'reviews/DF-025/SUBMISSION.json is not listed'),
+ ('submission register: count differs', (RG, 'DF-025,Explore the introductory slides,Account and onboarding,Customer,Mahmoud Hamam,12,12,9', 'DF-025,Explore the introductory slides,Account and onboarding,Customer,Mahmoud Hamam,12,12,10'), 'DF-025 Approved must be'),
+ ('submission register: header changed', (RG, 'Flow ID,Flow Name,', 'Flow,Flow Name,'), 'header must be'),
+ ('review: submission count differs', (R, '| Missing review items | 0 |', '| Missing review items | 7 |'), 'Missing review items must be'),
+ ('review: submission section missing', (R, '## Flow Explorer Submission', '## Explorer Submission'), 'section "Flow Explorer Submission" missing'),
+ ('review: submission file not linked', (R, '[SUBMISSION.json](SUBMISSION.json) (SHA-256', '[export](SUBMISSION.md) (SHA-256'), 'must link SUBMISSION.json'),
  ('register: affected flows must start with own flow', (G, 'reviews/DF-025/REVIEW.md,DF-025,UX Friction', 'reviews/DF-025/REVIEW.md,DF-024,UX Friction'), 'must start with its own flow'),
 ]
 

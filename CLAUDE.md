@@ -10,6 +10,8 @@
 
 **Drafting authorization (D12, 2026-12-23).** Mahmoud authorized assessment drafts for all 29 flows, the Vendor banking area, the cross-flow analysis and internal reports (Phases 3 to 6). Draft them in the PLAN.md order without asking for approval between flows or sprints. Every decision, finding and answer stays a draft until Mahmoud approves it. Phase 7 (explorer submission) needs Mahmoud's separate approval.
 
+**Phase 7 authorization (2026-12-26).** Mahmoud authorized the revalidation of all drafts, the local submission of evidence-based engineering decisions and answers in the original explorer under the Mahmoud Hamam profile, the native exports, their native import validation in clean browser profiles, and the publication of the validated exports. Use only the explorer's native forms, Submit buttons, Export reviews and Import reviews; never write browser storage or edit an exported file. A submitted engineering decision is not a management approval, a product decision or a release certification.
+
 **Language policy (English only, 2026-12-26).**
 
 - Write every deliverable and every message in professional English. This covers flow reviews, management, product and technical reports, findings and evidence registers, recommendations and roadmaps, Q and CF answers, screenshot captions, README and repository documentation, table, diagram and chart labels, commit messages, packaging manifests, progress updates and final responses.
@@ -54,7 +56,7 @@
 
 **Evidence and secrets.**
 
-- Keep raw evidence and exports under local, sanitized with tools/redact.py.
+- Keep raw evidence and working exports under local, sanitized with tools/redact.py.
 - Never commit any of the following: secrets, credentials, customer data, original application binaries, archives, APK files, raw evidence, logs, private screenshots, or generated build outputs.
 - One exception (approved by Mahmoud, 2026-12-26): reviewed and sanitized PNG screenshots may be tracked under reviews/DF-xxx/screenshots/. Each screenshot must:
   - be genuine runtime evidence;
@@ -64,3 +66,4 @@
   - carry no unnecessary metadata (image chunks only);
   - pass the validator's screenshot checks.
 - The raw capture stays under local/evidence/. No other binary file is authorized.
+- A second exception (approved by Mahmoud, 2026-12-26): the validated native explorer exports may be tracked, unmodified, as reviews/DF-xxx/SUBMISSION.json (one per flow) and submissions/Mahmoud-Hamam-Final-Reviews.json, with the records in submissions/ that describe them. Each must pass native import validation and the validator's submission and confidentiality checks. Browser profiles, browser storage and every other export stay under local/.

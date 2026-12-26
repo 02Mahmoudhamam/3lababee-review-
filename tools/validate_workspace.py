@@ -45,8 +45,9 @@ PINNED = {
     # Phases 3-6 (2026-12-23): drafting authorization and review layout (D12). Old hash 01fdfe68…610c.
     # Language policy (2026-12-26): English only for every deliverable and message. Old hash 69b0e685…89481d.
     # Screenshot publication rule (2026-12-26): sanitized review screenshots only. Old hash 5b719ffa…5f5b6.
-    'AGENTS.md': '94a3cdfc1a3abacafe16bace3cde0f3839ea3f86451c943ba766c723525dbf34',
-    'CLAUDE.md': '94a3cdfc1a3abacafe16bace3cde0f3839ea3f86451c943ba766c723525dbf34',
+    # Phase 7 authorization and submission-export exception (2026-12-26). Old hash 94a3cdfc…dbf34.
+    'AGENTS.md': '8f3ed4a1d52e0cd07b7b062654b44f0ef6113a6a687ae8ac1d0fed6260078ffc',
+    'CLAUDE.md': '8f3ed4a1d52e0cd07b7b062654b44f0ef6113a6a687ae8ac1d0fed6260078ffc',
     'references.json': 'fc65db6aec8bc63064b2ea6a8091d2a4de7a5d8fd632114580ed5b1ac1a1a4a4',
     'tools/verify.py': '5581841421ea8aee341a9c26a24cd63e67b3a8480e0af20c632e9d593845abd8',
     # Phase 2 (2026-12-23): validation tasks added (D11). Old hash 9c4568d1…bc4d.
@@ -55,9 +56,10 @@ PINNED = {
     '.gitignore': '4a98d7971fc7edffdd8414be108ad0fcd6ac30b1578d72572dbe6546ac2c5421',
 }
 # '.git' joined the layout with the authorized GitHub publication (2026-12-24).
+# 'submissions' joined it with the authorized explorer submission publication (2026-12-26).
 ROOT_LAYOUT = {'README.md', 'AGENTS.md', 'CLAUDE.md', 'SCOPE.md', 'FLOWS.md', 'TRACEABILITY.md',
                'PLAN.md', 'review_matrix.csv', 'references.json', '.gitignore', '.vscode', 'local',
-               'reviews', 'reports', 'tools', '.git'}
+               'reviews', 'reports', 'tools', '.git', 'submissions'}
 TOOLS = {'verify.py', 'redact.py', 'validate_workspace.py', 'test_validate_workspace.py', 'findings_register.py'}
 OWNER = 'Mahmoud Hamam'
 SUPPLEMENTARY = 'vendor-banking'          # cross-flow review area without a flow ticket (D10)
@@ -124,7 +126,8 @@ TEMPLATE_SECTIONS = ['Summary', '1. Flow identity and assignment', '2. Flow defi
                      '12. Findings', '13. Recommendations', '14. Proposed decisions',
                      '15. Remaining limitations', "16. Mahmoud's final approval", 'Shared answer record']
 # Review layout (D12): one folder per flow, plus shared records in reviews/.
-REVIEW_FILES = {'REVIEW.md', 'EVIDENCE.md', 'FINDINGS.md', 'RECOMMENDATIONS.md', 'DECISIONS.md'}
+REVIEW_FILES = {'REVIEW.md', 'EVIDENCE.md', 'FINDINGS.md', 'RECOMMENDATIONS.md', 'DECISIONS.md',
+                'SUBMISSION.json'}   # SUBMISSION.json: the flow's native explorer export (2026-12-26)
 SHARED_REVIEW_FILES = {'TEMPLATE.md', 'README.md', 'RUNTIME.md', 'QUESTIONS_AND_CONFLICTS.md',
                        'SHARED_FINDINGS.md', 'VENDOR_BANKING.md'}
 # GitHub publication (2026-12-26): a flow folder may hold screenshots/, the sanitized
@@ -147,6 +150,21 @@ FINDING_RE = re.compile(r'\b(?:DF-\d{3}|SYS)-F\d{3}\b')
 EVIDENCE_RE = re.compile(r'\b(?:DF-\d{3}|SYS)-E\d{3}\b')
 BASELINE_RE = re.compile(r'\b(?:RTB|SCP)-E\d{3}\b')
 LIMIT = 25
+# Explorer submissions (2026-12-26): native exports published under reviews/DF-xxx/ and submissions/.
+SUBMISSIONS = ROOT / 'submissions'
+CONSOLIDATED = 'Mahmoud-Hamam-Final-Reviews.json'
+SUBMISSION_FILES = {'README.md', CONSOLIDATED, 'SUBMISSION_REGISTER.csv', 'VALIDATION_REPORT.md', 'CHECKSUMS.sha256'}
+EXPORT_FORMAT = '3lababee-flow-reviews'
+EXPLORER_DECISIONS = {'approved': 'Approve', 'rejected': 'Reject', 'notes': 'Notes only'}
+SUBMISSION_REGISTER_HEADER = ['Flow ID', 'Flow Name', 'Business Area', 'Primary Actor', 'Reviewer', 'Expected Decision Items',
+                   'Submitted Decision Items', 'Approved', 'Rejected', 'Notes Only', 'Questions Answered',
+                   'Conflicts Answered', 'Missing Items', 'Outstanding Decisions', 'Runtime Coverage',
+                   'Submission Status', 'Import Validation Status', 'Submission File', 'SHA-256']
+SUBMISSION_FIELDS = ['Flow ID', 'Reviewer', 'Submission date', 'Native submission status',
+                     'Expected scoped decision items', 'Submitted scoped decision items', 'Approved count',
+                     'Rejected count', 'Notes-only count', 'Linked questions answered', 'Linked conflicts answered',
+                     'Missing review items', 'Pending management decisions', 'Runtime limitations',
+                     'Native import validation status', 'Submission file']
 
 
 # ---------------------------------------------------------------- utilities
@@ -292,6 +310,7 @@ class Inventory:
         for cid, card in self.cards.items():
             self.of_type[card['type']].add(cid)
         self.known = (set(self.review_flows) | set(self.steps) | set(self.cards) | RUNTIME_ONLY)
+        self.conflict_q = data['conflictQuestions']
 
     def decision_items(self, fid):
         """Explorer review items for one flow: flow, DS, UI at step or in flow, DR in flow."""
@@ -1617,6 +1636,7 @@ def check_confidentiality():
     c = Check('confidentiality')
     redactor = load_redactor()
     strict = (sorted(ROOT.glob('*.md')) + sorted(ROOT.glob('*.csv')) + sorted(REVIEWS.rglob('*.md'))
+              + sorted(REVIEWS.glob('DF-*/SUBMISSION.json')) + sorted(SUBMISSIONS.glob('*'))
               + sorted((ROOT / 'reports').glob('*.md')) + sorted((ROOT / 'reports').glob('*.csv'))
               + sorted(WORKBOOKS.glob('*.md'))
               + [p for p in sorted((ROOT / 'tools').glob('*.py')) if p.name != 'redact.py'])
@@ -1635,6 +1655,213 @@ def check_confidentiality():
     return c
 
 
+# ---------------------------------------------------------------- explorer submissions
+
+def answer_scope(inv, fid):
+    """Q and CF answers the explorer includes in a flow export (its inScope rule)."""
+    flow = inv.flows[fid]
+    keys = set(flow['qs']) | set(flow['conflicts'])
+    return keys | {inv.conflict_q[cf] for cf in flow['conflicts'] if cf in inv.conflict_q}
+
+
+def load_export(c, inv, path, scope):
+    """Parse one native export and apply the explorer's own import validation. Returns {key: record}."""
+    where = rel(path)
+    try:
+        data = json.loads(read(path))
+    except ValueError as exc:
+        c.fail(where, 'not valid JSON (%s)' % exc)
+        return {}
+    if data.get('format') != EXPORT_FORMAT or data.get('version') != 1 or not isinstance(data.get('reviews'), list):
+        c.fail(where, 'not a native explorer export (format %s, version 1)' % EXPORT_FORMAT)
+        return {}
+    if data.get('scope') != scope:
+        c.fail(where, 'scope must be %s' % json.dumps(scope))
+    if data.get('reviewer') != OWNER or 'reviewers' in data:
+        c.fail(where, 'reviewer must be %s' % OWNER)
+    if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z', str(data.get('exportedAt', ''))):
+        c.fail(where, 'exportedAt must be an ISO timestamp')
+    rules_in_flows = {r for f in inv.flows.values() for r in f['rules']}
+    library = {r for r in inv.of_type['Rules'] if r not in rules_in_flows}
+    answers = {k for k in inv.known if re.fullmatch(r'(?:Q|CF)-\d{3}', k)}
+    flow_keys = {k for fid in inv.flows for k in inv.decision_keys(fid)}
+    out = {}
+    for n, row in enumerate(data['reviews'], 1):
+        key = row.get('key') if isinstance(row, dict) else None
+        at = '%s record %d (%s)' % (where, n, key)
+        if not isinstance(row, dict) or set(row) != {'key', 'reviewer', 'decision', 'notes', 'updatedAt'}:
+            c.fail(at, 'record fields must be key, reviewer, decision, notes, updatedAt')
+            continue
+        if key not in flow_keys | library | answers:
+            c.fail(at, 'unknown review key')
+        if key in out:
+            c.fail(at, 'duplicate review key')
+        if row['reviewer'] != OWNER:
+            c.fail(at, 'record reviewer must be %s' % OWNER)
+        if key in answers:
+            if row['decision'] != 'answered':
+                c.fail(at, 'an answer must have decision "answered"')
+        elif row['decision'] not in EXPLORER_DECISIONS:
+            c.fail(at, 'decision must be one of %s' % ', '.join(EXPLORER_DECISIONS))
+        if not isinstance(row['notes'], str) or not row['notes'].strip() or row['notes'] != row['notes'].strip():
+            c.fail(at, 'notes must be non-empty trimmed text')
+        if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z', str(row['updatedAt'])):
+            c.fail(at, 'updatedAt must be an ISO timestamp')
+        out[key] = row
+    return out
+
+
+def submission_section(c, where, text):
+    """Field/Value table of '## Flow Explorer Submission' in a flow review."""
+    m = re.search(r'^## Flow Explorer Submission\s*$', text, re.M)
+    if not m:
+        c.fail(where, 'section "Flow Explorer Submission" missing')
+        return {}
+    nxt = re.search(r'^## ', text[m.end():], re.M)
+    body = text[m.end(): m.end() + nxt.start() if nxt else len(text)]
+    fields = {}
+    for _, header, rows in tables(body):
+        if header[:2] == ['Field', 'Value']:
+            fields.update({r[0]: r[1] for _, r in rows if len(r) >= 2})
+    missing = [f for f in SUBMISSION_FIELDS if f not in fields]
+    if missing:
+        c.fail(where, 'Flow Explorer Submission lacks fields: %s' % ', '.join(missing))
+    return fields
+
+
+def first_int(value):
+    m = re.match(r'\s*(\d[\d,]*)', value or '')
+    return int(m.group(1).replace(',', '')) if m else None
+
+
+def check_submissions(inv):
+    """Published native explorer exports: per flow, consolidated, register and checksums."""
+    c = Check('submissions')
+    per_flow, counts = {}, {}
+    for fid in sorted(inv.flows):
+        path = REVIEWS / fid / 'SUBMISSION.json'
+        where = rel(path)
+        if not path.is_file():
+            c.fail(where, 'flow submission missing')
+            continue
+        recs = load_export(c, inv, path, {'type': 'flow', 'flowId': fid})
+        per_flow[fid] = recs
+        keys, scope = inv.decision_keys(fid), answer_scope(inv, fid)
+        extra = [k for k in recs if k not in keys and k not in scope]
+        missing = [k for k in keys if k not in recs] + sorted(k for k in scope if k not in recs)
+        if extra:
+            c.fail(where, 'records outside the flow scope: %s' % ', '.join(extra[:LIMIT]))
+        if missing:
+            c.fail(where, 'scoped items without a record: %s' % ', '.join(missing[:LIMIT]))
+        review = REVIEWS / fid / 'REVIEW.md'
+        text = read(review) if review.is_file() else ''
+        s14 = review_sections(text).get('14', (0, ''))[1]
+        for _, header, rows in tables(s14):
+            if header[:2] != ['Item', 'Proposed design decision']:
+                continue
+            for n, row in rows:
+                key = re.sub(r'^`|`$', '', row[0]).replace(' (whole flow)', '')
+                rec = recs.get(key)
+                if rec and EXPLORER_DECISIONS.get(rec['decision']) != row[1]:
+                    c.fail('%s:%d' % (rel(review), n), '%s: section 14 decision %s differs from the submitted %s'
+                           % (key, row[1], rec['decision']))
+        mine = [recs[k] for k in keys if k in recs]
+        tally = Counter(r['decision'] for r in mine)
+        counts[fid] = dict(expected=len(keys), submitted=len(mine), approved=tally['approved'],
+                           rejected=tally['rejected'], notes=tally['notes'],
+                           q=sum(1 for k in scope if k.startswith('Q-') and k in recs),
+                           cf=sum(1 for k in scope if k.startswith('CF-') and k in recs), missing=len(missing))
+        fields = submission_section(c, rel(review), text)
+        want = {'Flow ID': fid, 'Reviewer': OWNER,
+                'Expected scoped decision items': counts[fid]['expected'],
+                'Submitted scoped decision items': counts[fid]['submitted'],
+                'Approved count': counts[fid]['approved'], 'Rejected count': counts[fid]['rejected'],
+                'Notes-only count': counts[fid]['notes'], 'Linked questions answered': counts[fid]['q'],
+                'Linked conflicts answered': counts[fid]['cf'], 'Missing review items': counts[fid]['missing']}
+        for field, value in want.items():
+            if field in fields:
+                got = fields[field] if isinstance(value, str) else first_int(fields[field])
+                if got != value:
+                    c.fail(rel(review), 'Flow Explorer Submission: %s must be %s' % (field, value))
+        if 'Submission file' in fields and '(SUBMISSION.json)' not in fields['Submission file']:
+            c.fail(rel(review), 'Flow Explorer Submission must link SUBMISSION.json')
+    # consolidated export
+    if not SUBMISSIONS.is_dir():
+        c.fail('submissions', 'folder missing')
+        c.summary = '%d flow submission(s); no consolidated submission' % len(per_flow)
+        return c
+    for p in sorted(SUBMISSIONS.iterdir()):
+        if p.name not in SUBMISSION_FILES:
+            c.fail(rel(p), 'unexpected file in submissions/ (allowed: %s)' % ', '.join(sorted(SUBMISSION_FILES)))
+    for name in sorted(SUBMISSION_FILES):
+        if not (SUBMISSIONS / name).is_file():
+            c.fail('submissions/' + name, 'missing')
+    total = {}
+    cpath = SUBMISSIONS / CONSOLIDATED
+    if cpath.is_file():
+        total = load_export(c, inv, cpath, {'type': 'system'})
+        rules_in_flows = {r for f in inv.flows.values() for r in f['rules']}
+        want_keys = ({k for fid in inv.flows for k in inv.decision_keys(fid)}
+                     | {r for r in inv.of_type['Rules'] if r not in rules_in_flows}
+                     | {k for k in inv.known if re.fullmatch(r'(?:Q|CF)-\d{3}', k)})
+        if set(total) != want_keys:
+            c.fail(rel(cpath), 'consolidated keys differ from the scope: %d missing, %d extra' % (
+                len(want_keys - set(total)), len(set(total) - want_keys)))
+        for fid, recs in per_flow.items():
+            for key, rec in recs.items():
+                if key in total and total[key] != rec:
+                    c.fail(rel(cpath), '%s differs from reviews/%s/SUBMISSION.json' % (key, fid))
+    # checksums
+    cs = SUBMISSIONS / 'CHECKSUMS.sha256'
+    listed = {}
+    if cs.is_file():
+        for n, line in enumerate(read(cs).splitlines(), 1):
+            m = re.fullmatch(r'([0-9a-f]{64})  (\S+)', line)
+            if not m:
+                c.fail('%s:%d' % (rel(cs), n), 'line must read "<sha256>  <path>"')
+                continue
+            listed[m.group(2)] = m.group(1)
+            target = ROOT / m.group(2)
+            if not target.is_file():
+                c.fail('%s:%d' % (rel(cs), n), '%s does not exist' % m.group(2))
+            elif hashlib.sha256(read(target).encode()).hexdigest() != m.group(1):
+                c.fail('%s:%d' % (rel(cs), n), 'checksum mismatch for %s' % m.group(2))
+        for want in ['submissions/' + CONSOLIDATED] + ['reviews/%s/SUBMISSION.json' % f for f in sorted(inv.flows)]:
+            if want not in listed:
+                c.fail(rel(cs), '%s is not listed' % want)
+    # register
+    reg = SUBMISSIONS / 'SUBMISSION_REGISTER.csv'
+    if reg.is_file():
+        rows = list(csv.reader(io.StringIO(read(reg))))
+        if not rows or rows[0] != SUBMISSION_REGISTER_HEADER:
+            c.fail(rel(reg), 'header must be: %s' % ', '.join(SUBMISSION_REGISTER_HEADER))
+        seen = set()
+        for n, row in enumerate(rows[1:], 2):
+            r = dict(zip(SUBMISSION_REGISTER_HEADER, row))
+            fid = r.get('Flow ID')
+            if fid not in inv.flows or fid in seen:
+                c.fail('%s:%d' % (rel(reg), n), 'unknown or repeated flow %s' % fid)
+                continue
+            seen.add(fid)
+            k = counts.get(fid, {})
+            for col, key in (('Expected Decision Items', 'expected'), ('Submitted Decision Items', 'submitted'),
+                             ('Approved', 'approved'), ('Rejected', 'rejected'), ('Notes Only', 'notes'),
+                             ('Questions Answered', 'q'), ('Conflicts Answered', 'cf'), ('Missing Items', 'missing')):
+                if k and first_int(r.get(col)) != k[key]:
+                    c.fail('%s:%d' % (rel(reg), n), '%s %s must be %d' % (fid, col, k[key]))
+            if r.get('Reviewer') != OWNER or r.get('Flow Name') != inv.flows[fid]['title']:
+                c.fail('%s:%d' % (rel(reg), n), '%s reviewer or flow name differs' % fid)
+            sub_file = 'reviews/%s/SUBMISSION.json' % fid
+            if r.get('Submission File') != sub_file or r.get('SHA-256') != listed.get(sub_file):
+                c.fail('%s:%d' % (rel(reg), n), '%s submission file or SHA-256 differs from CHECKSUMS.sha256' % fid)
+        for fid in sorted(set(inv.flows) - seen):
+            c.fail(rel(reg), '%s has no register row' % fid)
+    tally = Counter(r['decision'] for r in total.values())
+    c.summary = ('%d flow submissions; consolidated %d records (%d approved, %d rejected, %d notes only, %d answers)'
+                 % (len(per_flow), len(total), tally['approved'], tally['rejected'], tally['notes'], tally['answered']))
+    return c
+
+
 # ---------------------------------------------------------------- main
 
 def main(argv):
@@ -1643,11 +1870,12 @@ def main(argv):
     inv = Inventory()
     scope, confirmed = check_scope(inv)
     docs = (sorted(ROOT.glob('*.md')) + sorted(REVIEWS.rglob('*.md'))
-            + sorted((ROOT / 'reports').glob('*.md')) + sorted(WORKBOOKS.glob('*.md')))
+            + sorted((ROOT / 'reports').glob('*.md')) + sorted(WORKBOOKS.glob('*.md'))
+            + sorted(SUBMISSIONS.glob('*.md')))
     checks = [check_inventory(inv), check_handoff(inv), check_workbooks(inv), check_links(docs),
               check_flows_md(inv, confirmed), scope, check_traceability(inv), check_plan(inv),
               check_template(inv),
-              check_reviews(inv, confirmed), check_protected(), check_confidentiality()]
+              check_reviews(inv, confirmed), check_submissions(inv), check_protected(), check_confidentiality()]
     counts = Counter(check.report(verbose) for check in checks)
     print('Result: %d passed, %d with warnings, %d failed' % (
         counts['PASS'], counts['WARN'], counts['FAIL']))
