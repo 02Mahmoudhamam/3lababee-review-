@@ -527,6 +527,6 @@ The rule-library items of the area (unlinked rules), once each; values equal tho
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [Mahmoud-Hamam-Final-Reviews.json](../submissions/Mahmoud-Hamam-Final-Reviews.json), the whole-system export; the rule-library rules belong to no flow, so no flow export contains them |
+| Export check (exported count equals approved items) | 11 of 11 rule-library rules exported (3 Approve, 0 Reject, 8 Notes only); native import validation passed |
