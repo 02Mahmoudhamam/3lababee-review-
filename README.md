@@ -5,14 +5,14 @@ Engineering review workspace for assessing the 3lababee application ecosystem ag
 | | |
 |---|---|
 | **Review owner** | Mahmoud Hamam |
-| **Current phase** | Phases 3 to 6: flow assessments, cross-flow analysis and internal reports under D12 (Phase 2 accepted 2026-12-23) |
-| **Phase status** | W0 runtime walkthrough done · DF-025 pilot drafted · flow drafts in progress in the PLAN.md order; progress and the continuation record are in [reviews/README.md](reviews/README.md) · nothing approved or submitted |
+| **Current phase** | Phases 3 to 6 drafted under D12: flow assessments, cross-flow analysis and internal reports (Phase 2 accepted 2026-12-23); Phase 7 awaits Mahmoud's approval |
+| **Phase status** | W0 runtime walkthrough done · 29 of 29 flows drafted in the PLAN.md order (sprints S1 to S9) · Vendor banking, 25 shared findings and 56 Q/CF answers drafted · cross-flow analysis and internal reports drafted in [reports/](reports/) · progress and the continuation record are in [reviews/README.md](reviews/README.md) · nothing approved or submitted |
 | **Runtime reference** | Android APK `alababee.app` 1.0.0 (versionCode 19), SHA-256 `2e09d6a8…7f81`, approved as the runtime baseline (D07) and installed on the dedicated emulator `3lababee_Review_API36` |
 | **Implementation reference** | Source snapshots in `local/source/`: Flutter app (`1.0.0+16`), Kotlin/Spring Boot backend, Next.js CMS; approved as review baselines (D07, D08), equivalence with build 19 not established |
-| **Version control** | Git, branch `main`, initialized 2026-12-24 and published to the private GitHub repository `02Mahmoudhamam/3lababee-review-` as authorized by Mahmoud. `local/` and every original stay untracked ([Section 32](#32-git-and-confidentiality-guidelines)) |
-| **Last verified** | 2026-12-23 (Phase 2 changes and validation); source statistics recomputed 2026-12-21 |
+| **Version control** | Git, branch `main`, initialized 2026-12-24 and published to the private GitHub repository `02Mahmoudhamam/3lababee-review-` as authorized by Mahmoud; the completed Phases 3 to 6 drafts, reports and review screenshots followed on 2026-12-26. `local/` and every original stay untracked ([Section 32](#32-git-and-confidentiality-guidelines)) |
+| **Last verified** | 2026-12-24 (Phases 3 to 6 changes and validation); source statistics recomputed 2026-12-21 |
 
-> **Reading this document.** Links into `local/` resolve only in a local copy of the workspace, because `local/` is excluded from Git. Statements are labelled *verified* (checked against files or by execution), *inferred* (reasoned from verified facts) or *unverified*. No implementation verdicts are recorded in this phase.
+> **Reading this document.** Links into `local/` resolve only in a local copy of the workspace, because `local/` is excluded from Git. Statements are labelled *verified* (checked against files or by execution), *inferred* (reasoned from verified facts) or *unverified*. Implementation assessments exist only as drafts in `reviews/` and `reports/`; none is approved.
 
 ## Table of Contents
 
@@ -111,18 +111,19 @@ Every rule and flow in the package is marked **approval pending**. The package t
 | Workspace inventory and integrity | **Complete** | 4,121 files after Phase 2; `tools/verify.py` → 3,992 references, 0 missing or changed |
 | Review framework (Phase 1) | **Accepted 2026-12-23**; severity refined per D02 | Perspectives and phases ([Section 25](#25-proposed-review-methodology)); decision dimensions and severity ([Section 29](#29-findings-classification)); [reviews/TEMPLATE.md](reviews/TEMPLATE.md) |
 | Workbook links | **Repaired** | 1,434 link paths rebased; all 2,024 internal links resolve ([Section 9.5](#95-change-record)) |
-| Derived-artifact validation | **In place** | `python3 tools/validate_workspace.py`: 12 checks, none failing; one warning on version numbers in private evidence ([Section 9.3](#93-integrity-verification)) |
+| Derived-artifact validation | **In place** | `python3 tools/validate_workspace.py`: 12 checks, none failing; one warning on version numbers in private evidence ([Section 9.3](#93-integrity-verification)). `python3 tools/test_validate_workspace.py`: 55 of 55 seeded defects caught |
 | Original archives vs. extracted copies | **Complete** | Handoff identical; 3,969 source files byte-identical to the archive |
 | Handoff analysis and count reconciliation | **Complete** | [Section 14](#14-ceo-handoff-methodology) |
 | Explorer profile and assignment verification | **Complete:** profile verified in Chrome; tickets still *Unassigned* | [Section 16](#16-reviewer-profile-and-assignment-verification); SCP-E001–E005 |
 | Mahmoud's review scope | **Confirmed: 29 of 29 flows** plus Vendor banking and DF-023/DF-030 (2026-12-23) | [SCOPE.md](SCOPE.md) |
 | Technical traceability | **Complete (architecture level, source build 16)** | [TRACEABILITY.md](TRACEABILITY.md), [review_matrix.csv](review_matrix.csv) |
-| Dependency analysis and execution plan | **In use under D12:** DF-025 pilot drafted; flows drafted in the primary order | [PLAN.md](PLAN.md) |
+| Dependency analysis and execution plan | **Executed under D12:** DF-025 pilot, then all 29 flows in the primary order (sprints S1 to S9) | [PLAN.md](PLAN.md) |
 | Architecture discovery | **Complete (structural)** | [Sections 10–13](#10-technology-stack) |
 | APK baseline | **Installed and launched** on the isolated emulator; static metadata from Phase 0 | [Section 22](#22-apk-and-source-code-baselines), [Section 27.5](#275-android-emulator-baseline) |
-| Runtime testing | **Offline baseline only:** first-launch, onboarding and sign-in entry screens; no backend, no accounts | [Section 27.5](#275-android-emulator-baseline); RTB-E001–E025 |
+| Runtime testing | **Offline only:** two isolated sessions (Phase 2 and W0) covering first launch, onboarding, sign-in and sign-up entry, and signed-out deep links; no backend, no accounts | [Section 27.5](#275-android-emulator-baseline); [reviews/RUNTIME.md](reviews/RUNTIME.md); RTB-E001–E027 |
 | Figma verification | **Unavailable (D06):** recorded as a limitation; node references kept | [Section 33](#33-decision-register-and-open-items) |
-| Flow assessments and findings | **In progress (drafts):** 22 of 29 flows drafted (sprints S1 to S6) plus a preliminary Vendor banking draft; DF-020 (S7) and the six S8 flows not yet integrated; nothing approved | [reviews/README.md](reviews/README.md), [reports/FINDINGS_REGISTER.csv](reports/FINDINGS_REGISTER.csv) |
+| Flow assessments and findings | **Drafts complete:** 29 of 29 flows (sprints S1 to S9) and Vendor banking; 233 findings (208 flow, 25 shared); 31 Q and 25 CF answers drafted; nothing approved | [reviews/README.md](reviews/README.md), [reports/FINDINGS_REGISTER.csv](reports/FINDINGS_REGISTER.csv) |
+| Cross-flow analysis and internal reports | **Drafted (Phases 5 and 6):** seven reports and the findings register, awaiting Mahmoud's review; not sent to anyone | [reports/EXECUTIVE_SUMMARY.md](reports/EXECUTIVE_SUMMARY.md), [reports/REVIEW_COVERAGE.md](reports/REVIEW_COVERAGE.md) |
 | Explorer submissions (Phase 7) | **Not started:** needs Mahmoud's separate approval | 0 submissions under *Mahmoud Hamam* |
 
 ## 7. Available Reference Materials
@@ -153,12 +154,12 @@ Every rule and flow in the package is marked **approval pending**. The package t
 ```text
 3lababee-review/
 ├── README.md                 This document
-├── AGENTS.md / CLAUDE.md     Reviewer instructions (identical; updated in Phase 2)
+├── AGENTS.md / CLAUDE.md     Reviewer instructions (identical; updated in Phases 2 and 3)
 ├── SCOPE.md                  Confirmed review scope (29 of 29), roles, supporting references, review tracker
 ├── FLOWS.md                  Available flows, supporting references, Vendor banking, dependencies, blocked decisions
-├── TRACEABILITY.md           Architecture-level source map per flow (Phase 2)
+├── TRACEABILITY.md           Architecture-level source map per flow (Phase 2; one correction in Phase 3)
 ├── review_matrix.csv         Row-level mappings with path, symbol, lines and status (Phase 2)
-├── PLAN.md                   Dependency analysis, sprints, pilot recommendation, collaborative workflow (Phase 2)
+├── PLAN.md                   Dependency analysis, sprints, pilot recommendation, collaborative workflow (Phase 2; workflow updated for D12)
 ├── references.json           SHA-256 manifest of 3,992 reference files
 ├── tools/
 │   ├── verify.py             Integrity check against references.json (original)
@@ -170,11 +171,13 @@ Every rule and flow in the package is marked **approval pending**. The package t
 │   ├── README.md             Flow index, progress and continuation record
 │   ├── TEMPLATE.md           Flow review template and shared answer record
 │   ├── DF-xxx/REVIEW.md      One review per flow (optional EVIDENCE, FINDINGS, RECOMMENDATIONS, DECISIONS files)
+│   ├── DF-xxx/screenshots/   Publication copies of the screenshots the review embeds (DF-011, DF-016, DF-024, DF-025, DF-026)
 │   ├── QUESTIONS_AND_CONFLICTS.md  One answer record per Q and CF
 │   ├── SHARED_FINDINGS.md    Shared findings (SYS-Fnnn) and their evidence
 │   ├── VENDOR_BANKING.md     Supplementary Vendor banking review (D10)
 │   └── RUNTIME.md            Emulator sessions, evidence naming, reachability per flow
-├── reports/                  Internal management reports (Phase 6): FINDINGS_REGISTER.csv
+├── reports/                  Internal management reports (Phases 5 and 6, drafts): EXECUTIVE_SUMMARY, PRODUCT_AND_BUSINESS_REVIEW,
+│                             TECHNICAL_REVIEW, CROSS_FLOW_ANALYSIS, MANAGEMENT_DECISIONS, IMPROVEMENT_ROADMAP, REVIEW_COVERAGE (.md), FINDINGS_REGISTER.csv
 ├── .vscode/tasks.json        VS Code tasks: verify references, validate derived workspace, both in sequence
 ├── .gitignore                Excludes local/, handoff and source copies, packages, archives, logs, keys, secrets and local state
 └── local/                    Git-ignored private material
@@ -307,6 +310,42 @@ No phase modified source, handoff, explorer or manifest files; instruction files
 | `tools/validate_workspace.py` | Pinned `.gitignore` hash updated, with the old value in a comment. `.git` added to the agreed root layout. No check relaxed | Mahmoud's publication directive (Sections 6 and 8) |
 | `README.md` | Identity table (version control), Section 6 (plan and assessment status), Section 8 (structure), this record, Section 32 (Git) | Mahmoud's publication directive (Section 11) |
 | All other files | Unchanged, including `local/`, `references.json`, the instruction files and every review | `tools/verify.py` and `tools/validate_workspace.py` before and after |
+
+#### Phases 3 to 6 (2026-12-23 to 2026-12-24): assessment drafts and internal reports
+
+| File | Change | Basis |
+|---|---|---|
+| `CLAUDE.md`, `AGENTS.md` | Drafting authorization (D12) and the per-session isolation rule added; files identical; every earlier safeguard kept. SHA-256 `01fdfe68…610c` → `69b0e685…89481d` | D12 |
+| `PLAN.md` | Workflow and deliverables updated for D12 and the `reviews/DF-xxx/REVIEW.md` layout | D12 |
+| `reviews/TEMPLATE.md` | Rewritten for one folder per flow, with the shared answer record; refined after the DF-025 pilot | Phase 3 directive |
+| `tools/validate_workspace.py` | Review checks rewritten: findings and vocabulary, evidence locations, source links, Q and CF records, shared findings, Vendor banking, the flow index and the findings register. Pinned instruction-file hashes updated, each with its old value in a comment. No earlier safeguard removed or relaxed | Phase 3 directive, section 22 |
+| `tools/test_validate_workspace.py` | Added: 46 seeded defects, each of which the validator must catch | Phase 3 directive, section 22 |
+| `tools/findings_register.py` | Added: builds `reports/FINDINGS_REGISTER.csv` from the reviews | Phase 6 |
+| `reviews/` | 29 flow reviews; `QUESTIONS_AND_CONFLICTS.md` (56 records), `SHARED_FINDINGS.md` (SYS-F001 to SYS-F025), `VENDOR_BANKING.md`, `RUNTIME.md`; `README.md` (flow index, sprint summaries, continuation record, 43 reference corrections) | D12 |
+| `reports/` | `CROSS_FLOW_ANALYSIS.md`, `EXECUTIVE_SUMMARY.md`, `PRODUCT_AND_BUSINESS_REVIEW.md`, `TECHNICAL_REVIEW.md`, `MANAGEMENT_DECISIONS.md`, `IMPROVEMENT_ROADMAP.md`, `REVIEW_COVERAGE.md`, `FINDINGS_REGISTER.csv` | D12 |
+| `SCOPE.md` | Tracker rows completed for all 29 flows | D12 |
+| `TRACEABILITY.md` | One correction: the DF-029 administrator controller class name. Later corrections are recorded in `reviews/README.md` only, because the file mirrors the protected matrix | Recorded in `reviews/README.md` |
+| `README.md` | Header, sections 6 and 8, this record | D12 |
+| `local/evidence/` (private) | Runtime session 2 (RTB-E026, RTB-E027); per-flow evidence for DF-011, DF-016, DF-024, DF-025, DF-026 and DF-027; shared evidence (SYS-E003, SYS-E004, SYS-E008, SYS-E024, SYS-E026); the Phase 3 integrity baseline and one discrepancy note | D05, D12 |
+| All other files | Unchanged, including source, handoff, explorer, APK, `references.json` and `review_matrix.csv` | `tools/verify.py`; comparison with the Phase 3 integrity baseline after every sprint |
+
+**Integrity discrepancy.** The after-sprint check of sprint 7 found `.gitignore` changed and a `.git` directory created outside the review session. Both came from the separately authorized GitHub publication recorded above. The discrepancy was recorded in `local/evidence/integrity/` and nothing was reverted. The baseline was not regenerated. Every later check found no other change outside the review layer.
+
+**Publication scope.** The published snapshot contains sprints S1 to S6 and the findings register as it stood then. Sprints S7 to S9, the updated register and the Phases 5 and 6 reports exist only in the working tree; the review session committed and pushed nothing.
+
+#### GitHub publication (2026-12-26): completed drafts, reports and review screenshots
+
+| File | Change | Basis |
+|---|---|---|
+| `reviews/DF-xxx/screenshots/` (43 PNG files) | Added: publication copies of the screenshots the reviews embed, for DF-011 (1), DF-016 (1), DF-024 (19), DF-025 (21) and DF-026 (1). The raw captures carried no metadata chunks, so each copy is byte-identical to its capture. Each was checked visually and against its UI dump for personal data, codes and infrastructure details | Mahmoud's publication directive, section 7.3 |
+| `reviews/DF-011`, `DF-016`, `DF-024`, `DF-025`, `DF-026` (`REVIEW.md`) | 43 image tags repointed from `local/evidence/DF-xxx/screenshots/` to `screenshots/`; evidence registers still cite the raw captures | Section 7.3 |
+| `reviews/TEMPLATE.md`, `reviews/RUNTIME.md` | The embedding convention and the publication copies described | Section 7.3 |
+| `tools/validate_workspace.py` | A flow folder may hold `screenshots/`. Each file there must follow the evidence naming, be a valid PNG holding image chunks only, be embedded by the flow's review, and match the raw capture's image data when `local/` is present. A tracked document may not embed an image from `local/`. No earlier check removed or relaxed | Section 7.3; Phase 3 directive, section 22 |
+| `tools/test_validate_workspace.py` | Nine cases added for these rules (55 in all) | Phase 3 directive, section 22 |
+| `README.md`, `reports/REVIEW_COVERAGE.md` | Header, sections 6, 8, 24 and 32, the coverage report's runtime section, and this record | Section 7 |
+| Not published | All of `local/`: originals, handoff, source, workbooks, raw evidence and logs. Also the 20 runtime-baseline captures (raw Phase 2 evidence that no report embeds, repeated by session 2) and the 5 scope-verification captures (they reproduce the original Flow Explorer and handoff tickets) | Section 7.4 |
+
+`CLAUDE.md` and `AGENTS.md` are unchanged. Their rule against committing binaries stands, and the screenshot copies are the exception this directive authorized. The commits of this publication are listed by `git log`.
 
 ## 10. Technology Stack
 
@@ -1684,7 +1723,7 @@ Every statement in a finding must be labelled with exactly one category:
 | Database | Migration file and version; table or column; constraint |
 | Unavailable evidence | The word **Unverified**, plus what would verify it |
 
-Raw evidence (screenshots, recordings, logs, exports) stays under `local/evidence/` and `local/exports/`. Draft findings in `reviews/` cite these paths and do not embed raw customer data.
+Raw evidence (screenshots, recordings, logs, exports) stays under `local/evidence/` and `local/exports/`. Draft findings in `reviews/` cite these paths and do not embed raw customer data. Since 2026-12-26 a review embeds its screenshots from `reviews/DF-xxx/screenshots/`, which holds checked publication copies of the raw captures.
 
 ### 24.5 Traceability model
 
@@ -2150,7 +2189,7 @@ No repository existed in Phases 0 to 2 (verified 2026-12-21 and 2026-12-23). On 
 
 **What [.gitignore](.gitignore) excludes.** All of `local/`, plus stray copies of handoff documents, workbooks or source snapshots. It also excludes application packages and archives, emulator and virtual-device artifacts, raw logs and network captures, build outputs, temporary files, Python bytecode, IDE-local state (except `.vscode/tasks.json`), environment files, keys, certificates, credential files and database files.
 
-**What a clone does not contain.** A `git clone` contains no handoff, source, APK, workbooks, raw evidence or screenshots. Links into `local/` therefore resolve only in a full local workspace. To work from a clone, copy `local/` from the authorized package and run `python3 tools/verify.py`. Screenshots and other runtime captures stay in `local/evidence/`. The reviews cite each one by its evidence identifier and file name.
+**What a clone does not contain.** A `git clone` contains no handoff, source, APK, workbooks or raw evidence. Of the screenshots, it holds only the checked publication copies of the 43 review screenshots (`reviews/DF-xxx/screenshots/`). Links into `local/` therefore resolve only in a full local workspace. To work from a clone, copy `local/` from the authorized package and run `python3 tools/verify.py`. Raw captures, logs and UI dumps stay in `local/evidence/`. The reviews cite each one by its evidence identifier and file name.
 
 **Further commits.** Review the staged list (`git diff --cached --name-only`) before committing. Push only to the private remote above. Never force-add `local/` and never force-push.
 
@@ -2166,7 +2205,7 @@ No repository existed in Phases 0 to 2 (verified 2026-12-21 and 2026-12-23). On 
 | Internal infrastructure address | APK manifest deep links (raw IPv4 host and port) |
 | Personal browser data | `local/originals/image.webp` shows a personal bookmarks bar |
 
-Rules: never copy these values into `reviews/`, README or exports. Do not commit customer data, screenshots containing personal data, binaries or archives. Explorer exports contain reviewer names and free-text notes; keep them under `local/exports/`.
+Rules: never copy these values into `reviews/`, README or exports. Do not commit customer data, screenshots containing personal data, binaries or archives. The one authorized exception is the checked publication copies of review screenshots in `reviews/DF-xxx/screenshots/` (Mahmoud's publication directive, 2026-12-26), which `tools/validate_workspace.py` checks. Explorer exports contain reviewer names and free-text notes; keep them under `local/exports/`.
 
 **Redaction of inspection output.** Every inspection that may touch sensitive material passes its output through [tools/redact.py](tools/redact.py) before it is displayed or saved. The filter replaces private keys, JWTs, API keys, provider tokens, authorization header values (Bearer, Basic), secret-looking `key=value` pairs, password literals, credentials in URLs, connection strings, e-mail addresses, phone numbers and non-local IPv4 addresses with a category marker such as `[REDACTED:secret]`. It keeps hashes, paths and line numbers, so the location and category stay visible. Run `python3 tools/redact.py --self-test` to check it with fictional values. It is a safety net, not a scanner: prefer commands that print only paths and line numbers, and record sensitive configuration by location and category only. `tools/validate_workspace.py` applies the same patterns to tracked files, so a sensitive value that reaches `reviews/`, the root documents or the workbooks fails validation.
 

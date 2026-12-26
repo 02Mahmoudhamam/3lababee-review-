@@ -89,7 +89,7 @@ Counts follow the tracker in [SCOPE.md](../SCOPE.md). A step or assessment count
 
 Both sessions used build 19, installed unmodified, on the dedicated emulator, with no account, credential, OTP, order, payment or locker action. Full detail is in [RUNTIME.md](../reviews/RUNTIME.md).
 
-**Screenshots.** 43 screenshots are linked from the reviews: DF-025 (21), DF-024 (19), DF-011, DF-016 and DF-026 (one each). Another 20 runtime-baseline and 5 scope-verification captures are kept as private evidence. All are genuine captures, named after what they show. A sign-in screenshot is cited only as an access boundary, never as evidence of an authenticated flow. Screenshots stay under `local/` and are not published.
+**Screenshots.** 43 screenshots are linked from the reviews: DF-025 (21), DF-024 (19), DF-011, DF-016 and DF-026 (one each). Another 20 runtime-baseline and 5 scope-verification captures are kept as private evidence. All are genuine captures, named after what they show. A sign-in screenshot is cited only as an access boundary, never as evidence of an authenticated flow. Since 2026-12-26 the 43 review screenshots are also published as tracked copies in `reviews/DF-xxx/screenshots/`. Each copy has the raw capture's name and image data; the captures carried no metadata, so the copies are byte-identical. Each was checked for personal data, codes and infrastructure details first. The raw captures, the 20 runtime-baseline captures and the 5 scope-verification captures stay under `local/`.
 
 **Reachability.** Build 19 offers no guest entry. Every flow whose entry sits behind sign-in stops at the sign-in screen. The flows observed beyond that point are DF-025 (end to end), DF-024 (entry screens), DF-011 (the activation screen in its offline state), and the signed-out deep-link behaviour of DF-016 and DF-026.
 
@@ -176,5 +176,5 @@ The review found 43 errors in the references it worked from. `review_matrix.csv`
 ## 8. What was not done
 
 - Nothing was submitted to, imported into or exported from the Flow Explorer.
-- No report was sent to anyone during Phases 3 to 6. The only publication was Mahmoud's separately authorized private repository snapshot (2026-12-24), which holds sprints S1 to S6 and the findings register as it stood then. The review session committed and pushed nothing.
+- No report was sent to anyone during Phases 3 to 6. During those phases the only publication was Mahmoud's separately authorized private repository snapshot (2026-12-24), which held sprints S1 to S6 and the findings register as it stood then. The completed drafts, reports and review screenshots were published to the same private repository on 2026-12-26 under Mahmoud's publication directive (workspace README, section 9.5).
 - No live service, production account, OTP, order, payment or locker was used.
