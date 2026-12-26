@@ -447,7 +447,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 |---|---|
 | Actor | Design reference |
 | User action | Compare delivery failure forms — Arrows point from the original to the revised English and Arabic (UI-110) versions |
-| Expected system response (Designed) | Original failure form, English failure checklist and فشل التسليم • Arabic checklist are alternative failure layouts. This record compares the forms. (Design variants) |
+| Expected system response (Designed) | Original failure form, English failure checklist and فشل التسليم (English translation: "Delivery failure") • Arabic checklist are alternative failure layouts. This record compares the forms. (Design variants) |
 | Observed in build 19 | Not observed. The flow sits behind sign-in (RTB-E014, access boundary only). |
 | Source-derived behaviour (Implemented) | Implemented: one failure screen serves both languages. It combines the seven reasons of the Arabic revision with the checklist and acknowledgement of the English revision, plus a notes field. The original form's five-reason layout is not used (DF-012-E010). |
 | Source-derived reading | Partly consistent |
@@ -551,7 +551,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-129 | UI-108 | Design 4560:746 | "Faild to Deliver — What went wrong?" five reasons, Add notes, Submit: Primary screen | Notes only | Unverified | Partially Collected | DF-012-E010 | Source-derived: submit records the failure, and the job waits as *Delivery issue* until it is resolved. |
 | DS-128 | UI-108 | Design 4560:746 | "Faild to Deliver — What went wrong?" five reasons, Add notes, Submit: Primary screen | Notes only | Unverified | Partially Collected | DF-012-E010 | Source-derived: the original form is not used in the build (CF-008). |
 | DS-128 | UI-109 | Design 5181:1132 | "Failed to Deliver" revised: reasons, "Before proceeding" checklist, confirmation tick, "Confirm Delivery Failure": Reference image (revised mock, EN) | Notes only | Unverified | Partially Collected | DF-012-E010 | Source-derived: the checklist and the acknowledgement are implemented; the reasons follow the Arabic seven. |
-| DS-128 | UI-110 | Design 5181:1131 | "فشل التسليم" revised Arabic version with seven reasons: Reference image (revised mock, AR) | Notes only | Unverified | Partially Collected | DF-012-E010 | Source-derived: Arabic strings exist for the seven reasons. Generated mock; no visual claim. |
+| DS-128 | UI-110 | Design 5181:1131 | "فشل التسليم" (English translation: "Delivery failure") revised Arabic version with seven reasons: Reference image (revised mock, AR) | Notes only | Unverified | Partially Collected | DF-012-E010 | Source-derived: Arabic strings exist for the seven reasons. Generated mock; no visual claim. |
 | DS-360 | UI-109 | Design 5181:1132 | "Failed to Deliver" revised: reasons, "Before proceeding" checklist, confirmation tick, "Confirm Delivery Failure": Reference image (revised mock, EN) | Notes only | Unverified | Partially Collected | DF-012-E010 | Source-derived: a single choice of seven reasons; Other requires notes. |
 | DS-361 | UI-109 | Design 5181:1132 | "Failed to Deliver" revised: reasons, "Before proceeding" checklist, confirmation tick, "Confirm Delivery Failure": Reference image (revised mock, EN) | Notes only | Unverified | Partially Collected | DF-012-E010 | Source-derived: three steps with call shortcuts and one acknowledgement. The acknowledgement exists in the app only. |
 

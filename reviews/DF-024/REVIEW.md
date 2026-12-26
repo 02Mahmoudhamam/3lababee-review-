@@ -161,7 +161,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Actor | Customer |
 | User action | Choose sign-up — New account |
 | Expected system response (Designed) | Welcome and mobile sign-in → Sign up (Depicted states • transition inferred) |
-| Observed in build 19 | Observed: *Register here* opens *Sign Up* with Name*, Email*, Password*, Confirm Password*, Phone* (+962), the agreement *I agree to the Terms of use and Privacy policy* and a disabled *Sign Up*; in Arabic, *إنشاء حساب*. Invalid values show field messages. System Back opens *Leave sign up?* / *Your information will be lost if you leave now.*; *Leave* returns to sign-in with the number kept. Session 1 agrees (RT-11, RT-12). |
+| Observed in build 19 | Observed: *Register here* opens *Sign Up* with Name*, Email*, Password*, Confirm Password*, Phone* (+962), the agreement *I agree to the Terms of use and Privacy policy* and a disabled *Sign Up*; in Arabic, *إنشاء حساب* (English translation: "Create account"). Invalid values show field messages. System Back opens *Leave sign up?* / *Your information will be lost if you leave now.*; *Leave* returns to sign-in with the number kept. Session 1 agrees (RT-11, RT-12). |
 | Source-derived behaviour (Implemented) | Implemented: the link pushes `createAccountScreen`. *Sign Up* is enabled only when the terms are ticked and every field is valid. Submitting calls `POST auth/register` and opens the verify-account screen (DF-024-E030, DF-024-E031). |
 | Source-derived reading | Consistent |
 | Next state | Sign up (UI-187) |
@@ -286,7 +286,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 - **Evidence** DF-024-E001 (English), DF-024-E015 (Arabic) · DS-198, DS-201 · UI-163
 - **Action** Cold start, signed out, after onboarding was completed.
 - **Expected** Designed: a welcome screen with mobile sign-in that leads to password login, and a sign-up branch.
-- **Observed** *Welcome back*, *What's your mobile number?*, Phone* with the Jordan flag, +962 and the hint 7XXXXXXXX, *Continue*, *Don't have an account? Register here*, *or*, *Or continue with* and a Google button. There is no guest entry and no language control. In Arabic (*مرحباً بعودتك*, *متابعة*, *سجّل هنا*) the code reads 962+. The UI hierarchy shows the Google button without a label.
+- **Observed** *Welcome back*, *What's your mobile number?*, Phone* with the Jordan flag, +962 and the hint 7XXXXXXXX, *Continue*, *Don't have an account? Register here*, *or*, *Or continue with* and a Google button. There is no guest entry and no language control. In Arabic (*مرحباً بعودتك* (English translation: "Welcome back"), *متابعة* (English translation: "Continue"), *سجّل هنا* (English translation: "Register here")) the code reads 962+. The UI hierarchy shows the Google button without a label.
 - **Establishes** The UI-163 content (DS-198, DS-201); the reversed code (DF-024-F011); the unlabeled Google button (DF-024-F010). Session 1 shows the same screen as the app's access boundary (RTB-E014) and the same 962+ display (RTB-E022).
 - **Limitations** Nothing beyond the phone step could be reached offline.
 
@@ -341,7 +341,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 - **Evidence** DF-024-E007 (English), DF-024-E017 (Arabic) · DS-201 · UI-187 · DR-193
 - **Action** *Register here* on the phone step.
 - **Expected** Designed: the sign-up screen marks name, e-mail, password, confirmation and mobile number as required.
-- **Observed** *Sign Up* / *Please sign up to get started*; Name*, Email*, Password*, Confirm Password*, Phone* (+962); the checkbox *I agree to the Terms of use and Privacy policy*; *Sign Up* disabled. In Arabic, *إنشاء حساب* with the same fields. The UI hierarchy shows the back button and both password toggles without labels.
+- **Observed** *Sign Up* / *Please sign up to get started*; Name*, Email*, Password*, Confirm Password*, Phone* (+962); the checkbox *I agree to the Terms of use and Privacy policy*; *Sign Up* disabled. In Arabic, *إنشاء حساب* (English translation: "Create account") with the same fields. The UI hierarchy shows the back button and both password toggles without labels.
 - **Establishes** DS-201, DR-193 and AC-3 are met; unlabeled controls (DF-024-F010). Session 1 shows the same form (RTB-E015).
 - **Limitations** Nothing was submitted.
 

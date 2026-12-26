@@ -43,8 +43,9 @@ PROTECTED_DIRS = ('local/originals', 'local/handoff', 'local/source')
 PINNED = {
     # Phase 2 (2026-12-23): instructions updated for the confirmed scope (D01, D11). Old hash 983f0410…315b.
     # Phases 3-6 (2026-12-23): drafting authorization and review layout (D12). Old hash 01fdfe68…610c.
-    'AGENTS.md': '69b0e685eb179a6b98acb7530d82668de1f2d1e142866cea4fb6fa68ba89481d',
-    'CLAUDE.md': '69b0e685eb179a6b98acb7530d82668de1f2d1e142866cea4fb6fa68ba89481d',
+    # Language policy (2026-12-26): English only for every deliverable and message. Old hash 69b0e685…89481d.
+    'AGENTS.md': '5b719ffabf59e7c903ebaf28fe09abbd691f1092ebdbd968d2cc03383fd5f5b6',
+    'CLAUDE.md': '5b719ffabf59e7c903ebaf28fe09abbd691f1092ebdbd968d2cc03383fd5f5b6',
     'references.json': 'fc65db6aec8bc63064b2ea6a8091d2a4de7a5d8fd632114580ed5b1ac1a1a4a4',
     'tools/verify.py': '5581841421ea8aee341a9c26a24cd63e67b3a8480e0af20c632e9d593845abd8',
     # Phase 2 (2026-12-23): validation tasks added (D11). Old hash 9c4568d1…bc4d.

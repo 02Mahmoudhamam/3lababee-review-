@@ -86,11 +86,11 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Actor | Customer |
 | User action | Go through the locker introduction — Next or Get Started |
 | Expected system response (Designed) | Locker onboarding → Locker access onboarding (Depicted states • transition inferred) |
-| Observed in build 19 | Observed: on first launch the introduction shows *Smart lockers, made simple.*, a subtitle, an illustration, four feature chips (*Secure*, *Nearby*, *24/7 Access*, *Easy & Quick*), *Skip* and *Get Started*. A *Change Language* sheet (English, العربية) opens over it first. *Get Started* opens slide 1 of the carousel in English and Arabic; if no language was chosen it shows the language sheet again first. Horizontal swipes do not move the introduction (session 1, RT-06). |
+| Observed in build 19 | Observed: on first launch the introduction shows *Smart lockers, made simple.*, a subtitle, an illustration, four feature chips (*Secure*, *Nearby*, *24/7 Access*, *Easy & Quick*), *Skip* and *Get Started*. A *Change Language* sheet (English, العربية (English translation: "Arabic")) opens over it first. *Get Started* opens slide 1 of the carousel in English and Arabic; if no language was chosen it shows the language sheet again first. Horizontal swipes do not move the introduction (session 1, RT-06). |
 | Source-derived behaviour (Implemented) | Implemented: `IntroScreen` opens the language sheet after the first frame when no language has been chosen; *Get Started* checks the choice again and pushes the onboarding route; *Skip* marks onboarding complete and replaces the navigation stack with sign-in (DF-025-E022). |
 | Source-derived reading | Consistent |
 | Next state | Slide 1, locker access (UI-191); or phone sign-in after *Skip* |
-| Alternative branches | *Skip* opens phone sign-in directly and skips the slides (DF-025-E013). The language sheet offers English or العربية. |
+| Alternative branches | *Skip* opens phone sign-in directly and skips the slides (DF-025-E013). The language sheet offers English or العربية (English translation: "Arabic"). |
 | Error scenarios | System Back closes the language sheet without a choice (DF-025-F001). No network is involved. |
 | Screens | UI-168, UI-191 |
 | Rules | — |
@@ -237,7 +237,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 - **Evidence** DF-025-E002 · DS-202 · UI-168 with a sheet not in the handoff · English
 - **Action** Permission dialog answered.
 - **Expected** Not designed. Implemented (declared in the code): a non-dismissible first-run language choice.
-- **Observed** A bottom sheet titled *Change Language* offers *English* and *العربية* over the introduction.
+- **Observed** A bottom sheet titled *Change Language* offers *English* and *العربية* (English translation: "Arabic") over the introduction.
 - **Establishes** Language choice is part of the built first run.
 - **Limitations** None.
 
@@ -312,9 +312,9 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 <img src="screenshots/DF-025_DS-202_UI-168_15_Intro-AR.png" width="160" alt="Introduction in Arabic"> <img src="screenshots/DF-025_DS-203_UI-191_16_Slide1-Locker-Access-AR.png" width="160" alt="Slide 1 in Arabic"> <img src="screenshots/DF-025_DS-203_UI-167_17_Slide2-Gift-AR.png" width="160" alt="Slide 2 in Arabic"> <img src="screenshots/DF-025_DS-204_UI-170_18_Slide3-Shopping-With-Done-AR.png" width="160" alt="Slide 3 in Arabic with Done"> <img src="screenshots/DF-025_DS-205_UNMAPPED_19_After-Done-Sign-In-AR.png" width="160" alt="Sign-in in Arabic after Done">
 
 - **Evidence** DF-025-E015 (introduction), DF-025-E016 (slide 1), DF-025-E017 (slide 2), DF-025-E018 (slide 3), DF-025-E019 (sign-in) · DS-202 to DS-205 · Arabic
-- **Action** Cleared data, chose العربية, then went through the same path.
+- **Action** Cleared data, chose العربية (English translation: "Arabic"), then went through the same path.
 - **Expected** Designed: the same content in Arabic.
-- **Observed** Every screen is mirrored and translated (*خزائن ذكية، بكل بساطة.*, *ابدأ الآن*, *تخطّي*, *تم*). *Done* leads to Arabic sign-in.
+- **Observed** Every screen is mirrored and translated (*خزائن ذكية، بكل بساطة.* (English translation: "Smart lockers, simply."), *ابدأ الآن* (English translation: "Start now"), *تخطّي* (English translation: "Skip"), *تم* (English translation: "Done")). *Done* leads to Arabic sign-in.
 - **Establishes** AC-1 to AC-3 in Arabic.
 - **Limitations** The Arabic copy was not reviewed by a native editor.
 

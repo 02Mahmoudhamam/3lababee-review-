@@ -347,6 +347,19 @@ No phase modified source, handoff, explorer or manifest files; instruction files
 
 `CLAUDE.md` and `AGENTS.md` are unchanged. Their rule against committing binaries stands, and the screenshot copies are the exception this directive authorized. The commits of this publication are listed by `git log`.
 
+#### Language policy and quotation translations (2026-12-26)
+
+| File | Change | Basis |
+|---|---|---|
+| `CLAUDE.md`, `AGENTS.md` | Language policy added. Every deliverable and message is written in professional English. Arabic stays only where accuracy requires it. An English translation follows a quotation directly, in the form (English translation: "…"), and the quotation itself is never altered. The policy replaces the earlier rule on Arabic explanations and progress updates, including the conversation steps in `PLAN.md`. The two files are identical and every earlier safeguard is kept. SHA-256 `69b0e685…89481d` → `5b719ffa…5f5b6` | Mahmoud's language policy directives (2026-12-26) |
+| `reviews/DF-005`, `DF-012`, `DF-017`, `DF-020`, `DF-024`, `DF-025`, `DF-029` (`REVIEW.md`) | 36 English translations inserted after Arabic quotations that had none. The changes are insertions only: every quotation, identifier, source reference, classification, severity, priority, finding and conclusion is unchanged | Same directives |
+| `reviews/README.md` | Continuation record: this maintenance step | Same directives |
+| `tools/validate_workspace.py` | Pinned instruction-file hashes updated, with the old value in a comment. No check changed | Same directives |
+| `README.md` | This record | Same directives |
+| All other files | Unchanged. No document holds Arabic narrative. The remaining Arabic is quoted application UI text, design-board titles and search terms. Each is given beside its English UI text or translation. The 29 workbooks keep the original ticket text verbatim, because the validator requires each to equal its ticket | Same directives |
+
+The commits of this change are listed by `git log`.
+
 ## 10. Technology Stack
 
 | Layer | Mobile app | Backend | CMS |

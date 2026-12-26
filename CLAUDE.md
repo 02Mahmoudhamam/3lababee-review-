@@ -10,11 +10,19 @@
 
 **Drafting authorization (D12, 2026-12-23).** Mahmoud authorized assessment drafts for all 29 flows, the Vendor banking area, the cross-flow analysis and internal reports (Phases 3 to 6). Draft them in the PLAN.md order without asking for approval between flows or sprints. Every decision, finding and answer stays a draft until Mahmoud approves it. Phase 7 (explorer submission) needs Mahmoud's separate approval.
 
+**Language policy (English only, 2026-12-26).**
+
+- Write every deliverable and every message in professional English. This covers flow reviews, management, product and technical reports, findings and evidence registers, recommendations and roadmaps, Q and CF answers, screenshot captions, README and repository documentation, table, diagram and chart labels, commit messages, packaging manifests, progress updates and final responses.
+- This policy replaces every earlier requirement for Arabic explanations, summaries or progress updates, including the conversation steps in PLAN.md.
+- Keep Arabic only where accuracy requires it: application screenshots, quoted UI strings and source evidence. Give an English translation beside quoted Arabic whenever the meaning is not already stated. Place it directly after the quotation, in the form (English translation: "…"). Never alter the quotation itself.
+- Translation never changes findings, evidence, severity classifications, identifiers or technical conclusions.
+- Write for direct presentation to the CEO, CTO, senior management and engineering leadership. Use consistent engineering and business terminology. No emojis, decorative filler, generic AI-style phrasing or repetition.
+
 **How to review.**
 
 - Follow PLAN.md and reviews/README.md, which holds progress and the continuation record. Resume at the first unfinished flow; never restart a completed one.
 - Write each flow review in reviews/DF-xxx/REVIEW.md from reviews/TEMPLATE.md. Shared records: Q and CF answers in reviews/QUESTIONS_AND_CONFLICTS.md, cross-flow findings in reviews/SHARED_FINDINGS.md, emulator sessions in reviews/RUNTIME.md. Management reports go in reports/.
-- Explain flows and give progress updates to Mahmoud in Arabic. Write repository documents, reports, records and draft submissions in professional English.
+- Follow the language policy above in every document, record, draft submission and message.
 - Read the relevant local/workbooks/DF-xxx.md and the original ticket. Start from TRACEABILITY.md and review_matrix.csv.
 - Trace each DS and its UI states in sequence through the handoff descriptions, APK observations, Flutter, API, Kotlin, persistence, CMS and device integration where applicable.
 - Cite paths, symbols, line ranges, preconditions, actor, expected outcome, observed outcome, negative paths and handoffs.
