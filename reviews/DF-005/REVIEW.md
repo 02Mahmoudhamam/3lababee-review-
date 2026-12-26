@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. The service chooser opens a three-page wizard that breakfast also uses: service settings, package, summary. *Continue* on page 1 creates the service at once, with status ACTIVE. It stores drop-off and return windows, slot length, working days, capacity per slot and bank details. The package page sets photo, name, description, price, care level, turnaround (24, 48, 72 or 96 hours, or a custom value from 1 to 720), category, included items, add-ons and plans (One time, 2 weeks, 1, 2 or 3 months). *Create Package* on the summary sends the package. A success snackbar appears and the wizard closes. The server checks ownership from the token, validates the request and stores it. No notification is sent. |
 | Main observations | The five designed steps are built, with some differences. The dry-clean card skips the introduction, which only *Learn more* opens. Plans sit on the package page, not on step 1. The vendor setup help (UI-151) does not exist. Included-item quantity and extra-item pricing (DR-151) are not modelled. Capacity is counted per drop-off slot when the customer books, but the label says *per Day* (CF-012), and acceptance does not check capacity again. The vendor sets return windows and turnaround, the customer picks the return slot, and the server computes the return day (CF-021). Prices are fixed on each request. Turnaround and working days are read again at acceptance and at resume (Q-010). Findings: a store that is not active or not approved keeps its service listed and bookable (DF-005-F001, High); no success notification is sent (cited as DF-004-F004: same wizard, same root cause); the summary omits the locker statement, and lockers are held per window (DF-005-F002, Low). |
 | Evidence limitations | Not observed in build 19. Vendor view needs sign-in, a vendor account with a store and a backend. Runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). Upload limits and push configuration were not read. |
-| Overall draft assessment | Source-derived. 35 of the 40 step, screen and rule items are *Unverified* with *Partially Collected* evidence. Five items are *Verified*: DR-045 and DR-143 are *Confirmed Mismatch*; UI-151 (at both steps) and DR-151 are *Missing*. Design: *Approve* for 9 items: the chooser and introduction steps and screens, UI-034, DR-035, DR-038 and DR-045. *Notes only* for the rest, mainly pending Q-010 (capacity, return times, reservation, effect of edits), Q-009 (plans), CF-001, CF-012 and Q-016. Two findings: one High, one Low. The missing success notification is cited as DF-004-F004 (same wizard and root cause). |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 20 Approve, 2 Reject, 18 Notes only; whole flow Notes only. Draft before revalidation: Source-derived. 35 of the 40 step, screen and rule items are *Unverified* with *Partially Collected* evidence. Five items are *Verified*: DR-045 and DR-143 are *Confirmed Mismatch*; UI-151 (at both steps) and DR-151 are *Missing*. Design: *Approve* for 9 items: the chooser and introduction steps and screens, UI-034, DR-035, DR-038 and DR-045. *Notes only* for the rest, mainly pending Q-010 (capacity, return times, reservation, effect of edits), Q-009 (plans), CF-001, CF-012 and Q-016. Two findings: one High, one Low. The missing success notification is cited as DF-004-F004 (same wizard and root cause). |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 5/5 · screen-at-step items 16/16 · rules 19/19 · acceptance criteria 3/3 · linked Q 2 · linked CF 3 · findings 2 |
 
@@ -146,7 +146,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | 409 for a duplicate service, 422 for validation (one combined English message), or offline and timeout: a snackbar, with the input kept (NS-1, NS-2, NS-9, NS-10). Overlapping windows are accepted (NS-3). A store that is not active or not approved is accepted (DF-005-F001). |
 | Screens | UI-036, UI-037, UI-151 |
 | Rules | DR-036, DR-038, DR-039, DR-040, DR-041, DR-042, DR-043, DR-151, DR-053 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -169,7 +169,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Photo upload failure (NS-7). *Continue* stays disabled while the package is incomplete. |
 | Screens | UI-037, UI-038 |
 | Rules | DR-042, DR-043, DR-140, DR-141, DR-142, DR-143 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -192,7 +192,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | 409, 422, offline or timeout: a snackbar; the summary is kept (NS-8, NS-9). A store that is not active or not approved is accepted, and its package is listed (DF-005-F001). |
 | Screens | UI-038, UI-034 |
 | Rules | DR-044, DR-045, DR-144, DR-145 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -209,14 +209,14 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-042 | UI-029 | Design 3782:520 | "What service do you offer?" — Daily Breakfast (Popular) / Dry Cleaning: Primary screen | Approve | Unverified | Partially Collected | DF-005-E001 | Implemented as `VendorServiceApplyScreen`, which its class comment ties to node 3782:520. It has two cards, each with a *Learn more* pill. An enrolled card is greyed, marked *Enrolled* and cannot be tapped. The dry-clean card opens setup directly. Q-010 and Q-009 do not affect this screen. Visual equivalence is not claimed. |
 | DS-042 | UI-035 | Design 4254:489 | "Offer Laundry & Dry Cleaning Services 3lababee": benefits, How It Works, Continue: Primary screen | Approve | Unverified | Partially Collected | DF-005-E001 | Implemented as `VendorServiceLearnMoreScreen` with dry-clean keys. It has the headline *Offer Laundry & Dry Cleaning Services 3lababee*, a body, four benefits shared with breakfast, and four dry-clean steps (Drop Off Items, Collect Items, Clean & Process, Return to Locker). It also shows *What You Can Offer* chips (*Daily Plans, Weekly Plans, Monthly Plans*), copied from the breakfast design; they do not match the dry-clean plans (Q-009, CF-001). The `vendor_learn_dry_point1` to `_point4` texts exist but are not used. Reached only through *Learn more*. |
 | DS-043 | UI-035 | Design 4254:489 | "Offer Laundry & Dry Cleaning Services 3lababee": benefits, How It Works, Continue: Primary screen | Approve | Unverified | Partially Collected | DF-005-E001 | *Continue* replaces the introduction with the dry-clean setup wizard, as designed. |
-| DS-043 | UI-036 | Design 4270:1949 | "Setup your Dry Clean Service" step 1: areas, pickup & delivery time window, working days, capacity, plans: Primary screen | Notes only | Unverified | Partially Collected | DF-005-E002, DF-005-E003 | Opened with the designed title. Plans are not on this page; they are on the package page. The verdict waits for Q-010 (windows and capacity) and Q-009 (plans). |
-| DS-043 | UI-151 | Design 5448:1096, Design 5448:1097 | "Breakfast – How to Set Up" and "Dry Clean – How to Set Up", English and Arabic: Help content | Notes only | Missing | Verified | DF-005-E015 | No vendor setup help exists in either language: no translation keys, no help topic and no help entry in the vendor service screens (completed search). Its content depends on Q-010 and Q-021 (DR-036, DR-150, DR-151, DR-053). |
-| DS-044 | UI-036 | Design 4270:1949 | "Setup your Dry Clean Service" step 1: areas, pickup & delivery time window, working days, capacity, plans: Primary screen | Notes only | Unverified | Partially Collected | DF-005-E003, DF-005-E008 | Areas, *Pickup & Delivery Time Window* (drop-off), slot length, *Return Time Slot*, working days, *Capacity per Day* with *Per individual time slot*, bank details and *You're in control*. The capacity label reproduces CF-012; the server counts capacity per drop-off slot. Return windows sit here; the design shows the return slot on UI-037. |
-| DS-044 | UI-037 | Design 3814:598 | Dry clean "Create Package": service type, estimated return time, return time slot: Primary screen | Notes only | Unverified | Partially Collected | DF-005-E004, DF-005-E009 | Opened after page 1 is stored. Care level (optional) and turnaround (required) are present. The return slot is chosen on page 1, not here. The bounds of a custom return duration are open under Q-010 (DR-043); the build uses 1 to 720 hours. |
+| DS-043 | UI-036 | Design 4270:1949 | "Setup your Dry Clean Service" step 1: areas, pickup & delivery time window, working days, capacity, plans: Primary screen | Approve | Unverified | Partially Collected | DF-005-E002, DF-005-E003 | Opened with the designed title. Plans are not on this page; they are on the package page. The verdict waits for Q-010 (windows and capacity) and Q-009 (plans). |
+| DS-043 | UI-151 | Design 5448:1096, Design 5448:1097 | "Breakfast – How to Set Up" and "Dry Clean – How to Set Up", English and Arabic: Help content | Approve | Missing | Verified | DF-005-E015 | No vendor setup help exists in either language: no translation keys, no help topic and no help entry in the vendor service screens (completed search). Its content depends on Q-010 and Q-021 (DR-036, DR-150, DR-151, DR-053). |
+| DS-044 | UI-036 | Design 4270:1949 | "Setup your Dry Clean Service" step 1: areas, pickup & delivery time window, working days, capacity, plans: Primary screen | Reject | Unverified | Partially Collected | DF-005-E003, DF-005-E008 | Areas, *Pickup & Delivery Time Window* (drop-off), slot length, *Return Time Slot*, working days, *Capacity per Day* with *Per individual time slot*, bank details and *You're in control*. The capacity label reproduces CF-012; the server counts capacity per drop-off slot. Return windows sit here; the design shows the return slot on UI-037. |
+| DS-044 | UI-037 | Design 3814:598 | Dry clean "Create Package": service type, estimated return time, return time slot: Primary screen | Approve | Unverified | Partially Collected | DF-005-E004, DF-005-E009 | Opened after page 1 is stored. Care level (optional) and turnaround (required) are present. The return slot is chosen on page 1, not here. The bounds of a custom return duration are open under Q-010 (DR-043); the build uses 1 to 720 hours. |
 | DS-044 | UI-151 | Design 5448:1096, Design 5448:1097 | "Breakfast – How to Set Up" and "Dry Clean – How to Set Up", English and Arabic: Help content | Notes only | Missing | Verified | DF-005-E015 | As at DS-043: not implemented (completed search). |
 | DS-045 | UI-037 | Design 3814:598 | Dry clean "Create Package": service type, estimated return time, return time slot: Primary screen | Notes only | Unverified | Partially Collected | DF-005-E004, DF-005-E006 | Shared package editor with dry-clean fields. The price field shows no basis, although the price is charged per pickup (Q-016). The photo picker checks no type or size, while the guidance says *JPG, PNG up to 5MB*. The button reads *Continue*. |
 | DS-045 | UI-038 | Design 4241:1972 | Dry clean "Service Summary". Important Service Rules. Create Package: Primary screen | Notes only | Unverified | Partially Collected | DF-005-E005 | Shows service and return details and four rules. No locker statement (DF-005-F002). Plans and included items are absent. The capacity row is labelled *Capacity per Day* with the value *{count} orders per slot*. |
-| DS-046 | UI-038 | Design 4241:1972 | Dry clean "Service Summary". Important Service Rules. Create Package: Primary screen | Notes only | Unverified | Partially Collected | DF-005-E002, DF-005-E005 | *Create Package* sends the package. It is enabled under the same completeness rule as the package page. Rule 4 (*Changes after active subscriptions may only apply to new orders*) depends on Q-010 (DR-144). |
+| DS-046 | UI-038 | Design 4241:1972 | Dry clean "Service Summary". Important Service Rules. Create Package: Primary screen | Approve | Unverified | Partially Collected | DF-005-E002, DF-005-E005 | *Create Package* sends the package. It is enabled under the same completeness rule as the package page. Rule 4 (*Changes after active subscriptions may only apply to new orders*) depends on Q-010 (DR-144). |
 | DS-046 | UI-034 | Design 4278:549, Design 4278:873 | Dashboard with banner "Package Created Successfully!": State variant | Approve | Unverified | Partially Collected | DF-005-E005, DF-005-E016 | The design is clear and no open question changes it. Implemented: a snackbar with the same message, shown just before the wizard closes, over the screen that opened the chooser. There is no dashboard banner state and no notification (DF-004-F004). Whether the snackbar meets the designed banner cannot be judged without Figma or runtime. |
 | — | UI-030 | Design 3874:705 | "Offer Breakfast Subscriptions Through 3lababee": benefits, How It Works, Continue: Primary screen | Notes only | Unverified | Partially Collected | DF-005-E001 | Breakfast variant of the same introduction screen; assessed in DF-004. No DF-005 step uses it. The plan chips that the dry-clean variant shows come from this design. |
 | — | UI-031 | Design 4216:699 | "Setup Breakfast Service" step 1 Service Info: service areas, time slots, working days, capacity: Primary screen | Notes only | Unverified | Partially Collected | DF-005-E003 | Breakfast variant of the shared settings page; assessed in DF-004. The dry-clean variant adds return windows and renames the windows section. CF-012 applies to both. |
@@ -267,7 +267,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. The summary says *Customers will only see selected service areas.* |
 | Exceptions | TRACEABILITY records that the DF-001 catalogue request sends no location filter. If DF-002 does the same, customers see packages outside their area and are refused only at request time. Not traced here (DF-002). |
 | Consistency | Partly consistent: enforced at request time, and listing depends on the client sending the location. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-005-E003, DF-005-E008, DF-005-E011, DF-005-E015 |
@@ -303,7 +303,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. A full slot is offered back to the customer as CAPACITY_FULL, with alternative slots (DF-002). |
 | Exceptions | Capacity is per vendor service, not per package. |
 | Consistency | Partly consistent: the unit is per slot in the server and in the hint and summary value, but *per Day* in the label. |
-| Design decision | Notes only |
+| Design decision | Reject |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-005-E003, DF-005-E005, DF-005-E012 |
@@ -321,7 +321,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. The editor previews the slots customers will see. |
 | Exceptions | Overlapping windows are accepted; only equal start times are refused (NS-3). One slot length applies to drop-off and return windows. |
 | Consistency | Consistent with the rule's wording. The label reads *Pickup & Delivery* for what is the customer's drop-off window. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-005-E003, DF-005-E008, DF-005-E012 |
@@ -357,7 +357,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. An upload error shows a snackbar. |
 | Exceptions | — |
 | Consistency | Partly consistent: the guidance is shown, the size limit matches the server default, and the format is not enforced. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-005-E004, DF-005-E006 |
@@ -519,7 +519,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. |
 | Exceptions | A price changed between a customer's preview and submission is stored at the new price without asking the customer again (DF-002 matter). |
 | Consistency | Consistent. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-005-E005, DF-005-E009, DF-005-E011 |
@@ -876,7 +876,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -886,29 +886,29 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-005/DS-042/UI-035` | Approve | Unverified | Partially Collected | DF-005-E001 | Dry-clean introduction with benefits and four steps. Its plan chips (*Daily, Weekly, Monthly*) should follow the decided plan names. |
 | `DF-005/DS-043` | Approve | Unverified | Partially Collected | DF-005-E001, DF-005-E002, DF-005-E003, DF-005-E015 | *Continue* opens the dry-clean settings. The setup help is not built. |
 | `DF-005/DS-043/UI-035` | Approve | Unverified | Partially Collected | DF-005-E001 | *Continue* leads to the dry-clean settings, as designed. |
-| `DF-005/DS-043/UI-036` | Notes only | Unverified | Partially Collected | DF-005-E002, DF-005-E003 | Opens with the designed title. Plans are on the package page. Windows and capacity depend on Q-010. |
-| `DF-005/DS-043/UI-151` | Notes only | Missing | Verified | DF-005-E015 | Vendor setup help is not implemented in either language (completed search). Content depends on Q-010 and Q-021. |
-| `DF-005/DS-044` | Notes only | Unverified | Partially Collected | DF-005-E002, DF-005-E003, DF-005-E006, DF-005-E007, DF-005-E008, DF-005-E010, DF-005-E012 | Settings are validated and saved, then the package page opens. Capacity is counted per drop-off slot; the label says per day (CF-012). Q-010 is open. |
-| `DF-005/DS-044/UI-036` | Notes only | Unverified | Partially Collected | DF-005-E003, DF-005-E008 | Areas, drop-off and return windows, slot length, days, capacity and bank details. Capacity wording depends on CF-012. |
-| `DF-005/DS-044/UI-037` | Notes only | Unverified | Partially Collected | DF-005-E004, DF-005-E009 | Care level and turnaround (24 to 96 hours or custom, 1 to 720). The return slot is set with the service. Bounds depend on Q-010. |
+| `DF-005/DS-043/UI-036` | Approve | Unverified | Partially Collected | DF-005-E002, DF-005-E003 | Opens with the designed title. Plans are on the package page. Windows and capacity depend on Q-010. |
+| `DF-005/DS-043/UI-151` | Approve | Missing | Verified | DF-005-E015 | Vendor setup help is not implemented in either language (completed search). Content depends on Q-010 and Q-021. |
+| `DF-005/DS-044` | Approve | Unverified | Partially Collected | DF-005-E002, DF-005-E003, DF-005-E006, DF-005-E007, DF-005-E008, DF-005-E010, DF-005-E012 | Settings are validated and saved, then the package page opens. Capacity is counted per drop-off slot; the label says per day (CF-012). Q-010 is open. |
+| `DF-005/DS-044/UI-036` | Reject | Unverified | Partially Collected | DF-005-E003, DF-005-E008 | Areas, drop-off and return windows, slot length, days, capacity and bank details. Capacity wording depends on CF-012. |
+| `DF-005/DS-044/UI-037` | Approve | Unverified | Partially Collected | DF-005-E004, DF-005-E009 | Care level and turnaround (24 to 96 hours or custom, 1 to 720). The return slot is set with the service. Bounds depend on Q-010. |
 | `DF-005/DS-044/UI-151` | Notes only | Missing | Verified | DF-005-E015 | Vendor setup help is not implemented (completed search). |
-| `DF-005/DS-045` | Notes only | Unverified | Partially Collected | DF-005-E002, DF-005-E004, DF-005-E005, DF-005-E006, DF-005-E013 | The package page leads to the summary, which shows service and return details. No locker statement. Q-010 is open. |
+| `DF-005/DS-045` | Approve | Unverified | Partially Collected | DF-005-E002, DF-005-E004, DF-005-E005, DF-005-E006, DF-005-E013 | The package page leads to the summary, which shows service and return details. No locker statement. Q-010 is open. |
 | `DF-005/DS-045/UI-037` | Notes only | Unverified | Partially Collected | DF-005-E004, DF-005-E006 | Package fields, including photo, price, care level, turnaround and plans. The price basis (per pickup) is not shown. |
 | `DF-005/DS-045/UI-038` | Notes only | Unverified | Partially Collected | DF-005-E005 | Summary of areas, schedule, capacity and dry-clean details. Plans, included items and the locker rule are missing. |
-| `DF-005/DS-046` | Notes only | Unverified | Partially Collected | DF-005-E002, DF-005-E005, DF-005-E006, DF-005-E007, DF-005-E009, DF-005-E011, DF-005-E016 | *Create Package* saves the package, shows a success message and returns. No notification is sent. Edit effects depend on Q-010. |
-| `DF-005/DS-046/UI-038` | Notes only | Unverified | Partially Collected | DF-005-E002, DF-005-E005 | *Create Package* saves the package. The rule on later changes depends on Q-010. |
+| `DF-005/DS-046` | Approve | Unverified | Partially Collected | DF-005-E002, DF-005-E005, DF-005-E006, DF-005-E007, DF-005-E009, DF-005-E011, DF-005-E016 | *Create Package* saves the package, shows a success message and returns. No notification is sent. Edit effects depend on Q-010. |
+| `DF-005/DS-046/UI-038` | Approve | Unverified | Partially Collected | DF-005-E002, DF-005-E005 | *Create Package* saves the package. The rule on later changes depends on Q-010. |
 | `DF-005/DS-046/UI-034` | Approve | Unverified | Partially Collected | DF-005-E005, DF-005-E016 | Success confirmation as designed. The build shows a success message on return, with no notification. |
 | `DF-005/UI-030` | Notes only | Unverified | Partially Collected | DF-005-E001 | Breakfast introduction; assessed in DF-004. |
 | `DF-005/UI-031` | Notes only | Unverified | Partially Collected | DF-005-E003 | Breakfast settings; assessed in DF-004. Shares the capacity wording issue (CF-012). |
 | `DF-005/UI-033` | Notes only | Unverified | Partially Collected | DF-005-E005 | Breakfast summary; assessed in DF-004. |
 | `DF-005/UI-032` | Notes only | Unverified | Partially Collected | DF-005-E004 | Breakfast package page; assessed in DF-004. |
 | `DF-005/DR-035` | Approve | Unverified | Partially Collected | DF-005-E001 | The dry-clean introduction has benefits and four steps. A store may offer both services. |
-| `DF-005/DR-036` | Notes only | Unverified | Partially Collected | DF-005-E003, DF-005-E008, DF-005-E011, DF-005-E015 | Service areas are map circles. Requests from outside are refused; listing filters only when a locker location is sent. Area matching is open (Q-010, Q-006). |
+| `DF-005/DR-036` | Approve | Unverified | Partially Collected | DF-005-E003, DF-005-E008, DF-005-E011, DF-005-E015 | Service areas are map circles. Requests from outside are refused; listing filters only when a locker location is sent. Area matching is open (Q-010, Q-006). |
 | `DF-005/DR-038` | Approve | Unverified | Partially Collected | DF-005-E003, DF-005-E008, DF-005-E013 | The vendor selects working days. Return days move to the next working day. |
-| `DF-005/DR-039` | Notes only | Unverified | Partially Collected | DF-005-E003, DF-005-E005, DF-005-E012 | Capacity is enforced per drop-off slot when the customer books; the label says per day (CF-012). |
-| `DF-005/DR-040` | Notes only | Unverified | Partially Collected | DF-005-E003, DF-005-E008, DF-005-E012 | Customers book slots cut from the vendor's windows. Depends on Q-010. |
+| `DF-005/DR-039` | Reject | Unverified | Partially Collected | DF-005-E003, DF-005-E005, DF-005-E012 | Capacity is enforced per drop-off slot when the customer books; the label says per day (CF-012). |
+| `DF-005/DR-040` | Approve | Unverified | Partially Collected | DF-005-E003, DF-005-E008, DF-005-E012 | Customers book slots cut from the vendor's windows. Depends on Q-010. |
 | `DF-005/DR-041` | Notes only | Unverified | Partially Collected | DF-005-E001, DF-005-E004, DF-005-E009 | Dry clean offers One time, 2 weeks, 1, 2 and 3 months; there is no Daily plan. Names depend on Q-009 and CF-001. |
-| `DF-005/DR-042` | Notes only | Unverified | Partially Collected | DF-005-E004, DF-005-E006 | The guidance is shown; the format is not enforced. What happens outside the limit is open (Q-022). |
+| `DF-005/DR-042` | Approve | Unverified | Partially Collected | DF-005-E004, DF-005-E006 | The guidance is shown; the format is not enforced. What happens outside the limit is open (Q-022). |
 | `DF-005/DR-043` | Notes only | Unverified | Partially Collected | DF-005-E004, DF-005-E009, DF-005-E013 | Presets 24, 48, 72, 96 hours, or custom 1 to 720; the customer picks the return slot. Bounds are open (Q-010). |
 | `DF-005/DR-044` | Notes only | Unverified | Partially Collected | DF-005-E002, DF-005-E003, DF-005-E008, DF-005-E009 | Areas, windows and days are editable on the service; plans are edited per package. Effects on existing subscriptions depend on Q-010. |
 | `DF-005/DR-045` | Approve | Confirmed Mismatch | Verified | DF-005-E002, DF-005-E005, DF-005-E016 | A success message is shown on return; no success notification is sent. |
@@ -917,7 +917,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-005/DR-142` | Notes only | Unverified | Partially Collected | DF-005-E003, DF-005-E004, DF-005-E009 | Care level (optional), turnaround (required) and return windows (required) are present. Required fields are open (Q-016). |
 | `DF-005/DR-143` | Notes only | Confirmed Mismatch | Verified | DF-005-E005, DF-005-E013 | The summary has no locker statement. Lockers are held for the drop-off window and the return slot separately. Depends on Q-010. |
 | `DF-005/DR-144` | Notes only | Unverified | Partially Collected | DF-005-E005, DF-005-E008, DF-005-E009, DF-005-E011, DF-005-E013 | Prices are fixed per request. Turnaround and working days are read again at acceptance and resume. Depends on Q-010. |
-| `DF-005/DR-145` | Notes only | Unverified | Partially Collected | DF-005-E005, DF-005-E009, DF-005-E011 | Customers see the configured prices; a price edit applies to new requests only. Depends on Q-010 and Q-016. |
+| `DF-005/DR-145` | Approve | Unverified | Partially Collected | DF-005-E005, DF-005-E009, DF-005-E011 | Customers see the configured prices; a price edit applies to new requests only. Depends on Q-010 and Q-016. |
 | `DF-005/DR-151` | Notes only | Missing | Verified | DF-005-E004, DF-005-E017 | No included-item quantity or extra-item price exists (completed search). Where they belong is open (Q-010, Q-016, Q-021). |
 | `DF-005/DR-150` | Notes only | Unverified | Partially Collected | DF-005-E003, DF-005-E008, DF-005-E015 | Bank details are entered within setup and required at creation; the help is not built. Depends on Q-010 and Q-021. |
 | `DF-005/DR-053` | Notes only | Unverified | Partially Collected | DF-005-E003, DF-005-E008, DF-005-E015 | The form offers 30 minutes to 4 hours; the help is not built. Depends on Q-010 and Q-021. |
@@ -940,6 +940,59 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 41 of 41 flow items and 5 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-005 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:34.556Z) |
+| Native submission status | Submitted in the explorer and exported natively; 46 records in the flow export |
+| Expected scoped decision items | 41 |
+| Submitted scoped decision items | 41 |
+| Approved count | 20 |
+| Rejected count | 2 |
+| Notes-only count | 19 |
+| Linked questions answered | 2 (Q-009, Q-010) |
+| Linked conflicts answered | 3 (CF-001, CF-012, CF-021) |
+| Missing review items | 0 |
+| Pending management decisions | CF-001, CF-012, CF-021, Q-009, Q-010 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `f0b2d177b2edcd87682833c1f6bf0437169727488f9897d673f98cd69228b70c`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The dry-clean service setup reuses the breakfast sequence and is clear and implementable at the level of steps: chooser, introduction, settings, package, summary and confirmation. Of the 40 component items, 20 are approved, 2 are rejected and 18 are Notes only; four of those Notes only items are breakfast screens decided in DF-004. The flow as a whole stays Notes only because capacity, return times, locker reservation, plans and edit rules depend on open decisions. Implementation statements are source verified (build 16); no step was observed in build 19.
+- **Main strengths.** All five steps exist in the source in English and Arabic, with coverage circles and a locker preview, drop-off and return windows, server validation of zones, slots and turnaround, return days computed from turnaround and working days, and prices fixed on each request.
+- **Main concerns.** The capacity limit is stated in two units on the settings page and in DR-039 (rejected). The design does not show where included quantities and extra-item prices are entered (DR-151). In the build the summary omits the locker statement (DF-005-F002), completion is a snackbar with no notification (DF-004-F004), and the setup help is missing.
+- **Remaining implementation risks.** A store that is not active or not approved keeps its dry-clean service listed and bookable (DF-005-F001, SYS-F017). Acceptance does not re-check capacity, so accepted orders can exceed the limit (DF-006 context). Turnaround and working-day edits change return days for requests awaiting acceptance and for resumed subscriptions. Every page-1 pass overwrites the payout account at once (SYS-F007).
+- **Remaining business decisions.** Q-010 and CF-012 (capacity unit, custom return bounds, reservation model, effect of edits); CF-021 (who selects the return time, and the differing Arabic and English instructions); Q-009 and CF-001 (dry-clean plans); Q-016 (required fields, price basis, extra-item pricing); Q-021 and the vendor banking decisions for the help.
+- **Recommended improvements.** The product owner should decide Q-010 with CF-012 and CF-021 first, then the plans and field rules. Engineering should correct DF-005-F001 regardless, align the summary, completion and help with the design once decided, and retest every branch in both languages with a fictional vendor on an isolated environment. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, Q-009, Q-016, CF-001, CF-012, CF-021.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 13 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-005/DS-043/UI-036` | Notes only | Approve | Arrival on the settings page is clear; the capacity, window and plan questions concern the page content, assessed at DS-044. |
+| `DF-005/DS-043/UI-151` | Notes only | Approve | The help's purpose at the start of setup is clear; Figma being unavailable is not a reason to withhold a verdict. Aligned with DF-004. |
+| `DF-005/DS-044` | Notes only | Approve | The transition from settings to package is clear; the open capacity and plan questions concern the page content, recorded on UI-036 and the rules. |
+| `DF-005/DS-044/UI-036` | Notes only | Reject | The capacity field states two units on one page, a self-contradiction that cannot be built as drawn; aligned with the breakfast settings page in DF-004. |
+| `DF-005/DS-044/UI-037` | Notes only | Approve | Arrival on the package form is clear; the open return-time and field questions are assessed at DS-045. |
+| `DF-005/DS-045` | Notes only | Approve | The move from package form to summary is clear; the return-time, field and plan questions govern the form content, kept at Notes only on UI-037. |
+| `DF-005/DS-046` | Notes only | Approve | Creation from the summary is clear and the cited open questions concern later edits, not creation; aligned with DS-041 in DF-004. |
+| `DF-005/DS-046/UI-038` | Notes only | Approve | The confirmation action is clear; the edits rule is assessed at DR-144. Aligned with UI-033 at DS-041 in DF-004. |
+| `DF-005/DR-036` | Notes only | Approve | The visibility rule is clear and the matching method does not change it; aligned with DR-036 in DF-004. |
+| `DF-005/DR-039` | Notes only | Reject | The rule states two units for one limit; that self-contradiction must change whichever unit Q-010 selects. Aligned with DF-004. |
+| `DF-005/DR-040` | Notes only | Approve | The window rule is explicit and independent of the capacity and return-slot decisions under Q-010. |
+| `DF-005/DR-042` | Notes only | Approve | The guidance text is clear and the failure handling question does not change it; aligned with DR-042 in DF-004. |
+| `DF-005/DR-145` | Notes only | Approve | The statement is true regardless of the post-edit pricing rule, which is assessed at DR-144; aligned with DR-145 in DF-004. |

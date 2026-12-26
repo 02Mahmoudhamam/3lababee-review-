@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. On a live delivery leg (ASSIGNED_TO_DELIVERY or IN_TRANSIT), the latest status row on Order Details carries *Contact captain*, *Change captain* and *Unassign Captain*. Contact opens Call (when a phone exists), Chat and Cancel. Change asks *Change Delivery Captain?*; after pickup the text names the captain who holds the parcel. Keep, back and the barrier send nothing. *Unassign & Change Captain* opens the Assign Captain picker in reassign mode. It excludes the current captain and enables only Available or waiting captains. A pick sends one atomic reassign. The server locks the order row, closes the old assignment, opens a new one, sets the new captain Busy or waiting, writes a history row and pushes to both captains. The app then shows *Captain Assigned!*. After pickup, the new captain must collect the parcel from the previous one before he can deliver. |
 | Main observations | Source-derived. Strong points: one server transaction under an order-row lock, a server rule for the states in which a captain can be changed, idempotent same-captain requests, a handover model after pickup, and a confirmation whose default keeps the captain. Defects: (1) The buyer of a non-relay shop order sees Change and Unassign once the captain is revealed. The buyer can replace or remove the store's captain while the parcel is on the road (DF-018-F001; same server check as DF-009-F001). (2) The captain's own steps (pickup, out for delivery, locker open, deliver) do not take the order lock, and the assignment has no version. A step that lands during a swap can overwrite it, so a removed captain can keep a live job and open the destination door (DF-018-F002). (3) Reassign carries no expected current captain, unlike unassign, so a stale screen replaces whoever is assigned now (DF-018-F003). Gaps recorded as recommendations: no reason is recorded, the customer and the vendor are not told of a change made by someone else, pushes use English default text (DF-031-F007), and a captain replaced after pickup earns nothing. |
 | Evidence limitations | Not observed in build 19. The flow needs sign-in, a backend, a fictional vendor with two captains and an assigned order. Runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). The source declares build 16 (D07). Configuration was not read: whether the pickup photo is required (the code default is required) and the shared-delivery settings. No captain device, push service or locker was used. The races in DF-018-F002 rest on static analysis only. |
-| Overall draft assessment | Implementation: every item is *Unverified*; the source readings are mostly consistent with the design. Three findings: two High, one Medium. Design: 8 items are proposed for approval: the confirmation sheet, Keep, Contact with its Call/Cancel sheet, and the Captain Assigned screen. 18 items, including the whole flow, stay *Notes only* until Q-012 and CF-016 are decided. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 17 Approve, 0 Reject, 8 Notes only; whole flow Notes only. Draft before revalidation: Implementation: every item is *Unverified*; the source readings are mostly consistent with the design. Three findings: two High, one Medium. Design: 8 items are proposed for approval: the confirmation sheet, Keep, Contact with its Call/Cancel sheet, and the Captain Assigned screen. 18 items, including the whole flow, stay *Notes only* until Q-012 and CF-016 are decided. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 5/5 · screen-at-step items 15/15 · rules 5/5 · acceptance criteria 3/3 · linked Q 1 · linked CF 1 · findings 3 |
 
@@ -96,7 +96,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | `canReassign` false (no live assignment, or the order is past IN_TRANSIT): Change is disabled with *This captain can't be changed right now — you can still contact them.* ([`assigned_captain_change_unavailable_note` vendor_captain_timeline_actions.dart:252-264](../../local/source/mobile-codex-release-feedback-20261025/lib/presentation/screens/order_details/widgets/vendor_captain_timeline_actions.dart#L252-L264)). The supplementary read fails: the block is hidden without a message ([`_readAssignedCaptain` order_details_bloc.dart:441-470](../../local/source/mobile-codex-release-feedback-20261025/lib/presentation/screens/order_details/bloc/order_details_bloc.dart#L441-L470)). |
 | Screens | UI-142, UI-143, UI-153 |
 | Rules | DR-087, DR-088 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -202,18 +202,18 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 
 | DS | UI | Figma node | State or variant | Design decision | Implementation assessment | Evidence status | Evidence IDs | Assessment notes |
 |---|---|---|---|---|---|---|---|---|
-| DS-174 | UI-142 | Design 5138:1387, Design 5138:1354 | Order status card: "Ready for delivery → Assigned to delivery", "captain Ahmad assigned", "Contact captain" / "change captain": State variant (overlay on screenshot) | Notes only | Unverified | Partially Collected | DF-018-E001, DF-018-E007, DF-018-E011 | Implemented: the latest status row shows the status badges, the actor, the history note naming the captain and *Contact captain* / *Change captain*, plus *Unassign Captain*. The actor is the raw code (VENDOR, or USER for a buyer) and the note is server English (DR-088). The block is also shown to the buyer after reveal (DF-018-F001). Which viewers get the actions is Q-012. No visual equivalence is claimed. |
+| DS-174 | UI-142 | Design 5138:1387, Design 5138:1354 | Order status card: "Ready for delivery → Assigned to delivery", "captain Ahmad assigned", "Contact captain" / "change captain": State variant (overlay on screenshot) | Approve | Unverified | Partially Collected | DF-018-E001, DF-018-E007, DF-018-E011 | Implemented: the latest status row shows the status badges, the actor, the history note naming the captain and *Contact captain* / *Change captain*, plus *Unassign Captain*. The actor is the raw code (VENDOR, or USER for a buyer) and the note is server English (DR-088). The block is also shown to the buyer after reveal (DF-018-F001). Which viewers get the actions is Q-012. No visual equivalence is claimed. |
 | DS-174 | UI-143 | Design 5130:1118 | "Change Delivery Captain?" — Unassign & Change Captain / Keep Current Captain: Modal | Approve | Unverified | Partially Collected | DF-018-E002 | Implemented as a bottom sheet with the title, a body, *Unassign & Change Captain* and *Keep Current Captain*, in English and Arabic. A second body is used after pickup. The code declares it was built to node 5130:1118; no visual equivalence is claimed. |
-| DS-174 | UI-153 | Design 5213:1116 | Captain assigned and contact actions: Screen | Notes only | Unverified | Partially Collected | DF-018-E001 | Implemented as the Order Details screen with the captain actions on the latest status row. The handoff infers the actor (vendor or operator); the audience is Q-012. |
-| DS-175 | UI-142 | Design 5138:1387, Design 5138:1354 | Order status card: "Ready for delivery → Assigned to delivery", "captain Ahmad assigned", "Contact captain" / "change captain": State variant (overlay on screenshot) | Notes only | Unverified | Partially Collected | DF-018-E001, DF-018-E003 | *Contact captain* on the same row opens the contact sheet. The card's audience waits for Q-012. |
-| DS-175 | UI-153 | Design 5213:1116 | Captain assigned and contact actions: Screen | Notes only | Unverified | Partially Collected | DF-018-E001, DF-018-E003 | Contact entry on Order Details; audience as above (Q-012). |
+| DS-174 | UI-153 | Design 5213:1116 | Captain assigned and contact actions: Screen | Approve | Unverified | Partially Collected | DF-018-E001 | Implemented as the Order Details screen with the captain actions on the latest status row. The handoff infers the actor (vendor or operator); the audience is Q-012. |
+| DS-175 | UI-142 | Design 5138:1387, Design 5138:1354 | Order status card: "Ready for delivery → Assigned to delivery", "captain Ahmad assigned", "Contact captain" / "change captain": State variant (overlay on screenshot) | Approve | Unverified | Partially Collected | DF-018-E001, DF-018-E003 | *Contact captain* on the same row opens the contact sheet. The card's audience waits for Q-012. |
+| DS-175 | UI-153 | Design 5213:1116 | Captain assigned and contact actions: Screen | Approve | Unverified | Partially Collected | DF-018-E001, DF-018-E003 | Contact entry on Order Details; audience as above (Q-012). |
 | DS-175 | UI-263 | Design 5132:1133 | Call or cancel after contacting the assigned captain: Reference image / action sheet | Approve | Unverified | Partially Collected | DF-018-E003 | Implemented: Call (only with a phone on file), Chat and Cancel. The design shows Call and Cancel; Chat is an addition. Call opens the dialler; call placement is unverified, as in the handoff. |
 | DS-176 | UI-143 | Design 5130:1118 | "Change Delivery Captain?" — Unassign & Change Captain / Keep Current Captain: Modal | Approve | Unverified | Partially Collected | DF-018-E002 | Confirm opens the picker. Nothing is unassigned until a replacement is picked, although the body says the captain will be unassigned (DF-018-R03). |
-| DS-176 | UI-153 | Design 5213:1116 | Captain assigned and contact actions: Screen | Notes only | Unverified | Partially Collected | DF-018-E001 | The flow leaves Order Details for the picker and returns to it. Audience: Q-012. |
+| DS-176 | UI-153 | Design 5213:1116 | Captain assigned and contact actions: Screen | Approve | Unverified | Partially Collected | DF-018-E001 | The flow leaves Order Details for the picker and returns to it. Audience: Q-012. |
 | DS-176 | UI-144 | Design 5132:1137 | "Assign Captain" in a running build: three captains, one Offline and greyed: Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-018-E004 | Implemented: Assign Captain in reassign mode. The store's active captains except the current one, with name, vehicle, phone and an availability chip. Rows that cannot be assigned are greyed and cannot be selected; Assign stays disabled until a pick; the app bar offers *Unassign Captain*. Chip words: *Available*, *Busy*, *Offline*, *waiting for shared order* (CF-016). |
 | DS-177 | UI-143 | Design 5130:1118 | "Change Delivery Captain?" — Unassign & Change Captain / Keep Current Captain: Modal | Approve | Unverified | Partially Collected | DF-018-E002 | Keep, back, the barrier and a drag-down all keep the captain; no request is sent. |
-| DS-177 | UI-153 | Design 5213:1116 | Captain assigned and contact actions: Screen | Notes only | Unverified | Partially Collected | DF-018-E001 | Returns to the unchanged Order Details. Audience: Q-012. |
-| DS-177 | UI-142 | Design 5138:1387, Design 5138:1354 | Order status card: "Ready for delivery → Assigned to delivery", "captain Ahmad assigned", "Contact captain" / "change captain": State variant (overlay on screenshot) | Notes only | Unverified | Partially Collected | DF-018-E001 | The row and its actions are unchanged after Keep. Audience: Q-012. |
+| DS-177 | UI-153 | Design 5213:1116 | Captain assigned and contact actions: Screen | Approve | Unverified | Partially Collected | DF-018-E001 | Returns to the unchanged Order Details. Audience: Q-012. |
+| DS-177 | UI-142 | Design 5138:1387, Design 5138:1354 | Order status card: "Ready for delivery → Assigned to delivery", "captain Ahmad assigned", "Contact captain" / "change captain": State variant (overlay on screenshot) | Approve | Unverified | Partially Collected | DF-018-E001 | The row and its actions are unchanged after Keep. Audience: Q-012. |
 | DS-178 | UI-144 | Design 5132:1137 | "Assign Captain" in a running build: three captains, one Offline and greyed: Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-018-E004 | *Assign Captain* returns the pick to Order Details, which sends the reassign. Which states can be chosen: CF-016, DR-081. |
 | DS-178 | UI-079 | Design 4570:2035, Design 5132:1352 | "Captain Assigned!" — captain, vehicle, ETA, tracking number: Primary screen | Approve | Unverified | Partially Collected | DF-018-E005 | Implemented: the screen used after the first assignment, opened in reassign mode, with captain, vehicle, ETA and tracking number; *Done* returns to Order Details. The ETA is the fixed 15-minute value the app sends, not an estimate. |
 | — | UI-145 | Design 5240:1133 | "Operations": day schedule in 30-minute windows. captain block with Chat / Call / Assign Another Captain. "Assign delivery agent": Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-018-E013 | Implemented separately, for subscription service cycles, not store orders. Today's cycles are grouped by slot. Each cycle offers *Assign delivery agent*, or Call/Chat, *Change Captain* and Unassign. Other days and 30-minute windows were not traced. |
@@ -291,7 +291,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Implemented: the actor is the raw code (VENDOR; USER when the buyer acted), not *Vendor*. In Arabic the actor code and the server note stay in English. The buyer receives the full status history, so a captain-change note names both captains before the reveal rule shows the captain (DF-018-E011, DF-018-E007). |
 | Exceptions | The actions appear only on a live delivery leg with a live assignment (DF-018-E001). |
 | Consistency | Partly consistent |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-018-E001, DF-018-E011 |
@@ -594,27 +594,27 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-018 (whole flow) | Notes only | Unverified | Partially Collected | DF-018-E001, DF-018-E002, DF-018-E004, DF-018-E006, DF-018-E007, DF-018-E008 | In the source, keep, change and contact are built, with one atomic server swap and a handover after pickup. Not yet observed in build 19 (no test account or backend). The buyer can also change the captain; captain steps are not serialized with a change; reassign has no stale-screen check. Decisions wait for Q-012 and CF-016. |
-| `DF-018/DS-174` | Notes only | Unverified | Partially Collected | DF-018-E001, DF-018-E002, DF-018-E007 | Change captain on the latest status row opens the confirmation while the captain can still be changed (until delivery). Who may change, and until when, waits for Q-012. |
-| `DF-018/DS-174/UI-142` | Notes only | Unverified | Partially Collected | DF-018-E001, DF-018-E007, DF-018-E011 | The status row shows the captain and Contact and Change; the actor is a raw code. Which viewers get the actions waits for Q-012. |
+| `DF-018/DS-174` | Approve | Unverified | Partially Collected | DF-018-E001, DF-018-E002, DF-018-E007 | Change captain on the latest status row opens the confirmation while the captain can still be changed (until delivery). Who may change, and until when, waits for Q-012. |
+| `DF-018/DS-174/UI-142` | Approve | Unverified | Partially Collected | DF-018-E001, DF-018-E007, DF-018-E011 | The status row shows the captain and Contact and Change; the actor is a raw code. Which viewers get the actions waits for Q-012. |
 | `DF-018/DS-174/UI-143` | Approve | Unverified | Partially Collected | DF-018-E002 | The confirmation is built as designed, with a second text after pickup. |
-| `DF-018/DS-174/UI-153` | Notes only | Unverified | Partially Collected | DF-018-E001 | Order Details carries the captain actions; the actor is inferred in the handoff (Q-012). |
+| `DF-018/DS-174/UI-153` | Approve | Unverified | Partially Collected | DF-018-E001 | Order Details carries the captain actions; the actor is inferred in the handoff (Q-012). |
 | `DF-018/DS-175` | Approve | Unverified | Partially Collected | DF-018-E003 | Contact captain opens Call, Chat and Cancel; Call opens the dialler. |
-| `DF-018/DS-175/UI-142` | Notes only | Unverified | Partially Collected | DF-018-E001, DF-018-E003 | Contact is on the status row; the audience waits for Q-012. |
-| `DF-018/DS-175/UI-153` | Notes only | Unverified | Partially Collected | DF-018-E001, DF-018-E003 | Contact entry on Order Details; the audience waits for Q-012. |
+| `DF-018/DS-175/UI-142` | Approve | Unverified | Partially Collected | DF-018-E001, DF-018-E003 | Contact is on the status row; the audience waits for Q-012. |
+| `DF-018/DS-175/UI-153` | Approve | Unverified | Partially Collected | DF-018-E001, DF-018-E003 | Contact entry on Order Details; the audience waits for Q-012. |
 | `DF-018/DS-175/UI-263` | Approve | Unverified | Partially Collected | DF-018-E003 | Call and Cancel are present, plus Chat. Call placement not observed. |
 | `DF-018/DS-176` | Notes only | Unverified | Partially Collected | DF-018-E002, DF-018-E004, DF-018-E005, DF-018-E006 | Confirm opens the replacement list without unassigning; the swap happens at the pick. Waits for Q-012 and CF-016. |
 | `DF-018/DS-176/UI-143` | Approve | Unverified | Partially Collected | DF-018-E002 | Confirm leads to the list. The text should say the captain stays until a replacement is chosen. |
-| `DF-018/DS-176/UI-153` | Notes only | Unverified | Partially Collected | DF-018-E001 | The flow returns to Order Details; the audience waits for Q-012. |
+| `DF-018/DS-176/UI-153` | Approve | Unverified | Partially Collected | DF-018-E001 | The flow returns to Order Details; the audience waits for Q-012. |
 | `DF-018/DS-176/UI-144` | Notes only | Unverified | Partially Collected | DF-018-E004 | The list excludes the current captain and greys Busy and Offline. Words and choosable states wait for CF-016. |
 | `DF-018/DS-177` | Approve | Unverified | Partially Collected | DF-018-E002 | Keep, back and the barrier keep the captain; nothing is sent. |
 | `DF-018/DS-177/UI-143` | Approve | Unverified | Partially Collected | DF-018-E002 | Keep Current Captain closes the sheet without a change. |
-| `DF-018/DS-177/UI-153` | Notes only | Unverified | Partially Collected | DF-018-E001 | Returns to the unchanged order; the audience waits for Q-012. |
-| `DF-018/DS-177/UI-142` | Notes only | Unverified | Partially Collected | DF-018-E001 | The status row is unchanged after Keep; the audience waits for Q-012. |
+| `DF-018/DS-177/UI-153` | Approve | Unverified | Partially Collected | DF-018-E001 | Returns to the unchanged order; the audience waits for Q-012. |
+| `DF-018/DS-177/UI-142` | Approve | Unverified | Partially Collected | DF-018-E001 | The status row is unchanged after Keep; the audience waits for Q-012. |
 | `DF-018/DS-178` | Notes only | Unverified | Partially Collected | DF-018-E004, DF-018-E005, DF-018-E006, DF-018-E008 | Assign sends one atomic change and both captains are notified. Which captains may receive it, and whether they may decline, waits for Q-012 and CF-016. |
 | `DF-018/DS-178/UI-144` | Notes only | Unverified | Partially Collected | DF-018-E004 | Assign returns the pick to the order. Choosable states wait for CF-016. |
 | `DF-018/DS-178/UI-079` | Approve | Unverified | Partially Collected | DF-018-E005 | Captain Assigned shows captain, vehicle, ETA and tracking number; the ETA is a fixed 15 minutes. |
@@ -622,7 +622,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-018/DR-081` | Notes only | Unverified | Partially Collected | DF-018-E004, DF-018-E006 | Only Available and waiting captains can be chosen. Busy and Offline wait for Q-012 and CF-016. |
 | `DF-018/DR-082` | Approve | Unverified | Partially Collected | DF-018-E005 | Captain, vehicle, ETA and tracking number are shown after the change. |
 | `DF-018/DR-087` | Notes only | Unverified | Partially Collected | DF-018-E002, DF-018-E006, DF-018-E007 | Change is confirmed first and allowed until delivery; the buyer can also do it. Who and until when wait for Q-012. |
-| `DF-018/DR-088` | Notes only | Unverified | Partially Collected | DF-018-E001, DF-018-E011 | The row shows status, a raw actor code, an English note and the actions. The audience waits for Q-012. |
+| `DF-018/DR-088` | Approve | Unverified | Partially Collected | DF-018-E001, DF-018-E011 | The row shows status, a raw actor code, an English note and the actions. The audience waits for Q-012. |
 | `DF-018/DR-089` | Notes only | Unverified | Partially Collected | DF-018-E013 | Built for service cycles: Assign delivery agent, Change Captain, Unassign, Call and Chat. Days and windows not confirmed (Q-012). |
 
 ## 15. Remaining limitations
@@ -646,6 +646,55 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 26 of 26 flow items and 2 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-018 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:52.489Z) |
+| Native submission status | Submitted in the explorer and exported natively; 28 records in the flow export |
+| Expected scoped decision items | 26 |
+| Submitted scoped decision items | 26 |
+| Approved count | 17 |
+| Rejected count | 0 |
+| Notes-only count | 9 |
+| Linked questions answered | 1 (Q-012) |
+| Linked conflicts answered | 1 (CF-016) |
+| Missing review items | 0 |
+| Pending management decisions | CF-016, Q-012 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `c9b5d447ee5683bf5acafcb858efeacee49c0a8b978a81c2823ab904d2366d5e`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** the designed vendor journey, keep, change or contact the assigned captain from the order's status card, is clear and the confirmation, contact sheet and Captain Assigned screen are built in the source. The flow as a whole stays at Notes only because the replacement eligibility, the order state up to which a captain may be replaced, and the availability vocabulary remain open under Q-012 and CF-016. Nothing was observed in build 19.
+- **Main strengths.** keeping the captain is the safe default on every dismissal path; the server swaps captains in one locked transaction, checks store membership and availability, notifies both captains, and after pickup requires the new captain to collect the parcel from the previous one before locker access or delivery.
+- **Main concerns.** the buyer of a shop order sees "Change captain" and can replace or remove the store's captain once the captain is revealed (DF-018-F001); captain steps are not serialized with a change, so a step landing during a swap can overwrite it (DF-018-F002); a stale screen replaces whoever is currently assigned (DF-018-F003).
+- **Remaining implementation risks.** the estimated time shown after a change is a fixed fifteen minutes; the status row shows a raw actor code and an English-only note; the Operations board was built for service cycles only and its 30-minute windows were not traced.
+- **Remaining business decisions.** Q-012 (who may replace, through which order state, which captains are eligible, whether a captain may decline) and CF-016 (availability words and the assignable set).
+- **Recommended improvements.** the buyer's access to the change actions and the missing serialization should be corrected before release regardless of the open decisions; the product owner should then decide Q-012 and CF-016, and the team should retest replacement before and after pickup in a non-production environment.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 9 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-018/DS-174` | Notes only | Approve | The depicted trigger is the Assigned-to-delivery state, where every Q-012 option permits a vendor change; the open limit after pickup belongs to DR-087, so the step can be approved. |
+| `DF-018/DS-174/UI-142` | Notes only | Approve | The status card is vendor-facing in the design and unchanged under every Q-012 option; the buyer's access is an implementation defect recorded in DF-018-F001. |
+| `DF-018/DS-174/UI-153` | Notes only | Approve | Order Details as the vendor's entry to the captain actions is clear; the actor is inferred in the handoff as the vendor, consistent with DR-087, and Q-012 does not change the vendor's screen. |
+| `DF-018/DS-175/UI-142` | Notes only | Approve | The contact entry on the vendor's status card is clear and does not depend on the open captain-replacement policy. |
+| `DF-018/DS-175/UI-153` | Notes only | Approve | Order Details as the vendor's entry to the contact action is clear and unaffected by Q-012. |
+| `DF-018/DS-176/UI-153` | Notes only | Approve | Order Details as the vendor's context for the change is clear; the vendor-facing behaviour is unchanged under every Q-012 option. |
+| `DF-018/DS-177/UI-153` | Notes only | Approve | Returning to the unchanged Order Details after Keep is clear and independent of the open replacement policy. |
+| `DF-018/DS-177/UI-142` | Notes only | Approve | The unchanged status card after Keep is clear and does not depend on Q-012. |
+| `DF-018/DR-088` | Notes only | Approve | The status card's content is fully specified by the rule and is vendor-facing; Q-012 concerns which other actors see the actions, which does not change the vendor's card. |

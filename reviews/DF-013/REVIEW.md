@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | One Flutter shell, `CaptainHomeScreen`, with four tabs. History is a chip inside the Orders tab and reads `GET /api/v1/captain/orders?bucket=HISTORY`. Earnings reads `GET /api/v1/captain/earnings`, with optional delivery-date and order-number filters, and opens a detail screen built from the list row. Profile reads `GET /api/v1/captain/me` and offers *Switch to user account* and *Logout*. The server takes the captain from the session on all three calls. Each earning is the fee recorded on the assignment at delivery: the order's shipping fee, else its delivery fee, else a configured default. Nothing records a settlement or payout, and no vendor, operator or CMS view of captain earnings exists. |
 | Main observations | Source-derived only; nothing was observed in build 19. The history filters (AC-1) and the account switch (AC-3) are implemented. The earnings detail shows the customer's order total as *Order Earnings*, and its *Total Earnings* equals the fee (AC-2 met in form, wrong in content). Shared orders are not tagged. The profile has no *Contact support*. *Switch* and *Logout* disappear while the profile fails to load. History keeps every past customer's phone, address and call action, with no time limit. The dashboard's daily earnings count deliveries by assignment date, unlike the Earnings list. The handoff does not define the earnings model: who settles it, or how cash collected is accounted for. A verified change of the account phone does not reach the captain record. |
 | Evidence limitations | The flow is behind sign-in, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). There is no backend, test captain or delivery history. Figma is unavailable (D06). The build 19 package was not inspected for this flow, and equivalence with the build 16 source is not proven (D07). Server configuration (the default captain fee value and the server time zone) was not read. |
-| Overall draft assessment | Implementation: *Unverified* for 17 items. *Confirmed Mismatch*, source-derived, for five: UI-112 at DS-131, UI-113 at DS-132, UI-114 at DS-134, DR-105 and DR-106. Design: *Approve* for history, the tab entries and the Done return (9 items). *Notes only* for 13 items until Q-018 settles three things: the switch destination, the owner of captain support, and who settles earnings. Ten findings: two High, six Medium, two Low. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 12 Approve, 0 Reject, 9 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Unverified* for 17 items. *Confirmed Mismatch*, source-derived, for five: UI-112 at DS-131, UI-113 at DS-132, UI-114 at DS-134, DR-105 and DR-106. Design: *Approve* for history, the tab entries and the Done return (9 items). *Notes only* for 13 items until Q-018 settles three things: the switch destination, the owner of captain support, and who settles earnings. Ten findings: two High, six Medium, two Low. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 6/6 · screen-at-step items 11/11 · rules 4/4 · acceptance criteria 3/3 · linked Q 1 · linked CF 0 · findings 10 |
 
@@ -191,7 +191,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Implemented: until the profile loads, the tab shows a spinner. After a failure it shows only the message and *Retry*, without *Switch* or *Logout* (DF-013-F007). For a captain removed from every team, each captain call answers 401. The app refreshes the token, retries once and shows the error. The next start opens the shopper shell (DF-013-E015). |
 | Screens | UI-094, UI-114 |
 | Rules | DR-095, DR-106 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -232,12 +232,12 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-130 | UI-111 | Design 4505:2378 | "Order History": All / Delivered / Failed: Primary screen | Approve | Unverified | Partially Collected | DF-013-E002 | Source-derived: the *Order History* chip with All, Delivered and Failed tabs, and rows with order number, vendor, time, status and fee. History is a chip in the Orders tab, not a separate screen. The empty-state copy is wrong for history (DF-013-F009). |
 | DS-131 | UI-094 | Design 4505:916 | Dashboard: Online, Today Overview, Today's Orders, "Scan to Pick Up". tabs Dashboard / Orders / Earnings / Profile: Primary screen | Approve | Unverified | Partially Collected | DF-013-E001 | Source-derived: *Earnings* in the bottom bar opens the Earnings tab and loads it once. The approval covers the entry. |
 | DS-131 | UI-112 | Design 4568:691 | "Earnings" list with a "Shared order" tag: Primary screen | Notes only | Confirmed Mismatch | Verified | DF-013-E005, DF-013-E008 | Source-derived: an *Earnings* title, the total of the rows shown, a filter button, and one row per completed delivery with its fee. No row carries a *Shared order* tag, and no layer provides one (DF-013-F005). Basis: source-derived; build 19 equivalence unproven. What each row's amount should be is open under Q-018. |
-| DS-132 | UI-112 | Design 4568:691 | "Earnings" list with a "Shared order" tag: Primary screen | Notes only | Unverified | Partially Collected | DF-013-E005 | Source-derived: a row tap opens the detail with the row's data. The row content, including the missing tag, is assessed at DS-131. |
+| DS-132 | UI-112 | Design 4568:691 | "Earnings" list with a "Shared order" tag: Primary screen | Approve | Unverified | Partially Collected | DF-013-E005 | Source-derived: a row tap opens the detail with the row's data. The row content, including the missing tag, is assessed at DS-131. |
 | DS-132 | UI-113 | Design 4568:559 | Earnings detail: Total Earnings, Order Earnings, Order fees — Done: Primary screen | Notes only | Confirmed Mismatch | Verified | DF-013-E007 | Source-derived: *Total Earnings* shows the fee. *Order Earnings* shows the customer's order total. *Order fees* shows the fee again, and *Order Date* shows the delivery date (DF-013-F001). Basis: source-derived; build 19 equivalence unproven. What the three designed amounts mean is open under Q-018. |
 | DS-133 | UI-113 | Design 4568:559 | Earnings detail: Total Earnings, Order Earnings, Order fees — Done: Primary screen | Approve | Unverified | Partially Collected | DF-013-E007 | The approval covers the *Done* control returning to the list. The amounts are judged at DS-132. |
 | DS-133 | UI-112 | Design 4568:691 | "Earnings" list with a "Shared order" tag: Primary screen | Approve | Unverified | Partially Collected | DF-013-E005 | The approval covers the list as the destination of *Done*, kept with its filter. The row content is judged at DS-131. |
 | DS-134 | UI-094 | Design 4505:916 | Dashboard: Online, Today Overview, Today's Orders, "Scan to Pick Up". tabs Dashboard / Orders / Earnings / Profile: Primary screen | Approve | Unverified | Partially Collected | DF-013-E001 | Source-derived: *Profile* in the bottom bar opens the Profile tab. The approval covers the entry. |
-| DS-134 | UI-114 | Design 5306:1096 | Profile: phone, vendor, vehicle type. "Switch to user account", Contact support, Logout: Reference image (pasted screenshot) | Notes only | Confirmed Mismatch | Verified | DF-013-E011, DF-013-E012 | Source-derived: photo, name, phone, vendor, and vehicle with plate, then *Switch to user account* and *Logout*. *Contact support* is absent (DF-013-F006), and the actions are hidden after a failed load (DF-013-F007). Basis: source-derived; build 19 equivalence unproven. The node is a pasted reference image that could not be viewed (D06). |
+| DS-134 | UI-114 | Design 5306:1096 | Profile: phone, vendor, vehicle type. "Switch to user account", Contact support, Logout: Reference image (pasted screenshot) | Approve | Confirmed Mismatch | Verified | DF-013-E011, DF-013-E012 | Source-derived: photo, name, phone, vendor, and vehicle with plate, then *Switch to user account* and *Logout*. *Contact support* is absent (DF-013-F006), and the actions are hidden after a failed load (DF-013-F007). Basis: source-derived; build 19 equivalence unproven. The node is a pasted reference image that could not be viewed (D06). |
 | DS-135 | UI-114 | Design 5306:1096 | Profile: phone, vendor, vehicle type. "Switch to user account", Contact support, Logout: Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-013-E011, DF-013-E013 | Source-derived: *Switch to user account* opens the customer dashboard and is remembered for the next sign-in. The destination is open under Q-018. |
 
 ### Screen observations
@@ -516,7 +516,7 @@ Session evidence RTB-E014 (session 1, the sign-in screen) is registered in [RUNT
 | Evidence confidence | Medium |
 | Implementation effort (estimate) | Small |
 | Customer impact | Every earnings detail tells the captain they earned the order's full value, next to a smaller total. Captains may expect pay they will not receive, or distrust every figure. |
-| Business impact | A money figure presented wrongly for every delivery, which invites pay disputes with vendors and the platform. Rated High under README 29.2 High (a): the primary path of DS-132 gives a wrong result for the common case, and the damage is recoverable through support. The D02 floor for money defects applies. |
+| Business impact | A money figure presented wrongly for every delivery, which invites pay disputes with vendors and the platform. Rated High under README 29.2 High (a): the primary path of DS-132 gives a wrong result for the common case, and the damage is recoverable through support. The stored fee is correct and no money moves in this flow, so the rating rests on that criterion rather than on the D02 floor (consistent with DF-013-F008). |
 | Operational impact | Support and vendors must explain the screen to captains. |
 | Recommendation type | Correct |
 | Recommended correction | Smallest change now: show only the fee, labelled as the delivery fee earned, plus the delivery date labelled as such. Once Q-018 sets the model, show the decided components (for example delivery fee, deductions, cash collected) so that they add up to the total. Never show the order total as an earning. |
@@ -850,7 +850,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -862,14 +862,14 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-013/DS-131/UI-094` | Approve | Unverified | Partially Collected | DF-013-E001 | Clear as the entry to Earnings. Not observed in build 19. |
 | `DF-013/DS-131/UI-112` | Notes only | Confirmed Mismatch | Verified | DF-013-E005, DF-013-E008 | In the source, no row carries the Shared order tag. The per-row amount depends on the earnings model (Q-018). |
 | `DF-013/DS-132` | Notes only | Unverified | Partially Collected | DF-013-E005, DF-013-E006, DF-013-E007 | A row opens the detail in the source. The meaning of the detail's amounts is open under Q-018. |
-| `DF-013/DS-132/UI-112` | Notes only | Unverified | Partially Collected | DF-013-E005 | The row tap is built in the source; the row content is assessed at DS-131. |
+| `DF-013/DS-132/UI-112` | Approve | Unverified | Partially Collected | DF-013-E005 | The row tap is built in the source; the row content is assessed at DS-131. |
 | `DF-013/DS-132/UI-113` | Notes only | Confirmed Mismatch | Verified | DF-013-E007 | In the source, Order Earnings shows the customer's order total, and Total Earnings repeats the fee. The amounts need definition under Q-018. |
 | `DF-013/DS-133` | Approve | Unverified | Partially Collected | DF-013-E001, DF-013-E007 | Clear. Done returns to the unchanged list in the source. Not observed in build 19. |
 | `DF-013/DS-133/UI-113` | Approve | Unverified | Partially Collected | DF-013-E007 | Clear for the Done control; the amounts are judged at DS-132. |
 | `DF-013/DS-133/UI-112` | Approve | Unverified | Partially Collected | DF-013-E005 | Clear as the destination of Done; the row content is judged at DS-131. |
-| `DF-013/DS-134` | Notes only | Unverified | Partially Collected | DF-013-E001, DF-013-E011, DF-013-E012, DF-013-E013, DF-013-E014, DF-013-E015 | The profile is read-only in the source, with no Contact support. Its actions are hidden when the profile fails to load. The support owner is open under Q-018. |
+| `DF-013/DS-134` | Approve | Unverified | Partially Collected | DF-013-E001, DF-013-E011, DF-013-E012, DF-013-E013, DF-013-E014, DF-013-E015 | The profile is read-only in the source, with no Contact support. Its actions are hidden when the profile fails to load. The support owner is open under Q-018. |
 | `DF-013/DS-134/UI-094` | Approve | Unverified | Partially Collected | DF-013-E001 | Clear as the entry to Profile. Not observed in build 19. |
-| `DF-013/DS-134/UI-114` | Notes only | Confirmed Mismatch | Verified | DF-013-E011, DF-013-E012 | In the source, phone, vendor and vehicle are shown, with Switch and Logout but no Contact support. The phone shown is the invitation copy. |
+| `DF-013/DS-134/UI-114` | Approve | Confirmed Mismatch | Verified | DF-013-E011, DF-013-E012 | In the source, phone, vendor and vehicle are shown, with Switch and Logout but no Contact support. The phone shown is the invitation copy. |
 | `DF-013/DS-135` | Notes only | Unverified | Partially Collected | DF-013-E011, DF-013-E013 | In the source, the switch opens the customer dashboard and is remembered for the next sign-in. The destination is the ticket's open branch (Q-018). |
 | `DF-013/DS-135/UI-114` | Notes only | Unverified | Partially Collected | DF-013-E011, DF-013-E013 | The switch control exists in the source; its destination is open under Q-018. |
 | `DF-013/DR-095` | Notes only | Unverified | Partially Collected | DF-013-E001, DF-013-E010 | The tab bar is built in the source. Today's earnings count deliveries by assignment date. The online-status decision and Q-018 are open. |
@@ -895,6 +895,49 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 22 of 22 flow items and 1 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-013 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:45.589Z) |
+| Native submission status | Submitted in the explorer and exported natively; 23 records in the flow export |
+| Expected scoped decision items | 22 |
+| Submitted scoped decision items | 22 |
+| Approved count | 12 |
+| Rejected count | 0 |
+| Notes-only count | 10 |
+| Linked questions answered | 1 (Q-018) |
+| Linked conflicts answered | 0 |
+| Missing review items | 0 |
+| Pending management decisions | Q-018 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `013be6e05ca98127ccd040e08d94de8a02bedde810b9d4e6b6fa3149cef0edf4`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** the captain can reach Order History, Earnings with a per-order detail, and Profile from the tab bar as designed, and the navigation is clear and built in the source. The flow as a whole stays at Notes only because the earnings model, who settles earnings and where "Switch to user account" leads remain open under Q-018, and the earnings screens present money figures that do not mean what their labels say. Nothing was observed in build 19.
+- **Main strengths.** history offers the designed All, Delivered and Failed filters; Earnings adds date and order-number filters; Done returns from the detail to the unchanged list; the profile shows phone, vendor and vehicle type.
+- **Main concerns.** the earnings detail shows the customer's order total as "Order Earnings" beside a smaller "Total Earnings" (DF-013-F001); the build's earning rule is undefined in the design (DF-013-F002); today's earnings use the assignment date while the list uses the delivery date (DF-013-F003); history keeps past customers' phones, addresses and call actions without limit (DF-013-F004); shared orders are untagged (DF-013-F005); "Contact support" is missing (DF-013-F006); Switch and Logout disappear when the profile fails to load (DF-013-F007).
+- **Remaining implementation risks.** failed reloads keep old rows without notice and re-total them under a new filter (DF-013-F008); the empty history text refers to today (DF-013-F009); the profile phone can be stale after a verified change (DF-013-F010).
+- **Remaining business decisions.** Q-018 (earnings model and settlement, captain support owner, switch destination, and how a captain changes online status).
+- **Recommended improvements.** the earnings detail labels and the retention of customer contact data should be corrected first; the product owner should decide Q-018, after which the earnings figures, support entry and switch destination should be aligned and retested with a test captain account in a non-production environment.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 3 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-013/DS-132/UI-112` | Notes only | Approve | Tapping an earnings row to open its detail is clear and independent of the earnings model; the row content is judged at DS-131 and the amounts at UI-113. |
+| `DF-013/DS-134` | Notes only | Approve | Opening the captain profile from the tab bar is clear and holds under any answer to Q-018, which governs the switch destination and support owner rather than the profile step; the implementation gaps are recorded separately. |
+| `DF-013/DS-134/UI-114` | Notes only | Approve | The profile content (phone, vendor, vehicle type and the three actions) is clear in the design; Q-018 decides where the switch and support lead, which is judged at DS-135 and DR-106. |

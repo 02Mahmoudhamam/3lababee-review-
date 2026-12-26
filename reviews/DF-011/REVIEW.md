@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | The SMS carries a web link to a landing page, which opens an app deep link. The app runs a four-page wizard: welcome, verify digits, password, and profile with documents. The wizard calls public endpoints whose only credential is the invitation token. The account is created at step 2, submission activates the captain at once, and files go to the public uploads area. |
 | Main observations | Observed: build 19 opens the wizard straight from the link, before onboarding or sign-in. Offline, it shows only a network message and *Retry*. Source-derived: the server does not require the phone check, the link never expires, and the link can re-set the new account's password until submission. Required documents are enforced only by the app, nobody reviews them, and they are publicly served. Activation also re-enables an account that an administrator deactivated. |
 | Evidence limitations | Only the offline entry state was observed: one screenshot, in English. Token validation, the four steps and activation need an approved non-production backend and a genuine test invitation. Figma is unavailable (D06). The source declares build 16; equivalence with build 19 is not assumed (D07). |
-| Overall draft assessment | Built end to end in the source and reachable from the link. Implementation: Partial Match. The app follows the designed steps, but the server enforces neither the step order nor the required documents, and a fresh activation ends at sign-in. Design: Notes only until Q-011 (review and activation authority), Q-024 and CF-013 are decided. Eight findings: four High (F002, F003, F005, F006), two Medium (F001, F004) and two Low (F007, F008). |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 14 Approve, 0 Reject, 24 Notes only; whole flow Notes only. Draft before revalidation: Built end to end in the source and reachable from the link. Implementation: Partial Match. The app follows the designed steps, but the server enforces neither the step order nor the required documents, and a fresh activation ends at sign-in. Design: Notes only until Q-011 (review and activation authority), Q-024 and CF-013 are decided. Eight findings: four High (F002, F003, F005, F006), two Medium (F001, F004) and two Low (F007, F008). |
 | Draft status | Review Draft Complete, Static Assessment Complete, Runtime Partially Verified, Awaiting Mahmoud Approval |
 | Coverage | Steps 8/8 · screen-at-step items 20/20 · rules 10/10 · acceptance criteria 3/3 · linked Q 2 · linked CF 1 · findings 8 |
 
@@ -98,7 +98,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Offline: observed, *Retry* is the only action (DF-011-F007). Source-derived: an invalid, used or withdrawn link gives the same view, with the server's English message *This invitation link is invalid or has expired* and *Retry* (DF-011-F007). The link has no expiry (DF-011-F002). |
 | Screens | UI-086, UI-087 |
 | Rules | DR-090 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -167,7 +167,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | A lost connection is also reported as a failed verification. There is no attempt limit, and the four digits have 10,000 combinations (DF-011-F001). |
 | Screens | UI-089, UI-090 |
 | Rules | DR-092, DR-164 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -236,7 +236,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | The app and server rules differ at the edges. The app counts any character outside A–Z, a–z and 0–9 as special, so an Arabic letter passes. The server counts only non-letters, and trims surrounding spaces before checking. A password the app accepts can therefore be refused, with an English message, as in DF-024-F003. The link can re-set this account's password until step 3 (DF-011-F002). A deactivated account is re-enabled (DF-011-F006). |
 | Screens | UI-092, UI-093 |
 | Rules | DR-093, DR-094, DR-165, DR-166 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -286,7 +286,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-112 | UI-089 | Design 4584:601 | Same with four digits entered and "resend in 00:45": State variant | Notes only | Unverified | Partially Collected | DF-011-E005 | As above |
 | DS-112 | UI-092 | Design 4579:740 | "Step 2 of 3 · Create Password" (primary screen) | Approve | Unverified | Partially Collected | DF-011-E006 | Password and confirmation fields with four live rule rows and a mismatch message. An undesigned variant asks for an existing account's password. |
 | DS-113 | UI-092 | Design 4579:740 | "Step 2 of 3 · Create Password" (primary screen) | Approve | Unverified | Partially Collected | DF-011-E006 | *Continue* saves the password and creates the account before step 3. |
-| DS-113 | UI-093 | Design 4573:653 | "Step 3 of 3 — Complete Your Profile": vehicle, plate, three required documents — Done: Primary screen | Notes only | Unverified | Partially Collected | DF-011-E007 | Photo, name, masked phone, vehicle type, plate, and three document cards with *Required* or *Uploaded* chips (AC-3). Who reviews the documents is open (Q-011). |
+| DS-113 | UI-093 | Design 4573:653 | "Step 3 of 3 — Complete Your Profile": vehicle, plate, three required documents — Done: Primary screen | Approve | Unverified | Partially Collected | DF-011-E007 | Photo, name, masked phone, vehicle type, plate, and three document cards with *Required* or *Uploaded* chips (AC-3). Who reviews the documents is open (Q-011). |
 | DS-114 | UI-093 | Design 4573:653 | "Step 3 of 3 — Complete Your Profile": vehicle, plate, three required documents — Done: Primary screen | Notes only | Unverified | Partially Collected | DF-011-E007, DF-011-E012 | *Done* waits for the three documents and a vehicle type. The server does not repeat the document requirement (DF-011-F004). |
 | DS-114 | UI-094 | Design 4505:916 | Dashboard: Online, Today Overview, Today's Orders, "Scan to Pick Up". tabs Dashboard / Orders / Earnings / Profile: Primary screen | Notes only | Unverified | Partially Collected | DF-011-E007, DF-011-E018 | Reached after sign-in on a fresh activation (DF-011-F008), or directly on resume. Its content is assessed in DF-012 and DF-013. Whether a new captain may reach it before review is open (Q-011). |
 | — | UI-082 | Design 4570:1146 | "Delivery Team": tabs Active / Pending. Add Captain: Primary screen | Notes only | Unverified | Partially Collected | DF-011-E014 | Vendor screen, assessed in DF-010. Here it matters only as the place where the activation result appears. |
@@ -334,7 +334,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Observed: the link opens the activation screen directly on a cold start (DF-011-E001) |
 | Exceptions | An already active captain joins a second team without a link (DF-010); a resumed wizard opens from sign-in |
 | Consistency | Consistent |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-011-E003, DF-011-E009, DF-011-E014 |
@@ -406,7 +406,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Not observed |
 | Exceptions | A captain already active elsewhere sees no profile form, only *Join* |
 | Consistency | Consistent. Whether the design marks the vehicle type as required cannot be checked without Figma. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-011-E007, DF-011-E012 |
@@ -460,7 +460,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Not observed |
 | Exceptions | A captain joining a second team reuses the documents on file |
 | Consistency | Partly consistent: presented and enforced in the app; not enforced by the server, which governs (README 24.3) |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Partial Match |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-011-E007, DF-011-E012 |
@@ -975,12 +975,12 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-011 (whole flow) | Notes only | Partial Match | Partially Collected | DF-011-E001, DF-011-E003, DF-011-E007, DF-011-E010, DF-011-E011, DF-011-E012, DF-011-E013 | Built end to end in the source. Build 19 opens the wizard from the link (observed offline only). The server does not enforce the phone check or the required documents. Activation is immediate with no review, and documents are publicly served. The design waits for Q-011, Q-024 and CF-013. |
-| `DF-011/DS-107` | Notes only | Unverified | Partially Collected | DF-011-E001, DF-011-E002, DF-011-E003, DF-011-E004, DF-011-E009 | The link opens the activation wizard ahead of onboarding and sign-in (observed). The invitation link has no expiry. Allowed entry routes wait for Q-011. |
+| `DF-011/DS-107` | Approve | Unverified | Partially Collected | DF-011-E001, DF-011-E002, DF-011-E003, DF-011-E004, DF-011-E009 | The link opens the activation wizard ahead of onboarding and sign-in (observed). The invitation link has no expiry. Allowed entry routes wait for Q-011. |
 | `DF-011/DS-107/UI-086` | Notes only | Unverified | Partially Collected | DF-011-E014 | The SMS says the vendor invited you and links to the account set-up; English only. Wording and lifetime wait for Q-024. |
 | `DF-011/DS-107/UI-087` | Approve | Unverified | Partially Collected | DF-011-E001, DF-011-E004 | Welcome screen with the vendor's name and *Get Started* is built; not yet observed (needs a backend). |
 | `DF-011/DS-108` | Notes only | Unverified | Partially Collected | DF-011-E004, DF-011-E005, DF-011-E010 | *Get Started* opens step 1 with the masked number and four boxes. Digits versus a code waits for CF-013. |
@@ -989,7 +989,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-011/DS-109` | Notes only | Unverified | Partially Collected | DF-011-E005 | Four digit boxes. The resend control only clears the boxes; no code is sent. Waits for CF-013. |
 | `DF-011/DS-109/UI-088` | Notes only | Unverified | Partially Collected | DF-011-E005 | As UI-088 above. |
 | `DF-011/DS-109/UI-089` | Notes only | Unverified | Partially Collected | DF-011-E005 | A 45-second timer leads to a resend that sends nothing. Waits for CF-013. |
-| `DF-011/DS-110` | Notes only | Unverified | Partially Collected | DF-011-E005, DF-011-E009, DF-011-E010 | Inline failure message on the same screen. No attempt limit on the server. Retry limits wait for Q-011. |
+| `DF-011/DS-110` | Approve | Unverified | Partially Collected | DF-011-E005, DF-011-E009, DF-011-E010 | Inline failure message on the same screen. No attempt limit on the server. Retry limits wait for Q-011. |
 | `DF-011/DS-110/UI-089` | Notes only | Unverified | Partially Collected | DF-011-E005 | As UI-089 above. |
 | `DF-011/DS-110/UI-090` | Approve | Unverified | Partially Collected | DF-011-E005 | The designed inline message is built. It also appears for network errors. |
 | `DF-011/DS-111` | Notes only | Unverified | Partially Collected | DF-011-E005, DF-011-E017 | Success is an in-screen banner; no other notification is sent. Its meaning waits for Q-024. |
@@ -998,9 +998,9 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-011/DS-112` | Approve | Partial Match | Partially Collected | DF-011-E005, DF-011-E006, DF-011-E010, DF-011-E011 | The app opens the password step only after verification. The server accepts the password step without it. |
 | `DF-011/DS-112/UI-089` | Notes only | Unverified | Partially Collected | DF-011-E005 | As UI-089 above. |
 | `DF-011/DS-112/UI-092` | Approve | Unverified | Partially Collected | DF-011-E006 | Password and confirmation with live rule rows are built. |
-| `DF-011/DS-113` | Notes only | Unverified | Partially Collected | DF-011-E006, DF-011-E011 | The password step creates or links the account. The link can re-set that password until submission, and a deactivated account is re-enabled. |
+| `DF-011/DS-113` | Approve | Unverified | Partially Collected | DF-011-E006, DF-011-E011 | The password step creates or links the account. The link can re-set that password until submission, and a deactivated account is re-enabled. |
 | `DF-011/DS-113/UI-092` | Approve | Unverified | Partially Collected | DF-011-E006 | *Continue* saves the password and opens the profile step. |
-| `DF-011/DS-113/UI-093` | Notes only | Unverified | Partially Collected | DF-011-E007 | Profile fields and three required document cards are built. The reviewer waits for Q-011. |
+| `DF-011/DS-113/UI-093` | Approve | Unverified | Partially Collected | DF-011-E007 | Profile fields and three required document cards are built. The reviewer waits for Q-011. |
 | `DF-011/DS-114` | Notes only | Partial Match | Partially Collected | DF-011-E007, DF-011-E012, DF-011-E016 | *Done* activates at once, with no review. The server does not require the documents. A fresh activation ends at sign-in. Approval waits for Q-011. |
 | `DF-011/DS-114/UI-093` | Notes only | Unverified | Partially Collected | DF-011-E007, DF-011-E012 | *Done* waits for the documents in the app only. |
 | `DF-011/DS-114/UI-094` | Notes only | Unverified | Partially Collected | DF-011-E007, DF-011-E018 | The dashboard is reached after sign-in. Its content is reviewed in DF-012 and DF-013. Release to work waits for Q-011. |
@@ -1009,14 +1009,14 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-011/UI-084` | Notes only | Unverified | Partially Collected | DF-011-E014 | Vendor screen (DF-010). |
 | `DF-011/UI-085` | Notes only | Unverified | Partially Collected | DF-011-E014, DF-011-E015 | The Pending Activation entry becomes Active when this flow completes. |
 | `DF-011/DR-086` | Notes only | Unverified | Partially Collected | DF-011-E014 | Invitation by name and mobile is built, with a vehicle type as well (DF-010). Reviewer and activation wait for Q-011. |
-| `DF-011/DR-090` | Notes only | Unverified | Partially Collected | DF-011-E003, DF-011-E009, DF-011-E014 | Onboarding starts from the vendor's link; an active captain can be added without one (DF-010). Entry routes wait for Q-011. |
+| `DF-011/DR-090` | Approve | Unverified | Partially Collected | DF-011-E003, DF-011-E009, DF-011-E014 | Onboarding starts from the vendor's link; an active captain can be added without one (DF-010). Entry routes wait for Q-011. |
 | `DF-011/DR-091` | Notes only | Unverified | Partially Collected | DF-011-E005, DF-011-E010 | Last four digits, masked number and timer are built. Digits versus a code waits for CF-013. |
 | `DF-011/DR-092` | Notes only | Unverified | Partially Collected | DF-011-E005, DF-011-E010 | Inline message built; no retry limit. Limits wait for Q-011. |
 | `DF-011/DR-093` | Approve | Unverified | Partially Collected | DF-011-E006, DF-011-E011 | Rule enforced in the app and on the server. |
-| `DF-011/DR-094` | Notes only | Unverified | Partially Collected | DF-011-E007, DF-011-E012 | Five profile fields built; only the vehicle type and documents are required. Review waits for Q-011. |
+| `DF-011/DR-094` | Approve | Unverified | Partially Collected | DF-011-E007, DF-011-E012 | Five profile fields built; only the vehicle type and documents are required. Review waits for Q-011. |
 | `DF-011/DR-095` | Notes only | Unverified | Partially Collected | DF-011-E018 | Dashboard content matches the rule in the source; reviewed in DF-012 and DF-013. |
 | `DF-011/DR-164` | Notes only | Unverified | Partially Collected | DF-011-E005, DF-011-E017 | Only an in-screen success message. Whether a notification is meant waits for Q-024. |
-| `DF-011/DR-165` | Notes only | Partial Match | Partially Collected | DF-011-E007, DF-011-E012 | Licences required in the app only; the server activates without them. |
+| `DF-011/DR-165` | Approve | Partial Match | Partially Collected | DF-011-E007, DF-011-E012 | Licences required in the app only; the server activates without them. |
 | `DF-011/DR-166` | Notes only | Partial Match | Partially Collected | DF-011-E007, DF-011-E012, DF-011-E016 | Certificate required in the app only. *Valid within the last 3 months* is a caption; nobody checks it. |
 
 ## 15. Remaining limitations
@@ -1038,6 +1038,53 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 39 of 39 flow items and 3 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-011 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:42.840Z) |
+| Native submission status | Submitted in the explorer and exported natively; 42 records in the flow export |
+| Expected scoped decision items | 39 |
+| Submitted scoped decision items | 39 |
+| Approved count | 14 |
+| Rejected count | 0 |
+| Notes-only count | 25 |
+| Linked questions answered | 2 (Q-011, Q-024) |
+| Linked conflicts answered | 1 (CF-013) |
+| Missing review items | 0 |
+| Pending management decisions | CF-013, Q-011, Q-024 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Partially observed: the activation link opened offline and showed its error state; the rest is behind a backend |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `9289d1199deb8ed0545eeca9490f9d89ba2b69b140be29a9ae88579d3a0143af`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The designed invitation journey, from the vendor's SMS link through phone verification, password creation and the profile with three required documents, is clear and is built end to end in the supplied source. Build 19 was observed only at the entry: offline, the activation link opened the wizard directly and stopped at a network error before the welcome screen. The flow stays Notes only because activation authority, document review and the verification method are open decisions.
+- **Main strengths.** The link routes straight to the activation wizard; the welcome, the step 1 masked number with four digit boxes, the inline "Failed to Verify please try again" message, the password rules (checked in the app and on the server) and the profile form with three required document cards match the design; and a captain who stops after step 2 can sign in and resume.
+- **Main concerns.** The server does not require the step 1 phone check and sets no attempt limit (DF-011-F001). The link stays a reusable credential that can re-set the account password until submission and never expires (DF-011-F002, High). Identity and criminal-record documents are stored in a publicly served folder (DF-011-F003, High). Required documents are enforced only in the app (DF-011-F004). Activation re-enables an administrator-deactivated account (DF-011-F006, High). The error view offers only "Retry" (DF-011-F007).
+- **Remaining implementation risks.** the full link is written to the device log, server messages are English only, a fresh activation ends at sign-in rather than the dashboard (DF-011-F008), and there is no runtime evidence beyond the offline entry.
+- **Remaining business decisions.** Q-011 (entry routes, retry limits, who reviews documents and when a captain may start work), Q-024 (invitation wording, masking, notifications) and CF-013 (registered digits versus a sent code). In the current build, submission activates the captain at once with no review (DF-011-F005); this needs a business decision, not only a fix.
+- **Recommended improvements.** Enforce the phone check and an attempt limit on the server, expire and replace invitation links, restrict document access to authorized reviewers, require the documents on the server and preserve administrator deactivation. The product owner should decide Q-011 and CF-013. Retest the journey on build 19 with a genuine test invitation in an isolated environment. Evidence: partially observed in build 19 (offline, entry only); source verified (build 16); runtime pending; business decision pending: Q-011, Q-024, CF-013.
+- **Outstanding evidence limitations.** Partially observed: the activation link opened offline and showed its error state; the rest is behind a backend. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 7 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-011/DS-107` | Notes only | Approve | Opening the invitation link into the captain wizard is clear and was partly observed in build 19; the entry-route question under Q-011 concerns other routes and does not change this one. |
+| `DF-011/DS-110` | Notes only | Approve | The designed failure path (an inline message on the same screen) is clear and buildable; retry limits under Q-011 would add a limit without changing this transition. |
+| `DF-011/DS-113` | Notes only | Approve | Saving the password and moving to the profile step is clear; Q-011 governs document review after submission, not this transition. |
+| `DF-011/DS-113/UI-093` | Notes only | Approve | On arrival the profile screen presents the designed fields and required document cards clearly; who reviews the documents (Q-011) is judged at DS-114. |
+| `DF-011/DR-090` | Notes only | Approve | The rule is clear and its entry was partly observed in build 19; Q-011 asks whether other routes are allowed, which does not change this depicted path. |
+| `DF-011/DR-094` | Notes only | Approve | The profile fields are clear and buildable; Q-011 governs document review and release to work, which is judged at DS-114. |
+| `DF-011/DR-165` | Notes only | Approve | Requiring the driver and vehicle licences is explicit design text and buildable; who reviews them under Q-011 does not change the requirement. |

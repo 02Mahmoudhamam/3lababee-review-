@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Implemented: Flutter vendor screens (services entry, a request list with five tabs, payment reviews, today's operations, subscribers) call the vendor endpoints of the Kotlin subscription-services module. That module adds scheduled jobs, a push outbox, locker reservations and the locker service. Identity comes from the signed-in token, and every endpoint checks store ownership. No CMS page uses the module's admin APIs. |
 | Main observations | Source-derived only; nothing was observed in build 19. The source is consistent with AC-1 to AC-3. One High finding: the vendor receives the customer's full phone number for every request and subscription in any status, with no time limit (DF-006-F001). Two further problems come from root causes first recorded in DF-001 and are cited, not counted again: a subscription whose receipt awaits the vendor's review expires at the payment deadline, so a customer who has paid is told the request expired and no refund is recorded (DF-001-F001); and acceptance does not re-check slot capacity (DF-001-F003). Further gaps: the receipt queue keeps proofs of subscriptions that have left payment verification (DF-006-F002); a delivery marked failed is neither notified nor made up (DF-006-F003). *Reject* and *Request New Proof* have the same outcome (Q-003). Customer cancellation is immediate and the vendor's tab is read-only (Q-008, CF-003). |
 | Evidence limitations | The flow is behind sign-in, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06); node IDs are kept. The source declares build 16, and equivalence with build 19 is not assumed (D07). |
-| Overall draft assessment | Implementation: *Unverified* for every item except UI-152, which is *Missing* (completed search). Design: steps DS-047 to DS-053 and DS-056 to DS-058 are approved. DS-054 is *Notes only* until Q-003 is decided, and DS-055 until Q-008 and CF-003 are decided. Six findings: one High, two Medium, three Low. Two further problems come from the root causes of DF-001-F001 and DF-001-F003 and are cited, not counted again. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 31 Approve, 0 Reject, 14 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Unverified* for every item except UI-152, which is *Missing* (completed search). Design: steps DS-047 to DS-053 and DS-056 to DS-058 are approved. DS-054 is *Notes only* until Q-003 is decided, and DS-055 until Q-008 and CF-003 are decided. Six findings: one High, two Medium, three Low. Two further problems come from the root causes of DF-001-F001 and DF-001-F003 and are cited, not counted again. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 12/12 · screen-at-step items 25/25 · rules 8/8 · acceptance criteria 3/3 · linked Q 3 · linked CF 3 · findings 6 |
 
@@ -273,7 +273,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | As DS-049. |
 | Screens | UI-040, UI-044 |
 | Rules | DR-049 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -356,7 +356,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 
 | DS | UI | Figma node | State or variant | Design decision | Implementation assessment | Evidence status | Evidence IDs | Assessment notes |
 |---|---|---|---|---|---|---|---|---|
-| DS-047 | UI-028 | Design 4197:317 | Dashboard "Hi Stars Cake": order counters, My Services › Manage Services, Orders Summary, promos: Primary screen | Notes only | Unverified | Partially Collected | DF-006-E001, DF-009-E001 | Source-derived: *My Services* opens Manage Services and stays visible on a failed load. The counters and summary are as in DF-009: no *Returned* entry. Counter names are open (CF-011, Q-018). |
+| DS-047 | UI-028 | Design 4197:317 | Dashboard "Hi Stars Cake": order counters, My Services › Manage Services, Orders Summary, promos: Primary screen | Approve | Unverified | Partially Collected | DF-006-E001, DF-009-E001 | Source-derived: *My Services* opens Manage Services and stays visible on a failed load. The counters and summary are as in DF-009: no *Returned* entry. Counter names are open (CF-011, Q-018). |
 | DS-047 | UI-039 | Design 4223:589, Design 4270:2368 | "Manage Services": Add Service. Subscribers / Orders / Total Revenue / Requests. service card with Delete / Edit: Primary screen | Notes only | Unverified | Partially Collected | DF-006-E002 | Source-derived: five counters (a *Payments* counter is added), and service cards with packages, *Edit* and *Delete*. *Delete* sets a package inactive; no service can be deleted. What deletion means for active subscriptions is open (DR-046). |
 | DS-047 | UI-152 | Design 5448:1098 | "Services – How to Manage", English and Arabic in one block: Help content | Notes only | Missing | Verified | DF-006-E021 | No vendor help screen, sheet or text exists (completed search; DF-006-F006). The content rests on DR-054, whose availability and pause items are open. |
 | DS-048 | UI-039 | Design 4223:589, Design 4270:2368 | "Manage Services": Add Service. Subscribers / Orders / Total Revenue / Requests. service card with Delete / Edit: Primary screen | Approve | Unverified | Partially Collected | DF-006-E002 | Source-derived: *Add Service* opens the chooser. |
@@ -364,19 +364,19 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-049 | UI-039 | Design 4223:589, Design 4270:2368 | "Manage Services": Add Service. Subscribers / Orders / Total Revenue / Requests. service card with Delete / Edit: Primary screen | Approve | Unverified | Partially Collected | DF-006-E002 | Source-derived: the *Requests* counter shows the pending count and opens the list. |
 | DS-049 | UI-040 | Design 4230:321 | "Requests" — tab New. cards "Pending Approval" with Accept / Reject: Primary screen | Notes only | Unverified | Partially Collected | DF-006-E004 | Source-derived: five tabs. Cards show the stored plan names (one time, 2 weeks, 1, 2 or 3 months), not the drawn *Daily / Weekly / Monthly Plan* (CF-001). Countdown, with *Accept* and *Reject* while pending. |
 | DS-049 | UI-152 | Design 5448:1098 | "Services – How to Manage", English and Arabic in one block: Help content | Notes only | Missing | Verified | DF-006-E021 | As at DS-047. |
-| DS-050 | UI-040 | Design 4230:321 | "Requests" — tab New. cards "Pending Approval" with Accept / Reject: Primary screen | Notes only | Unverified | Partially Collected | DF-006-E004 | A card opens the details. Plan labels: CF-001. |
+| DS-050 | UI-040 | Design 4230:321 | "Requests" — tab New. cards "Pending Approval" with Accept / Reject: Primary screen | Approve | Unverified | Partially Collected | DF-006-E004 | A card opens the details. Plan labels: CF-001. |
 | DS-050 | UI-041 | Design 4239:627 | "Request Details" — Pending Approval. Accept / Reject: Primary screen | Notes only | Unverified | Partially Collected | DF-006-E005 | Source-derived: details with the full phone number (DF-006-F001) and a schedule preview. No receipt block, unlike the design's *Payment Proof — Approval Need* (CF-004). |
-| DS-051 | UI-041 | Design 4239:627 | "Request Details" — Pending Approval. Accept / Reject: Primary screen | Notes only | Unverified | Partially Collected | DF-006-E005, DF-006-E007 | *Accept* shows a conflicts dialog when needed; *Reject* uses a sheet with a required reason. CF-004 as above. |
-| DS-052 | UI-040 | Design 4230:321 | "Requests" — tab New. cards "Pending Approval" with Accept / Reject: Primary screen | Notes only | Unverified | Partially Collected | DF-006-E004 | The tab bar switches to *Payment Requests*. Plan labels: CF-001. |
-| DS-052 | UI-042 | Design 4230:552 | "Payment Requests" tab. "Pending Payment approval". Payment Proof. Accept / Reject / Request New Proof: State variant (tab) | Notes only | Unverified | Partially Collected | DF-006-E010, DF-006-E011 | Source-derived: receipt cards with inline actions. Stale receipts stay listed (DF-006-F002). The three outcomes wait for Q-003. |
-| DS-053 | UI-042 | Design 4230:552 | "Payment Requests" tab. "Pending Payment approval". Payment Proof. Accept / Reject / Request New Proof: State variant (tab) | Notes only | Unverified | Partially Collected | DF-006-E010 | A card opens the receipt review. Q-003. |
-| DS-053 | UI-043 | Design 4239:996 | "Request Details" — Pending Payment approval. Accept / Reject / Request New Proof: Primary screen | Notes only | Unverified | Partially Collected | DF-006-E010 | Source-derived: zoomable receipt, amount, deadline countdown, three actions. Built as a separate receipt screen, not the request details. Q-003. |
+| DS-051 | UI-041 | Design 4239:627 | "Request Details" — Pending Approval. Accept / Reject: Primary screen | Approve | Unverified | Partially Collected | DF-006-E005, DF-006-E007 | *Accept* shows a conflicts dialog when needed; *Reject* uses a sheet with a required reason. CF-004 as above. |
+| DS-052 | UI-040 | Design 4230:321 | "Requests" — tab New. cards "Pending Approval" with Accept / Reject: Primary screen | Approve | Unverified | Partially Collected | DF-006-E004 | The tab bar switches to *Payment Requests*. Plan labels: CF-001. |
+| DS-052 | UI-042 | Design 4230:552 | "Payment Requests" tab. "Pending Payment approval". Payment Proof. Accept / Reject / Request New Proof: State variant (tab) | Approve | Unverified | Partially Collected | DF-006-E010, DF-006-E011 | Source-derived: receipt cards with inline actions. Stale receipts stay listed (DF-006-F002). The three outcomes wait for Q-003. |
+| DS-053 | UI-042 | Design 4230:552 | "Payment Requests" tab. "Pending Payment approval". Payment Proof. Accept / Reject / Request New Proof: State variant (tab) | Approve | Unverified | Partially Collected | DF-006-E010 | A card opens the receipt review. Q-003. |
+| DS-053 | UI-043 | Design 4239:996 | "Request Details" — Pending Payment approval. Accept / Reject / Request New Proof: Primary screen | Approve | Unverified | Partially Collected | DF-006-E010 | Source-derived: zoomable receipt, amount, deadline countdown, three actions. Built as a separate receipt screen, not the request details. Q-003. |
 | DS-054 | UI-043 | Design 4239:996 | "Request Details" — Pending Payment approval. Accept / Reject / Request New Proof: Primary screen | Notes only | Unverified | Partially Collected | DF-006-E010, DF-006-E011, DF-006-E012 | *Confirm* has no confirmation step. *Reject* and *Request New Proof* lead to the same state (Q-003; DF-001-F001). |
-| DS-055 | UI-040 | Design 4230:321 | "Requests" — tab New. cards "Pending Approval" with Accept / Reject: Primary screen | Notes only | Unverified | Partially Collected | DF-006-E004 | The tab bar switches to *Cancel Requests*. Plan labels: CF-001. |
+| DS-055 | UI-040 | Design 4230:321 | "Requests" — tab New. cards "Pending Approval" with Accept / Reject: Primary screen | Approve | Unverified | Partially Collected | DF-006-E004 | The tab bar switches to *Cancel Requests*. Plan labels: CF-001. |
 | DS-055 | UI-044 | Design 4339:380 | "Cancel Requests" tab. one card with status "Canceled", no actions: State variant (tab) | Notes only | Unverified | Partially Collected | DF-006-E004, DF-006-E019 | Source-derived: read-only cards for cancelled subscriptions; the reason is on the details. CF-003 and Q-008. |
 | DS-056 | UI-039 | Design 4223:589, Design 4270:2368 | "Manage Services": Add Service. Subscribers / Orders / Total Revenue / Requests. service card with Delete / Edit: Primary screen | Approve | Unverified | Partially Collected | DF-006-E002 | Source-derived: *Orders* shows today's cycle count and opens operations. |
-| DS-056 | UI-045 | Design 4227:321, Design 4270:2373 | "Orders — Today's Orders" (service orders by plan): Primary screen | Notes only | Unverified | Partially Collected | DF-006-E014 | Source-derived: grouped by slot, not by plan; no amount (DR-050). Grouping and labels wait for CF-001. |
-| DS-057 | UI-045 | Design 4227:321, Design 4270:2373 | "Orders — Today's Orders" (service orders by plan): Primary screen | Notes only | Unverified | Partially Collected | DF-006-E014 | As at DS-056. |
+| DS-056 | UI-045 | Design 4227:321, Design 4270:2373 | "Orders — Today's Orders" (service orders by plan): Primary screen | Approve | Unverified | Partially Collected | DF-006-E014 | Source-derived: grouped by slot, not by plan; no amount (DR-050). Grouping and labels wait for CF-001. |
+| DS-057 | UI-045 | Design 4227:321, Design 4270:2373 | "Orders — Today's Orders" (service orders by plan): Primary screen | Approve | Unverified | Partially Collected | DF-006-E014 | As at DS-056. |
 | DS-057 | UI-046 | Design 4239:1212 | "Order Details" — Active. customer, delivery location, package, time slot: Primary screen | Approve | Unverified | Partially Collected | DF-006-E014, DF-006-E017 | Source-derived: the card shows customer, location and locker, package and slot inline; no separate screen (probable mapping). The design approval covers the content only; the actions follow DR-050. |
 | DS-058 | UI-039 | Design 4223:589, Design 4270:2368 | "Manage Services": Add Service. Subscribers / Orders / Total Revenue / Requests. service card with Delete / Edit: Primary screen | Approve | Unverified | Partially Collected | DF-006-E002, DF-006-E016 | *Subscribers* opens the list; the count includes non-subscribers (DF-006-F005). |
 | DS-058 | UI-047 | Design 4312:1283 | "Subscriptions — Customers subscribed to your service": filters, search, cards: Primary screen | Approve | Unverified | Partially Collected | DF-006-E016 | Source-derived: six filters (the drawn four plus *Payment confirmed* and *Completed*) and a name search. *All* includes requests that never became subscriptions (DF-006-F005). |
@@ -496,7 +496,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. |
 | Exceptions | A captain holding the leg blocks the vendor's completion and locker opening. |
 | Consistency | Partial: no amount; details inline. Marking delivered needs no door-opening record (the DF-012-F006 pattern). A failed cycle is not notified (DF-006-F003). |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-006-E014, DF-006-E015 |
@@ -1003,13 +1003,13 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-006 (whole flow) | Notes only | Unverified | Partially Collected | DF-006-E002, DF-006-E004, DF-006-E010, DF-006-E011, DF-006-E012, DF-006-E014, DF-006-E016, DF-006-E018 | In the source, requests, receipt review, read-only cancellations, daily operations and subscribers are built, with ownership checked on every endpoint. Not yet observed in build 19. The receipt outcomes (Q-003), cancellation and refunds (Q-008, CF-003), plan names (CF-001) and the pending-proof block (CF-004) remain open. A request expires while its receipt is under review, and customers' full numbers are shown in every status. |
 | `DF-006/DS-047` | Approve | Unverified | Partially Collected | DF-006-E001, DF-006-E002, DF-006-E021, DF-009-E001 | Dashboard to Manage Services as designed; five counters; help absent. |
-| `DF-006/DS-047/UI-028` | Notes only | Unverified | Partially Collected | DF-006-E001, DF-009-E001 | No Returned entry; counter names open (CF-011). |
+| `DF-006/DS-047/UI-028` | Approve | Unverified | Partially Collected | DF-006-E001, DF-009-E001 | No Returned entry; counter names open (CF-011). |
 | `DF-006/DS-047/UI-039` | Notes only | Unverified | Partially Collected | DF-006-E002 | Delete sets a package inactive; the effect of deletion on active subscriptions is open. |
 | `DF-006/DS-047/UI-152` | Notes only | Missing | Verified | DF-006-E021 | Vendor help not built (completed search). |
 | `DF-006/DS-048` | Approve | Unverified | Partially Collected | DF-006-E002, DF-006-E003 | Add Service opens the chooser. |
@@ -1020,26 +1020,26 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-006/DS-049/UI-040` | Notes only | Unverified | Partially Collected | DF-006-E004 | Plan names on cards wait for CF-001. |
 | `DF-006/DS-049/UI-152` | Notes only | Missing | Verified | DF-006-E021 | Vendor help not built. |
 | `DF-006/DS-050` | Approve | Unverified | Partially Collected | DF-006-E005, DF-006-E006 | Card opens Request Details. |
-| `DF-006/DS-050/UI-040` | Notes only | Unverified | Partially Collected | DF-006-E004 | CF-001. |
+| `DF-006/DS-050/UI-040` | Approve | Unverified | Partially Collected | DF-006-E004 | CF-001. |
 | `DF-006/DS-050/UI-041` | Notes only | Unverified | Partially Collected | DF-006-E005 | No proof block on a pending request (CF-004). |
 | `DF-006/DS-051` | Approve | Unverified | Partially Collected | DF-006-E007, DF-006-E008, DF-006-E009, DF-006-E013 | Accept reserves lockers and starts the payment window; reject needs a reason; capacity is not re-checked. |
-| `DF-006/DS-051/UI-041` | Notes only | Unverified | Partially Collected | DF-006-E005, DF-006-E007 | CF-004. |
+| `DF-006/DS-051/UI-041` | Approve | Unverified | Partially Collected | DF-006-E005, DF-006-E007 | CF-004. |
 | `DF-006/DS-052` | Approve | Unverified | Partially Collected | DF-006-E010, DF-006-E011 | Payment Requests lists receipts only; stale receipts remain. |
-| `DF-006/DS-052/UI-040` | Notes only | Unverified | Partially Collected | DF-006-E004 | CF-001. |
-| `DF-006/DS-052/UI-042` | Notes only | Unverified | Partially Collected | DF-006-E010, DF-006-E011 | Three receipt actions wait for Q-003. |
+| `DF-006/DS-052/UI-040` | Approve | Unverified | Partially Collected | DF-006-E004 | CF-001. |
+| `DF-006/DS-052/UI-042` | Approve | Unverified | Partially Collected | DF-006-E010, DF-006-E011 | Three receipt actions wait for Q-003. |
 | `DF-006/DS-053` | Approve | Unverified | Partially Collected | DF-006-E010, DF-006-E011, DF-006-E013 | Card opens the receipt review; the push opens the request details instead. |
-| `DF-006/DS-053/UI-042` | Notes only | Unverified | Partially Collected | DF-006-E010 | Q-003. |
-| `DF-006/DS-053/UI-043` | Notes only | Unverified | Partially Collected | DF-006-E010 | Separate receipt screen; Q-003. |
+| `DF-006/DS-053/UI-042` | Approve | Unverified | Partially Collected | DF-006-E010 | Q-003. |
+| `DF-006/DS-053/UI-043` | Approve | Unverified | Partially Collected | DF-006-E010 | Separate receipt screen; Q-003. |
 | `DF-006/DS-054` | Notes only | Unverified | Partially Collected | DF-006-E010, DF-006-E011, DF-006-E012 | Reject and Request New Proof have the same outcome; expiry ignores a receipt under review (Q-003). |
 | `DF-006/DS-054/UI-043` | Notes only | Unverified | Partially Collected | DF-006-E010, DF-006-E011, DF-006-E012 | Confirm has no confirmation step; Q-003. |
-| `DF-006/DS-055` | Notes only | Unverified | Partially Collected | DF-006-E004, DF-006-E019 | Read-only cancellations; customer cancels at once (Q-008, CF-003). |
-| `DF-006/DS-055/UI-040` | Notes only | Unverified | Partially Collected | DF-006-E004 | CF-001. |
+| `DF-006/DS-055` | Approve | Unverified | Partially Collected | DF-006-E004, DF-006-E019 | Read-only cancellations; customer cancels at once (Q-008, CF-003). |
+| `DF-006/DS-055/UI-040` | Approve | Unverified | Partially Collected | DF-006-E004 | CF-001. |
 | `DF-006/DS-055/UI-044` | Notes only | Unverified | Partially Collected | DF-006-E004, DF-006-E019 | Read-only cards with the customer's reason (CF-003). |
 | `DF-006/DS-056` | Approve | Unverified | Partially Collected | DF-006-E014 | Today's cycles by slot, with a date switcher. |
 | `DF-006/DS-056/UI-039` | Approve | Unverified | Partially Collected | DF-006-E002 | Orders counter counts today's cycles. |
-| `DF-006/DS-056/UI-045` | Notes only | Unverified | Partially Collected | DF-006-E014 | Grouped by slot, no amount; plan grouping waits for CF-001. |
+| `DF-006/DS-056/UI-045` | Approve | Unverified | Partially Collected | DF-006-E014 | Grouped by slot, no amount; plan grouping waits for CF-001. |
 | `DF-006/DS-057` | Approve | Unverified | Partially Collected | DF-006-E014, DF-006-E015 | Details inline on the card; failed cycles not notified. |
-| `DF-006/DS-057/UI-045` | Notes only | Unverified | Partially Collected | DF-006-E014 | As at DS-056. |
+| `DF-006/DS-057/UI-045` | Approve | Unverified | Partially Collected | DF-006-E014 | As at DS-056. |
 | `DF-006/DS-057/UI-046` | Approve | Unverified | Partially Collected | DF-006-E014, DF-006-E017 | Customer, locker and slot inline. |
 | `DF-006/DS-058` | Approve | Unverified | Partially Collected | DF-006-E016, DF-006-E017 | Subscriber list with filters and name search. |
 | `DF-006/DS-058/UI-039` | Approve | Unverified | Partially Collected | DF-006-E002, DF-006-E016 | Count includes non-subscribers. |
@@ -1050,7 +1050,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-006/DR-047` | Approve | Unverified | Partially Collected | DF-006-E005, DF-006-E007, DF-006-E008 | Accept and reject from list and details; reason required. |
 | `DF-006/DR-048` | Notes only | Unverified | Partially Collected | DF-006-E010, DF-006-E011, DF-006-E012 | Q-003. |
 | `DF-006/DR-049` | Notes only | Unverified | Partially Collected | DF-006-E004, DF-006-E019 | Q-008, CF-003. |
-| `DF-006/DR-050` | Notes only | Unverified | Partially Collected | DF-006-E014, DF-006-E015 | No amount; whether the vendor may mark delivered is open. |
+| `DF-006/DR-050` | Approve | Unverified | Partially Collected | DF-006-E014, DF-006-E015 | No amount; whether the vendor may mark delivered is open. |
 | `DF-006/DR-051` | Approve | Unverified | Partially Collected | DF-006-E016 | Filters and search built; All includes requests. |
 | `DF-006/DR-054` | Notes only | Unverified | Partially Collected | DF-006-E016, DF-006-E021 | Help absent; availability and pause handling open. |
 
@@ -1071,6 +1071,58 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 46 of 46 flow items and 6 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-006 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:35.923Z) |
+| Native submission status | Submitted in the explorer and exported natively; 52 records in the flow export |
+| Expected scoped decision items | 46 |
+| Submitted scoped decision items | 46 |
+| Approved count | 31 |
+| Rejected count | 0 |
+| Notes-only count | 15 |
+| Linked questions answered | 3 (Q-003, Q-008, Q-009) |
+| Linked conflicts answered | 3 (CF-001, CF-003, CF-004) |
+| Missing review items | 0 |
+| Pending management decisions | CF-001, CF-003, CF-004, Q-003, Q-008, Q-009 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `3b02a8504619cbfda70bc662d9b042cf48d39b4ef9d95eb2d575083307b41fb4`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The vendor's management of service requests and subscriptions is a clear and largely implementable design: Manage Services, adding a service, new requests with Accept and Reject, payment proof review, cancellations, today's orders and subscribers. Of the 45 component items, 31 are approved and 14 are Notes only; none is rejected. The flow as a whole stays Notes only because proof outcomes, cancellation authority and service deletion depend on open decisions. Implementation statements are source verified (build 16); no step was observed in build 19.
+- **Main strengths.** Every step exists in the source in English and Arabic. Identity comes from the signed-in token and every endpoint checks store ownership. Acceptance locks the request, reserves locker legs and starts the payment window; rejection requires a reason; decisions notify the customer; repeated calls are safe.
+- **Main concerns.** The design does not define how "Reject" differs from "Request New Proof" (Q-003); the Cancel Requests tab has no decision control while DF-003 designs vendor approval (CF-003); a pending request shows a proof block before payment is requested (CF-004); request cards use a plan vocabulary in conflict (CF-001); "Delete" has no defined effect on active subscribers.
+- **Remaining implementation risks.** The vendor receives every customer's full phone number in any status with no time limit, a personal-data defect rated High (DF-006-F001). Stale proofs stay in the review queue and can be rejected after the request ended (DF-006-F002). A failed delivery is not notified or made up (DF-006-F003). A receipt under review can still expire and acceptance skips the capacity check (DF-001-F001, DF-001-F003). The proof notification opens a screen without the proof (DF-006-F004), and the Subscribers count is overstated (DF-006-F005).
+- **Remaining business decisions.** Q-003 (proof outcomes, deadlines and expiry during review); Q-008 and CF-003 (cancellation authority and refunds); CF-004 (when proof may be submitted); CF-001 and Q-009 (plan names, failed-delivery entitlement); Q-018 and Q-022 (service deletion, availability, pause and resume handling, help content).
+- **Recommended improvements.** Engineering should correct DF-006-F001 regardless of the open decisions. The product owner should decide Q-003, then CF-003 with Q-008, then CF-004 and the deletion rule. Afterwards the proof queue, failed-delivery handling and help should be aligned and every branch retested in both languages with fictional vendor and customer accounts on an isolated environment. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, Q-008, Q-009, CF-001, CF-003, CF-004.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 12 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-006/DS-047/UI-028` | Notes only | Approve | The dashboard's role at DS-047 is the Manage Services entry, which is clear; CF-011 governs counters decided in DF-009. Aligned with DS-036 in DF-004. |
+| `DF-006/DS-050/UI-040` | Notes only | Approve | Opening a request from its card is clear; the plan-label conflict is assessed once at DS-049/UI-040. |
+| `DF-006/DS-051/UI-041` | Notes only | Approve | The Accept and Reject actions are clear; the CF-004 proof block is assessed once at DS-050/UI-041. |
+| `DF-006/DS-052/UI-040` | Notes only | Approve | The tab switch is clear; the plan-label conflict is assessed once at DS-049/UI-040. |
+| `DF-006/DS-052/UI-042` | Notes only | Approve | The list of proofs awaiting review is clear; the outcomes of its actions are kept at Notes only at DS-054. |
+| `DF-006/DS-053/UI-042` | Notes only | Approve | Opening the proof review from the card is clear and no open decision affects it. |
+| `DF-006/DS-053/UI-043` | Notes only | Approve | Displaying the proof for review is clear; the Q-003 outcomes are kept at DS-054/UI-043. |
+| `DF-006/DS-055` | Notes only | Approve | Opening the tab is clear under every CF-003 option; the tab content stays Notes only at UI-044 and DR-049. Aligned with DS-026 in DF-003. |
+| `DF-006/DS-055/UI-040` | Notes only | Approve | The tab switch is clear; the plan-label conflict is assessed once at DS-049/UI-040. |
+| `DF-006/DS-056/UI-045` | Notes only | Approve | The daily order list is clear; the plan vocabulary changes labels only and is decided under CF-001. |
+| `DF-006/DS-057/UI-045` | Notes only | Approve | Opening an order from the list is clear; grouping and labels are assessed at DS-056/UI-045. |
+| `DF-006/DR-050` | Notes only | Approve | The listing and details content is clear; Q-007 concerns status actions outside this rule, and plan labels follow CF-001 without changing the list. |

@@ -1,0 +1,418 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:55.240Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-020"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-020/DS-219/UI-241",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At DS-219 the chosen time and duration feed the availability request, and changing either clears the last result, which keeps the result consistent with the inputs. The role is clear and approved. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E012.",
+      "updatedAt": "2026-12-26T16:17:47.776Z"
+    },
+    {
+      "key": "Q-002",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. Shop order to a locker (DF-007): CliQ or bank transfer only. Shop order to an address (DF-008): cash on delivery, or CliQ or bank transfer paid to the vendor. A transfer is due after the vendor accepts, within a payment window set by product and separate from the vendor response window; a request for a new receipt reopens that window; the order is paid when the vendor confirms the receipt against the amount and the order reference. Vendor side (DF-009): only transfer orders enter the receipt gate, and cash orders are confirmed at acceptance. Cash at delivery (DF-012): the captain sees the amount due and confirms collection before completing; the amount, the captain and the time are stored, the vendor sees the cash each captain holds, and cash orders stay out of shared deliveries until settlement between vendors is decided. Store gift (DF-020): paid by the sender like a locker shop order, goods and delivery fee included; the recipient never pays or sees the price. Locker gift: nothing is charged in the app; the courier fee is agreed with the courier, stated before the deposit, and the order is not labelled cash on delivery. Locker purchase (DF-027): CliQ or bank transfer to the platform after approval, within a time limit set by product; paid when operations confirm the receipt; activation waits for it; no card until a gateway is approved, and no cash.\nWhy: It reuses the built transfer gate and server rules. Source verified (build 16), runtime pending: a rejected receipt does not reopen the payment window (DF-008-F001); delivery confirmation marks cash paid with no collection record (DF-012-F007); the locker purchase app offers no payment step (DF-027-F001).\nBusiness impact: Customers know when and how to pay, vendors and operations can reconcile transfers and the cash captains hold, and no money is taken for locker purchases that may still be rejected.\nDecision owner: The authorized company decision-maker (commercial) decides methods, due times, windows and settlement. Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the window lengths, cash settlement between vendors, and refunds after payment (Q-008).",
+      "updatedAt": "2026-12-26T16:16:14.079Z"
+    },
+    {
+      "key": "DF-020/DS-194",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Depositing the gift in the sender's compartment and then entering the carrier's phone number is clear and matches DR-186, which is approved. CF-020 decides the gift's destination and Q-002 the courier fee; neither changes this step. Implementation gap: the deposit is confirmed without a photo or a named courier and the recipient is told at once (DF-020-F008), and the carrier's phone is asked only after the confirmation. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E003, DF-020-E013, DF-020-E014.",
+      "updatedAt": "2026-12-26T16:17:48.060Z"
+    },
+    {
+      "key": "DF-020/DR-184",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Identifying the recipient by 3lababee style or phone number is a clear rule that does not ask the sender for internal identifiers. Implementation gap: the sheet also accepts a user ID and the server also resolves an e-mail or exact name, returning the account's ID and name to any caller, including deactivated accounts (DF-020-F001); the lookup should accept only the two designed identifiers. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E002, DF-020-E004, DF-020-E005.",
+      "updatedAt": "2026-12-26T16:17:49.275Z"
+    },
+    {
+      "key": "DF-020/DS-192/UI-149",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-192 the help says the sender pays after the store approves, and FAQ entry 18 states the same. The help's payment and delivery statements depend on Q-002 and CF-020 and should be revised once both are decided. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, CF-020. Ref: DF-020-E003.",
+      "updatedAt": "2026-12-26T16:17:47.243Z"
+    },
+    {
+      "key": "DF-020/DS-219/UI-242",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The availability results show a tick or a cross for each leg. The source shows the server's reasons in English only, and a recipient with no live subscription gets a \"no accessible lockers\" reason. The content and next action for an unavailable recipient leg depend on Q-006; the reasons should be localized whatever is decided. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-020-E006, DF-020-E012.",
+      "updatedAt": "2026-12-26T16:17:47.909Z"
+    },
+    {
+      "key": "DF-020/DS-222/UI-206",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The gift deposit instruction screen guides the sender through opening the compartment and placing the gift; the source shows an open-locker page followed by a confirm page, which is clear. Implementation gap: the confirm page does not depend on a door-closed reading. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E014.",
+      "updatedAt": "2026-12-26T16:17:48.476Z"
+    },
+    {
+      "key": "DF-020/DS-193/UI-149",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-193 the help lists the size, the recipient locker and the time, and FAQ entry 19 matches, although it puts the lookup before the origin choice while the app asks for the origin first. The help should follow the app's order and state the destination rule once CF-020 is decided. Evidence: source verified (build 16); runtime pending; business decision pending: CF-020. Ref: DF-020-E003.",
+      "updatedAt": "2026-12-26T16:17:47.509Z"
+    },
+    {
+      "key": "DF-020/DS-218/UI-241",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The timing and locker-duration state lets the sender choose a date, a time and how long the compartment is held, which is clear and needed for the availability check. Implementation gap: the minutes unit label is not translated into Arabic. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E012.",
+      "updatedAt": "2026-12-26T16:17:45.742Z"
+    },
+    {
+      "key": "DF-020/DS-216",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Entering a mobile number to look up the recipient is a clear, necessary step and a peer of the style scan. CF-020 and Q-006 decide whether a match without a locker may continue, which is applied at the availability check rather than at the lookup itself. Implementation gap: the lookup also accepts a numeric user ID, e-mail or exact name and returns the user ID and name to any authenticated caller, including deactivated accounts (DF-020-F001); it should accept only the phone or a style code and return only what the sender needs. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E004, DF-020-E005.",
+      "updatedAt": "2026-12-26T16:17:44.359Z"
+    },
+    {
+      "key": "DF-020/DS-218",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On a match, choosing the gift type, preferred time and duration is clear, consistent with AC-2. The source's locker form offers eight gift types, a required size, date and time, a duration of 30 to 180 minutes and a short note; the store origin has no gift type and fixes a 120-minute window. Implementation gap: the gift type labels are English in both languages. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E007, DF-020-E012.",
+      "updatedAt": "2026-12-26T16:17:45.476Z"
+    },
+    {
+      "key": "DF-020/DS-192",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "For a store gift, the sender pays after the store approves and then waits for preparation. The source keeps the recipient uninformed at approval, lets the sender pay by bank transfer from the gift detail and reveals the gift to the recipient once the store confirms the receipt. Which payment methods apply, when money is due and what makes the order paid are Q-002, so the payment stage cannot be approved yet. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-020-E003, DF-020-E009, DF-020-E010.",
+      "updatedAt": "2026-12-26T16:17:47.093Z"
+    },
+    {
+      "key": "DF-020/DS-217/UI-218",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"account not found\" state is drawn as a separate label anchor; the source implements it as a message within the lookup sheet rather than as its own state. Either form serves the purpose, but its content and exit depend on the Q-006 decision on unregistered recipients. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-020-E004.",
+      "updatedAt": "2026-12-26T16:17:45.026Z"
+    },
+    {
+      "key": "DF-020/DS-213/UI-205",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The received-gift detail variant shows the status, the message, the collection code when the gift can be collected and a hand-over code when relevant, which gives the recipient what they need to collect. The visual variant could not be compared (Figma unavailable). Implementation gap: a store gift's message from the sender never reaches this view (DF-020-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E001, DF-020-E015.",
+      "updatedAt": "2026-12-26T16:17:43.009Z"
+    },
+    {
+      "key": "DF-020/DS-213/UI-178",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Received gifts\" tab lists the gifts a recipient has been given, with the sender's name and the state, which is the correct destination after the arrival screen or a gift notification. Implementation gap: the gift title and body shown here are fixed English text unless the sender wrote a message (DF-020-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E001, DF-020-E015.",
+      "updatedAt": "2026-12-26T16:17:42.876Z"
+    },
+    {
+      "key": "DF-020/DS-215",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing between an item already in the sender's locker and a store purchase, then identifying the recipient, is clear and implementable. Q-006 decides which recipients each origin may serve, which constrains the later lookup and availability results rather than this choice. In the source, the locker origin leads to the lookup and the locker form, and the store origin to the lookup and the cart, with an empty cart opening the shop. Implementation gap: the locker origin's need for the sender's own live subscription is checked only at availability. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E002, DF-020-E006.",
+      "updatedAt": "2026-12-26T16:17:43.542Z"
+    },
+    {
+      "key": "DF-020/DS-218/UI-203",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-218 the lookup screen hands a matched recipient to the origin's form. Whether a match without an active locker may continue is CF-020, so the hand-off rule cannot be approved yet. The source continues on any match and applies the locker requirement only at availability. Evidence: source verified (build 16); runtime pending; business decision pending: CF-020. Ref: DF-020-E004.",
+      "updatedAt": "2026-12-26T16:17:45.608Z"
+    },
+    {
+      "key": "CF-020",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision (DF-020): a recipient locker is mandatory for both gift origins, a store and the sender's locker, in this release, and the address option stays exclusive to parcel dispatch. When the recipient has no active locker, the sender is told the recipient cannot receive a gift yet, without locker details and without suggesting a direct delivery that does not exist. A recipient-confirmed address for store gifts, never shown to the sender, can be revisited once such an address flow exists.\nWhy: It matches the built server rules, which refuse home delivery for gifts, keeps the recipient's address private and avoids an unproven hand-over. Source verified (build 16), runtime pending: gifts resolve the recipient's locker from live subscriptions only (DF-020-E006, DF-020-E009), and the availability response suggests a direct delivery option that does not exist.\nBusiness impact: Recipients' addresses stay private and gifts keep the locker experience; the cost is losing gifts to recipients who have no locker yet.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with the DF-020 context of Q-006.",
+      "updatedAt": "2026-12-26T16:17:49.860Z"
+    },
+    {
+      "key": "DF-020/DR-186",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "For a locker-origin gift, choosing the size, recipient locker and time, depositing the item and supplying the carrier's phone is a complete, explicit sequence, and requiring a choice when the recipient has several lockers is sound. Implementation gap: the carrier's phone is not required before the deposit is confirmed, and the confirmation needs no photo (DF-020-F008). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E012, DF-020-E013, DF-020-E014.",
+      "updatedAt": "2026-12-26T16:17:49.543Z"
+    },
+    {
+      "key": "DF-020/DS-220",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Reviewing the store-gift order in a confirmation sheet before placing it is clear and appropriate. The source's sheet lists the recipient, items, total, delivery time, locker, occasion and message, with the payment row and the return policy. Q-002 decides the payment method and who pays which fee, which governs the payment and summary screens below rather than the existence of the review. Implementation gap: the gift-settings note shows the sender's own settings as the recipient's (DF-020-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E007, DF-020-E008.",
+      "updatedAt": "2026-12-26T16:17:46.008Z"
+    },
+    {
+      "key": "DF-020/DS-222",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Placing the gift inside the opened locker is a clear step: the source opens the sender's compartment through the locker client on the sender-deposit leg, then asks the sender to confirm that the gift is inside. Implementation gap: door closure is not read before the confirmation, and the confirmation needs no photo (DF-020-F008). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E013, DF-020-E014.",
+      "updatedAt": "2026-12-26T16:17:48.343Z"
+    },
+    {
+      "key": "DF-020/DS-216/UI-203",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The lookup screen should find a recipient who has an active locker. The source's phone sheet takes a number with a fixed dial code, or a user ID, and shows the account's name on a match without checking for a locker. Whether a locker is mandatory for both origins is CF-020, and recipient eligibility is Q-006, so the screen's match rule stays open. The user-ID field widens the lookup beyond the design (DF-020-F001). Evidence: source verified (build 16); runtime pending; business decision pending: CF-020, Q-006. Ref: DF-020-E004, DF-020-E005.",
+      "updatedAt": "2026-12-26T16:17:44.625Z"
+    },
+    {
+      "key": "DF-020/DS-191/UI-149",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-191 the help describes the store-gift path, and FAQ entry 18 in the source matches it: choose the gift, the time and the occasion, then review. The help's statement of where a gift may be delivered depends on CF-020, so the content stays open. Evidence: source verified (build 16); runtime pending; business decision pending: CF-020. Ref: DF-020-E003.",
+      "updatedAt": "2026-12-26T16:17:45.326Z"
+    },
+    {
+      "key": "DF-020/UI-172",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Creating a 3lababee style is a related view: a style code identifies the user for gift lookup, and the source supports creating and viewing a style. The approval covers the screen's role; its link from this flow is unverified in the handoff, and no visual comparison was possible (Figma unavailable). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E002.",
+      "updatedAt": "2026-12-26T16:17:48.608Z"
+    },
+    {
+      "key": "DF-020/DR-185",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule describes the store path as approval before payment, then confirmation and delivery to the recipient's locker. The built sequence matches: the store accepts, the sender pays by transfer, the store confirms the receipt, the recipient is told and the captain delivers. The methods, when money is due and what makes the gift paid are Q-002, so the rule cannot be approved until the payment terms are set. Implementation gap: the captain's delivery notice goes to the sender rather than the recipient (DF-020-F005). Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-020-E009, DF-020-E010.",
+      "updatedAt": "2026-12-26T16:17:49.409Z"
+    },
+    {
+      "key": "DF-020/DS-215/UI-239",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At DS-215 the source sheet routes the chosen origin: the locker card to the locker form and the store card to the store checkout. The routing is clear and implemented in the source. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E002.",
+      "updatedAt": "2026-12-26T16:17:43.675Z"
+    },
+    {
+      "key": "DF-020/DS-218/UI-240",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The gift type and size state lets the sender describe the item and the compartment it needs, which is appropriate for a locker gift. Implementation gap: the eight type labels are English in both languages and should be localized. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E012.",
+      "updatedAt": "2026-12-26T16:17:45.875Z"
+    },
+    {
+      "key": "DF-020/DR-130",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule has the gift help offer two paths, store to recipient locker and sender locker to recipient locker. Both are built and deliver only to the recipient's locker, so the source matches the help as written. Whether an address route also applies to gifts is CF-020, and which recipients each origin may serve and the fallback are Q-006; either decision could add a path to this help, so the rule stays open. Evidence: source verified (build 16); runtime pending; business decision pending: CF-020, Q-006. Ref: DF-020-E002, DF-020-E003.",
+      "updatedAt": "2026-12-26T16:17:49.142Z"
+    },
+    {
+      "key": "DF-020/DS-221",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"Cancel\" or \"Place Gift Order\" is a clear final decision, consistent with AC-3. In the source, placing the order validates the recipient, creates the gift order, holds a compartment in the recipient's locker, submits the order to the store and refuses cash and home delivery. Implementation gap: the store's busy or closed state is not checked for gifts (DF-020-F009). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E007, DF-020-E009.",
+      "updatedAt": "2026-12-26T16:17:46.809Z"
+    },
+    {
+      "key": "DF-020/DS-213",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Showing a newly received gift first is clear and appropriate: a recipient with new gifts sees a surprise page and then the \"Received\" tab, and a gift notification opens \"Received\" directly, consistent with AC-4. Implementation gap: the surprise page tells the recipient the gift has arrived before it is in the locker, and a store gift's delivery is announced to the sender instead (DF-020-F005). Evidence: source verified (build 16); runtime pending (build 19 reached only the sign-in boundary). Ref: DF-020-E001, DF-020-E015, DF-020-E016.",
+      "updatedAt": "2026-12-26T16:17:42.609Z"
+    },
+    {
+      "key": "DF-020/DS-214/UI-175",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Sent gifts\" tab carries the send action and is the hub's default tab from the dashboard, which is an appropriate starting point for a sender. The source matches this role; the tab itself was not observed in build 19, which stopped at the sign-in boundary. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E001.",
+      "updatedAt": "2026-12-26T16:17:43.275Z"
+    },
+    {
+      "key": "DF-020/DS-221/UI-238",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At DS-221 the confirm sheet ends with \"Cancel\", which closes it, and \"Place Gift Order\", which submits the gift. Both actions are present in the source, and the choice is clear and approved. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E007.",
+      "updatedAt": "2026-12-26T16:17:46.959Z"
+    },
+    {
+      "key": "DF-020/DS-220/UI-238",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-220 the confirm sheet shows the payment row \"CliQ / Bank Transfer\" with a note that payment details follow the store's approval. Which methods apply to a store gift and when money is due are Q-002, so the payment content cannot be approved yet. Implementation gap: the gift-settings note reads the sender's own settings, because the server ignores the recipient sent in the request (DF-020-F006). Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-020-E007, DF-020-E008.",
+      "updatedAt": "2026-12-26T16:17:46.275Z"
+    },
+    {
+      "key": "DF-020/DR-197",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Showing the received-gift page first fits the arrival moment and is clear. The source puts \"Received\" first after the surprise page when new gifts exist, or from a gift notification, and otherwise opens on \"Sent\". Whether \"Received\" should also come first while a gift waits to be collected is a minor clarification the product owner may confirm. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E001.",
+      "updatedAt": "2026-12-26T16:17:49.675Z"
+    },
+    {
+      "key": "DF-020/DS-220/UI-179",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This summary variant repeats the items, delivery fee and total, and the source renders it from the same summary. Its fee presentation depends on the same Q-002 decision as UI-169; once decided, both variants should show the same fee lines. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-020-E007.",
+      "updatedAt": "2026-12-26T16:17:46.543Z"
+    },
+    {
+      "key": "DF-020/DS-220/UI-236",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The order summary with the locker size lets the sender confirm that the compartment fits the item; the source shows the size choice with a product size hint, which is clear and needs no open decision. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E007.",
+      "updatedAt": "2026-12-26T16:17:46.676Z"
+    },
+    {
+      "key": "DF-020/DS-214/UI-239",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At DS-214 the gift-source sheet presents two cards, \"From your locker\" and \"From a store\", which is a clear and complete choice between the two designed origins. The source implements both cards. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E002.",
+      "updatedAt": "2026-12-26T16:17:43.409Z"
+    },
+    {
+      "key": "DF-020/DS-214",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening the send options from the hub and asking for the gift source first is clear and matches the design. The source's send action offers \"From your locker\" or \"From a store\" and reloads the hub when the send flow returns. No open question affects this step. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E001, DF-020-E002.",
+      "updatedAt": "2026-12-26T16:17:43.143Z"
+    },
+    {
+      "key": "DF-020/UI-243",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The scan-or-enter-manually choice offers the camera, the gallery or a phone number, which covers the ways a sender may hold the recipient's identity, and the source implements all three. Implementation gap: the manual path inherits the over-broad lookup (DF-020-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E004.",
+      "updatedAt": "2026-12-26T16:17:48.877Z"
+    },
+    {
+      "key": "DF-020/UI-250",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The gift description field variant lets the sender add a personal message to a store gift or a short note to a locker gift, which is appropriate. Implementation gap: the store-gift message never reaches the recipient (DF-020-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E007, DF-020-E012.",
+      "updatedAt": "2026-12-26T16:17:49.009Z"
+    },
+    {
+      "key": "DF-020/DS-217",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A lookup miss should show that no account was found. The source returns an error that the app shows inside the phone sheet as \"Recipient not found. Please check the number and try again.\", with Arabic text available, consistent with AC-1. Whether an unregistered recipient simply stops here or is offered an invitation or another route is Q-006. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-020-E004, DF-020-E005.",
+      "updatedAt": "2026-12-26T16:17:44.759Z"
+    },
+    {
+      "key": "DF-020/DS-193",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "For a locker gift, the sender chooses a parcel size and the recipient's locker. The source requires a size and asks for a recipient locker when there are several, showing them by name only. Whether a recipient locker is mandatory for both origins is CF-020, and which recipients may receive is Q-006. Implementation gap: the server response carries the recipient's locker addresses, which the app hides but any caller can read (DF-020-F002). Evidence: source verified (build 16); runtime pending; business decision pending: CF-020, Q-006. Ref: DF-020-E003, DF-020-E006, DF-020-E012.",
+      "updatedAt": "2026-12-26T16:17:47.376Z"
+    },
+    {
+      "key": "DF-020/DS-216/UI-202",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At DS-216 the intro's \"Or find them by phone number\" option opens the phone lookup as a peer of the style scan, which is the designed entry for senders who do not have the recipient's style code. The source matches. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E004.",
+      "updatedAt": "2026-12-26T16:17:44.492Z"
+    },
+    {
+      "key": "DF-020/DS-220/UI-169",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The gift checkout summary lists the items, the delivery fee and the total charged to the sender. Who pays the delivery fee for a store gift is an open Q-002 question, so the summary's fee lines cannot be approved until it is decided. The source charges the delivery fee to the sender. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-020-E007.",
+      "updatedAt": "2026-12-26T16:17:46.409Z"
+    },
+    {
+      "key": "DF-020",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The gift flow is well defined for both origins. The sender opens My Gifts or chooses \"Send As Gift\" in the cart, identifies the recipient by style or phone, then either completes a store checkout that the store approves before payment, or deposits an item from their own locker and names a carrier; the recipient sees new gifts first. The build 16 source implements both origins and delivers only to the recipient's locker. The entry, lookup, form, review, placement and deposit steps are approved as designed; the items that depend on recipient eligibility, payment and the gift destination remain open.\n\nMain strengths: a clear origin choice, a peer lookup by style or phone, server refusal of cash and home delivery for gifts, an idempotency key on locker-gift creation and a received-first hub with a surprise reveal.\n\nMaterial gaps: the lookup returns any account's user ID and name, including deactivated accounts (DF-020-F001); the availability responses give any registered sender the recipient's locker addresses, which the review proposes to rate Critical (DF-020-F002); the store-gift message never reaches the recipient (DF-020-F003); recipient notices are fixed English text (DF-020-F004) and announce arrival before the gift is in the locker (DF-020-F005); the confirm sheet shows the sender's own gift settings (DF-020-F006); locker-gift creation skips the recipient's gift settings (DF-020-F007); a locker gift is confirmed without proof or courier (DF-020-F008); store gifts skip the store's availability check (DF-020-F009); and any user can send gift notices to any user ID (DF-020-F010).\n\nBlocking decisions: Q-006 (which recipients each origin may serve, unregistered recipients and the no-locker fallback), Q-002 (payment method, when money is due and who pays the delivery fee or the courier) and CF-020 (whether a recipient locker is mandatory for both origins).\n\nRemaining implementation risks: no gift screen was observed in build 19 beyond the sign-in boundary, build 19 equivalence is unproven, compartment occupancy after a confirmed deposit was not traced and stored notification templates were not read.\n\nRecommendation: keep the flow at Notes only until Q-006, Q-002 and CF-020 are decided. Correct DF-020-F001, DF-020-F002 and DF-020-F007 before release, because they expose personal data or bypass the recipient's consent, and retest both origins with fictional accounts on a non-production backend.\n\nEvidence: source verified (build 16); runtime pending; business decision pending: Q-006, Q-002, CF-020.",
+      "updatedAt": "2026-12-26T16:33:07.857Z"
+    },
+    {
+      "key": "DF-020/DS-219",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Checking locker availability for both legs before creating a locker gift is appropriate. The source checks the recipient leg (eligibility, settings, locations and a receive probe) and the sender leg (subscription and a send probe), and offers a sender without a subscription a buy-a-locker dialog. What the sender sees, and which fallback applies, when the recipient has no available locker is Q-006. Implementation gap: the response carries the recipient's locker addresses (DF-020-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-020-E006, DF-020-E012.",
+      "updatedAt": "2026-12-26T16:17:47.643Z"
+    },
+    {
+      "key": "DF-020/DR-198",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule says gift delivery is available only to users with an active locker. The source applies it at the availability check, where recipient locations are live subscriptions within their term and an empty list gives \"Recipient has no accessible lockers\", not at the lookup. Whether any gift may reach a recipient without an active locker is CF-020 and Q-006. Implementation gap: locker-gift creation does not re-check the recipient's gift settings or deleted status (DF-020-F007). Evidence: source verified (build 16); runtime pending; business decision pending: CF-020, Q-006. Ref: DF-020-E005, DF-020-E006.",
+      "updatedAt": "2026-12-26T16:17:49.809Z"
+    },
+    {
+      "key": "DF-020/DS-194/UI-149",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-194 the help tells the sender to place the gift and enter the carrier's phone, and FAQ entry 19 matches. The help's description of where the carrier delivers depends on CF-020, and whether it should mention the courier fee agreed outside the app depends on Q-002. Evidence: source verified (build 16); runtime pending; business decision pending: CF-020, Q-002. Ref: DF-020-E003.",
+      "updatedAt": "2026-12-26T16:17:48.209Z"
+    },
+    {
+      "key": "DF-020/DS-191",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "For a store gift, choosing the gift, delivery time and occasion and then confirming is clear and implementable. The source asks for the delivery time, the occasion, an optional message, the recipient's locker when there are several and the locker size, shows the summary with the delivery fee, and checks gift settings and availability before the confirm sheet. CF-020 concerns the help text, not this step. Implementation gap: the message and occasion travel only in the store's instructions and never reach the recipient (DF-020-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E003, DF-020-E007.",
+      "updatedAt": "2026-12-26T16:17:45.176Z"
+    },
+    {
+      "key": "Q-006",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. Shop checkout (DF-026, DF-007, DF-008): the cart stays route-neutral and the route is chosen at checkout. Locker delivery needs a live owned or shared subscription, within its term, at a location the shop serves; address delivery is open to any signed-in customer whose pin lies in the shop's delivery area, and a shop with no zone or radius should not offer it (product to confirm). Required fields: pin, address line, and building or landmark. Without an available locker the app says why and offers address delivery and the locker purchase; no blocked cart, and no Fast Delivery until a service level is defined. Dispatch (DF-015, DF-017): a registered recipient with a locker receives at a locker or an address, one without a locker at an address; an unregistered recipient sees the stop message with Back; a failed recipient check asks the sender to retry. Who fulfils the dispatch address branch is not yet proposed; as built, it is the delivery person the sender invites. Gifts (DF-020): locker-only for both origins (CF-020); the lookup stays neutral, and a recipient without an active locker cannot receive a gift yet; a per-gift decline and the end state of an uncollected gift are proposed for decision. Breakfast (DF-001): locker-only, with an active locker subscription at a served location enforced on the server; Locker Required offers Buy a Locker, or Not Now back to the package.\nWhy: Source verified (build 16), runtime pending: the no-locker gate offers only the purchase (DF-007-E004), unregistered dispatch recipients are not stopped (DF-017-F001), and the breakfast locker rule exists only in the app (DF-001-F005).\nBusiness impact: Customers without a locker can still buy, recipients' privacy is protected, and no delivery speed is promised that operations cannot meet.\nDecision owner: The authorized company decision-maker (product and commercial: routes, fallback, Fast Delivery). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. DF-017 is blocked by it. Outstanding: dispatch address fulfilment, sends to non-users, shops without zones, gift decline. The DF-017 and DF-020 segments follow a correction proposed to the shared record.",
+      "updatedAt": "2026-12-26T16:15:09.798Z"
+    },
+    {
+      "key": "DF-020/DS-220/UI-237",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The timing, occasion and message state collects what the sender wants the recipient to experience, which suits a gift. The source shows the delivery time, the occasion and \"Gift message (optional)\". Implementation gap: the message reaches only the store, inside its instructions, and should be delivered to the recipient (DF-020-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E007.",
+      "updatedAt": "2026-12-26T16:17:46.142Z"
+    },
+    {
+      "key": "DF-020/DS-190/UI-149",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The gift help, Arabic only on the design canvas, explains how to send a gift; the source implements it as two FAQ entries in English and Arabic rather than a dedicated help screen. Whether the help should state that gifts are locker-only for both origins is CF-020, so the help content cannot be approved until that is decided. Evidence: source verified (build 16); runtime pending; business decision pending: CF-020. Ref: DF-020-E003.",
+      "updatedAt": "2026-12-26T16:17:44.225Z"
+    },
+    {
+      "key": "DF-020/DS-190/UI-049",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On the cart, \"Send As Gift\" sits beside \"Go To Checkout\", so the gift path is a peer of ordinary checkout, as designed. The cart shows the items, subtotal, tax, shipping fee and total before either path is chosen. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E002.",
+      "updatedAt": "2026-12-26T16:17:44.092Z"
+    },
+    {
+      "key": "DF-020/DS-215/UI-202",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The recipient intro offers a style scan or a phone lookup for both origins, which gives senders two equivalent ways to identify the recipient. Implementation gap: the lookup behind both paths also accepts a user ID, e-mail or exact name and returns the account's ID and name to any caller (DF-020-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-020-E002, DF-020-E004.",
+      "updatedAt": "2026-12-26T16:17:43.809Z"
+    },
+    {
+      "key": "DF-020/UI-204",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Sent gifts\" variant with send options matches the hub's send action and source sheet, so it is consistent with UI-175 and UI-239. No open question affects it. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E001.",
+      "updatedAt": "2026-12-26T16:17:48.742Z"
+    },
+    {
+      "key": "DF-020/DS-190",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"Send As Gift\" from the cart and then identifying the recipient is clear: the action requires sign-in and a non-empty cart, then opens the gift intro with a style scan or a phone lookup. CF-020 concerns only the help content and does not change how a sender starts a gift. Implementation gap: scanning a style anywhere in the app also starts a store gift, a second entry that the design does not show. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E002, DF-020-E003.",
+      "updatedAt": "2026-12-26T16:17:43.943Z"
+    },
+    {
+      "key": "DF-020/DS-217/UI-203",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-217 the lookup screen hosts the miss message inside the sheet rather than navigating away, which keeps the sender in context to retry. What the sender may do next for an unregistered number is Q-006; if an invitation route is approved, the sheet needs an action for it. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-020-E004.",
+      "updatedAt": "2026-12-26T16:17:44.893Z"
+    },
+    {
+      "key": "DF-020/DS-213/UI-171",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Gift arrival\" screen gives the recipient a moment of surprise before the list, which suits the flow. The source shows \"A surprise just arrived\" with \"Get My Gift\" once per session when new gifts exist, and the button marks them read. Implementation gap: the copy says the gift has arrived while a store gift may still be awaiting preparation or delivery (DF-020-F005); the text should match the gift's actual state. Evidence: source verified (build 16); runtime pending. Ref: DF-020-E001.",
+      "updatedAt": "2026-12-26T16:17:42.742Z"
+    }
+  ]
+}

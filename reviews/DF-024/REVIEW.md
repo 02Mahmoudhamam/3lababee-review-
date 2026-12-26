@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | A Flutter sign-in screen with two steps (phone, then password), a forgot-password screen, a reset screen with a 6-digit SMS code, and a sign-up form. Kotlin auth endpoints with an in-memory code store, login rate limits and lockout, and BCrypt password hashes. The app keeps tokens in shared preferences. |
 | Main observations | Observed offline in build 19, in English, Arabic and at 130 % font size: the phone step, its validation and offline message, the country picker, the sign-up form with all five fields marked required, the leave confirmation, and the Terms of use and Privacy policy pages, which show placeholder text. Source-derived: the reset code can be checked with no attempt limit; three failed reset submissions block recovery for a number until the server restarts; the app accepts passwords the server rejects; wrong reset codes return HTTP 500; check-phone reveals registered numbers with no request limit; Remember me stores the password in plain preferences; phone-code verification reactivates deactivated accounts. |
 | Evidence limitations | No backend or test accounts, so the password step, authentication results, recovery and sign-up submission could not be reached ([RUNTIME.md](../RUNTIME.md)). Figma is unavailable (D06). iOS was not tested. TalkBack was not exercised. Any gateway or proxy controls in front of the API are unknown. |
-| Overall draft assessment | Design: Notes only. Q-011 must settle verification and error handling (DS-198, DS-200). The screens and the three rules are approved. Implementation: Partial Match. The entry screen and the sign-up branch match in build 19. The rest is source-derived, and recovery has confirmed defects in source. Fifteen findings: one Critical, six High, four Medium, four Low. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 13 Approve, 0 Reject, 2 Notes only; whole flow Notes only. Draft before revalidation: Design: Notes only. Q-011 must settle verification and error handling (DS-198, DS-200). The screens and the three rules are approved. Implementation: Partial Match. The entry screen and the sign-up branch match in build 19. The rest is source-derived, and recovery has confirmed defects in source. Fifteen findings: one Critical, six High, four Medium, four Low. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Runtime Partially Verified, Awaiting Mahmoud Approval |
 | Coverage | Steps 4/4 · screen-at-step items 8/8 · rules 3/3 · acceptance criteria 3/3 · linked Q 1 · linked CF 0 · findings 15 |
 
@@ -779,8 +779,8 @@ Each screenshot has a UI hierarchy file with the same base name under `local/evi
 | Preconditions | Sign-up screen open |
 | Reproduction steps | Observed in build 19: on *Sign Up*, tap *Terms of use*, return, tap *Privacy policy*. Both pages show filler text (DF-024-E010, DF-024-E011). That acceptance is not recorded is source-derived. |
 | Expected behaviour | No design or business statement defines the documents or the acceptance record. The open question on policy versions and acceptance is Q-015, which is not linked to this flow. Implemented (declared in the code): the form cannot be submitted without ticking the agreement. |
-| Observed behaviour | Observed: Lorem Ipsum on both pages. |
-| Source-derived behaviour | Implemented: both screens hard-code filler text. The app sends `acceptTerms: true` with the registration, but the backend never reads the field, so no acceptance, version or time is stored. Google sign-up and Google sign-in create accounts without the agreement (DF-024-E030 to DF-024-E032). |
+| Observed behaviour | Claim 1 (placeholder legal content), observed in build 19 offline: the English Terms of use and Privacy policy pages show Lorem Ipsum filler text (DF-024-E010, DF-024-E011); the Arabic pages were not captured. Claim 2 (acceptance record) cannot be observed in the app and was not observed. |
+| Source-derived behaviour | Claim 1, source verified (build 16): both screens hard-code the same filler text for every language (DF-024-E032). Claim 2, source-derived only (build 16 app and backend snapshot; the deployed server is unverified): the app sends `acceptTerms: true` with the registration, but the backend declares the field and never reads it, and the user record has no consent column, so no acceptance, version or time is stored (DF-024-E030, DF-024-E031). Google sign-up and Google sign-in create accounts without the agreement (DF-024-E030 to DF-024-E032). |
 | Evidence IDs | DF-024-E010, DF-024-E011, DF-024-E030, DF-024-E031, DF-024-E032 |
 | Evidence status | Verified |
 | Implementation assessment | Not Applicable |
@@ -790,13 +790,13 @@ Each screenshot has a UI hierarchy file with the same base name under `local/evi
 | Evidence confidence | Medium |
 | Implementation effort (estimate) | Medium |
 | Customer impact | Customers cannot read the terms or the privacy policy they agree to. |
-| Business impact | Legal and regulatory exposure: the business cannot show what each customer accepted, including for the processing of personal data. |
+| Business impact | Legal and regulatory exposure. Claim 1: customers give personal data at sign-up while the terms and privacy notice they agree to are filler text. Claim 2: the business cannot show what each customer accepted, including for the processing of personal data. Severity basis: README 29.2, a confirmed personal-data defect is never rated below High. Claim 1 alone meets this, because personal data is collected under a privacy notice that does not exist; the High rating therefore does not depend on the source-only claim 2, which would support High on its own if confirmed on the deployed server. |
 | Operational impact | None until a dispute or a data-protection request. |
 | Recommendation type | Requires Product Decision |
-| Recommended correction | Publish approved documents in English and Arabic. Record acceptance with document version and time for every sign-up route, Google included. Require acceptance again when the version changes. |
+| Recommended correction | Claim 1: publish company-approved Terms of use and Privacy policy in English and Arabic. Claim 2: record acceptance with document version and time for every sign-up route, Google included. Proposed for decision under Q-015: require acceptance again when the version changes. |
 | Alternatives | Link to documents hosted on the web instead of bundling them. |
 | Acceptance criteria | Both pages show approved text in both languages, and the account record holds the accepted version and time. |
-| Retest requirements | Sign-up by form and by Google on the non-production backend; inspect the stored record. |
+| Retest requirements | Claim 1: open both pages from Sign Up in English and Arabic on a device; no backend is needed. Claim 2: sign up by form and by Google on the non-production backend and inspect the stored record for the accepted version and time. |
 | Shared reference | None |
 | Status | Draft |
 
@@ -1095,7 +1095,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -1136,6 +1136,43 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 16 of 16 flow items and 1 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-024 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:59.389Z) |
+| Native submission status | Submitted in the explorer and exported natively; 17 records in the flow export |
+| Expected scoped decision items | 16 |
+| Submitted scoped decision items | 16 |
+| Approved count | 13 |
+| Rejected count | 0 |
+| Notes-only count | 3 |
+| Linked questions answered | 1 (Q-011) |
+| Linked conflicts answered | 0 |
+| Missing review items | 0 |
+| Pending management decisions | Q-011 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Partially observed: phone step, sign-up form and legal pages observed offline; password step and recovery not reached |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `23c933941658f31e86657cbe35b31f5eed2e32888ef201fb98728b7f363e9812`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The phone-first sign-in step, the sign-up form and the leave confirmation are built and were observed offline in build 19 in English and Arabic. Password sign-in and SMS recovery could not be reached without a non-production backend and are assessed from the build 16 source. The design is coherent and implementable, but the verdict on the flow waits for the verification and error-handling decision.
+- **Main strengths.** One phone-first entry for existing customers, a clear route to sign-up, all five registration fields marked required in both languages, a terms agreement that gates form submission, and a recovery path that asks for the registered number as designed.
+- **Main concerns.** The reset code can be checked without an attempt limit (DF-024-F001, Critical unless a gateway limit is confirmed). Three failed reset submissions block recovery for a number until the server restarts (DF-024-F002). The app accepts passwords the server rejects, and at reset the code is already spent (DF-024-F003). Wrong or expired codes return a server error (DF-024-F004). The Terms of use and Privacy policy pages show placeholder text, observed at runtime, and the source shows that acceptance is not recorded (DF-024-F007).
+- **Remaining implementation risks.** Account enumeration through the phone check (DF-024-F005), plain storage of tokens and the remembered password (DF-024-F006), reactivation of accounts deactivated by an administrator (DF-024-F009, SYS-F023) and the hard-coded administrator exemption from the login limit (DF-024-F014). Authentication success and error routing remain runtime pending.
+- **Remaining business decisions.** Q-011 decides verification, attempt limits, the error contract, registration disclosure and the handling of deactivated accounts. Q-015 governs policy versions and the acceptance record, although it is not linked to this flow.
+- **Recommended improvements.** Decide Q-011, then correct recovery as one guarded server transaction with a per-code attempt limit, aligned password rules and a defined error contract. Publish company-approved legal documents and record acceptance. Retest sign-in, recovery and sign-up on a non-production backend with fictional accounts.
+- **Outstanding evidence limitations.** Partially observed: phone step, sign-up form and legal pages observed offline; password step and recovery not reached. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+None: every submitted decision equals the draft decision.

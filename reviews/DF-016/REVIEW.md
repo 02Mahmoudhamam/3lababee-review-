@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Implemented: the build has no QR. The sender names the courier by phone number when creating the dispatch or later (DF-015). The server creates an invitation with a random 12-character token, valid for 12 hours while unanswered (code default), and sends the link `/d/{token}` by SMS. A registered courier also gets a push. A registered courier works the job in the courier screen (Invitations, Active, History) over `/api/v1/user/dispatch/courier/**`, which takes the identity from the session token. A guest works it on a bilingual server-rendered page under `/d/**`, which needs no sign-in. The guest accepts by typing a name and acknowledging that the fee is agreed outside 3lababee. Before each door opening, the guest verifies a six-digit SMS code; one verification lasts 30 minutes (code defaults). The registered courier opens doors without a code. The server opens each leg once through the door funnel (COURIER_PICKUP, then COURIER_DROPOFF). Pickup and delivery are confirmed by separate taps. Order states: READY_FOR_DELIVERY → ASSIGNED_TO_DELIVERY → IN_TRANSIT → DELIVERED. Pushes go to the sender and the recipient's account. No money moves through the platform. There is no CMS or administrator view. |
 | Main observations | Entry behaviour only was observed. A dispatch link with a placeholder token, opened in the app while signed out, shows the sign-in screen (OBS-1). Everything else is source-derived. The registered courier path is bound to the authenticated courier and the order. The guest token is generated securely, and guest door openings require the SMS code. Five findings. (1) Completing a leg is not tied to a door opening. If the courier confirms pickup before opening the door, the pickup door can no longer be opened. Delivery can be confirmed without opening the recipient's door, and the recipient is then told the parcel is in the locker. (2) A guest's link alone can record collection, delivery, failure and return, and it shows the parties' contact details. (3) A link opened in the app goes to sign-in and is dropped, and a guest invitation never appears in the app. (4) A stalled or failed relay has no deadline, escalation or operator tool. (5) A courier can be released after collecting the parcel, and the recipient can manage the sender's courier. Against the design: there is no QR scan (DS-156 *Missing*), no entry security code, no phone entry, no proof photo, no door-closed check and no arrival step. |
 | Evidence limitations | Runtime reached only the app's entry: a custom-scheme link with a placeholder token, signed out (OBS-1). RTB-E014 marks the access boundary only. The server's guest page was not reached: there is no backend, no genuine invitation and no test SMS gateway. Figma is unavailable (D06). The source declares build 16; equivalence with build 19 is not assumed (D07). Configuration values were not read: invitation lifetime, verification window, OTP settings, public base URL, locker hardware switch and no-op option, collection grace, support contacts. No locker, board or device gateway was contacted. |
-| Overall draft assessment | Implementation: *Unverified* for every item except three *Missing* items for the dispatch QR scan (DS-156; UI-117 at DS-156 and DS-157). The source reading is consistent for the navigation information and partly consistent for the link, entry, driver information, both door legs, deposit and notification. Design: *Approve* for the two navigation steps (DS-161, DS-166) and eight navigation and information screen rows. *Notes only* for the rest and the whole flow, until Q-004, Q-005, CF-010 and CF-015 are decided. Five findings: three High, two Medium. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 16 Approve, 1 Reject, 34 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Unverified* for every item except three *Missing* items for the dispatch QR scan (DS-156; UI-117 at DS-156 and DS-157). The source reading is consistent for the navigation information and partly consistent for the link, entry, driver information, both door legs, deposit and notification. Design: *Approve* for the two navigation steps (DS-161, DS-166) and eight navigation and information screen rows. *Notes only* for the rest and the whole flow, until Q-004, Q-005, CF-010 and CF-015 are decided. Five findings: three High, two Medium. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 14/14 · screen-at-step items 28/28 · rules 9/9 · acceptance criteria 4/4 · linked Q 2 · linked CF 2 · findings 5 |
 
@@ -210,7 +210,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Implemented: the app shows a load error with *Retry* (DF-016-E010). |
 | Screens | UI-121, UI-135 |
 | Rules | DR-114, DR-126 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -256,7 +256,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Implemented: before the deposit, opening is refused with *The sender has not dropped off the package yet.* (DF-016-E007). |
 | Screens | UI-136, UI-124 |
 | Rules | DR-116, DR-126, DR-173 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -431,7 +431,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 
 | DS | UI | Figma node | State or variant | Design decision | Implementation assessment | Evidence status | Evidence IDs | Assessment notes |
 |---|---|---|---|---|---|---|---|---|
-| DS-156 | UI-115 | Design 4597:608, Sites 2404:1029 | "Receive New Order": QR code, "Access code 944911", Copy: Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-016-E013 | Source-derived: no dispatch QR or access code is shown to anyone. The pictured receive-order QR belongs to the locker receive flow, which was not traced here. Reference image only; no visual claim (D06). Open under CF-010. |
+| DS-156 | UI-115 | Design 4597:608, Sites 2404:1029 | "Receive New Order": QR code, "Access code 944911", Copy: Reference image (pasted screenshot) | Reject | Unverified | Partially Collected | DF-016-E013 | Source-derived: no dispatch QR or access code is shown to anyone. The pictured receive-order QR belongs to the locker receive flow, which was not traced here. Reference image only; no visual claim (D06). Open under CF-010. |
 | DS-156 | UI-117 | Design 4590:1055 | "Scan the Order QR Code … Scanning...": Primary screen | Notes only | Missing | Verified | DF-016-E013 | Source-derived: there is no scanning screen for a dispatch QR. The app's scanners do not parse a dispatch link (completed search). The courier receives the link by SMS. |
 | DS-157 | UI-117 | Design 4590:1055 | "Scan the Order QR Code … Scanning...": Primary screen | Notes only | Missing | Verified | DF-016-E013 | Source-derived: same root cause as at DS-156. |
 | DS-157 | UI-118 | Design 4557:561 | URL chip "https://3lababee.com/d/ABCD1234EFGH" with a copy icon: Fragment (example) | Notes only | Unverified | Partially Collected | DF-016-E002 | Source-derived: the SMS link is `/d/` plus a 12-character token on the configured host, the same shape as the example. No on-screen chip or copy control exists. The scheme and host come from configuration (not read). |
@@ -448,7 +448,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-163 | UI-124 | Design 4621:814 | "To open the locker, we'll send you a one-time password (OTP)." — Request OTP: Primary screen | Notes only | Unverified | Partially Collected | DF-016-E005, DF-016-E006 | Source-derived: *Send code* texts a six-digit code (code default) in English. An early request is refused with a wait message. |
 | DS-163 | UI-125 | Design 4638:729 | "Enter OTP — Enter the 6-digit OTP sent to your phone" — Open Locker: Primary screen | Notes only | Unverified | Partially Collected | DF-016-E005, DF-016-E006 | Source-derived: one numeric code field and *Verify*, with no timer (DR-173). No layout claim. |
 | DS-164 | UI-125 | Design 4638:729 | "Enter OTP — Enter the 6-digit OTP sent to your phone" — Open Locker: Primary screen | Notes only | Unverified | Partially Collected | DF-016-E006, DF-016-E007 | Source-derived: after *Verify*, the page shows *Open pickup locker*. The code does not open the door; the server opens it for the verified courier. |
-| DS-164 | UI-137 | Design 4773:1961 | "Locker is open — Please pickup the package from the locker." — Done: State variant | Notes only | Unverified | Partially Collected | DF-016-E007, DF-016-E009 | Source-derived: the message *Take the package out and close the door.* (page); the app shows its own message. *I took the package* is also offered before the opening (DF-016-F001). |
+| DS-164 | UI-137 | Design 4773:1961 | "Locker is open — Please pickup the package from the locker." — Done: State variant | Approve | Unverified | Partially Collected | DF-016-E007, DF-016-E009 | Source-derived: the message *Take the package out and close the door.* (page); the app shows its own message. *I took the package* is also offered before the opening (DF-016-F001). |
 | DS-165 | UI-137 | Design 4773:1961 | "Locker is open — Please pickup the package from the locker." — Done: State variant | Notes only | Unverified | Partially Collected | DF-016-E007 | Source-derived: *I took the package* records the pickup without checking the opening; no photo (Q-005; DF-016-F001). |
 | DS-165 | UI-138 | Design 4773:1550 | "Recipent Information" — Start Navigation: Primary screen | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E010 | Source-derived: the drop-off panel shows the receiver's locker, its address and map, and the receiver's name. The receiver's phone appears only for a hand-over in person on the page, and always on the app card. |
 | DS-166 | UI-138 | Design 4773:1550 | "Recipent Information" — Start Navigation: Primary screen | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E010 | Source-derived: as at DS-165; no *Start Navigation* button. |
@@ -456,7 +456,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-167 | UI-139 | Design 4773:1732 | Map "Recipient Location" — "I've Arrived to location": Primary screen | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E010 | Source-derived: no arrival action. |
 | DS-167 | UI-125 | Design 4638:729 | "Enter OTP — Enter the 6-digit OTP sent to your phone" — Open Locker: Primary screen | Notes only | Unverified | Partially Collected | DF-016-E006 | Source-derived: within 30 minutes of the first verification (code default), no new code is needed; after that, a new code is needed. |
 | DS-168 | UI-125 | Design 4638:729 | "Enter OTP — Enter the 6-digit OTP sent to your phone" — Open Locker: Primary screen | Notes only | Unverified | Partially Collected | DF-016-E006, DF-016-E008 | Source-derived: *Open receiver locker* appears after a valid verification. A registered courier opens without a code. |
-| DS-168 | UI-126 | Design 4773:1960, Design 4773:2031 | "Locker is open — Please place the package inside the locker." — Done: Primary screen | Notes only | Unverified | Partially Collected | DF-016-E008, DF-016-E009 | Source-derived: the message *Place the package inside and close the door.* *Confirm delivery* is also offered before the opening, and there is no door-closed check (Q-005; DF-016-F001). |
+| DS-168 | UI-126 | Design 4773:1960, Design 4773:2031 | "Locker is open — Please place the package inside the locker." — Done: Primary screen | Approve | Unverified | Partially Collected | DF-016-E008, DF-016-E009 | Source-derived: the message *Place the package inside and close the door.* *Confirm delivery* is also offered before the opening, and there is no door-closed check (Q-005; DF-016-F001). |
 | DS-169 | UI-126 | Design 4773:1960, Design 4773:2031 | "Locker is open — Please place the package inside the locker." — Done: Primary screen | Notes only | Unverified | Partially Collected | DF-016-E008 | Source-derived: *Confirm delivery* records DELIVERED with no proof photo. The page then reads *Delivered* (CF-015). |
 | DS-169 | UI-140 | Design 4767:867 | Delivered notification — named only, not drawn: Annotated placeholder | Notes only | Unverified | Partially Collected | DF-016-E014 | Source-derived: the sender is pushed *Package delivered*; the recipient's account *Your package is in your locker*, with a route to the collection screen. English defaults (DF-031-F007). The placeholder is not drawn (CF-015). |
 
@@ -612,7 +612,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified at runtime. The page re-renders with the message (DF-016-E005). |
 | Exceptions | Applies at the door, not at entry. |
 | Consistency | Consistent for the door code. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-016-E005, DF-016-E006 |
@@ -630,7 +630,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified at runtime. |
 | Exceptions | — |
 | Consistency | Partly consistent: a wait exists, without a timer. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-016-E005, DF-016-E006 |
@@ -987,7 +987,7 @@ Session evidence RTB-E014 (session 1, the sign-in screen) is cited as the access
 | Evidence confidence | Medium |
 | Implementation effort (estimate) | Small |
 | Customer impact | After a release, the parcel is with a courier the product no longer tracks, while the record says a replacement took it. |
-| Business impact | Rating basis: README 29.2 Medium: a secondary branch behaves wrongly. Only the sender or the recipient can trigger it, acting on their own order. No door opens for a new party, because a replacement after pickup opens only the recipient's leg. |
+| Business impact | Rating basis: README 29.2 Medium: a secondary branch behaves wrongly. Only the sender or the recipient can trigger it, acting on their own order. After pickup, a replacement opens only the recipient's deposit leg. Before pickup, the recipient can release the sender's courier and invite one of their own choosing, who would then open the sender's door; whether the recipient may do so is a reassignment question under Q-004, and if it is refused, that path becomes a physical-access defect rated at least High (D02). |
 | Operational impact | Support cannot tell from the record who holds the parcel. |
 | Recommendation type | Requires Product Decision |
 | Recommended correction | Refuse release after pickup unless a hand-over is recorded by both couriers or by support. Decide whether the recipient may manage the courier (Q-004, reassignment). |
@@ -1045,13 +1045,13 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-016 (whole flow) | Notes only | Unverified | Partially Collected | DF-016-E001, DF-016-E002, DF-016-E005, DF-016-E007, DF-016-E008, DF-016-E011, DF-016-E012 | The build replaces the QR with an SMS link and adds a guest web page. Credentials (Q-004), proof per door (Q-005), CF-010 and CF-015 are open. Five findings. |
 | `DF-016/DS-156` | Notes only | Missing | Verified | DF-016-E002, DF-016-E003, DF-016-E013 | No dispatch QR exists; the sender names the courier and the system sends a link. Open under CF-010. |
-| `DF-016/DS-156/UI-115` | Notes only | Unverified | Partially Collected | DF-016-E013 | No dispatch QR or access code is shown. Reference image only. Open under CF-010. |
+| `DF-016/DS-156/UI-115` | Reject | Unverified | Partially Collected | DF-016-E013 | No dispatch QR or access code is shown. Reference image only. Open under CF-010. |
 | `DF-016/DS-156/UI-117` | Notes only | Missing | Verified | DF-016-E013 | No scanning screen for a dispatch QR (completed search). |
 | `DF-016/DS-157` | Notes only | Unverified | Partially Collected | DF-016-E002, DF-016-E004, DF-016-E014 | An unguessable link is sent by SMS; an accepted link never expires. Open under CF-010 and Q-004. |
 | `DF-016/DS-157/UI-117` | Notes only | Missing | Verified | DF-016-E013 | As at DS-156. |
@@ -1062,13 +1062,13 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-016/DS-159` | Notes only | Unverified | Partially Collected | DF-016-E002, DF-016-E005, DF-016-E006, DF-016-E010 | Acceptance with a typed name and the fee acknowledgement; no entry code. Open under Q-004. |
 | `DF-016/DS-159/UI-119` | Notes only | Unverified | Partially Collected | DF-016-E006 | Five attempts per code; one verification serves both doors for 30 minutes. |
 | `DF-016/DS-159/UI-121` | Notes only | Unverified | Partially Collected | DF-016-E005 | Name only; the phone is the invited number. Open under Q-004. |
-| `DF-016/DS-160` | Notes only | Unverified | Partially Collected | DF-016-E002, DF-016-E005, DF-016-E010 | Job details after acceptance. Phone verification open under Q-004. |
+| `DF-016/DS-160` | Approve | Unverified | Partially Collected | DF-016-E002, DF-016-E005, DF-016-E010 | Job details after acceptance. Phone verification open under Q-004. |
 | `DF-016/DS-160/UI-121` | Notes only | Unverified | Partially Collected | DF-016-E002, DF-016-E005 | *Accept delivery* replaces *Continue*. |
 | `DF-016/DS-160/UI-135` | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E010 | Sender and pickup details. Not observed in build 19. |
 | `DF-016/DS-161` | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E010 | Navigation by a maps link or an embedded map. Not observed in build 19. |
 | `DF-016/DS-161/UI-135` | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E010 | A maps link replaces *Start Navigation*. |
 | `DF-016/DS-161/UI-136` | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E010 | External map or embedded map. |
-| `DF-016/DS-162` | Notes only | Unverified | Partially Collected | DF-016-E005, DF-016-E006, DF-016-E010 | No arrival record; the code panel follows. Open under Q-004 and Q-005. |
+| `DF-016/DS-162` | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E006, DF-016-E010 | No arrival record; the code panel follows. Open under Q-004 and Q-005. |
 | `DF-016/DS-162/UI-136` | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E010 | Navigation screen role approved. |
 | `DF-016/DS-162/UI-124` | Notes only | Unverified | Partially Collected | DF-016-E005, DF-016-E006 | Code to the invited phone; guests only. Open under Q-004. |
 | `DF-016/DS-163` | Notes only | Unverified | Partially Collected | DF-016-E005, DF-016-E006 | Six-digit SMS code (code default); wait message; no timer. Open under Q-004. |
@@ -1076,7 +1076,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-016/DS-163/UI-125` | Notes only | Unverified | Partially Collected | DF-016-E005, DF-016-E006 | One code field and *Verify*; no timer. |
 | `DF-016/DS-164` | Notes only | Unverified | Partially Collected | DF-016-E006, DF-016-E007, DF-016-E009, DF-016-E010 | One opening per leg, by the server; confirm is offered before the opening. Open under Q-004 and Q-005. |
 | `DF-016/DS-164/UI-125` | Notes only | Unverified | Partially Collected | DF-016-E006, DF-016-E007 | *Open pickup locker* after verification. |
-| `DF-016/DS-164/UI-137` | Notes only | Unverified | Partially Collected | DF-016-E007, DF-016-E009 | *Take the package out and close the door.* Open under Q-005. |
+| `DF-016/DS-164/UI-137` | Approve | Unverified | Partially Collected | DF-016-E007, DF-016-E009 | *Take the package out and close the door.* Open under Q-005. |
 | `DF-016/DS-165` | Notes only | Unverified | Partially Collected | DF-016-E005, DF-016-E007, DF-016-E011 | Pickup recorded by a tap, without the door record. Open under Q-005. |
 | `DF-016/DS-165/UI-137` | Notes only | Unverified | Partially Collected | DF-016-E007 | No photo or door statement. Open under Q-005. |
 | `DF-016/DS-165/UI-138` | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E010 | Receiver and drop-off details. |
@@ -1088,7 +1088,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-016/DS-167/UI-125` | Notes only | Unverified | Partially Collected | DF-016-E006 | Second door within the verification window. |
 | `DF-016/DS-168` | Notes only | Unverified | Partially Collected | DF-016-E008, DF-016-E009, DF-016-E010 | One opening of the recipient's compartment, by the server. Open under Q-004 and Q-005. |
 | `DF-016/DS-168/UI-125` | Notes only | Unverified | Partially Collected | DF-016-E006, DF-016-E008 | *Open receiver locker* after verification. |
-| `DF-016/DS-168/UI-126` | Notes only | Unverified | Partially Collected | DF-016-E008, DF-016-E009 | *Place the package inside and close the door.*; no door check. Open under Q-005. |
+| `DF-016/DS-168/UI-126` | Approve | Unverified | Partially Collected | DF-016-E008, DF-016-E009 | *Place the package inside and close the door.*; no door check. Open under Q-005. |
 | `DF-016/DS-169` | Notes only | Unverified | Partially Collected | DF-016-E005, DF-016-E008, DF-016-E014 | Delivery recorded by a tap; pushes to the sender and the recipient. Open under CF-015 and Q-005. |
 | `DF-016/DS-169/UI-126` | Notes only | Unverified | Partially Collected | DF-016-E008 | No proof photo; the page then reads *Delivered*. |
 | `DF-016/DS-169/UI-140` | Notes only | Unverified | Partially Collected | DF-016-E014 | Sender and recipient pushes, English defaults. Open under CF-015. |
@@ -1099,8 +1099,8 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-016/DR-116` | Notes only | Unverified | Partially Collected | DF-016-E006, DF-016-E010 | Guests only; one verification for both doors within the window. Open under Q-004. |
 | `DF-016/DR-117` | Notes only | Unverified | Partially Collected | DF-016-E008, DF-016-E009 | Instruction present; *Done* not tied to the open state. Open under Q-005. |
 | `DF-016/DR-126` | Notes only | Unverified | Partially Collected | DF-016-E005, DF-016-E007, DF-016-E008, DF-016-E014 | Leg order enforced; no entry verification; notification implemented. Open under Q-005 and CF-015. |
-| `DF-016/DR-172` | Notes only | Unverified | Partially Collected | DF-016-E005, DF-016-E006 | Retry message and five attempts per code. Open under Q-004. |
-| `DF-016/DR-173` | Notes only | Unverified | Partially Collected | DF-016-E005, DF-016-E006 | 90-second wait by code default; no timer. Open under Q-004. |
+| `DF-016/DR-172` | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E006 | Retry message and five attempts per code. Open under Q-004. |
+| `DF-016/DR-173` | Approve | Unverified | Partially Collected | DF-016-E005, DF-016-E006 | 90-second wait by code default; no timer. Open under Q-004. |
 
 ## 15. Remaining limitations
 
@@ -1123,6 +1123,53 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 52 of 52 flow items and 4 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-016 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:49.740Z) |
+| Native submission status | Submitted in the explorer and exported natively; 56 records in the flow export |
+| Expected scoped decision items | 52 |
+| Submitted scoped decision items | 52 |
+| Approved count | 16 |
+| Rejected count | 1 |
+| Notes-only count | 35 |
+| Linked questions answered | 2 (Q-004, Q-005) |
+| Linked conflicts answered | 2 (CF-010, CF-015) |
+| Missing review items | 0 |
+| Pending management decisions | CF-010, CF-015, Q-004, Q-005 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified; runtime pending. Only the signed-out entry link was observed (it opens sign-in) |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `e258f95f51c9409a01f1973f74fa432f2be2c0be0b5484017458708995efceb2`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The designed relay, verify the order, travel to the sender locker, collect, travel to the recipient locker, deposit and notify, is coherent, and the build 16 source implements its sequence with a different credential model. The sender names the courier by phone; the courier receives an SMS link to a guest web page, or a job in the app if registered; and a six-digit code is asked before each guest door opening rather than at entry. Navigation and information screens are approved, one reference screen is rejected because it carries gift wording, and the credential, proof and completion items wait for open decisions.
+- **Main strengths.** the server enforces the leg order, opens each door once without revealing the access code, limits code attempts and resends, and serves a bilingual guest page.
+- **Main concerns.** completing a leg is not tied to a door opening (DF-016-F001); the guest link alone records collection, delivery, failure and return and shows contact details (DF-016-F002); an invitation link opened in the app is dropped at sign-in (DF-016-F003); a stalled or failed relay has no deadline, escalation or operator tool (DF-016-F004); a courier can be released after pickup and the recipient can manage the sender's courier (DF-016-F005). The dispatch QR, the scan screen, "Start Navigation" and the arrival actions are not built.
+- **Remaining implementation risks.** build 19 equivalence is unproven; only the signed-out link entry was observed in build 19 (OBS-1); SMS delivery, the configured link host and scheme and the configured code values were not verified.
+- **Remaining business decisions.** CF-010 (who issues and shares the driver link and code), Q-004 (credentials, attempts, expiry and reassignment), Q-005 (who may open which door and the proof per door) and CF-015 (completion screen, notification or both).
+- **Recommended improvements.** keep the flow at Notes only until CF-010, Q-004, Q-005 and CF-015 are decided. Correct DF-016-F001 and DF-016-F002 before any live relay, and retest both legs with fictional accounts on a non-production backend.
+- **Outstanding evidence limitations.** Source verified; runtime pending. Only the signed-out entry link was observed (it opens sign-in). Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 7 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-016/DS-156/UI-115` | Notes only | Reject | The handoff quotes gift and auto-assignment wording on this reference picture, which is content copied from another service and wrong for a sender-named parcel relay; that is a material design defect rather than an open question. |
+| `DF-016/DS-160` | Notes only | Approve | The step only sequences acceptance and the sender details; Q-004 concerns phone verification and does not alter this transition, so the design is clear enough to approve, with the exposure recorded as an implementation gap. |
+| `DF-016/DS-162` | Notes only | Approve | The arrival declaration is a clear transition that the open questions may extend but do not contradict; the missing arrival action is an implementation gap, not a design defect. |
+| `DF-016/DS-164/UI-137` | Notes only | Approve | The open-locker instruction is clear and satisfies AC-2; the open proof question would add to it rather than change it, so the screen can be approved at this step with DF-016-F001 recorded as an implementation gap. |
+| `DF-016/DS-168/UI-126` | Notes only | Approve | The deposit instruction is clear and satisfies AC-3; the open proof question would add to it rather than change it, so the screen can be approved at this step with DF-016-F001 recorded as an implementation gap. |
+| `DF-016/DR-172` | Notes only | Approve | A retry message for a wrong code is required whatever credential is selected; the open decisions set the code and the attempt limit, not whether the message exists. |
+| `DF-016/DR-173` | Notes only | Approve | Aligned with DF-014 at revalidation: the resend timer is clear; only its duration depends on the renewal interval Q-004 will set. |

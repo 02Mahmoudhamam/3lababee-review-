@@ -1,0 +1,334 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:31.791Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-003"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-003/DS-029",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Pausing an active subscription so that the card then shows \"Resume\" is clearly designed, and the source meets acceptance criterion AC-1. The design does not say when a pause takes effect before an imminent delivery, how long or how often a customer may pause, or whether the vendor and delivery agent are told; Q-009 covers these rules. The product owner should set a cut-off, a maximum length and vendor notice before this step is approved. Implementation gap: the source skips every future delivery at once, has no limit, notifies only the customer, and can leave a delivery agent's job open (DF-003-F004, DF-003-F005). Evidence: source verified (build 16); runtime pending; business decision pending: Q-009. Ref: DF-003-E011, DF-003-E017.",
+      "updatedAt": "2026-12-26T16:15:38.863Z"
+    },
+    {
+      "key": "DF-003/DS-025",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening My Services from the Scheduled Services hub or the \"My Active Subscriptions\" card is a clear entry point and can be built as designed. In the source the hub card opens the list on the active tab when a subscription is running and on the requests tab otherwise, and the server returns only the signed-in customer's own items. No open question changes the entry; the card content is judged under DR-022. Evidence: source verified (build 16); runtime pending. Ref: DF-003-E001, DF-003-E002, DF-003-E008.",
+      "updatedAt": "2026-12-26T16:15:37.264Z"
+    },
+    {
+      "key": "DF-003/DS-025/UI-021",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At entry the list must show each active card with status, locker, days and time, next delivery and remaining balance. The design shows the balance in two incompatible units (\"5 days left / 1 Week\" versus \"5 Packages / 1 Package\"), so the card cannot be finalised until the product owner decides under CF-002 and Q-009 whether it counts time, deliveries or packages; the review recommends deliveries left, frozen during a pause. Implementation gap: the card counts calendar days, omits the locker and delivery days, and is titled \"My subscriptions\" (DF-003-F006). Evidence: source verified (build 16); runtime pending; business decision pending: CF-002, Q-009. Ref: DF-003-E003, DF-003-E014.",
+      "updatedAt": "2026-12-26T16:15:37.531Z"
+    },
+    {
+      "key": "DF-003/DR-022",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule lists what an active card shows: status, locker, days and time, next delivery or drop-off, remaining balance, and \"Pause\" and \"Cancel\". Every element is clear except the balance, which the design shows both in days or weeks and in packages; the product owner must choose the unit under CF-002 and Q-009, and the wording under Q-021. The review recommends deliveries left, frozen during a pause. Implementation gap: the card counts calendar days that fall during a pause and omits the locker and delivery days (DF-003-F006). Evidence: source verified (build 16); runtime pending; business decision pending: CF-002, Q-009. Ref: DF-003-E003, DF-003-E014.",
+      "updatedAt": "2026-12-26T16:15:41.397Z"
+    },
+    {
+      "key": "DF-003/DS-026/UI-021",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the list must offer \"Cancel\" on each active card next to \"Pause\", which the design shows clearly and DR-022 confirms. In the source Cancel appears on active and paused cards but not on request cards, where cancellation is reached through the detail screen instead (DF-003-F007). The balance shown on the same card is judged at DS-025 under CF-002 and does not affect the Cancel action. Evidence: source verified (build 16); runtime pending. Ref: DF-003-E002, DF-003-E003.",
+      "updatedAt": "2026-12-26T16:15:37.931Z"
+    },
+    {
+      "key": "Q-009",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: plans are contract durations priced per delivery (breakfast) or per pickup (dry cleaning). Breakfast (DF-004, DF-001): One-Time covers the first week with one delivery on each selected day, followed by 2 Weeks and Full Month; several delivery days may be chosen; package and add-on prices are per delivery, and the review shows the total. Dry cleaning (DF-005, DF-002): One-Time Service is exactly one drop-off; a Weekly Subscription has one drop-off day a week for 2 weeks or 1, 2 or 3 months; the review shows the total and the price per drop-off. Pause and resume (DF-003): the balance counts deliveries or pickups left and does not change during a pause; a pause is allowed up to a cut-off before the next cycle and for a maximum length set by the decision-maker; resume offers the original schedule or another date, days and time among available slots, without vendor approval, and the vendor is notified. Vendor view (DF-006): vendors see deliveries remaining and pauses; a delivery the vendor marks failed is notified and made up by extending the end date, or refunded under the store policy where a make-up is impossible.\nWhy: It matches the server model, the quote and the cycle generator. Source verified (build 16), runtime pending: dry cleaning accepts several drop-off days a week, unlike the design (DF-002-F004); resume offers no schedule choice (DF-003-F003); failed cycles are neither notified nor made up (DF-006-F003).\nBusiness impact: Customers buy and see one consistent unit, vendors can plan around bounded pauses, and a failed delivery has a defined outcome.\nDecision owner: The authorized company decision-maker (product and commercial). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is the DF-001 branch decision and holds plan items in DF-002 to DF-006. Outstanding: the pause cut-off and maximum length; the vocabulary is settled with CF-001, CF-002 and Q-021.",
+      "updatedAt": "2026-12-26T16:15:09.665Z"
+    },
+    {
+      "key": "DF-003/DS-032/UI-021",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On the Requests tab each request card should show its status with \"Cancel Request\" and \"View Details\". This layout is clear enough to implement; the per-status destination of View Details is a Q-009 detail that does not change the card. Implementation gap: request cards have no buttons and open the detail screen on tap, so cancelling takes an extra screen (DF-003-F007). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E002, DF-003-E003.",
+      "updatedAt": "2026-12-26T16:15:40.198Z"
+    },
+    {
+      "key": "DF-003/DS-029/UI-022",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The paused card must show the \"Paused\" state with \"Resume\" in place of \"Pause\", and the source does so. What the paused card shows as the remaining balance is unresolved: UI-022 is the evidence screen for CF-002, and the design does not say whether the balance freezes during a pause. The product owner should decide the unit and the freeze under CF-002 and Q-009; the review proposes deliveries left, frozen while paused. Implementation gap: the remaining days keep falling during a pause, contradicting the push that promises an extended end date (DF-003-F006). Evidence: source verified (build 16); runtime pending; business decision pending: CF-002, Q-009. Ref: DF-003-E003, DF-003-E006.",
+      "updatedAt": "2026-12-26T16:15:39.130Z"
+    },
+    {
+      "key": "DF-003/DS-030",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Tapping \"Resume\" on a paused card opens the Resume Service screen so the customer can schedule the remaining deliveries; this matches acceptance criterion AC-2 and is clear enough to implement. Whether the vendor must approve the resumed schedule is a Q-009 question about the outcome at DS-031, not about opening the screen. Implementation gap: the build resumes immediately with no screen in between, reusing the original days and slot (DF-003-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E005, DF-003-E019.",
+      "updatedAt": "2026-12-26T16:15:39.264Z"
+    },
+    {
+      "key": "DF-003/DS-031/UI-023",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At submission the screen must confirm the chosen schedule and tell the customer what happens next. That depends on Q-009: an immediate restart or a vendor review, and how slots taken during the pause are shown. Until the product owner decides, the confirmation wording and the handling of unavailable slots cannot be fixed. Implementation gap: the screen does not exist in the source (DF-003-F003). Evidence: source verified (build 16); runtime pending; business decision pending: Q-009. Ref: DF-003-E019.",
+      "updatedAt": "2026-12-26T16:15:39.797Z"
+    },
+    {
+      "key": "DF-003/DS-031",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Submitting \"Resume Subscription\" with a new schedule returns the customer to an active card in one branch of the design, but the alternate evidence leaves the outcome unverified, and DR-024 asks whether the vendor must approve a resumed schedule and how unavailable slots are handled. The product owner must decide under Q-009 whether the subscription becomes active at once or waits for the vendor. Implementation gap: the server rebuilds the skipped deliveries on the original days and slot and refuses with an untranslated English message if any slot is taken, leaving the customer paused with no alternative (DF-003-F003). Evidence: source verified (build 16); runtime pending; business decision pending: Q-009. Ref: DF-003-E007, DF-003-E011.",
+      "updatedAt": "2026-12-26T16:15:39.665Z"
+    },
+    {
+      "key": "DF-003/DS-030/UI-023",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The Resume Service screen, \"Choose a new schedule for your remaining deliveries\", with a date, preferred days and a preferred time, is an appropriate and implementable design for restarting a paused subscription. Implementation gap: the screen does not exist in the source; a completed search found no screen, route, strings or schedule input, and the server reuses the original schedule (DF-003-F003). The review recommends offering the original schedule by default and marking unavailable slots from the server's existing availability check. Evidence: source verified (build 16); runtime pending. Ref: DF-003-E019.",
+      "updatedAt": "2026-12-26T16:15:39.531Z"
+    },
+    {
+      "key": "DF-003/DR-137",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Saying \"no charge\" at the awaiting-payment stage is true for the platform, which collects nothing, but payment is a direct bank transfer to the vendor, so a customer may have transferred money before uploading a receipt. Before the wording is approved, the product owner should decide under Q-008 what applies when a transfer was made but not yet evidenced, and when a receipt is under review. Implementation gap: the generic dialog has no no-charge statement, and a cancellation with a receipt under review is recorded as before payment with no refund record (DF-003-F002, DF-001-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-008. Ref: DF-003-E004, DF-003-E009, DF-003-E020.",
+      "updatedAt": "2026-12-26T16:15:42.482Z"
+    },
+    {
+      "key": "DF-003/DR-024",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Letting the customer pick a new date, preferred days and a preferred time for the remaining deliveries is appropriate and clear enough to implement, and it holds whether or not the vendor must approve the result, which Q-009 decides for the submission step. The product owner should also state under Q-009 how unavailable slots are shown. Implementation gap: the customer cannot choose a schedule at all; the server reuses the original days and slot from the next day and refuses if any slot is taken (DF-003-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E005, DF-003-E011, DF-003-E019.",
+      "updatedAt": "2026-12-26T16:15:41.665Z"
+    },
+    {
+      "key": "CF-002",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision (DF-003): the remaining balance counts the deliveries (breakfast) or pickups (dry cleaning) still to come, worded \"N deliveries left\" or \"N pickups left\" with Arabic plural forms. It counts future scheduled cycles plus skipped ones awaiting rebuild, and it does not change while the subscription is paused. The plan label keeps showing the duration, for example \"2 weeks\". \"Packages\" is not used for the balance, because the word also names the product the customer buys.\nWhy: It matches the per-delivery price basis (Q-009) and the server's resume logic, which rebuilds exactly the skipped deliveries. Source verified (build 16), runtime pending: the card shows whole days to the end date, which keep falling during a pause, and the server has no balance field (DF-003-E003, DF-003-E011).\nBusiness impact: Paused customers no longer see their balance shrink, which avoids complaints and support contacts.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: whether the server or the app computes the count.",
+      "updatedAt": "2026-12-26T16:15:42.530Z"
+    },
+    {
+      "key": "Q-008",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Subscriptions (DF-001, DF-003, DF-006): the customer may cancel at any stage without vendor approval. Before approval, and before payment with no receipt sent, cancellation is immediate and free and the reserved schedule is released. Once a receipt is under review or a payment is confirmed, cancellation opens a refund record automatically; the vendor decides the refund under its published policy (Q-015), records the outcome, and the customer is told by push and on the detail screen. For active or paused subscriptions, cycles inside a cut-off set by the decision-maker stay due. The vendor's \"Cancel Requests\" tab becomes an information list (CF-003). Completed shop orders (DF-022): eligible orders are completed shop orders with a real store, within the store's window counted from receipt (collection for locker orders, hand-over otherwise); the store decides returns, exchanges and refunds under its published policy and records the outcome (CF-017). Cancellation before completion follows Q-007.\nWhy: The handoff already places the refund with the vendor (DR-136), so an approval step adds a state without changing who decides on money. Source verified (build 16), runtime pending: customer cancellations open no refund record (DF-001-F001), and checkout asks customers to accept a store policy that no store can publish (DF-022-F005).\nBusiness impact: Every paid cancellation leaves a traceable refund outcome, the \"Cancel Anytime\" promise stays true, and vendors keep committed same-day cycles.\nDecision owner: The authorized company decision-maker (commercial and legal). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the cut-off, confirmation of the 48-hour default window and whether stores may set their own, and who reviews store policies.",
+      "updatedAt": "2026-12-26T16:15:09.764Z"
+    },
+    {
+      "key": "DF-003/DS-032/UI-026",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "For this step UI-026 stands for the Requests tab state behind the modal: a request card with the status \"Awaiting Payment\" and its actions, as the step annotation states. That list state is clear; the modal itself is assessed at DS-034 and DS-035. Implementation gap: the card shows \"Payment required\" with no actions, and the cancellation dialog is reached only from the detail screen (DF-003-F007, DF-003-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E002, DF-003-E004.",
+      "updatedAt": "2026-12-26T16:15:40.331Z"
+    },
+    {
+      "key": "DF-003/DS-027",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Sending the cancellation request is designed to pass the decision to the vendor (DR-025), but the same design shows a \"Cancel Anytime\" badge and a vendor \"Cancel Requests\" tab with no approve or decline control, so a request sent as drawn has no decision path. Which side must change depends on CF-003 and Q-008: keep vendor approval and add the vendor controls, a deadline and customer notice, or adopt immediate cancellation and reword the step. Implementation gap: the server cancels at once, releases the schedule and informs the vendor afterwards, with no refund record (DF-003-F001, DF-001-F001). Evidence: source verified (build 16); runtime pending; business decision pending: CF-003, Q-008. Ref: DF-003-E009, DF-003-E022.",
+      "updatedAt": "2026-12-26T16:15:38.197Z"
+    },
+    {
+      "key": "DF-003/DS-033",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Cancelling a request still at \"Pending Vendor Approval\" immediately, after a \"Yes, Cancel Request\" confirmation, is safe and coherent: no payment exists and the vendor has made no commitment. Q-008 also lists this stage, but no realistic option changes an immediate, free cancellation; the product owner should confirm this when deciding Q-008. The server already behaves this way and notifies the vendor. Implementation gap: the action is reached only through the detail screen, and the cancelled request then moves to Active Services (DF-003-F007). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E002, DF-003-E009.",
+      "updatedAt": "2026-12-26T16:15:40.465Z"
+    },
+    {
+      "key": "DF-003/DS-028/UI-021",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "After \"Keep Subscription\" the customer returns to My Active Subscriptions with the card unchanged, still offering \"Pause\" and \"Cancel\". The return destination is clear and needs no product decision. In the source the dialog closes without sending anything and the list is left as it was. Evidence: source verified (build 16); runtime pending. Ref: DF-003-E002, DF-003-E004.",
+      "updatedAt": "2026-12-26T16:15:38.730Z"
+    },
+    {
+      "key": "DF-003/DS-034",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Cancelling a request at \"Awaiting Payment\" with \"Cancel Request\" ends the request and releases the reserved schedule, which is coherent and frees capacity for other customers. The Q-008 hold time affects the expiry deadline, not this action; the undesigned case of a receipt already under review is covered by DF-001-F001 under Q-008. The server releases the schedule as designed. Implementation gap: the generic dialog does not mention the release (DF-003-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E009, DF-003-E012.",
+      "updatedAt": "2026-12-26T16:15:40.731Z"
+    },
+    {
+      "key": "DF-003/DS-025/UI-003",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The Scheduled Services chooser offers Daily Breakfast with a \"Popular\" badge, Dry Cleaning and a coming-soon section, which is an appropriate starting point for managing services. Implementation gap: the build always renders the subscriptions card on the same hub, so UI-003 and UI-004 are one screen rather than two states; this does not affect the design verdict. Visual equivalence with the design is not claimed because Figma was unavailable. Evidence: source verified (build 16); runtime pending. Ref: DF-003-E001.",
+      "updatedAt": "2026-12-26T16:15:37.397Z"
+    },
+    {
+      "key": "DF-003/DR-136",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule leaves any refund after an active cancellation to the vendor's own policy. Whether that is acceptable, who decides eligibility and amount, and who records the outcome are commercial decisions still open under Q-008 and CF-017. The review recommends that a paid cancellation opens a refund record that the vendor completes and operations can see (DF-003-R01). Implementation gap: a customer cancellation leaves no refund record, a receipt under review counts as no payment (DF-001-F001), the dialog says nothing about refunds, and refund cases exist only through an administrator interface with no CMS page (SYS-F004). Evidence: source verified (build 16); runtime pending; business decision pending: Q-008, CF-017. Ref: DF-003-E009, DF-003-E010, DF-003-E021.",
+      "updatedAt": "2026-12-26T16:15:42.331Z"
+    },
+    {
+      "key": "DF-003/DS-031/UI-021",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After a resume the list should show the subscription as active again with \"Pause\" and \"Cancel\", or as awaiting the vendor if Q-009 requires vendor approval of the new schedule, so the destination state depends on that decision. Implementation gap: in the source a successful resume restores the active card, and a slot conflict leaves the card paused with the server's English message, which an Arabic-language user does not get in Arabic (DF-003-F003, DF-003-R04). Evidence: source verified (build 16); runtime pending; business decision pending: Q-009. Ref: DF-003-E003, DF-003-E007.",
+      "updatedAt": "2026-12-26T16:15:39.930Z"
+    },
+    {
+      "key": "DF-003/DR-023",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "A paused subscription offering \"Resume\" in place of \"Pause\" is clear and testable. The open Q-009 point for this rule is only the label a paused card shows, which does not change the rule. In the source Resume is offered only for paused subscriptions and Pause only for active ones, on the card and in the detail sheet, meeting acceptance criterion AC-1. Evidence: source verified (build 16); runtime pending. Ref: DF-003-E002, DF-003-E003, DF-003-E004.",
+      "updatedAt": "2026-12-26T16:15:41.530Z"
+    },
+    {
+      "key": "DF-003/DS-029/UI-021",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the active card must offer \"Pause\" alongside \"Cancel\", as designed, and the control is clear enough to implement; the pause rules themselves are decided at DS-029 under Q-009. Implementation gap: on the card Pause acts at once without confirmation, while the detail screen asks \"Pausing skips upcoming deliveries until you resume. Continue?\"; the review recommends the same confirmation on the card (DF-003-R04). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E002, DF-003-E003, DF-003-E004.",
+      "updatedAt": "2026-12-26T16:15:38.997Z"
+    },
+    {
+      "key": "DF-003/DR-027",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Telling the customer that the reserved schedule will be released when an unpaid request is cancelled is accurate and explains the consequence. The open Q-008 point for this rule, how long an awaiting-payment reservation is held, concerns the expiry deadline and not this statement. The server releases the cycles and locker reservations as stated. Implementation gap: the dialog does not say so (DF-003-F002), and a failed reservation release is only logged. Evidence: source verified (build 16); runtime pending. Ref: DF-003-E004, DF-003-E012, DF-003-E020.",
+      "updatedAt": "2026-12-26T16:15:42.064Z"
+    },
+    {
+      "key": "DF-003/DR-025",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule that an active cancellation goes to the vendor for approval conflicts with the \"Cancel Anytime\" badge and with a vendor \"Cancel Requests\" tab that has no approve or decline control (CF-003). Which part of the design changes depends on that decision, so no verdict is possible yet. The product owner must decide under Q-008 and CF-003 who approves an active cancellation, within what time, and how the customer is told; the review proposes immediate cancellation with a cut-off and a refund record (DF-003-R01). Implementation gap: the server cancels at once (DF-003-F001). Evidence: source verified (build 16); runtime pending; business decision pending: CF-003, Q-008. Ref: DF-003-E009, DF-003-E022.",
+      "updatedAt": "2026-12-26T16:15:41.797Z"
+    },
+    {
+      "key": "DF-003/DS-035/UI-026",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "In this step the modal only needs the \"Continue Payment\" exit that takes the customer back to payment, and the design provides it clearly. Implementation gap: the generic dialog has no \"Continue Payment\" button; \"Back\" returns to the payment layout only because the dialog is opened from there, and the label does not tell the customer that payment can continue (DF-003-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E004, DF-003-E006.",
+      "updatedAt": "2026-12-26T16:15:41.131Z"
+    },
+    {
+      "key": "CF-003",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: cancellation is immediate at every stage, without vendor approval. Customer side (DF-001): before payment nothing is owed; after a receipt is sent or a payment confirmed, cancelling opens a refund case and the refund follows the vendor's published policy; the \"Cancel Anytime\" badge gains a short refunds qualifier worded by product, and the cancel confirmation says the same. Cancellation dialog (DF-003): UI-024 becomes an immediate-cancellation dialog stating the cut-off and the refund path, not a request sent for approval. Vendor tab (DF-006): \"Cancel Requests\" becomes a read-only record of customer cancellations with reasons and refund status, possibly renamed \"Cancellations\".\nWhy: The build is already immediate, and the handoff places the refund decision with the vendor in any case (DR-136). Source verified (build 16), runtime pending: cancellation is immediate in any non-terminal state (DF-001-E018), the vendor tab lists cancellations already made (DF-003-E022), and no customer cancellation opens a refund case (DF-001-F001).\nBusiness impact: The marketing promise stays honest, customers know that refunds follow the vendor's policy, and vendors are not given an approval queue without a deadline.\nDecision owner: The authorized company decision-maker (cancellation and refund policy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided with Q-008, which sets the cut-off and the refund record.",
+      "updatedAt": "2026-12-26T16:15:09.865Z"
+    },
+    {
+      "key": "CF-017",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: after completion, no actor changes a shop order's status. Shop orders (DF-022): after the customer contacts the store, the store records the return or exchange outcome on the completed order (return accepted, exchange or declined, with any refund it reports); the \"Returned\" counter counts recorded returns; the CMS manual override must not reopen or rewrite terminal orders. Until this is built, the dashboard shows no \"Returned\" counter. Service cancellations (DF-003): a refund case opens automatically for paid cancellations, and the vendor records the outcome (refunded, partly refunded or declined) where operations can see it. Cancellation status follows Q-007.\nWhy: It keeps the order state machine intact and gives the designed counter a real source. Source verified (build 16), runtime pending: no returned status or return record exists, and the only tools that change a completed order are CMS overrides that bypass the guard and write wrong history (DF-022-F002); refund cases exist only through the API (DF-003-E021).\nBusiness impact: Returns become visible and countable without reopening completed orders, and the store remains the decision-maker on money it holds.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-008.",
+      "updatedAt": "2026-12-26T16:15:42.564Z"
+    },
+    {
+      "key": "DF-003/DS-034/UI-026",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Cancel before payment?\" modal says the reserved schedule will be released and that there is no charge, with \"Continue Payment\" and \"Cancel Request\". Payment is a bank transfer made outside the app, so a customer may already have transferred money before uploading a receipt, and an unconditional \"no charge\" statement may then be untrue. The product owner should decide under Q-008 what the modal says in that case and once a receipt is under review. Implementation gap: the build shows the generic dialog without the release or no-charge statements (DF-003-F002, DF-001-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-008. Ref: DF-003-E004, DF-003-E020.",
+      "updatedAt": "2026-12-26T16:15:40.864Z"
+    },
+    {
+      "key": "DF-003/DS-027/UI-024",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the confirm action, \"Send Cancellation Request\", must make clear what happens next: a pending request the vendor decides, or a final cancellation. While CF-003 and Q-008 are open, the button label, the acknowledgement and the follow-up message to the customer cannot be fixed. Implementation gap: the confirm button reads \"Cancel subscription\" and cancels immediately, and nothing is sent to the vendor as a request (DF-003-F001, DF-003-F002). Evidence: source verified (build 16); runtime pending; business decision pending: CF-003, Q-008. Ref: DF-003-E004, DF-003-E020.",
+      "updatedAt": "2026-12-26T16:15:38.331Z"
+    },
+    {
+      "key": "DF-003/DS-028",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Declining the cancellation with \"Keep Subscription\" closes the dialog and leaves the subscription unchanged, which is correct under every cancellation policy still open under Q-008 and CF-003. In the source the dismiss action sends nothing and the list stays as it was. Implementation gap: the button reads \"Back\" instead of \"Keep Subscription\" (DF-003-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E004.",
+      "updatedAt": "2026-12-26T16:15:38.464Z"
+    },
+    {
+      "key": "DF-003/DS-026/UI-024",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dialog is designed as a cancellation request, with an \"I understand\" acknowledgement, a statement that the vendor handles any refund under its own policy, \"Keep Subscription\" and \"Send Cancellation Request\". Whether an active cancellation needs vendor approval or takes effect at once is open under CF-003 and Q-008, because the design also promises \"Cancel Anytime\" and gives the vendor no approve or decline control. The product owner must decide the policy; the wording then follows it. Implementation gap: the build shows a generic \"Cancel subscription?\" dialog with no acknowledgement or refund statement (DF-003-F002). Evidence: source verified (build 16); runtime pending; business decision pending: CF-003, Q-008. Ref: DF-003-E004, DF-003-E020.",
+      "updatedAt": "2026-12-26T16:15:38.065Z"
+    },
+    {
+      "key": "DF-003/DR-028",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Two tabs, \"Requests\" and \"Active Services\", with request cards showing the status, \"Cancel Request\" and \"View Details\", form a clear and implementable structure. The open Q-009 point is where View Details leads for each status; a request detail screen is the natural destination and the product owner should confirm it, but it does not change the rule. Implementation gap: request cards have no buttons, and requests cancelled before activation move to Active Services (DF-003-F007). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E002, DF-003-E003.",
+      "updatedAt": "2026-12-26T16:15:42.197Z"
+    },
+    {
+      "key": "DF-003/DS-028/UI-024",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "In this step the dialog only needs a clear way to back out, and the designed \"Keep Subscription\" button provides it without any dependency on the open cancellation policy. Implementation gap: the generic dialog labels this exit \"Back\", which says less about keeping the subscription; the label should follow the design in both languages (DF-003-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E004, DF-003-E020.",
+      "updatedAt": "2026-12-26T16:15:38.597Z"
+    },
+    {
+      "key": "DF-003/DS-026",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Tapping \"Cancel\" on an active subscription card opens a confirmation dialog before anything happens, which is the right safeguard and holds under every option of CF-003. What the dialog says, and whether confirming sends a request to the vendor or cancels at once, is decided at UI-024 and DS-027, not here. Implementation gap: the same generic dialog appears for every status (DF-003-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E003, DF-003-E004.",
+      "updatedAt": "2026-12-26T16:15:37.797Z"
+    },
+    {
+      "key": "DF-003/DR-026",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The before-approval confirmation stating that cancellation is immediate and involves no payment or refund is accurate, because nothing has been paid at \"Pending Vendor Approval\", and it tells the customer the consequence clearly. No realistic Q-008 option changes this stage; the product owner should confirm it when deciding Q-008. The server behaves as stated. Implementation gap: the generic dialog does not carry this statement (DF-003-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E004, DF-003-E009, DF-003-E020.",
+      "updatedAt": "2026-12-26T16:15:41.929Z"
+    },
+    {
+      "key": "DF-003/DS-035/UI-013",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The payment screen, \"Vendor Approved Your Request!\" with the vendor's bank details, receipt upload and \"Submit Payment Proof\", is the right destination for continuing payment. In the source the detail screen renders this layout with a deadline countdown and a banner after a rejected receipt, and bank details are returned only while payment is due. UI-013 is drawn for breakfast; the dry-clean branch should use equivalent wording. Bank-detail governance is covered by SYS-F007 and SYS-F008. Evidence: source verified (build 16); runtime pending. Ref: DF-003-E006, DF-003-E014.",
+      "updatedAt": "2026-12-26T16:15:41.264Z"
+    },
+    {
+      "key": "DF-003/DS-025/UI-004",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"My Active Subscriptions\" card on the hub, with \"View and manage your current subscriptions\" and a running count such as \"3 Active\", is a clear shortcut into the list and needs no product decision. In the source the count appears only when at least one subscription is active or paused and uses correct Arabic plural forms; a failed count read shows the card without the count. Evidence: source verified (build 16); runtime pending. Ref: DF-003-E001.",
+      "updatedAt": "2026-12-26T16:15:37.664Z"
+    },
+    {
+      "key": "DF-003/DS-030/UI-022",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the paused card's role is to offer \"Resume\" as the way back to an active schedule, and the design shows this clearly (DR-023). In the source the paused card and the detail sheet show Resume and Cancel and no Pause. The balance on the paused card is assessed at DS-029 under CF-002. Implementation gap: Resume sends the request at once instead of opening the scheduling screen (DF-003-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E003, DF-003-E004.",
+      "updatedAt": "2026-12-26T16:15:39.397Z"
+    },
+    {
+      "key": "DF-003/DS-033/UI-025",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Cancel request?\" modal with \"Keep Request\" and \"Yes, Cancel Request\" states that cancelling now is immediate and involves no payment or refund, which is accurate at this stage and gives the customer the financial consequence at the point of decision. Implementation gap: the build shows the generic \"Cancel subscription?\" dialog, which omits this statement and speaks of remaining deliveries that do not yet exist; stage-specific wording is needed in both languages (DF-003-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E004, DF-003-E020.",
+      "updatedAt": "2026-12-26T16:15:40.597Z"
+    },
+    {
+      "key": "DF-003",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The design for managing service subscriptions and requests is largely clear and implementable. Of the 40 component items, 26 are approved and 14 are Notes only; none is rejected. The flow as a whole stays Notes only because its active-cancellation, refund and balance rules depend on open product decisions. All implementation statements are source verified (build 16); no step was observed in build 19 because every step is behind sign-in.\n\nMain strengths: The entry, the two tabs, the Keep and Continue Payment exits, the paused card with \"Resume\", the resume scheduling screen and the before-approval and before-payment cancellations are coherent designs. In the source the list, tabs, pause and payment return exist in English and Arabic, every endpoint takes the customer from the session and checks ownership, and transitions lock the subscription row.\n\nMaterial gaps: An active cancellation takes effect at once instead of going to the vendor (DF-003-F001); one generic dialog replaces the three stage dialogs and their charge and refund wording (DF-003-F002); the resume schedule screen is absent (DF-003-F003); the balance counts calendar days that fall during a pause (DF-003-F006); request cards lack their actions (DF-003-F007).\n\nBlocking decisions: CF-003 and Q-008 decide whether an active cancellation needs vendor approval, the refund rule by stage and the wording when money may already have been transferred; CF-017 decides who records the refund outcome; CF-002 and Q-009 decide the balance unit, the pause cut-off and limits, and whether the vendor approves a resumed schedule.\n\nRemaining implementation risks: A pause or cancellation can leave a delivery agent's live job open, and in the source the agent can still open the released compartment, a physical-access risk rated High (DF-003-F005). Pause has no cut-off or vendor notice (DF-003-F004). A paid cancellation leaves no refund record and a receipt sent on time can expire the request (DF-001-F001). Subscription error messages are shown in English only. No CMS page exists for service subscriptions or refund cases (SYS-F004).\n\nRecommendation: The product owner should decide CF-003, Q-008 and CF-017 first, then CF-002 and Q-009. Engineering should correct DF-003-F005 regardless of those decisions, then implement the stage dialogs, the resume screen and the request-card actions, and retest every branch in both languages on an isolated environment with test accounts. Evidence: source verified (build 16); runtime pending; business decision pending: Q-008, Q-009, CF-002, CF-003, CF-017.",
+      "updatedAt": "2026-12-26T16:15:42.713Z"
+    },
+    {
+      "key": "DF-003/DS-035",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"Continue Payment\" instead of cancelling returns the customer to the payment screen with the bank details and receipt upload, which is the correct exit and is unaffected by the open cancellation rules. Implementation gap: there is no \"Continue Payment\" button; the generic dialog's \"Back\" returns to the payment layout it was opened from. The payment deadline also keeps running while the vendor reviews a receipt, so a receipt sent on time can still expire the request (DF-001-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E006, DF-003-E013.",
+      "updatedAt": "2026-12-26T16:15:40.998Z"
+    },
+    {
+      "key": "DF-003/DS-032",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Switching to the \"Requests\" tab to see requests pending vendor approval or awaiting payment is clear and consistent with DR-028. In the source the list has \"Requests\" and \"Active Services\" tabs, and the hub opens directly on Requests when nothing is running. Implementation gap: requests cancelled before activation are listed under Active Services, and the labels \"Waiting for vendor\" and \"Payment required\" differ from the designed \"Pending Vendor Approval\" and \"Awaiting Payment\" (DF-003-F007). Evidence: source verified (build 16); runtime pending. Ref: DF-003-E002.",
+      "updatedAt": "2026-12-26T16:15:40.064Z"
+    }
+  ]
+}

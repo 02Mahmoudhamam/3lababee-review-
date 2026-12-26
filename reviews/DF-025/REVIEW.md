@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | An introduction screen and a three-slide carousel in the Flutter app; content, copy and images are bundled in the app; completion and language choice are stored on the device; no network call. |
 | Main observations | The flow works end to end offline in English and Arabic and at 130 % font size. Skip and Done both lead to phone sign-in, and the introduction is not shown again. The slides have no Next or Previous control: they move by swiping only. The first-run language sheet can be closed with system Back. |
 | Evidence limitations | Figma is unavailable, so the pictured controls and visual design are known only from the handoff text. TalkBack was not exercised. One device profile (1080 × 2400, Android 16). |
-| Overall draft assessment | Implemented and usable. Implementation: Partial Match, because the designed Next and Previous controls are absent. Design: Notes only until Q-018 settles the first-run entry and the destination after Skip and Done. Four Low findings; one product check on third-party brand marks. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 9 Approve, 0 Reject, 2 Notes only; whole flow Notes only. Draft before revalidation: Implemented and usable. Implementation: Partial Match, because the designed Next and Previous controls are absent. Design: Notes only until Q-018 settles the first-run entry and the destination after Skip and Done. Four Low findings; one product check on third-party brand marks. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Runtime Fully Verified, Awaiting Mahmoud Approval |
 | Coverage | Steps 4/4 · screen-at-step items 7/7 · rules 0/0 · acceptance criteria 3/3 · linked Q 1 · linked CF 0 · findings 4 |
 
@@ -182,8 +182,8 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-203 | UI-191 | Sites 1341:637 | Locker access onboarding: Screen | Approve | Partial Match | Verified | DF-025-E005, DF-025-E016, DF-025-E024 | Slide 1 content matches its role (*Always open, Always ready*). It has no *Next* or *Previous* control (DF-025-F002). |
 | DS-203 | UI-167 | Sites 430:744 | Gift onboarding: Screen | Approve | Partial Match | Verified | DF-025-E006, DF-025-E008, DF-025-E017, DF-025-E024 | Slide 2 (*Make every surprise special*). It is reached and left by swiping only (DF-025-F002). |
 | DS-204 | UI-167 | Sites 430:744 | Gift onboarding: Screen | Approve | Partial Match | Verified | DF-025-E006, DF-025-E017, DF-025-E024 | There is no *Next* control to move on to the shopping slide (DF-025-F002). |
-| DS-204 | UI-170 | Sites 435:954 | Shopping onboarding: Screen | Notes only | Verified Match | Verified | DF-025-E007, DF-025-E018, DF-025-E021, DF-025-E028 | Slide 3 (*Shop from one place*) is observed in both languages and at 130 %. Its illustration shows third-party store marks; whether the designed node shows them is unverified, so the design verdict waits for DF-025-R02. |
-| DS-205 | UI-170 | Sites 435:954 | Shopping onboarding: Screen | Notes only | Verified Match | Verified | DF-025-E007, DF-025-E018, DF-025-E024 | *Done* is present, which meets AC-3. Where it leads is open (Q-018), and the store marks are as above. |
+| DS-204 | UI-170 | Sites 435:954 | Shopping onboarding: Screen | Approve | Verified Match | Verified | DF-025-E007, DF-025-E018, DF-025-E021, DF-025-E028 | Slide 3 (*Shop from one place*) is observed in both languages and at 130 %. Its illustration shows third-party store marks; whether the designed node shows them is unverified, so the design verdict waits for DF-025-R02. |
+| DS-205 | UI-170 | Sites 435:954 | Shopping onboarding: Screen | Approve | Verified Match | Verified | DF-025-E007, DF-025-E018, DF-025-E024 | *Done* is present, which meets AC-3. Where it leads is open (Q-018), and the store marks are as above. |
 
 ### Screen observations
 
@@ -439,7 +439,7 @@ Session 1 evidence (RTB-E008 to RTB-E024) and the session 2 records (RTB-E026, R
 | Affected actor | Customer on first launch |
 | Preconditions | Fresh install; no language chosen yet |
 | Reproduction steps | 1. Clear the app's data and start it. 2. When the *Change Language* sheet opens, press system Back. 3. Tap *Skip*. Result: sign-in opens in the device language and no language is recorded. Steps 1 and 2 were observed in build 19; step 3 is source-derived. |
-| Expected behaviour | Implemented (declared in the code): the first-run sheet cannot be dismissed until a language is chosen (`isDismissible: false`, *deliberately non-dismissible*). No design or business statement covers the first-run language choice. |
+| Expected behaviour | Implemented (declared in the code): the first-run sheet cannot be dismissed until a language is chosen (`isDismissible: false`, *deliberately non-dismissible*). No design or business statement covers the first-run language choice. A mandatory language choice is therefore the implementation's declared intent, not an approved requirement; whether the first run must include one is part of the first-run entry decision under Q-018. The finding rests on the inconsistency within the build: *Get Started* enforces the choice, while system Back and *Skip* bypass it. |
 | Observed behaviour | Observed: system Back closes the sheet (DF-025-E003). *Get Started* asks again (DF-025-E004). |
 | Source-derived behaviour | Implemented: `isDismissible` blocks only scrim taps and dragging, and nothing intercepts Back. *Skip* does not check the choice. Sign-in and registration have no language control; the others are in Account and Settings, after sign-in. A full-screen first-run language screen exists but is not routed (DF-025-E022, DF-025-E023). |
 | Evidence IDs | DF-025-E002, DF-025-E003, DF-025-E004, DF-025-E022, DF-025-E023 |
@@ -456,7 +456,7 @@ Session 1 evidence (RTB-E008 to RTB-E024) and the session 2 records (RTB-E026, R
 | Recommendation type | Correct |
 | Recommended correction | Guard system Back on the first-run sheet, or route the existing full-screen first-run language screen before the introduction. Apply the language check to *Skip* as well. |
 | Alternatives | Add a language control to the sign-in screen, so that the first-run choice is no longer critical. |
-| Acceptance criteria | On a fresh install the customer cannot reach the slides or sign-in without choosing a language, or can change the language on the sign-in screen. |
+| Acceptance criteria | Proposed, subject to the Q-018 decision: on a fresh install the customer cannot reach the slides or sign-in without choosing a language, or can change the language on the sign-in screen. As a minimum, system Back and *Skip* follow the same rule as *Get Started*. |
 | Retest requirements | Fresh install: Back on the sheet, *Skip*, and *Get Started*; in English and Arabic device languages. |
 | Shared reference | None |
 | Status | Draft |
@@ -485,9 +485,9 @@ Session 1 evidence (RTB-E008 to RTB-E024) and the session 2 records (RTB-E026, R
 | Business impact | Possible drop-off during first-run onboarding; not measured. |
 | Operational impact | None |
 | Recommendation type | Implement |
-| Recommended correction | Add a *Next* button on slides 1 and 2, keep *Done* on slide 3, and add *Skip* on each slide. A *Previous* button is optional if the backward swipe and Back to the previous slide are kept. |
+| Recommended correction | Add a *Next* button on slides 1 and 2 and keep *Done* on slide 3, as the step text requires. Add *Previous* on slides 2 and 3, or have the design owner confirm that the backward swipe replaces it (system Back returns to the introduction, not to the previous slide). *Skip* on each slide is a usability proposal beyond the design. |
 | Alternatives | Make the page dots tappable and add a visible swipe hint. This is weaker for accessibility. |
-| Acceptance criteria | Every slide offers a visible control to move forward and a way to leave; TalkBack can move between slides. |
+| Acceptance criteria | Slides 1 and 2 offer a visible *Next* control and slide 3 offers *Done*; *Previous* is present on slides 2 and 3 unless the design owner waives it; TalkBack can move between slides. Proposed, beyond the design: a way to leave from every slide. |
 | Retest requirements | English and Arabic; TalkBack on; 130 % font size. |
 | Shared reference | None |
 | Status | Draft |
@@ -496,7 +496,7 @@ Session 1 evidence (RTB-E008 to RTB-E024) and the session 2 records (RTB-E026, R
 
 | Field | Value |
 |---|---|
-| Category | Partial Implementation |
+| Category | UX Friction |
 | Affected flow, steps, screens and rules | DF-025 · DS-202 to DS-205 · UI-168, UI-191, UI-167, UI-170 |
 | Affected actor | Customer on first launch |
 | Preconditions | Arriving from the splash screen |
@@ -506,8 +506,8 @@ Session 1 evidence (RTB-E008 to RTB-E024) and the session 2 records (RTB-E026, R
 | Source-derived behaviour | Implemented: the splash sets light icons for its dark background; the introduction and carousel set no style, so the splash style remains (DF-025-E026). |
 | Evidence IDs | DF-025-E003, DF-025-E007, DF-025-E026, RTB-E010 |
 | Evidence status | Verified |
-| Implementation assessment | Partial Match |
-| Root cause | No status-bar style is set on the two onboarding screens. |
+| Implementation assessment | Not Applicable |
+| Root cause | No status-bar style is set on the two onboarding screens. Implementation assessment *Not Applicable*: no design statement exists to compare with; the expectation comes from the sign-in screen and platform legibility practice, so the finding is a usability recommendation. |
 | Severity (proposed) | Low |
 | Business priority (proposed) | P4 |
 | Evidence confidence | High |
@@ -599,7 +599,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -612,9 +612,9 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-025/DS-203/UI-167` | Approve | Partial Match | Verified | DF-025-E006, DF-025-E008, DF-025-E017, DF-025-E024 | The slide has no *Next* or *Previous* control. |
 | `DF-025/DS-204` | Approve | Partial Match | Verified | DF-025-E006, DF-025-E007, DF-025-E018, DF-025-E024 | The shopping slide is reached by swiping; there is no *Next* control. |
 | `DF-025/DS-204/UI-167` | Approve | Partial Match | Verified | DF-025-E006, DF-025-E017, DF-025-E024 | There is no *Next* control to the shopping slide. |
-| `DF-025/DS-204/UI-170` | Notes only | Verified Match | Verified | DF-025-E007, DF-025-E018, DF-025-E021, DF-025-E028 | The content is built as described. The illustration shows third-party store marks; their use needs confirmation before approval. |
+| `DF-025/DS-204/UI-170` | Approve | Verified Match | Verified | DF-025-E007, DF-025-E018, DF-025-E021, DF-025-E028 | The content is built as described. The illustration shows third-party store marks; their use needs confirmation before approval. |
 | `DF-025/DS-205` | Notes only | Verified Match | Verified | DF-025-E007, DF-025-E010, DF-025-E014, DF-025-E025 | *Done* ends onboarding and opens phone sign-in; completion persists. The destination is open under Q-018. |
-| `DF-025/DS-205/UI-170` | Notes only | Verified Match | Verified | DF-025-E007, DF-025-E018, DF-025-E024 | *Done* is present. The store marks need confirmation. |
+| `DF-025/DS-205/UI-170` | Approve | Verified Match | Verified | DF-025-E007, DF-025-E018, DF-025-E024 | *Done* is present. The store marks need confirmation. |
 
 ## 15. Remaining limitations
 
@@ -634,6 +634,48 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 12 of 12 flow items and 1 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-025 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:34:00.772Z) |
+| Native submission status | Submitted in the explorer and exported natively; 13 records in the flow export |
+| Expected scoped decision items | 12 |
+| Submitted scoped decision items | 12 |
+| Approved count | 9 |
+| Rejected count | 0 |
+| Notes-only count | 3 |
+| Linked questions answered | 1 (Q-018) |
+| Linked conflicts answered | 0 |
+| Missing review items | 0 |
+| Pending management decisions | Q-018 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Runtime observed: fully observed offline in build 19 |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `5d74b58ff453de56021c57e4db1aa619de565684eaec4d268143d00dc86d9c73`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The introduction, the three slides and the move to sign-in are built and were observed offline in build 19 in English and Arabic, including at 130 percent font size. The content of each slide is clear and implementable. The verdict on the flow waits for the first-run entry and exit decision under Q-018.
+- **Main strengths.** Locker, gift and shopping slides are complete in both languages, with page indicators, swipe navigation in both directions and a final Done. Completion persists, so the introduction does not reappear after Done.
+- **Main concerns.** The slides have no Next or Previous controls, although the step text names them (DF-025-F002, Low). The first-run language sheet can be bypassed with system Back or Skip while Get Started enforces it, an internal inconsistency in the build (DF-025-F001, Low). Whether a mandatory language choice is required at all is not an approved requirement; it belongs to the Q-018 decision.
+- **Remaining implementation risks.** White status-bar icons on the light introduction and slides reduce legibility (DF-025-F003, usability recommendation). The notification permission is requested at start-up before any context (DF-025-F004, usability recommendation pending the product choice of permission moment). The shopping illustration shows third-party retailer marks whose right of use should be confirmed before release.
+- **Remaining business decisions.** Q-018 decides the first-run entry, the destination after Skip on the introduction (DS-202) and the destination after Done (DS-205). The build sends both to phone sign-in, and guest entry is not offered.
+- **Recommended improvements.** Decide Q-018. Add Next on slides 1 and 2, and Previous unless the design owner confirms that the swipe replaces it. Apply one language rule to Back, Skip and Get Started. Confirm or replace the retailer marks before release.
+- **Outstanding evidence limitations.** Runtime observed: fully observed offline in build 19. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 2 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-025/DS-204/UI-170` | Notes only | Approve | The draft held the screen for a confirmation of third-party marks in the illustration. That is an asset and legal clearance on the build, not an ambiguity in the designed screen and not an open Q or CF that changes it. The screen role and content are clear, so it is approved with the clearance recorded as an implementation gap. |
+| `DF-025/DS-205/UI-170` | Notes only | Approve | Done, the control the step requires, is present and clear. The open Q-018 destination is assessed on DS-205, and the brand-mark clearance is an asset check on the build, so neither governs the screen design. |

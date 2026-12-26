@@ -1,0 +1,404 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:49.740Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-016"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-016/DR-117",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule tells the driver to place the package inside and press \"Done\" with the locker open. The instruction exists in the build, but \"Done\" is not tied to the open state: delivery can be confirmed without opening the receiver's door (DF-016-F001). What confirms that the door is closed and the parcel deposited is Q-005; the review recommends that confirmation at least require a recorded opening on the leg. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-016-E008, DF-016-E009.",
+      "updatedAt": "2026-12-26T16:17:33.075Z"
+    },
+    {
+      "key": "DF-016/DR-114",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule asks the driver for a name and phone number. The build takes a typed name from a guest and the phone from the sender's invitation, and takes both from the account for a registered courier; the phone is verified by SMS only before door openings. How the driver's phone is verified, and whether it is typed or inherited, is Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E002, DF-016-E005.",
+      "updatedAt": "2026-12-26T16:17:32.810Z"
+    },
+    {
+      "key": "DF-016/DR-172",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Associating an incorrect security code with a retry message is clear and independent of the credential chosen: it should apply to whichever code CF-010 settles, and Q-004 sets the attempt limit. The build shows \"That code is not right. Check the SMS and try again.\" and, after five wrong entries, asks for a new code. Implementation gap: the message applies at the door rather than at entry, and server refusals are English only. Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E006.",
+      "updatedAt": "2026-12-26T16:17:33.342Z"
+    },
+    {
+      "key": "DF-016/DS-156/UI-115",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "rejected",
+      "notes": "The handoff records that this reference picture, \"Receive New Order\" with a QR code and an access code, also says \"Locker reserved successfully to send gift. System will automatically assign best available delivery person.\" That wording belongs to a gift with automatic courier assignment, not to a parcel relay in which the sender names the driver, so the screen's content is wrong for this flow and cannot be built as the dispatch hand-off. The screen should be replaced with dispatch-specific content showing the credential the driver actually receives; CF-010 should settle that credential and Q-004 its expiry. The picture itself could not be viewed (Figma unavailable). Evidence: handoff text reviewed; source verified (build 16); runtime pending; business decision pending: CF-010, Q-004. Ref: DF-016-E013.",
+      "updatedAt": "2026-12-26T16:17:26.893Z"
+    },
+    {
+      "key": "DF-016/DS-161/UI-136",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Sender Location\" map with \"I've Arrived to location\" guides the driver to the pickup locker, which suits this step. Implementation gap: there is no in-app map step; the guest page hands off to an external maps site and the app embeds a map of the pickup locker on the job card. No visual comparison was possible (Figma unavailable). Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:29.044Z"
+    },
+    {
+      "key": "DF-016/DR-112",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule requires a secure URL that the driver can open or copy, leading to a mobile web page with the brand identity. The build sends an unguessable link by SMS to a mobile page that is excluded from search engines and shows the brand name as text without a logo; there is no copy control, and the link alone can act on the job (DF-016-F002). How page access is authenticated and when the link expires are Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E002, DF-016-E005.",
+      "updatedAt": "2026-12-26T16:17:32.542Z"
+    },
+    {
+      "key": "DF-016/DS-168/UI-126",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Locker is open\" state telling the driver to place the package inside and press \"Done\" is the appropriate confirmation for the deposit and is consistent with AC-3. Q-005 may add proof of deposit, which would extend the instruction rather than contradict it. Implementation gap: the build's message is \"Place the package inside and close the door.\", but \"Confirm delivery\" is offered before the opening and the door state is not checked (DF-016-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-016-E008, DF-016-E009.",
+      "updatedAt": "2026-12-26T16:17:31.875Z"
+    },
+    {
+      "key": "DF-016/DS-167/UI-125",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-167 the \"Enter OTP\" screen is reused for the recipient's locker. In the build no new code is needed within 30 minutes of the first verification, and after that a new code is required, so the screen appears only sometimes. Whether one verification may serve both doors is Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E006.",
+      "updatedAt": "2026-12-26T16:17:31.475Z"
+    },
+    {
+      "key": "DF-016/DS-164/UI-137",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Locker is open\" state, telling the driver to pick up the package and press \"Done\", is the appropriate confirmation after the pickup door opens and is consistent with AC-2. Q-005 may add a photo or a door statement as proof of collection, which would extend this instruction rather than change it. Implementation gap: the page's message is \"Take the package out and close the door.\", but the confirm action is also offered before the opening (DF-016-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-016-E007, DF-016-E009.",
+      "updatedAt": "2026-12-26T16:17:30.259Z"
+    },
+    {
+      "key": "DF-016/DS-160/UI-121",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-160 the driver-information screen ends with \"Continue\". The build replaces it with \"Accept delivery\", which records the courier on the order and, if the parcel is already in the locker, moves the order to assigned. Combining acceptance with the information step is reasonable, but the screen's fields and the verification behind them remain governed by Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E002, DF-016-E005.",
+      "updatedAt": "2026-12-26T16:17:28.509Z"
+    },
+    {
+      "key": "DF-016/DS-168/UI-125",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-168 the code screen precedes \"Open receiver locker\". A guest sees the open action after a valid verification, while a registered courier opens without any code, so the two courier types have different door controls. Q-004 should decide whether the second door needs its own credential and whether registered couriers are exempt. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E006, DF-016-E008.",
+      "updatedAt": "2026-12-26T16:17:31.742Z"
+    },
+    {
+      "key": "DF-016/DR-126",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule depicts the whole relay: order verification, pickup at the sender's locker, deposit at the recipient's locker, an OTP on both legs and a placeholder notification. The build enforces the leg order on the server and sends completion notices, but has no order verification at entry, and failure or hand-over branches are not designed (DF-016-F004). The proof per leg (Q-005) and the completion surface (CF-015) are open. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005, CF-015. Ref: DF-016-E005, DF-016-E007, DF-016-E008.",
+      "updatedAt": "2026-12-26T16:17:33.209Z"
+    },
+    {
+      "key": "DF-016/DS-159/UI-119",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-159 the screen verifies the code. The build's door code allows five wrong entries per code, with the message \"That code is not right. Check the SMS and try again.\", and then requires a new code; a valid verification lasts 30 minutes and serves both doors, which contradicts the screen's \"one time use only\" wording. Q-004 should decide whether the code is single-use and the attempt limit before the screen text is approved. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E006.",
+      "updatedAt": "2026-12-26T16:17:28.110Z"
+    },
+    {
+      "key": "DF-016/DR-113",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule depicts a six-digit, single-use security code at driver entry. The build asks for no entry code; a six-digit code by code default is required before guest door openings only, and one verification lasts 30 minutes, covering both doors. Who supplies the code (CF-010) and whether it is single-use (Q-004) are undecided, so the rule cannot be approved as drawn. Evidence: source verified (build 16); runtime pending; business decision pending: CF-010, Q-004. Ref: DF-016-E005, DF-016-E006.",
+      "updatedAt": "2026-12-26T16:17:32.677Z"
+    },
+    {
+      "key": "DF-016/DS-161/UI-135",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At DS-161 the sender-information screen should offer \"Start Navigation\". The screen's role is clear. Implementation gap: the build replaces the button with a maps link on the guest page and an embedded map on the app card; the product owner should confirm that an external maps hand-off is an acceptable substitute. Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:28.909Z"
+    },
+    {
+      "key": "DF-016/DS-167",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Arriving at the recipient's location should lead to OTP entry for the second door. The design draws no second \"Request OTP\" screen, so it is unclear whether the first code covers both doors or a new code is requested; Q-004 should decide, and if a new code is needed the design should show the request explicitly. The build lets a guest open the second door within 30 minutes of the first verification and otherwise asks for a new code; a registered courier opens directly. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E005, DF-016-E006, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:31.209Z"
+    },
+    {
+      "key": "DF-016/DS-169/UI-126",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-169 the open-locker state ends the deposit with \"Done\". The build's \"Confirm delivery\" sends no proof photo, although the server accepts an optional proof link, and the guest page then reads \"Delivered\" with a thank-you message. Whether \"Done\" should require a photo or a door-closed reading is Q-005. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-016-E008.",
+      "updatedAt": "2026-12-26T16:17:32.142Z"
+    },
+    {
+      "key": "Q-005",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: every door opening is bound on the server to a named party and recorded. Receive booking (DF-014): the holder and active managers book doors only at their subscribed location; the external courier opens the booked door once inside the window; deposit proof is the board's closed-door and contents reading, with a photo only if dispute evidence is wanted; collection is the owner's session-bound opening; only the owner or an operator cancels, never after the door has opened. Dispatch (DF-015): only the sender (deposit), the invited courier (pickup and drop-off) and the recipient (collection) may open its doors, with no auto-assigned platform captain; the courier credential is the link plus a one-time code, and no QR is issued. Relay (DF-016): a leg completes only after a successful opening of its door, plus a door-closed statement where the board cannot report; the recipient is told after the deposit. Shared lockers (DF-021): \"Limited\" means a number of doors at a time chosen at booking and \"Full\" means any idle door without member management; only the holder or an operator grants Full or management, and every invitee must accept; one door policy applies on every endpoint; removal or expiry ends idle-door control and new bookings at once, leaving collection-only access to parcels and stored items for a grace period; every opening is visible to the holder and operations.\nWhy: Physical access is a high-impact area under review decision D02, so it must be enforced on the server, not in the app. Source verified (build 16), runtime pending: booked doors are not bound to the subscription (DF-014-F001), relay custody taps are not tied to door openings (DF-016-F001), and an older endpoint lets any accepted member open an idle door (DF-021-F002).\nBusiness impact: Owners, senders and recipients can rely on a recorded opening when a parcel is disputed, and nobody outside the named parties can open a door.\nDecision owner: The authorized company decision-maker (roles and proof). Mahmoud Hamam approves only the engineering reading and the enforcement design.\nStatus: Open. DF-021 is blocked as a whole until it is answered. Outstanding: the grace period, the deposit photo, and recipient consent before a dispatch reserves their door.",
+      "updatedAt": "2026-12-26T16:17:17.376Z"
+    },
+    {
+      "key": "DF-016/DS-164",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Entering the OTP should open the pickup locker. The build verifies the code and then offers \"Open pickup locker\" for 30 minutes; the server opens the door with the order's own access code, once per leg, and the courier never sees that code. However, \"I took the package\" and \"Confirm pickup\" are offered before any opening, and confirming first locks the courier out of the parcel (DF-016-F001). Who may open which door and the proof of collection are Q-005, and the credential per door is Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004, Q-005. Ref: DF-016-E006, DF-016-E007, DF-016-E009.",
+      "updatedAt": "2026-12-26T16:17:29.992Z"
+    },
+    {
+      "key": "DF-016/DS-156",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design starts the relay with the driver scanning a dispatch QR code and receiving an access code. The build has no dispatch QR: the sender names the courier by phone, and the server creates an invitation and sends the link by SMS, plus a push for a registered courier (completed search). Whether the driver scans a code, receives a link or both, and who issues the credential, is CF-010; Q-004 governs its expiry and reassignment. The step cannot be judged until that is decided. Evidence: source verified (build 16); runtime pending; business decision pending: CF-010, Q-004. Ref: DF-016-E002, DF-016-E003, DF-016-E013.",
+      "updatedAt": "2026-12-26T16:17:26.759Z"
+    },
+    {
+      "key": "DF-016/DS-169",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Pressing \"Done\" after the deposit should end the relay with a delivered notification. The build records delivery by a tap with no door check and no proof photo, then notifies the sender \"Package delivered\" and the recipient's account \"Your package is in your locker\", in English by default. Whether completion is a driver screen, an owner notification or both is CF-015, and the proof of deposit is Q-005. Evidence: source verified (build 16); runtime pending; business decision pending: CF-015, Q-005. Ref: DF-016-E005, DF-016-E008, DF-016-E014.",
+      "updatedAt": "2026-12-26T16:17:32.009Z"
+    },
+    {
+      "key": "DF-016/DS-158",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Opening the link should lead the driver to the security-code entry. In a browser the link opens the server's guest page with no sign-in and no code at entry; in the app, signed out, it shows sign-in and drops the link, and signed in it opens the courier screen without using the token (DF-016-F003). Whatever CF-010 decides about the credential, the review recommends a verification gate before any action on the job, because today the link alone acts (DF-016-F002). How page access is authenticated and when it expires is Q-004. Evidence: partially observed in build 19 (offline, signed out, OBS-1); remainder source verified (build 16); runtime pending; business decision pending: CF-010, Q-004. Ref: DF-016-E001, DF-016-E004, DF-016-E005.",
+      "updatedAt": "2026-12-26T16:17:27.576Z"
+    },
+    {
+      "key": "DF-016/DS-158/UI-118",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-158 the link fragment is what the driver opens. Build 19 was observed opening a dispatch link in the app while signed out: it showed the sign-in screen with a back control and did not keep the link, so a registered courier who is signed out loses the job context (DF-016-F003, OBS-1). The browser path to the guest page was not reached. The link's presentation stays open with CF-010. Evidence: partially observed in build 19 (offline, signed out); browser path source verified (build 16); runtime pending; business decision pending: CF-010. Ref: DF-016-E001, DF-016-E004.",
+      "updatedAt": "2026-12-26T16:17:27.710Z"
+    },
+    {
+      "key": "DF-016/DS-163",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Requesting the OTP should send a code and move to code entry. By code default the build creates a six-digit code, texts it in English, enforces a 90-second resend wait and five attempts per code, and answers an early request with a wait message; the configured values were not read, and no countdown is shown. Renewal timing, the visible timer and the attempt limits are Q-004 (DR-173). Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E005, DF-016-E006.",
+      "updatedAt": "2026-12-26T16:17:29.576Z"
+    },
+    {
+      "key": "DF-016/DS-156/UI-117",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Scan the Order QR Code\" screen exists only to read the dispatch QR at this step. No scanner in the build parses a dispatch QR or link (completed search), because the courier receives an SMS link instead. Whether a scan screen is needed depends on the credential CF-010 selects: if a QR is kept, this screen should be built; if the link replaces it, the screen should be removed from the flow. Evidence: source verified (build 16); runtime pending; business decision pending: CF-010. Ref: DF-016-E013.",
+      "updatedAt": "2026-12-26T16:17:27.043Z"
+    },
+    {
+      "key": "DF-016/DR-111",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule moves the owner's order to ready for delivery when the driver scans the QR code. No scan exists; the build records ready for delivery when the sender confirms the deposit, and assigned once the courier has also accepted. The status exists with a different trigger, and the trigger depends on what the driver receives (CF-010). Evidence: source verified (build 16); runtime pending; business decision pending: CF-010. Ref: DF-016-E003, DF-016-E013.",
+      "updatedAt": "2026-12-26T16:17:32.410Z"
+    },
+    {
+      "key": "DF-016/DS-168",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Entering the OTP should open the recipient's compartment for the deposit. The build opens it once through the server on the drop-off leg, scoped to the recipient's reservation, and declares that a deposit is refused when the compartment holds another parcel. It reads the hold's access code without checking the hold's status, and \"Confirm delivery\" is offered before the opening (DF-016-F001). Door authority and proof of deposit are Q-005, and the second credential is Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004, Q-005. Ref: DF-016-E008, DF-016-E009, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:31.609Z"
+    },
+    {
+      "key": "DF-016/DS-165/UI-137",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-165 the open-locker state ends with \"Done\". The build asks for no photo or door-closed statement when the pickup is confirmed, and the confirmation is not tied to the opening. Whether \"Done\" should require proof of collection is Q-005; the review recommends that the confirmation at least require a recorded opening on this leg. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-016-E007.",
+      "updatedAt": "2026-12-26T16:17:30.526Z"
+    },
+    {
+      "key": "DF-016/DS-165/UI-138",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Recipient Information\" screen after collection gives the driver the receiver and the drop-off locker, which is the right content for the second leg. The build shows the drop-off locker's name, address and map and the receiver's name; the receiver's phone appears on the page only for a hand-over in person, and always on the app card. Implementation gap: these details are readable by anyone with the guest link while the job is live (DF-016-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:30.661Z"
+    },
+    {
+      "key": "DF-016/DS-158/UI-119",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Enter Security Code\" screen should appear when the link is opened and states that the code is valid for one use. The build asks for no code at entry; a code is asked only before a guest door opening, and one verification serves both doors for 30 minutes by code default. Whether an entry code exists, who supplies it and whether it is single-use are CF-010 and Q-004, so the screen cannot be approved or rejected yet. Evidence: source verified (build 16); runtime pending; business decision pending: CF-010, Q-004. Ref: DF-016-E005, DF-016-E006.",
+      "updatedAt": "2026-12-26T16:17:27.844Z"
+    },
+    {
+      "key": "DF-016",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The designed relay, verify the order, travel to the sender locker, collect, travel to the recipient locker, deposit and notify, is coherent, and the build 16 source implements its sequence with a different credential model. The sender names the courier by phone; the courier receives an SMS link to a guest web page, or a job in the app if registered; and a six-digit code is asked before each guest door opening rather than at entry. Navigation and information screens are approved, one reference screen is rejected because it carries gift wording, and the credential, proof and completion items wait for open decisions.\n\nMain strengths: the server enforces the leg order, opens each door once without revealing the access code, limits code attempts and resends, and serves a bilingual guest page.\n\nMaterial gaps: completing a leg is not tied to a door opening (DF-016-F001); the guest link alone records collection, delivery, failure and return and shows contact details (DF-016-F002); an invitation link opened in the app is dropped at sign-in (DF-016-F003); a stalled or failed relay has no deadline, escalation or operator tool (DF-016-F004); a courier can be released after pickup and the recipient can manage the sender's courier (DF-016-F005). The dispatch QR, the scan screen, \"Start Navigation\" and the arrival actions are not built.\n\nBlocking decisions: CF-010 (who issues and shares the driver link and code), Q-004 (credentials, attempts, expiry and reassignment), Q-005 (who may open which door and the proof per door) and CF-015 (completion screen, notification or both).\n\nRemaining implementation risks: build 19 equivalence is unproven; only the signed-out link entry was observed in build 19 (OBS-1); SMS delivery, the configured link host and scheme and the configured code values were not verified.\n\nRecommendation: keep the flow at Notes only until CF-010, Q-004, Q-005 and CF-015 are decided. Correct DF-016-F001 and DF-016-F002 before any live relay, and retest both legs with fictional accounts on a non-production backend.\n\nEvidence: signed-out entry link observed in build 19; source verified (build 16); runtime pending; business decision pending: CF-010, Q-004, Q-005, CF-015.",
+      "updatedAt": "2026-12-26T16:33:03.890Z"
+    },
+    {
+      "key": "CF-015",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: a short courier confirmation plus a notification, not a full-screen completion page. Receive booking (DF-014): the courier sees a brief \"delivery completed\" confirmation, and the owner is notified once the parcel is in the locker (at \"Finish\" or a closed-door reading), not when the door first opens. Relay (DF-016): after the server accepts the deposit, the courier sees a short confirmation and returns to the job list; the sender is told the parcel was delivered; the recipient is told it is in their locker, with a button to the collection screen; copy in Arabic and English; the notification follows only a deposit with a successful opening (Q-005).\nWhy: A web page must end somewhere for the courier, and the note's intent is that the owner is told at the right moment. Source verified (build 16), runtime pending: the owner's push is sent at the door opening, before the deposit (DF-014-F006); the relay already confirms briefly and pushes to the sender and the recipient (DF-016-E014).\nBusiness impact: Owners are told when the parcel is actually inside, which reduces premature collection attempts and disputes.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is tied to Q-005 and Q-020.",
+      "updatedAt": "2026-12-26T16:17:17.493Z"
+    },
+    {
+      "key": "DF-016/DS-166/UI-138",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At DS-166 the recipient-information screen should offer \"Start Navigation\" toward the drop-off locker. The role is clear and approved. Implementation gap: as on the first leg, a maps link on the guest page and an embedded map on the app card replace the button. Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:30.942Z"
+    },
+    {
+      "key": "DF-016/DS-165",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Pressing \"Done\" after collection should move the driver to the recipient information. In the build, \"I took the package\" or \"Confirm pickup\" records the pickup, moves the order to in transit, completes the sender's hold and notifies both parties, but the server does not check that the pickup door was opened (DF-016-F001). What proves collection, a photo or the door state, is Q-005, so the completion rule for this step stays open. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-016-E005, DF-016-E007, DF-016-E011.",
+      "updatedAt": "2026-12-26T16:17:30.392Z"
+    },
+    {
+      "key": "DF-016/DS-166/UI-139",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Recipient Location\" map guides the driver to the drop-off locker and carries the arrival action, which suits the second leg. Implementation gap: the build provides no in-app map step, only an external maps link or an embedded map on the job card. No visual claim is made (Figma unavailable). Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:31.076Z"
+    },
+    {
+      "key": "DF-016/DS-162/UI-124",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Request OTP\" screen tells the driver that a one-time password will be sent to open the locker. The guest page shows the masked invited phone and \"Send code\"; a registered courier gets no code and opens directly. Which phone receives the code, and whether registered couriers also need one, are Q-004 decisions; the review recommends a single rule for both courier types. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E005, DF-016-E006.",
+      "updatedAt": "2026-12-26T16:17:29.443Z"
+    },
+    {
+      "key": "DF-016/DS-163/UI-125",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-163 the \"Enter OTP\" screen asks for the six-digit code sent to the phone. The guest page offers one numeric field and \"Verify\", without the resend timer that the design's example shows (DR-173). The timer and resend behaviour depend on Q-004; no layout claim is made because the courier page was not observed. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E005, DF-016-E006.",
+      "updatedAt": "2026-12-26T16:17:29.860Z"
+    },
+    {
+      "key": "DF-016/DR-116",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule has the driver request a locker OTP sent to a phone before \"Open Locker\". The build applies this to guest couriers: the code goes to the invited phone and gates both guest openings for 30 minutes. Registered couriers open without a code, and custody confirmations need no code (DF-016-F002). Which phone receives the code and how the second locker obtains one are Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E006, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:32.942Z"
+    },
+    {
+      "key": "DF-016/DR-173",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "A visible resend timer on code entry tells the courier when a new code can be requested; the element is clear enough to implement, and only its duration depends on the renewal interval Q-004 will set. Implementation gap: the build enforces a 90-second resend wait by code default but shows no countdown, and an early request returns a wait message; the displayed timer should follow the server value. Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E006.",
+      "updatedAt": "2026-12-26T16:17:33.476Z"
+    },
+    {
+      "key": "DF-016/DS-166",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Starting navigation to the recipient's locker mirrors DS-161 and is clear; no open question affects it. Implementation gap: there is no \"Start Navigation\" button; the page offers a maps link from the locker's coordinates and the app embeds a map. When the recipient has no locker, the page tells the courier to hand the package over in person, a branch the design does not draw (DF-016-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:30.794Z"
+    },
+    {
+      "key": "DF-016/DS-164/UI-125",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-164 the code screen leads to the opening. In the build the code does not open the door itself: a successful \"Verify\" unlocks \"Open pickup locker\", and the server then opens the compartment for the verified guest. This separation is sound, but the credential and its scope for each door remain under Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E006, DF-016-E007.",
+      "updatedAt": "2026-12-26T16:17:30.126Z"
+    },
+    {
+      "key": "DF-016/DS-157",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design returns a secure URL after the scan. The build creates a twelve-character token from a secure random generator, sends the link by SMS in English and never returns it in an API response, which meets the intent of a secure link. An accepted link never expires, so a forwarded link keeps acting for the life of the job (DF-016-F002). Link expiry after acceptance is Q-004 and the issuing route is CF-010, so the step stays open; the scheme of the configured link host was not read. Evidence: source verified (build 16); runtime pending; business decision pending: CF-010, Q-004. Ref: DF-016-E002, DF-016-E004, DF-016-E014.",
+      "updatedAt": "2026-12-26T16:17:27.176Z"
+    },
+    {
+      "key": "DF-016/DS-157/UI-117",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-157 the same scanning screen is the state from which the secure URL is returned. Because no scan exists, the URL is produced when the sender names the courier, not when this screen reads a code. The screen's role at this step stands or falls with the CF-010 decision on the credential, so no separate verdict is possible here. Evidence: source verified (build 16); runtime pending; business decision pending: CF-010. Ref: DF-016-E013.",
+      "updatedAt": "2026-12-26T16:17:27.310Z"
+    },
+    {
+      "key": "DF-016/DS-159/UI-121",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Driver Information\" screen asks for the driver's name and phone number. A guest types only a name and ticks the fee acknowledgement; the phone is the number the sender entered, and a registered courier types nothing. Taking the phone from the invitation avoids a mistyped number, but how the driver's phone is verified is Q-004 (DR-114), so the field set stays open. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E005.",
+      "updatedAt": "2026-12-26T16:17:28.243Z"
+    },
+    {
+      "key": "DF-016/DS-162",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Declaring arrival at the sender's location before requesting the locker code is a clear sequencing step and is approved as designed. Q-004 decides which phone receives the code, and Q-005 may add proof of arrival; both would extend the step rather than contradict it. Implementation gap: the build has no arrival action and records no arrival; a guest sees the code panel directly, and a registered courier sees \"Open pickup locker\" with no code. Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E006, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:29.176Z"
+    },
+    {
+      "key": "Q-004",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: each code proves one thing, and locker access codes stay on the server. Captain delivery (DF-012): pickup is proven by a random per-label code that the server verifies and never sends to the captain's app, renewed when the label is reprinted; the four-digit delivery PIN is shown only to the buyer (the recipient for gifts) while the order is in transit, returned by no other endpoint, invalidated at delivery or return, and limited to a number of attempts per assignment set by product, followed by lock-out and support; home delivery has no customer QR; older courier endpoints are retired. Receive booking (DF-014): the SMS code sent to the owner-named phone is the only courier credential, valid inside the booked window for one opening; an owner \"replace courier\" action rotates the link and voids pending codes; the unchecked security number is removed unless the decision-maker keeps it as a second check. Relay (DF-016): the link only identifies the job; every custody action and door opening needs a live verification by a six-digit code sent to the invited phone, with limited attempts and a resend timer; the link ends with the job, a replacement courier gets a new link, and release is allowed only before pickup or with a recorded hand-over. Shared lockers (DF-021): on removal or expiry, bookings without a parcel are cancelled and their codes invalidated; a booking with a parcel stays collectable until collection or the end of the grace period.\nWhy: Source verified (build 16): the package code is known to the captain and accepted with no attempt limit (DF-012-F001), the security code is never checked (DF-014-F003), and the relay link alone can record custody (DF-016-F002). Partially observed: only the DF-016 courier entry was reached in build 19; the rest is runtime pending.\nBusiness impact: Parcels and lockers can be handled only by the person entrusted with them, owners can revoke a courier, and a removed household member keeps no working code.\nDecision owner: The authorized company decision-maker (verification methods, attempt numbers, customer experience). Mahmoud Hamam approves only the engineering reading and the security controls.\nStatus: Open. Outstanding: attempt limits, verification windows, whether the access code is still needed at the locker screen, and whether registered couriers also need a door code.",
+      "updatedAt": "2026-12-26T16:17:01.211Z"
+    },
+    {
+      "key": "DF-016/DS-160/UI-135",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Sender Information\" screen gives the driver the sender and pickup details needed for the first leg, which is appropriate and clear. After acceptance the build shows the sender's name and phone, the pickup locker's name, address and map, the slot and the parcel. Implementation gap: on the guest page these details are visible to anyone holding the link while the job is live (DF-016-F002); that is an access-control fix, not a change to this design. Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:28.643Z"
+    },
+    {
+      "key": "DF-016/DS-162/UI-136",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At DS-162 the map screen carries the \"I've Arrived to location\" action that ends the travel to the pickup locker. The role is clear and approved. Implementation gap: no arrival action or record exists; the courier proceeds straight to the code panel or the open action, so support cannot see when the courier reached the locker. Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:29.309Z"
+    },
+    {
+      "key": "DF-016/DS-169/UI-140",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The delivered notification is named but not drawn. The build sends two notices: the sender learns who delivered the package, and the recipient's account is told the package is in the locker, with a route to the collection screen, both in English by default. CF-015 decides whether this is a screen, a notification or both; the design should then draw the chosen surface and its text in both languages. Evidence: source verified (build 16); runtime pending; business decision pending: CF-015. Ref: DF-016-E014.",
+      "updatedAt": "2026-12-26T16:17:32.276Z"
+    },
+    {
+      "key": "DF-016/DS-160",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Continuing from the driver's information to the sender's details is the natural next step of the relay and is clear enough to implement: the driver needs the sender and the pickup location before travelling. Q-004 governs how the driver's phone is verified, not whether the sender details follow acceptance, so it does not change this step. Implementation gap: the guest page shows the sender's name and phone to anyone holding the link while the job is live, and a guest reaches this point without any verification (DF-016-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-016-E002, DF-016-E005, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:28.376Z"
+    },
+    {
+      "key": "DF-016/DS-159",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Verifying the code should move the driver to the driver-information step. The build has no entry code: acceptance needs a typed name and the off-platform fee acknowledgement, and the six-digit code is asked later, before each door. A guest can therefore accept with only the link and under any name (DF-016-F002), which leaves AC-1, order verification before pickup navigation, unmet in the build. Who supplies the code and how many attempts apply are Q-004, with the credential itself under CF-010. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004, CF-010. Ref: DF-016-E002, DF-016-E005, DF-016-E006.",
+      "updatedAt": "2026-12-26T16:17:27.977Z"
+    },
+    {
+      "key": "DF-016/DS-161",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Starting navigation to the sender's locker is a clear, low-risk step, and neither Q-004 nor Q-005 affects it. Implementation gap: there is no \"Start Navigation\" button or in-app navigation step; the guest page offers an \"Open map\" link built from the locker's coordinates, the app's job card embeds a map, and without coordinates only the name and address appear. Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:28.777Z"
+    },
+    {
+      "key": "DF-016/DS-157/UI-118",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The URL fragment shows a link made of the brand domain, a short path and a twelve-character token, with a copy icon. The SMS link built by the server has the same shape, but there is no on-screen chip or copy control, because the link is never shown in the app. Whether the driver should see and copy the link on a screen depends on who issues it (CF-010). Evidence: source verified (build 16); runtime pending; business decision pending: CF-010. Ref: DF-016-E002.",
+      "updatedAt": "2026-12-26T16:17:27.443Z"
+    },
+    {
+      "key": "DF-016/DS-163/UI-124",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-163 the request screen sends the code. The build's SMS is English only, naming the brand and asking the courier not to share the code, while the guest page itself is bilingual. Whether the SMS should follow the courier's language should be settled together with the renewal rules under Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-016-E005, DF-016-E006.",
+      "updatedAt": "2026-12-26T16:17:29.710Z"
+    },
+    {
+      "key": "CF-010",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: the system, not the owner, issues courier credentials. Receive booking (DF-014): the owner enters the courier's phone; the courier gets a link and a one-time code by SMS; the owner's screen shows one shareable item (QR or link) under one label; the auto-assign wording is removed until assignment exists, and the security code follows Q-004. Relay (DF-016): the sender names the courier by phone; the SMS link shows the job and both locker locations; a one-time code sent to the same phone authorizes every custody action and door opening; the order QR (UI-117) and the separate entry code are removed, and UI-119 becomes the one-time code entry; the pending link expires, and the link ends with the job. Shared lockers (DF-021): the help canvas uses one term, and a member who books follows the holder's rules for that booking, with removal per Q-004.\nWhy: It matches how the build issues credentials and the revised help text. Source verified (build 16): no order code or QR exists in the relay (DF-016-E013), and the owner sees two different code labels (DF-014-E003). Partially observed: only the DF-016 courier entry was reached in build 19; the rest is runtime pending.\nBusiness impact: Owners and couriers handle one credential instead of three, and a forwarded link alone no longer allows custody actions.\nDecision owner: The authorized company decision-maker (product and copy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-004.",
+      "updatedAt": "2026-12-26T16:17:17.459Z"
+    },
+    {
+      "key": "DF-016/DS-167/UI-139",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At DS-167 the recipient map carries \"I've Arrived to location\", ending the travel of the second leg. The role is clear and approved. Implementation gap: as on the first leg, no arrival action or record exists, so the time of arrival at the recipient's locker is not known to the sender or support. Evidence: source verified (build 16); runtime pending. Ref: DF-016-E005, DF-016-E010.",
+      "updatedAt": "2026-12-26T16:17:31.342Z"
+    }
+  ]
+}

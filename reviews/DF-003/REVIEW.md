@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. The services hub always shows a *My Active Subscriptions* card. It opens a list with *Requests* and *Active Services* tabs. Active cards offer Pause and Cancel; paused cards offer Resume and Cancel. Request cards have no buttons and open the detail screen, where *Manage subscription* offers the actions. Every cancellation uses one generic dialog and takes effect on the server at once. The server records a stage (before approval, before payment, after payment), releases future cycles and sends a push to the customer and the vendor. Pause skips future cycles. Resume rebuilds them on the original days and slot from the next day; there is no schedule screen. While payment is due, the detail screen switches to the payment layout. |
 | Main observations | An active cancellation is not sent to the vendor for approval (DF-003-F001). No refund record opens when the customer has paid, and a receipt under review counts as no payment; a receipt sent on time can still expire the request, and a rejection does not reopen the window. Both come from the root cause of DF-001-F001 and are cited, not counted again. The three designed cancellation dialogs are one generic dialog (DF-003-F002). The resume schedule screen does not exist (DF-003-F003). Pause has no cut-off, limit or vendor notice (DF-003-F004). A pause or cancellation can leave a delivery agent's job open, and in the source nothing stops the agent from opening the released compartment (DF-003-F005). The card's balance counts calendar days, which keep falling during a pause (DF-003-F006). Request cards lack the designed actions (DF-003-F007). Every endpoint takes the user from the session and checks ownership, so DF-021-F003 does not recur here. Subscription transitions lock the row, so SYS-F015 does not extend here. No CMS page exists for these subscriptions or for refund cases (SYS-F004). |
 | Evidence limitations | Not observed in build 19. Every step is behind sign-in and needs a backend with an existing request or subscription. Runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). Push configuration was not read. The door opening for a released reservation was traced in the source only; the board's response was not observed (DF-003-F005). |
-| Overall draft assessment | Source-derived. Seventeen items rest on exact citations or completed searches (*Confirmed Mismatch* or *Missing*, evidence *Verified*). The rest are *Unverified* with *Partially Collected* evidence. Proposed for approval: the entry, Keep, the Requests tab, Continue Payment, the two chooser variants, UI-013 and DR-023. Everything else, and the whole flow, is *Notes only* until Q-008 (with CF-003 and CF-017) and Q-009 (with CF-002) are decided. Seven findings: two High, three Medium, two Low. Two further problems come from the root cause of DF-001-F001 and are cited, not counted again. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 26 Approve, 0 Reject, 14 Notes only; whole flow Notes only. Draft before revalidation: Source-derived. Seventeen items rest on exact citations or completed searches (*Confirmed Mismatch* or *Missing*, evidence *Verified*). The rest are *Unverified* with *Partially Collected* evidence. Proposed for approval: the entry, Keep, the Requests tab, Continue Payment, the two chooser variants, UI-013 and DR-023. Everything else, and the whole flow, is *Notes only* until Q-008 (with CF-003 and CF-017) and Q-009 (with CF-002) are decided. Seven findings: two High, three Medium, two Low. Two further problems come from the root cause of DF-001-F001 and are cited, not counted again. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 11/11 · screen-at-step items 20/20 · rules 9/9 · acceptance criteria 3/3 · linked Q 2 · linked CF 3 · findings 7 |
 
@@ -127,7 +127,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | A second action while one is in flight is ignored (DF-003-E005). |
 | Screens | UI-021, UI-024 |
 | Rules | DR-022, DR-025, DR-136 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -219,7 +219,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | See DS-031 |
 | Screens | UI-022, UI-023 |
 | Rules | DR-023, DR-024 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Confirmed Mismatch |
 | Evidence status | Verified |
 | Evidence confidence | Medium |
@@ -288,7 +288,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | If the vendor accepts or rejects at the same moment, both paths lock the subscription row, so the second sees the first's result (DF-003-E018). |
 | Screens | UI-025 |
 | Rules | DR-026, DR-028 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -311,7 +311,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | If the payment window passes first, the scheduled job expires the request (DF-003-E013). |
 | Screens | UI-026 |
 | Rules | DR-027, DR-028, DR-137 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -351,22 +351,22 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-025 | UI-003 | Design 3922:230, Design 4327:373 | "Scheduled Services": "What would you like to subscribe to?" — Daily Breakfast (Popular), Dry Cleaning, "More services coming soon!": Primary screen | Approve | Unverified | Partially Collected | DF-003-E001 | Implemented in `ServicesHubScreen`: the chooser heading, Daily Breakfast with a Popular badge, Dry Cleaning and a coming-soon section. The build always includes the subscriptions card, so UI-003 and UI-004 are one screen. Not observed; visual equivalence is not claimed. |
 | DS-025 | UI-021 | Design 3702:572, Design 3702:571 | "My Active Subscriptions": cards with Pause / Cancel: Primary screen | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003, DF-003-E014 | Implemented as `MySubscriptionsScreen`, titled *My subscriptions* (the design says *My Active Subscriptions*), with Requests and Active Services tabs. Active cards show Pause and Cancel. The card omits the locker and delivery days and counts calendar days (DF-003-F006). The verdict waits for CF-002 (balance unit). |
 | DS-025 | UI-004 | Design 5147:1212, Design 5147:1213 | Same chooser plus a "My Active Subscriptions … 3 Active" card: State variant | Approve | Unverified | Partially Collected | DF-003-E001 | Implemented as `MyActiveSubscriptionsCard`: *My Active Subscriptions*, *View and manage your current subscriptions*, and an *N Active* chip for a positive count, with Arabic plural forms. The code comment cites node 5147:1213. Not observed. |
-| DS-026 | UI-021 | Design 3702:572, Design 3702:571 | "My Active Subscriptions": cards with Pause / Cancel: Primary screen | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Cancel appears on active and paused cards only. Card content as DS-025 (CF-002). |
+| DS-026 | UI-021 | Design 3702:572, Design 3702:571 | "My Active Subscriptions": cards with Pause / Cancel: Primary screen | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Cancel appears on active and paused cards only. Card content as DS-025 (CF-002). |
 | DS-026 | UI-024 | Design 4343:480 | "Cancel subscription?" … Keep Subscription / Send Cancellation Request: Modal | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | Generic dialog: *Cancel subscription?* / *This can't be undone. Remaining deliveries will be cancelled.*, optional reason, *Back* / *Cancel subscription*. No acknowledgement and no request wording (DF-003-F002). Whether the modal describes a request or an immediate cancellation depends on Q-008 and CF-003. |
 | DS-027 | UI-024 | Design 4343:480 | "Cancel subscription?" … Keep Subscription / Send Cancellation Request: Modal | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | The confirm button reads *Cancel subscription* and cancels at once; nothing goes to the vendor as a request (DF-003-F001, DF-003-F002). |
-| DS-028 | UI-024 | Design 4343:480 | "Cancel subscription?" … Keep Subscription / Send Cancellation Request: Modal | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | *Back* in place of *Keep Subscription*. Same modal as above (DF-003-F002). |
-| DS-028 | UI-021 | Design 3702:572, Design 3702:571 | "My Active Subscriptions": cards with Pause / Cancel: Primary screen | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | The list is unchanged after *Back*. Card content as DS-025 (CF-002). |
-| DS-029 | UI-021 | Design 3702:572, Design 3702:571 | "My Active Subscriptions": cards with Pause / Cancel: Primary screen | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Pause on the card acts at once, with no confirmation (DF-003-R04). Card content as DS-025 (CF-002). |
+| DS-028 | UI-024 | Design 4343:480 | "Cancel subscription?" … Keep Subscription / Send Cancellation Request: Modal | Approve | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | *Back* in place of *Keep Subscription*. Same modal as above (DF-003-F002). |
+| DS-028 | UI-021 | Design 3702:572, Design 3702:571 | "My Active Subscriptions": cards with Pause / Cancel: Primary screen | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | The list is unchanged after *Back*. Card content as DS-025 (CF-002). |
+| DS-029 | UI-021 | Design 3702:572, Design 3702:571 | "My Active Subscriptions": cards with Pause / Cancel: Primary screen | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Pause on the card acts at once, with no confirmation (DF-003-R04). Card content as DS-025 (CF-002). |
 | DS-029 | UI-022 | Design 4339:552 | Same list with tabs Requests / Active Services. second card shows Resume / Cancel: State variant | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003, DF-003-E006 | Paused card: badge *Paused*, Resume and Cancel; both tabs present. The remaining days keep falling during the pause (DF-003-F006). UI-022 is CF-002's evidence screen; the verdict waits for it. |
-| DS-030 | UI-022 | Design 4339:552 | Same list with tabs Requests / Active Services. second card shows Resume / Cancel: State variant | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Resume sends the request at once; no screen follows (DF-003-F003). Card content waits for CF-002. |
-| DS-030 | UI-023 | Design 4345:773 | "Resume Service — Choose a new schedule for your remaining deliveries": Primary screen | Notes only | Missing | Verified | DF-003-E019 | No screen, route, strings or schedule input exist; completed search (DF-003-F003). Whether the vendor approves a resumed schedule is open under Q-009. |
+| DS-030 | UI-022 | Design 4339:552 | Same list with tabs Requests / Active Services. second card shows Resume / Cancel: State variant | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Resume sends the request at once; no screen follows (DF-003-F003). Card content waits for CF-002. |
+| DS-030 | UI-023 | Design 4345:773 | "Resume Service — Choose a new schedule for your remaining deliveries": Primary screen | Approve | Missing | Verified | DF-003-E019 | No screen, route, strings or schedule input exist; completed search (DF-003-F003). Whether the vendor approves a resumed schedule is open under Q-009. |
 | DS-031 | UI-023 | Design 4345:773 | "Resume Service — Choose a new schedule for your remaining deliveries": Primary screen | Notes only | Missing | Verified | DF-003-E019 | As above. The server reuses the original days and slot. |
 | DS-031 | UI-021 | Design 3702:572, Design 3702:571 | "My Active Subscriptions": cards with Pause / Cancel: Primary screen | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003, DF-003-E007 | After a resume the card shows Pause and Cancel again. On a conflict the list shows the server's English message. Card content waits for CF-002. |
-| DS-032 | UI-021 | Design 3702:572, Design 3702:571 | "My Active Subscriptions": cards with Pause / Cancel: Primary screen | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Requests tab: cards show status only, with no buttons (DF-003-F007). The status labels *Waiting for vendor* and *Payment required* differ from the designed *Pending Vendor Approval* and *Awaiting Payment*. |
-| DS-032 | UI-026 | Design 4348:894 | Requests tab, status "Awaiting Payment". "Cancel before payment?" — Continue Payment / Cancel Request: Modal | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | Reached only from the detail screen, and as the generic dialog (DF-003-F002). The hold time is open under Q-008. |
-| DS-033 | UI-025 | Design 4348:1311 | Requests tab, status "Pending Vendor Approval". "Cancel request?" — Keep Request / Yes, Cancel Request: Modal | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | The generic dialog has no *Keep Request* / *Yes, Cancel Request* and does not say the cancellation is immediate with no payment or refund (DR-026). It speaks of remaining deliveries that do not exist yet (DF-003-F002). |
+| DS-032 | UI-021 | Design 3702:572, Design 3702:571 | "My Active Subscriptions": cards with Pause / Cancel: Primary screen | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Requests tab: cards show status only, with no buttons (DF-003-F007). The status labels *Waiting for vendor* and *Payment required* differ from the designed *Pending Vendor Approval* and *Awaiting Payment*. |
+| DS-032 | UI-026 | Design 4348:894 | Requests tab, status "Awaiting Payment". "Cancel before payment?" — Continue Payment / Cancel Request: Modal | Approve | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | Reached only from the detail screen, and as the generic dialog (DF-003-F002). The hold time is open under Q-008. |
+| DS-033 | UI-025 | Design 4348:1311 | Requests tab, status "Pending Vendor Approval". "Cancel request?" — Keep Request / Yes, Cancel Request: Modal | Approve | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | The generic dialog has no *Keep Request* / *Yes, Cancel Request* and does not say the cancellation is immediate with no payment or refund (DR-026). It speaks of remaining deliveries that do not exist yet (DF-003-F002). |
 | DS-034 | UI-026 | Design 4348:894 | Requests tab, status "Awaiting Payment". "Cancel before payment?" — Continue Payment / Cancel Request: Modal | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | No *Cancel before payment?*, no statement that the schedule is released or that there is no charge (DR-027, DR-137), and no *Continue Payment* (DF-003-F002). |
-| DS-035 | UI-026 | Design 4348:894 | Requests tab, status "Awaiting Payment". "Cancel before payment?" — Continue Payment / Cancel Request: Modal | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | No *Continue Payment*; *Back* returns to the payment layout the dialog was opened from. |
+| DS-035 | UI-026 | Design 4348:894 | Requests tab, status "Awaiting Payment". "Cancel before payment?" — Continue Payment / Cancel Request: Modal | Approve | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | No *Continue Payment*; *Back* returns to the payment layout the dialog was opened from. |
 | DS-035 | UI-013 | Design 3460:94 | "Vendor Approved Your Request!" bank details, upload receipt, Submit Payment Proof (breakfast): Primary screen | Approve | Unverified | Partially Collected | DF-003-E006, DF-003-E014 | Implemented as `PaymentRequiredView` in the detail screen: *Vendor Approved Your Request!* (the designed title's words), the bank details card (served only while payment is due), the receipt upload, a countdown and a rejected-receipt banner. The upload itself is DF-001's and DF-002's context. Not observed. |
 
 ### Screen observations
@@ -430,7 +430,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. Per the source, the customer cannot choose a schedule. |
 | Exceptions | On a conflict nothing changes and the subscription stays paused. |
 | Consistency | The pause push promises an extended end date, and a resume does extend it. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Confirmed Mismatch |
 | Evidence status | Verified |
 | Evidence IDs | DF-003-E005, DF-003-E011, DF-003-E019 |
@@ -466,7 +466,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. |
 | Exceptions | None |
 | Consistency | The behaviour matches the rule; the wording does not. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Confirmed Mismatch |
 | Evidence status | Verified |
 | Evidence IDs | DF-003-E004, DF-003-E009, DF-003-E020 |
@@ -484,7 +484,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. |
 | Exceptions | If the locker service fails to cancel a reservation, the failure is logged and ignored (NS-12). |
 | Consistency | The behaviour matches the rule; the wording does not. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Confirmed Mismatch |
 | Evidence status | Verified |
 | Evidence IDs | DF-003-E004, DF-003-E012, DF-003-E020 |
@@ -502,7 +502,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. |
 | Exceptions | A request cancelled before activation moves to Active Services. |
 | Consistency | Status labels differ from the designed wording. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-003-E002, DF-003-E003 |
@@ -1022,7 +1022,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -1031,40 +1031,40 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-003/DS-025/UI-003` | Approve | Unverified | Partially Collected | DF-003-E001 | The chooser offers breakfast and dry cleaning; in the build it always includes the subscriptions card. |
 | `DF-003/DS-025/UI-021` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003, DF-003-E014 | The list and cards exist. The balance unit waits for CF-002; the card omits the locker and delivery days. |
 | `DF-003/DS-025/UI-004` | Approve | Unverified | Partially Collected | DF-003-E001 | The *My Active Subscriptions* card shows the running count, with Arabic plural forms. |
-| `DF-003/DS-026` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003, DF-003-E004 | Cancel opens a confirmation dialog. Whether an active cancellation is a vendor request or immediate depends on Q-008 and CF-003. |
-| `DF-003/DS-026/UI-021` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Cancel appears on active and paused cards. The card content waits for CF-002. |
+| `DF-003/DS-026` | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003, DF-003-E004 | Cancel opens a confirmation dialog. Whether an active cancellation is a vendor request or immediate depends on Q-008 and CF-003. |
+| `DF-003/DS-026/UI-021` | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Cancel appears on active and paused cards. The card content waits for CF-002. |
 | `DF-003/DS-026/UI-024` | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | The build shows a generic dialog, with no acknowledgement and no request wording. The content follows the Q-008 decision. |
 | `DF-003/DS-027` | Notes only | Confirmed Mismatch | Verified | DF-003-E005, DF-003-E008, DF-003-E009, DF-003-E012, DF-003-E017, DF-003-E022 | In the build the cancellation takes effect at once, with no vendor approval and no refund record. Open under Q-008, CF-003 and CF-017. |
 | `DF-003/DS-027/UI-024` | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | The confirm button cancels at once; nothing is sent as a request. |
 | `DF-003/DS-028` | Approve | Unverified | Partially Collected | DF-003-E004 | Declining the cancellation leaves the subscription unchanged. |
-| `DF-003/DS-028/UI-024` | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | The decline button reads *Back*, not *Keep Subscription*. The modal content follows Q-008. |
-| `DF-003/DS-028/UI-021` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | The list is unchanged. The card content waits for CF-002. |
+| `DF-003/DS-028/UI-024` | Approve | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | The decline button reads *Back*, not *Keep Subscription*. The modal content follows Q-008. |
+| `DF-003/DS-028/UI-021` | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | The list is unchanged. The card content waits for CF-002. |
 | `DF-003/DS-029` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003, DF-003-E004, DF-003-E005, DF-003-E006, DF-003-E011, DF-003-E012, DF-003-E017 | Pause skips future cycles and shows Resume. The cut-off, limits and vendor notice wait for Q-009. |
-| `DF-003/DS-029/UI-021` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Pause on the card acts without confirmation. The card content waits for CF-002. |
+| `DF-003/DS-029/UI-021` | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Pause on the card acts without confirmation. The card content waits for CF-002. |
 | `DF-003/DS-029/UI-022` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003, DF-003-E006 | The paused card shows Resume and Cancel. The balance during a pause waits for CF-002. |
-| `DF-003/DS-030` | Notes only | Confirmed Mismatch | Verified | DF-003-E003, DF-003-E004, DF-003-E005, DF-003-E011, DF-003-E019 | Resume acts at once; there is no schedule screen. Vendor approval of a resumed schedule is open under Q-009. |
-| `DF-003/DS-030/UI-022` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Resume is offered on the paused card. The card content waits for CF-002. |
-| `DF-003/DS-030/UI-023` | Notes only | Missing | Verified | DF-003-E019 | The Resume Service screen is not implemented. |
+| `DF-003/DS-030` | Approve | Confirmed Mismatch | Verified | DF-003-E003, DF-003-E004, DF-003-E005, DF-003-E011, DF-003-E019 | Resume acts at once; there is no schedule screen. Vendor approval of a resumed schedule is open under Q-009. |
+| `DF-003/DS-030/UI-022` | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Resume is offered on the paused card. The card content waits for CF-002. |
+| `DF-003/DS-030/UI-023` | Approve | Missing | Verified | DF-003-E019 | The Resume Service screen is not implemented. |
 | `DF-003/DS-031` | Notes only | Confirmed Mismatch | Verified | DF-003-E005, DF-003-E007, DF-003-E010, DF-003-E011, DF-003-E019 | The server resumes on the original days and slot. On a conflict the subscription stays paused, with an English message. |
 | `DF-003/DS-031/UI-023` | Notes only | Missing | Verified | DF-003-E019 | The Resume Service screen is not implemented. |
 | `DF-003/DS-031/UI-021` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003, DF-003-E007 | After a resume the card shows Pause and Cancel again. The card content waits for CF-002. |
 | `DF-003/DS-032` | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | The Requests tab lists open requests with their status. |
-| `DF-003/DS-032/UI-021` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Request cards have no Cancel Request or View Details actions. Where View Details leads is open under Q-009. |
-| `DF-003/DS-032/UI-026` | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | The build shows a generic dialog, with no awaiting-payment wording. The content follows Q-008. |
-| `DF-003/DS-033` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E004, DF-003-E006, DF-003-E009, DF-003-E012, DF-003-E017, DF-003-E018 | A pending request is cancelled at once with no money involved, from the detail screen. The rule awaits Q-008. |
-| `DF-003/DS-033/UI-025` | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | The generic dialog does not say the cancellation is immediate with no payment or refund. |
-| `DF-003/DS-034` | Notes only | Unverified | Partially Collected | DF-003-E004, DF-003-E006, DF-003-E009, DF-003-E012, DF-003-E013, DF-003-E017, DF-003-E020 | An unpaid request is cancelled at once and its schedule released. The hold time and the receipt-under-review rule await Q-008. |
+| `DF-003/DS-032/UI-021` | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | Request cards have no Cancel Request or View Details actions. Where View Details leads is open under Q-009. |
+| `DF-003/DS-032/UI-026` | Approve | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | The build shows a generic dialog, with no awaiting-payment wording. The content follows Q-008. |
+| `DF-003/DS-033` | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E004, DF-003-E006, DF-003-E009, DF-003-E012, DF-003-E017, DF-003-E018 | A pending request is cancelled at once with no money involved, from the detail screen. The rule awaits Q-008. |
+| `DF-003/DS-033/UI-025` | Approve | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | The generic dialog does not say the cancellation is immediate with no payment or refund. |
+| `DF-003/DS-034` | Approve | Unverified | Partially Collected | DF-003-E004, DF-003-E006, DF-003-E009, DF-003-E012, DF-003-E013, DF-003-E017, DF-003-E020 | An unpaid request is cancelled at once and its schedule released. The hold time and the receipt-under-review rule await Q-008. |
 | `DF-003/DS-034/UI-026` | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | No release or no-charge wording, and no Continue Payment. |
 | `DF-003/DS-035` | Approve | Unverified | Partially Collected | DF-003-E001, DF-003-E004, DF-003-E006, DF-003-E007, DF-003-E013, DF-003-E014 | Leaving the dialog returns to the payment screen. The payment deadline needs correction. |
-| `DF-003/DS-035/UI-026` | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | There is no Continue Payment button; Back returns to the payment screen. |
+| `DF-003/DS-035/UI-026` | Approve | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E020 | There is no Continue Payment button; Back returns to the payment screen. |
 | `DF-003/DS-035/UI-013` | Approve | Unverified | Partially Collected | DF-003-E006, DF-003-E014 | The payment screen shows the approval title, bank details, upload and countdown. Not yet observed in build 19. |
 | `DF-003/DR-022` | Notes only | Unverified | Partially Collected | DF-003-E003, DF-003-E006, DF-003-E014 | The card shows status, schedule, next delivery and a balance in days. The balance unit waits for CF-002; the locker and days are missing. |
 | `DF-003/DR-023` | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003, DF-003-E004 | A paused subscription offers Resume in place of Pause. |
-| `DF-003/DR-024` | Notes only | Confirmed Mismatch | Verified | DF-003-E005, DF-003-E011, DF-003-E019 | The customer cannot choose a new schedule; resume reuses the original one. Vendor approval is open under Q-009. |
+| `DF-003/DR-024` | Approve | Confirmed Mismatch | Verified | DF-003-E005, DF-003-E011, DF-003-E019 | The customer cannot choose a new schedule; resume reuses the original one. Vendor approval is open under Q-009. |
 | `DF-003/DR-025` | Notes only | Confirmed Mismatch | Verified | DF-003-E009, DF-003-E022 | An active cancellation is immediate in the build. Vendor approval is open under Q-008 and CF-003. |
-| `DF-003/DR-026` | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E009, DF-003-E020 | The behaviour matches (immediate, no money), but the confirmation does not say so. |
-| `DF-003/DR-027` | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E012, DF-003-E020 | The schedule is released, but the dialog does not say so. The hold time is open under Q-008. |
-| `DF-003/DR-028` | Notes only | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | The two tabs exist; request cards lack Cancel Request and View Details. Where View Details leads is open under Q-009. |
+| `DF-003/DR-026` | Approve | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E009, DF-003-E020 | The behaviour matches (immediate, no money), but the confirmation does not say so. |
+| `DF-003/DR-027` | Approve | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E012, DF-003-E020 | The schedule is released, but the dialog does not say so. The hold time is open under Q-008. |
+| `DF-003/DR-028` | Approve | Unverified | Partially Collected | DF-003-E002, DF-003-E003 | The two tabs exist; request cards lack Cancel Request and View Details. Where View Details leads is open under Q-009. |
 | `DF-003/DR-136` | Notes only | Unverified | Partially Collected | DF-003-E004, DF-003-E009, DF-003-E010, DF-003-E021 | Refunds stay with the vendor, but a customer cancellation leaves no refund record. Refund eligibility is open under Q-008. |
 | `DF-003/DR-137` | Notes only | Confirmed Mismatch | Verified | DF-003-E004, DF-003-E009, DF-003-E020 | No charge is made, but the dialog does not say so. |
 
@@ -1087,6 +1087,64 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 41 of 41 flow items and 5 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-003 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:31.791Z) |
+| Native submission status | Submitted in the explorer and exported natively; 46 records in the flow export |
+| Expected scoped decision items | 41 |
+| Submitted scoped decision items | 41 |
+| Approved count | 26 |
+| Rejected count | 0 |
+| Notes-only count | 15 |
+| Linked questions answered | 2 (Q-008, Q-009) |
+| Linked conflicts answered | 3 (CF-002, CF-003, CF-017) |
+| Missing review items | 0 |
+| Pending management decisions | CF-002, CF-003, CF-017, Q-008, Q-009 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `7b5c305354aa0a3776c18f7944732419f660cb8d8bf06e9eb91adfeed84d51a9`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The design for managing service subscriptions and requests is largely clear and implementable. Of the 40 component items, 26 are approved and 14 are Notes only; none is rejected. The flow as a whole stays Notes only because its active-cancellation, refund and balance rules depend on open product decisions. All implementation statements are source verified (build 16); no step was observed in build 19 because every step is behind sign-in.
+- **Main strengths.** The entry, the two tabs, the Keep and Continue Payment exits, the paused card with "Resume", the resume scheduling screen and the before-approval and before-payment cancellations are coherent designs. In the source the list, tabs, pause and payment return exist in English and Arabic, every endpoint takes the customer from the session and checks ownership, and transitions lock the subscription row.
+- **Main concerns.** An active cancellation takes effect at once instead of going to the vendor (DF-003-F001); one generic dialog replaces the three stage dialogs and their charge and refund wording (DF-003-F002); the resume schedule screen is absent (DF-003-F003); the balance counts calendar days that fall during a pause (DF-003-F006); request cards lack their actions (DF-003-F007).
+- **Remaining implementation risks.** A pause or cancellation can leave a delivery agent's live job open, and in the source the agent can still open the released compartment, a physical-access risk rated High (DF-003-F005). Pause has no cut-off or vendor notice (DF-003-F004). A paid cancellation leaves no refund record and a receipt sent on time can expire the request (DF-001-F001). Subscription error messages are shown in English only. No CMS page exists for service subscriptions or refund cases (SYS-F004).
+- **Remaining business decisions.** CF-003 and Q-008 decide whether an active cancellation needs vendor approval, the refund rule by stage and the wording when money may already have been transferred; CF-017 decides who records the refund outcome; CF-002 and Q-009 decide the balance unit, the pause cut-off and limits, and whether the vendor approves a resumed schedule.
+- **Recommended improvements.** The product owner should decide CF-003, Q-008 and CF-017 first, then CF-002 and Q-009. Engineering should correct DF-003-F005 regardless of those decisions, then implement the stage dialogs, the resume screen and the request-card actions, and retest every branch in both languages on an isolated environment with test accounts. Evidence: source verified (build 16); runtime pending; business decision pending: Q-008, Q-009, CF-002, CF-003, CF-017.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 18 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-003/DS-026` | Notes only | Approve | Opening a confirmation dialog from Cancel is unaffected by Q-008 and CF-003; those decisions govern the dialog content and the outcome, which remain Notes only at UI-024 and DS-027. |
+| `DF-003/DS-026/UI-021` | Notes only | Approve | The Cancel action on the active card is clearly designed; the balance-unit question (CF-002) concerns another element of the card and is kept at DS-025/UI-021 and DR-022. |
+| `DF-003/DS-028/UI-024` | Notes only | Approve | The decline exit is the only part of the modal used at this step and no option of Q-008 or CF-003 changes it; the request wording stays Notes only at DS-026 and DS-027. |
+| `DF-003/DS-028/UI-021` | Notes only | Approve | The return to an unchanged list is clear; the balance-unit conflict is assessed once at DS-025/UI-021. |
+| `DF-003/DS-029/UI-021` | Notes only | Approve | The Pause control on the card is clearly designed; Q-009 governs the pause rules, which keep the step DS-029 at Notes only. |
+| `DF-003/DS-030` | Notes only | Approve | Opening the scheduling screen is clearly designed and unaffected by the Q-009 vendor-approval question, which governs the submission at DS-031. |
+| `DF-003/DS-030/UI-022` | Notes only | Approve | The Resume entry on the paused card is clearly designed; the balance question is kept at DS-029/UI-022. |
+| `DF-003/DS-030/UI-023` | Notes only | Approve | The schedule picker is clearly designed for this step; how a resumed schedule is approved is a Q-009 question for the submission at DS-031. |
+| `DF-003/DS-032/UI-021` | Notes only | Approve | The request-card layout is clearly designed; the View Details destination question does not change the card content. |
+| `DF-003/DS-032/UI-026` | Notes only | Approve | At the tab switch only the underlying Requests list state is in scope; the modal wording is assessed at DS-034 and DS-035. |
+| `DF-003/DS-033` | Notes only | Approve | Before vendor approval no money has moved, so no Q-008 option changes the immediate free cancellation; the server already implements it. |
+| `DF-003/DS-033/UI-025` | Notes only | Approve | The modal is correct and unambiguous for the before-approval stage; the defect is in the implementation only. |
+| `DF-003/DS-034` | Notes only | Approve | The cancellation and schedule release are clear and unaffected by the hold-time question; the no-charge wording is assessed separately at DS-034/UI-026 and DR-137. |
+| `DF-003/DS-035/UI-026` | Notes only | Approve | The Continue Payment exit is clear and unaffected by the open cancellation rules; the missing button is an implementation gap. |
+| `DF-003/DR-024` | Notes only | Approve | The customer's choice of a new schedule is unaffected by the Q-009 vendor-approval question, which is kept at DS-031. |
+| `DF-003/DR-026` | Notes only | Approve | The statement is true for a stage with no payment, and no realistic Q-008 option changes it; only the wording is missing in the build. |
+| `DF-003/DR-027` | Notes only | Approve | The release statement is correct whatever hold time Q-008 sets; the hold time governs expiry, not this wording. |
+| `DF-003/DR-028` | Notes only | Approve | The tab and card structure is clear; the View Details destination is a detail that does not change the rule. |

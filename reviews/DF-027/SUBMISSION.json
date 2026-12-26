@@ -1,0 +1,187 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:34:03.522Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-027"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "Q-002",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. Shop order to a locker (DF-007): CliQ or bank transfer only. Shop order to an address (DF-008): cash on delivery, or CliQ or bank transfer paid to the vendor. A transfer is due after the vendor accepts, within a payment window set by product and separate from the vendor response window; a request for a new receipt reopens that window; the order is paid when the vendor confirms the receipt against the amount and the order reference. Vendor side (DF-009): only transfer orders enter the receipt gate, and cash orders are confirmed at acceptance. Cash at delivery (DF-012): the captain sees the amount due and confirms collection before completing; the amount, the captain and the time are stored, the vendor sees the cash each captain holds, and cash orders stay out of shared deliveries until settlement between vendors is decided. Store gift (DF-020): paid by the sender like a locker shop order, goods and delivery fee included; the recipient never pays or sees the price. Locker gift: nothing is charged in the app; the courier fee is agreed with the courier, stated before the deposit, and the order is not labelled cash on delivery. Locker purchase (DF-027): CliQ or bank transfer to the platform after approval, within a time limit set by product; paid when operations confirm the receipt; activation waits for it; no card until a gateway is approved, and no cash.\nWhy: It reuses the built transfer gate and server rules. Source verified (build 16), runtime pending: a rejected receipt does not reopen the payment window (DF-008-F001); delivery confirmation marks cash paid with no collection record (DF-012-F007); the locker purchase app offers no payment step (DF-027-F001).\nBusiness impact: Customers know when and how to pay, vendors and operations can reconcile transfers and the cash captains hold, and no money is taken for locker purchases that may still be rejected.\nDecision owner: The authorized company decision-maker (commercial) decides methods, due times, windows and settlement. Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the window lengths, cash settlement between vendors, and refunds after payment (Q-008).",
+      "updatedAt": "2026-12-26T16:16:14.079Z"
+    },
+    {
+      "key": "DF-027/DS-228/UI-251",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The customer timeline ends at Active and shows no delivery confirmation stage. Whether the customer should see the operations confirmation before activation depends on the Q-014 decision about delivery confirmation and activation authority. Evidence: source verified (build 16); runtime pending; business decision pending: Q-014. Ref: DF-027-E007, DF-027-E011.",
+      "updatedAt": "2026-12-26T16:18:02.724Z"
+    },
+    {
+      "key": "DF-027/DS-226/UI-210",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "On the review screen Submit is enabled only when CliQ is selected; Visa is displayed but refused. Whether Visa should appear at all, and what the customer must do to pay after submitting, are open under CF-019 and Q-002, so the submission role of this screen cannot be approved yet. Evidence: source verified (build 16); runtime pending; business decision pending: CF-019, Q-002. Ref: DF-027-E004, DF-027-E005.",
+      "updatedAt": "2026-12-26T16:18:01.792Z"
+    },
+    {
+      "key": "DF-027/DS-227/UI-195",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Manage my lockers lists purchase requests as tracking cards, which is the entry the step gives this screen. The screen is clear and implementable; the build 19 rendering with real requests is runtime pending. No implementation gap specific to this screen was found in the source. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-027-E007.",
+      "updatedAt": "2026-12-26T16:18:02.191Z"
+    },
+    {
+      "key": "DF-027/DS-227",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A tracking card on Manage my lockers shows the stages from pending approval to active, without a payment stage. The design asks for tracking from order to activation (DR-199), but who moves each stage, and whether delivery must be confirmed before activation, is open under Q-014. Operators have no CMS page for the later stages in the April 2026 snapshot. Evidence: source verified (build 16); runtime pending; business decision pending: Q-014. Ref: DF-027-E006, DF-027-E007, DF-027-E011, DF-027-E015, DF-027-E017.",
+      "updatedAt": "2026-12-26T16:18:02.058Z"
+    },
+    {
+      "key": "DF-027/DS-227/UI-226",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Track locker order appears on My Orders And Lockers while a request is trackable, which is the entry the step requires. The screen is clear. No implementation gap specific to this entry was found in the source. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-027-E007.",
+      "updatedAt": "2026-12-26T16:18:02.459Z"
+    },
+    {
+      "key": "DF-027/DS-227/UI-251",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Locker purchase progress is built as a timeline without the price or payment status. The stages it must show, and whether a payment or delivery confirmation stage appears before activation, depend on Q-014 and on the payment model under Q-002, so the screen stays notes only. Evidence: source verified (build 16); runtime pending; business decision pending: Q-014, Q-002. Ref: DF-027-E006, DF-027-E007, DF-027-E011.",
+      "updatedAt": "2026-12-26T16:18:02.325Z"
+    },
+    {
+      "key": "CF-019",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Locker purchase (DF-027): CliQ or bank transfer only, with Visa hidden until a card gateway is approved. Shop orders (DF-007, DF-008): CliQ or bank transfer on both paths, plus cash only for home delivery, as built. CliQ and bank transfer stay one option unless product requires separate reporting.\nWhy: It matches the server rules and removes an option that cannot be used. Source verified (build 16), runtime pending: the locker purchase server accepts only CliQ while the app shows Visa as not available yet (DF-027-E009), and the shop server refuses cash for lockers and gifts (DF-007-E008, DF-008-E005).\nBusiness impact: Customers are not offered a card payment that fails, and no cash is expected where nobody can receive it.\nDecision owner: The authorized company decision-maker (commercial and product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-002; a card gateway would need a separate commercial decision.",
+      "updatedAt": "2026-12-26T16:16:25.595Z"
+    },
+    {
+      "key": "DF-027/DS-226/UI-211",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Locker reservation submitted, the confirmation required by acceptance criterion AC-2, is not built; the app shows a snackbar and returns (DF-027-F007). The content of the screen, in particular the amount due and how to pay, depends on the locker payment methods under Q-002 and CF-019, so it stays notes only; the confirmation itself must be built whatever the decision. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, CF-019. Ref: DF-027-E005.",
+      "updatedAt": "2026-12-26T16:18:01.924Z"
+    },
+    {
+      "key": "DF-027/DS-224/UI-182",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On Installation location, the confirmed location leads to the next step, which is the transition the design gives this screen. The screen role is clear. In the build the next screen is the options and delivery-window step rather than a date and slot screen (DF-027-F006). Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-027-E002.",
+      "updatedAt": "2026-12-26T16:18:00.992Z"
+    },
+    {
+      "key": "Q-014",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: an operations administrator approves locker purchases and confirms payments in the CMS; operations record Preparing, Out for delivery and Delivered, and \"Confirm Delivery\" records Delivered; the locker is activated only when payment is confirmed and delivery is recorded. While a purchase awaits approval, the customer may view it, buy another locker after the prompt, and withdraw it. Once it is approved, the customer sees the payment instructions and may pay and upload a receipt, because money is due only after approval (Q-002, DF-027 context); withdrawal stays available until money has been sent, and later cancellations go through support with a recorded refund. Product sets a time limit and a reminder for unpaid requests. In the pending prompt (DF-019), \"Buy another\" opens the purchase flow and \"View previous request\" opens that request's tracking view, with withdrawal offered wherever the server allows it.\nWhy: Source verified (build 16), runtime pending: activation requires payment but not delivery, and every action after approval is an administrator API with no CMS page (SYS-F004); the app offers no payment step (DF-027-F001); the previous-request view offers no withdrawal (DF-019-F001).\nBusiness impact: Customers get access only to a paid and delivered locker, operations get a tool for every stage, and unpaid requests stop accumulating.\nDecision owner: The authorized company decision-maker (product and operations ownership). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. DF-019 and DF-027 are held by it. Outstanding: the unpaid time limit, operations staffing, and the CMS pages. This answer follows a correction proposed to the shared record so that payment timing matches Q-002.",
+      "updatedAt": "2026-12-26T16:17:42.091Z"
+    },
+    {
+      "key": "DF-027/DS-225",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The summary shows the locker type, delivery, estimated date, location and total. The payment methods in the design (CliQ and Visa) conflict with the shop checkout methods, and the build offers CliQ only, showing Visa but refusing it. Which methods apply to a locker purchase is open under CF-019 and Q-002, so the step stays notes only. Implementation gap whatever the decision: the review gives no payment instructions, and the app has no payment step (DF-027-F001). Evidence: source verified (build 16); runtime pending; business decision pending: CF-019, Q-002. Ref: DF-027-E004, DF-027-E009, DF-027-E010.",
+      "updatedAt": "2026-12-26T16:18:01.258Z"
+    },
+    {
+      "key": "DF-027/UI-248",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This screen is not tied to a step in the handoff, and its navigation endpoint is unverified. The map location step is the built way to choose a new installation location, so no design decision can be attached here. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-027-E002.",
+      "updatedAt": "2026-12-26T16:18:02.858Z"
+    },
+    {
+      "key": "DF-027/DS-223/UI-183",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Locker purchase options offers Ready-Made (Personal or Family) or a Customized Design arranged through support, which fits the step. The screen is clear and implementable. Implementation gap: when the plans fail to load, the options stay disabled without an error or retry (DF-027-F008). Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-027-E003.",
+      "updatedAt": "2026-12-26T16:18:00.575Z"
+    },
+    {
+      "key": "DF-027/DR-206",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule calls for Confirm Delivery at the final operations stage. No operator tool offers it; delivery can be recorded only through the administrative API, and recording it does not activate the locker. Q-014 decides who confirms delivery and whether activation needs it, so the rule stays notes only. Evidence: source verified (build 16); runtime pending; business decision pending: Q-014. Ref: DF-027-E008, DF-027-E009, DF-027-E016.",
+      "updatedAt": "2026-12-26T16:18:03.125Z"
+    },
+    {
+      "key": "DF-027/DS-223/UI-182",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Installation location offers a map pin, current location, place search and a manual address, which serves the step. The screen is clear and implementable; its build 19 rendering and the location permission prompt are runtime pending. No implementation gap specific to this screen was found in the source. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-027-E002.",
+      "updatedAt": "2026-12-26T16:18:00.709Z"
+    },
+    {
+      "key": "DF-027/DR-199",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule asks for the locker order status through activation. The customer tracking card covers pending approval to active, so the visible scope is built. Who updates each status, and whether delivery confirmation precedes activation, is open under Q-014, and the rule stays notes only until it is decided. Evidence: source verified (build 16); runtime pending; business decision pending: Q-014. Ref: DF-027-E007, DF-027-E011, DF-027-E015, DF-027-E017.",
+      "updatedAt": "2026-12-26T16:18:02.992Z"
+    },
+    {
+      "key": "DF-027/DS-225/UI-184",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choose date and time is the origin of the review step: the chosen slot leads to the purchase review. The design role is clear, and no open question changes it. Implementation gap: the screen does not exist in the build, so the review is reached from the delivery-window options instead (DF-027-F006). Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-027-E003, DF-027-E004.",
+      "updatedAt": "2026-12-26T16:18:01.392Z"
+    },
+    {
+      "key": "DF-027/DS-228",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The final operations stage is designed with Confirm Delivery (DR-206). In the source, delivery stages, payment confirmation and activation exist only as administrative API calls, and the April 2026 CMS snapshot has no page for them. Activation requires a settled payment but not a recorded delivery. Who confirms delivery and who may activate is open under Q-014, so the step stays notes only. Evidence: source verified (build 16); runtime pending; business decision pending: Q-014. Ref: DF-027-E008, DF-027-E009, DF-027-E010, DF-027-E013, DF-027-E016.",
+      "updatedAt": "2026-12-26T16:18:02.592Z"
+    },
+    {
+      "key": "DF-027/DS-224/UI-184",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choose date and time is the designed destination of this step, where the customer picks a date and an available slot (AC-1). The design is clear. Implementation gap: the screen is not built, and the build substitutes a priced delivery window (DF-027-F006). Figma is unavailable, so the screen content is known from the handoff title and step text only. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-027-E003.",
+      "updatedAt": "2026-12-26T16:18:01.124Z"
+    },
+    {
+      "key": "DF-027/DS-225/UI-210",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Locker purchase review and payment shows the installation details and a payment-method choice, but no payment instructions. The design offers CliQ and Visa, which CF-019 flags as inconsistent with the shop checkout; the permitted methods are open under CF-019 and Q-002, and they define this screen's content. Evidence: source verified (build 16); runtime pending; business decision pending: CF-019, Q-002. Ref: DF-027-E004.",
+      "updatedAt": "2026-12-26T16:18:01.525Z"
+    },
+    {
+      "key": "DF-027/DS-223",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing an option and setting the installation location is clear and built location first: Ready-Made (Personal or Family) or Customized Design through support, then a map pin, current location, place search or manual address. Implementation gap: catalogue installation locations are not offered, and a failed plan load leaves the options step disabled with no message (DF-027-F008). Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-027-E001, DF-027-E002, DF-027-E003, DF-027-E009.",
+      "updatedAt": "2026-12-26T16:18:00.425Z"
+    },
+    {
+      "key": "DF-027/DS-224",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The step and acceptance criterion AC-1 clearly require choosing a date and an available installation slot after the location. The design is clear and implementable, and Q-014 concerns delivery confirmation and activation, not slot selection. Implementation gap: the build offers a delivery window of 7, 45 or 90 days that sets the price, instead of a date and slot (DF-027-F006). If the product owner prefers the priced windows, the design should be changed through DF-027-R02. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-027-E003, DF-027-E009, DF-027-E015.",
+      "updatedAt": "2026-12-26T16:18:00.857Z"
+    },
+    {
+      "key": "DF-027",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: In the build 16 source, the purchase request and the tracking timeline are built in English and Arabic. Nothing in this flow was observed in build 19, because there is no test account or non-production backend. Option and location choice, the date and slot step and the tracking entry screens are clear designs; payment, confirmation content and the operations stages wait for decisions.\n\nMain strengths: A location-first purchase with map pin, place search and manual address; ready-made and customized options; a pending request with the amount due locked on the server; and a tracking card from pending approval to active in the customer app.\n\nMaterial gaps: The customer has no way to pay for a locker purchase in the app (DF-027-F001, Critical). The paid term starts at approval, before the customer has access (DF-027-F002). Rejection, cancellation and refund ignore money already sent (DF-027-F003). Lifecycle transitions are not serialized, and submission has no idempotency key (DF-027-F004). The customer chooses a priced delivery window, not an installation date and slot (DF-027-F006). The confirmation screen is not built (DF-027-F007).\n\nBlocking decisions: Q-014 decides who confirms delivery and who may activate (DS-228, DR-199, DR-206). Q-002 and CF-019 decide the permitted locker payment methods and therefore the review, submission and confirmation content. No open question covers the start of the paid term; it should be added to Q-014.\n\nRemaining implementation risks: Any signed-in user can create a subscription directly (DF-027-F005, instance of SYS-F012). A failed plan load leaves the options step disabled with no message (DF-027-F008). Operators have no CMS page for delivery, payment confirmation or activation in the April 2026 snapshot.\n\nRecommendation: Keep the purchase and scheduling screens as designed, or change the design through DF-027-R02 if the product owner prefers priced windows. Decide Q-014, Q-002 and CF-019. Add an in-app payment step consistent with the server payment view, start the term at activation once decided, and serialize transitions. Observe the flow in build 19 on a non-production backend before closing it.\n\nEvidence: source verified (build 16); runtime pending; business decision pending: Q-014, Q-002, CF-019.",
+      "updatedAt": "2026-12-26T16:18:03.259Z"
+    },
+    {
+      "key": "DF-027/DS-226",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Submission creates a pending purchase request with the amount due locked on the server. The app ends with a snackbar instead of the designed confirmation (DF-027-F007), gives no payment instructions (DF-027-F001) and sends no idempotency key (DF-027-F004). What the confirmation must tell the customer about payment depends on the locker payment methods under Q-002 and CF-019, so the step stays notes only. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, CF-019. Ref: DF-027-E005, DF-027-E006, DF-027-E008, DF-027-E009, DF-027-E010.",
+      "updatedAt": "2026-12-26T16:18:01.659Z"
+    }
+  ]
+}

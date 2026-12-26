@@ -1,0 +1,607 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:30.406Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-002"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-002/DR-019",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Weekly setup asks for a start date, one weekly drop-off day and a time window. The source accepts several drop-off days (DF-002-F004), and which vendor-configured return estimate the customer sees is open under Q-010 and Q-021. Q-009 should confirm one drop-off per week. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009, Q-010, Q-021. Ref: DF-002-E005.",
+      "updatedAt": "2026-12-26T16:15:35.030Z"
+    },
+    {
+      "key": "DF-002/DS-015",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing Dry Cleaning in the hub opens the dry-clean introduction, with the package list as the alternate path the canvas also shows. The step is clear enough to implement; in the source the card opens the packages and \"Learn more\" opens How it works. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E001, DF-002-E002.",
+      "updatedAt": "2026-12-26T16:15:26.198Z"
+    },
+    {
+      "key": "DF-002/DS-023/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After approval the help says to transfer the exact amount and upload the proof, which supports this step, but no control opens it here, and its wording on when payment is due depends on Q-002. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:31.698Z"
+    },
+    {
+      "key": "CF-021",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: the shared model, as built. The store sets its return windows and each package's turnaround; the customer chooses a drop-off slot and a return window; the return day is computed from the turnaround and the store's working days. Vendor setup (DF-005): correct the design's Arabic text that says the vendor sets the return time, and show the expected return day before submission. Customer help (DF-002): both languages add one sentence: \"The store sets the cleaning time and the return windows; you choose the window.\"\nWhy: The build implements this model end to end, and both app languages already describe the customer's choice; only the design's Arabic text disagrees. Source verified (build 16), runtime pending: the server requires a customer-chosen return window and computes the day (DF-005-E013, DF-002-E001).\nBusiness impact: Customers can plan collection and are told plainly that the store sets the cleaning time, which avoids disputes about late returns.\nDecision owner: The authorized company decision-maker (product: who selects the return time; copy in both languages). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is tied to Q-010.",
+      "updatedAt": "2026-12-26T16:15:36.730Z"
+    },
+    {
+      "key": "DF-002/DR-133",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The payment screen asks for the exact amount to be transferred. The rule is clear, and the source shows the server-quoted amount with an exact-amount warning. Handling of a mismatched amount is a Q-002 matter outside this rule. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E011.",
+      "updatedAt": "2026-12-26T16:15:35.981Z"
+    },
+    {
+      "key": "Q-009",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: plans are contract durations priced per delivery (breakfast) or per pickup (dry cleaning). Breakfast (DF-004, DF-001): One-Time covers the first week with one delivery on each selected day, followed by 2 Weeks and Full Month; several delivery days may be chosen; package and add-on prices are per delivery, and the review shows the total. Dry cleaning (DF-005, DF-002): One-Time Service is exactly one drop-off; a Weekly Subscription has one drop-off day a week for 2 weeks or 1, 2 or 3 months; the review shows the total and the price per drop-off. Pause and resume (DF-003): the balance counts deliveries or pickups left and does not change during a pause; a pause is allowed up to a cut-off before the next cycle and for a maximum length set by the decision-maker; resume offers the original schedule or another date, days and time among available slots, without vendor approval, and the vendor is notified. Vendor view (DF-006): vendors see deliveries remaining and pauses; a delivery the vendor marks failed is notified and made up by extending the end date, or refunded under the store policy where a make-up is impossible.\nWhy: It matches the server model, the quote and the cycle generator. Source verified (build 16), runtime pending: dry cleaning accepts several drop-off days a week, unlike the design (DF-002-F004); resume offers no schedule choice (DF-003-F003); failed cycles are neither notified nor made up (DF-006-F003).\nBusiness impact: Customers buy and see one consistent unit, vendors can plan around bounded pauses, and a failed delivery has a defined outcome.\nDecision owner: The authorized company decision-maker (product and commercial). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is the DF-001 branch decision and holds plan items in DF-002 to DF-006. Outstanding: the pause cut-off and maximum length; the vocabulary is settled with CF-001, CF-002 and Q-021.",
+      "updatedAt": "2026-12-26T16:15:09.665Z"
+    },
+    {
+      "key": "DF-002/DS-020",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "\"Continue\" from weekly setup leads to Review and Confirm. The transition is clear, but the review fields depend on open decisions: the time window and estimated return (Q-010), and monthly versus term price (Q-009). In the source the server validates and quotes the request; the review omits the collection window (DF-002-F008), and conflict fixes are lost at acceptance (DF-001-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, Q-009. Ref: DF-002-E006, DF-002-E007.",
+      "updatedAt": "2026-12-26T16:15:29.348Z"
+    },
+    {
+      "key": "DF-002/DS-023/UI-041",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor's request detail offers Accept and Reject, and the design also shows a payment proof block on a request not yet accepted, which conflicts with the rest of the flow (CF-004). The proposed answer is to remove that block; the source shows no proof row on a pending request. The screen is decided in DF-006. Evidence: source verified (build 16); runtime pending; business decision pending: CF-004. Ref: DF-002-E010.",
+      "updatedAt": "2026-12-26T16:15:31.964Z"
+    },
+    {
+      "key": "DF-002/DS-019/UI-018",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Weekly Subscription Setup is designed with one weekly drop-off day, a start date and a time window. The source lets the customer choose several drop-off days (DF-002-F004). Whether a weekly plan allows more than one drop-off is open under Q-009, and the return estimate under Q-010. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009, Q-010. Ref: DF-002-E005.",
+      "updatedAt": "2026-12-26T16:15:29.065Z"
+    },
+    {
+      "key": "Q-010",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: capacity is the number of subscriptions a vendor can serve in one bookable slot, shared by all packages of the service and labelled \"Capacity per slot\"; a daily cap is added only if the business asks for it. Breakfast (DF-004): capacity is consumed when the vendor accepts; edits to price, add-ons, plans and windows apply to new requests only, and accepted subscriptions keep their price and schedule; before saving, the app shows the number of pending and active subscriptions, and the slot length cannot change while subscriptions are live. Dry cleaning (DF-005, DF-002): capacity is per drop-off slot, checked at booking and again at acceptance; the store sets drop-off and return windows and each package's turnaround, the customer picks a return window, and the server computes the return dates and shows the first one before submission; turnaround and working days are stored on the request, so the accepted schedule equals the submitted one, also after a pause; lockers are reserved at acceptance. No return capacity is proposed unless the business reports return overload.\nWhy: It matches the server's counting and protects commitments already made. Source verified (build 16), runtime pending: the server counts per slot with no daily cap (DF-004-E013), dry-clean acceptance does not re-check capacity (DF-005-E012), and acceptance and resume re-read the current turnaround, so accepted schedules can drift (DF-001-F002).\nBusiness impact: Vendors are not overbooked, customers can plan collection, and store edits cannot silently move existing commitments.\nDecision owner: The authorized company decision-maker (product: capacity basis and edit policy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is the DF-004 branch decision. Outstanding: a daily cap, the warning wording, and the linked CF-012 and CF-021 answers.",
+      "updatedAt": "2026-12-26T16:15:36.697Z"
+    },
+    {
+      "key": "DF-002/DS-018/UI-017",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "This comparison shows Subscription Duration for Weekly Subscription and hides it for One-Time Service. The show and hide behaviour is clear, matches DR-018 and AC-1, and the source implements it. What one-time covers is decided at DS-018 and DR-033 under Q-009 and does not change this mock. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E004.",
+      "updatedAt": "2026-12-26T16:15:28.381Z"
+    },
+    {
+      "key": "DF-002/DS-021/UI-019",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At submission the review must offer \"Submit Request\" and state that payment follows vendor approval. Both are clear and consistent with DR-010 and the breakfast review, so the screen is approvable for this step; the price figure on it is decided at DS-020 under Q-009. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E007, DF-002-E008.",
+      "updatedAt": "2026-12-26T16:15:30.031Z"
+    },
+    {
+      "key": "CF-001",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: one plan vocabulary keyed to the stored durations, used on every surface in both languages. Breakfast (DF-004, DF-001): One-Time, captioned as one week with one delivery on each selected day, then 2 Weeks and Full Month, on customer setup, help texts, the vendor introduction, package chips and request cards; the vendor introduction no longer offers daily, weekly or monthly plans. Dry cleaning (DF-005, DF-002): One-Time Service (one drop-off) and Weekly Subscription for 2 Weeks, Full Month, 2 Months or 3 Months, on vendor and customer screens; the dry-clean introduction drops the cadence chips. Vendor cards (DF-006): request, order and subscriber cards use the same names as setup and checkout.\nWhy: Plans are durations on the server, not cadences. Source verified (build 16), runtime pending: the server stores one time, 2 weeks, 1 month, 2 months and 3 months (DF-004-E013), and the customer caption reads \"Try the service once\" although One-Time covers each selected day in the first week (DF-001-E009).\nBusiness impact: Vendors stop advertising cadences customers cannot buy, and customers see the same plan on every screen.\nDecision owner: The authorized company decision-maker (product and copy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is settled together with Q-009 and Q-021.",
+      "updatedAt": "2026-12-26T16:15:09.831Z"
+    },
+    {
+      "key": "DF-002/DS-017/UI-015",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At package choice each card should show its allowance so the customer picks the right size. No \"Up to N items\" field exists in the source, and whether allowances apply is open under Q-016. The card cannot be approved until that decision fixes what the customer chooses between. Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-002-E002, DF-002-E003.",
+      "updatedAt": "2026-12-26T16:15:27.683Z"
+    },
+    {
+      "key": "DF-002/DR-021",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Four notifications cover verified payment with permission to deposit, deposit received, collection for cleaning and readiness for pickup. The rule is clear about the events; the exact trigger for each is a Q-007 detail. Implementation gap: only the payment-verified and ready-for-pickup notifications exist in the source; deposit received and collection for cleaning are missing (DF-002-F007). Evidence: source verified (build 16); runtime pending. Ref: DF-002-E014, DF-002-E016.",
+      "updatedAt": "2026-12-26T16:15:35.297Z"
+    },
+    {
+      "key": "DF-002/DS-024/UI-012",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design lists the waiting screen again after proof submission, but its text is about vendor approval of the request, not proof verification, so whether the same screen is reused or a proof-review state is needed is ambiguous. The source shows a generic \"under review\" detail. Q-003 and CF-004 should settle the post-proof state. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, CF-004. Ref: DF-002-E011, DF-002-E012.",
+      "updatedAt": "2026-12-26T16:15:32.365Z"
+    },
+    {
+      "key": "DF-002/DS-021/UI-012",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "After submission the waiting screen tells the customer to await vendor approval and a notification, matching DR-012. The screen is clear, and the source shows the designed text for dry cleaning. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E008.",
+      "updatedAt": "2026-12-26T16:15:30.314Z"
+    },
+    {
+      "key": "DF-002/DS-017",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing a package should lead to the details and setup form for that package. The step is clear enough to implement and is consistent with the breakfast package choice. Implementation gaps: the source inserts an extra package detail screen before setup, and packages have no item allowance or paid extras (DF-002-F005); the allowance itself is decided under DR-016 and Q-016. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E002, DF-002-E003.",
+      "updatedAt": "2026-12-26T16:15:27.532Z"
+    },
+    {
+      "key": "DF-002/DR-020",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The review should show type, start date, duration, total drop-offs, day and time, estimated return, locker and monthly price. Which time window belongs on review, and whether the price is monthly or per term, are open under Q-010 and Q-009. The source shows the term total and omits the collection window (DF-002-F008). Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, Q-009. Ref: DF-002-E007.",
+      "updatedAt": "2026-12-26T16:15:35.164Z"
+    },
+    {
+      "key": "DF-002/DS-184/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The help tells the customer to drop off clothes at the chosen locker and time, but no screen supports that instruction in the design or in the source (DF-002-F001). The help should not promise an action that does not exist; Q-005 should decide the deposit mechanism. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-002-E001, DF-002-E015.",
+      "updatedAt": "2026-12-26T16:15:33.163Z"
+    },
+    {
+      "key": "DF-002/DS-015/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean help has no designed entry point from the hub, so its placement at this step is undefined. In the source its text is consistent between English and Arabic, but its return-time wording depends on CF-021, and its plan and extras wording on Q-009 and Q-016. The product owner should decide placement and those terms. Evidence: source verified (build 16); runtime pending; business decision pending: CF-021, Q-009, Q-016. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:26.731Z"
+    },
+    {
+      "key": "DF-002/DS-023/UI-012",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "While the vendor decides, the waiting state remains, and the approval notification moves the customer on. The screen is clear for this step; the source shows the approval deadline in the pending detail. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E008, DF-002-E011.",
+      "updatedAt": "2026-12-26T16:15:31.414Z"
+    },
+    {
+      "key": "DF-002/DS-024/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After proof submission the help says the vendor verifies the payment before activation, but it states no review time and no rejection path, and it has no entry point here. Both points depend on Q-003. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:32.498Z"
+    },
+    {
+      "key": "DF-002/DS-022/UI-011",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At acceptance the overlay must provide an explicit accept action and, if consent is required, keep a record of the policy version. Neither is designed, and the source records nothing. The reviewer recommends an explicit acceptance with a stored version if Q-015 keeps consent. Evidence: source verified (build 16); runtime pending; business decision pending: Q-015. Ref: DF-002-E009.",
+      "updatedAt": "2026-12-26T16:15:30.731Z"
+    },
+    {
+      "key": "DF-002/UI-245",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "This Home image shows the \"Services\" tile through which the customer reaches the dry-clean service. It is clear for its purpose; the handoff does not state its navigation endpoint, so the approval covers the entry presentation only. In the source the tile opens the services hub. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:33.564Z"
+    },
+    {
+      "key": "DF-002/DR-013",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The vendor approval notification opens the customer's payment screen. The rule is clear, and the source routes the dry-clean approval notification to the payment layout of the subscription detail. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E010, DF-002-E011.",
+      "updatedAt": "2026-12-26T16:15:34.230Z"
+    },
+    {
+      "key": "DF-002/DS-018/UI-016",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the type choice the form must show both locker selectors, the same-locker hint and the two service modes. These elements are present in the source, but the meaning of the modes is open under Q-009 and CF-001, and whether each package offers separate lockers depends on Q-006. A verdict should follow those decisions. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009, Q-006. Ref: DF-002-E004.",
+      "updatedAt": "2026-12-26T16:15:28.247Z"
+    },
+    {
+      "key": "DF-002/DR-016",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Dry-clean packages are listed with chips (\"All\", \"Wash\", \"Ironing\", \"Wash & Iron\", \"Light\") and an item limit such as up to five, eight or twelve items. Whether the limit is a catalogue field and who may change it is open under Q-016. The source shows vendor-category chips and no item limit (DF-002-F005). Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-002-E002, DF-002-E003.",
+      "updatedAt": "2026-12-26T16:15:34.631Z"
+    },
+    {
+      "key": "DF-002/DS-019/UI-016",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "On leaving Details and Setup, \"Continue\" must require both lockers, the service type and, for weekly, the duration. The source enforces those inputs, but the type and duration terms remain open under Q-009, so the exit cannot be approved independently of the setup decision. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009. Ref: DF-002-E004.",
+      "updatedAt": "2026-12-26T16:15:28.932Z"
+    },
+    {
+      "key": "DF-002/DS-024/UI-042",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor's proof queue receives the dry-clean receipt. The screen is decided in DF-006, and its rules depend on Q-003, so no verdict is given here. Implementation gap for DF-006: proofs of requests that have already expired can remain in the queue (DF-001-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-002-E012.",
+      "updatedAt": "2026-12-26T16:15:32.631Z"
+    },
+    {
+      "key": "DF-002/DS-023",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "When the vendor approves, the notification opens the approved request with transfer instructions. The step is clear and consistent with DR-012 and DR-013; the vendor decision itself is designed in DF-006. Implementation gap: acceptance rebuilds the schedule without the customer's chosen fixes (DF-001-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-002-E010, DF-002-E011.",
+      "updatedAt": "2026-12-26T16:15:31.281Z"
+    },
+    {
+      "key": "DF-002/DS-185",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "When items reach the pickup locker the customer receives a notification and collects the clothes. The notification and collection are off-screen, and no collection time limit is designed. In the source the \"Clothes ready\" notification and the customer unlock exist, but the hold lapses 48 hours after the collection window with no notice (DF-002-F002). The product owner should decide the collection window and what happens after it. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010. Ref: DF-002-E016, DF-002-E017.",
+      "updatedAt": "2026-12-26T16:15:33.297Z"
+    },
+    {
+      "key": "DF-002/DR-135",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The example promises pickup within 48 hours after each drop-off. Whether this is fixed or taken from the selected package is open under Q-010 and Q-021. The source uses a per-package turnaround, and the actual return can exceed the stated hours. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, Q-021. Ref: DF-002-E005.",
+      "updatedAt": "2026-12-26T16:15:36.248Z"
+    },
+    {
+      "key": "DF-002/DR-011",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A store return and refund policy overlay should appear before the request completes. Which services require consent and what happens on decline are open under Q-015. The source shows a fixed sentence instead of the policy and keeps no acceptance record. Evidence: source verified (build 16); runtime pending; business decision pending: Q-015. Ref: DF-002-E008, DF-002-E009.",
+      "updatedAt": "2026-12-26T16:15:33.964Z"
+    },
+    {
+      "key": "DF-002/DS-017/UI-016",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Details and Setup is the destination of package choice and must show the selected package with its lockers, service type and duration. The service type and duration terms are open under Q-009 and CF-001, so the form cannot be approved at its first appearance. In the source it is reached through an additional package detail screen. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009, CF-001. Ref: DF-002-E002, DF-002-E004.",
+      "updatedAt": "2026-12-26T16:15:27.832Z"
+    },
+    {
+      "key": "Q-003",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, with one rule for orders and subscriptions. The vendor, as the account holder, verifies the transfer receipt within a review time set by product, and either confirms the payment or asks for a new receipt with a reason (invalid proof, amount mismatch, unclear). What the DF-001 and DF-002 contexts call a rejection is this reason-coded request; no outcome is terminal. Each request for a new receipt gives the customer a fresh upload window. While a receipt awaits review the customer's deadline is paused, and overdue reviews move to an operations queue in the CMS. Orders (DF-009): confirmation moves the order to confirmed so preparation can start. Subscriptions (DF-001, DF-002, DF-006): confirmation activates the subscription and notifies the customer; unlike orders, the build does not pause expiry during review, so that pause must be added. A paid order or subscription ends only through cancellation with a recorded refund (Q-007, Q-008).\nWhy: Only the account holder can confirm that the money arrived, and the build already supports vendor verification; the gap is ownership of stalled reviews. Source verified (build 16), runtime pending: subscription requests expire while a receipt awaits review and late confirmations are refused (DF-001-F001); a new-proof request on an order does not reopen the window (DF-008-F001); no CMS page exists for the overdue-review queue (SYS-F004).\nBusiness impact: Customers who paid on time are no longer expired or stranded, vendors keep control of verification, and operations gain a safety net for reviews that stall.\nDecision owner: The authorized company decision-maker (product and commercial). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the vendor review time, the upload window, staffing of the operations queue, and the screen wording (Q-019, CF-007).",
+      "updatedAt": "2026-12-26T16:15:09.699Z"
+    },
+    {
+      "key": "DF-002",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The dry-clean subscription request is designed from the hub through package choice, one-time or weekly setup, review, store policy, vendor approval, payment proof, drop-off and collection. Of the 78 component items, 26 are approved and 52 are Notes only; none is rejected. The flow as a whole stays Notes only because the plan terms, the return time, the store policy, the proof review and the physical drop-off are not settled. All implementation statements are source verified (build 16); no step was observed in build 19 because runtime stopped at the sign-in boundary.\n\nMain strengths: The entry, introduction, package choice, waiting screen and payment instructions are clear; the duration field appears only for weekly subscriptions, as AC-1 requires; and the design keeps payment after vendor approval. In the source the request, approval, payment and ready-for-pickup notice exist in English and Arabic, and the server computes the quote and the return date.\n\nMaterial gaps: No customer action opens the drop-off compartment (DF-002-F001), and the vendor can record collection and return without a door event (DF-002-F003). The return hold lapses 48 hours after the collection window without notice (DF-002-F002). One-time bookings accept several drop-off days (DF-002-F004), and item allowances and paid extras are absent (DF-002-F005). A late activation doubles a week and keeps holds for the old window (DF-002-F006). Two of the four designed notices are missing (DF-002-F007), and the review omits the collection window (DF-002-F008).\n\nBlocking decisions: Q-009 and CF-001 decide the one-time and weekly terms; Q-010, Q-021 and CF-021 decide who sets the return time and whether the 48-hour promise is fixed; Q-016 decides allowances and extras; Q-015 decides the store policy and its record; Q-003 decides proof review outcomes; Q-005 governs door authority and proof of deposit and collection. CF-004 should be closed by removing the vendor's proof block on pending requests.\n\nRemaining implementation risks: Physical-access defects rated High (DF-002-F001 to DF-002-F003) mean clothes may not be deposited, or a ready notice may be sent without a recorded door event. The money defects DF-001-F001 and DF-001-F002 apply equally here, and no CMS page exists for subscription services (SYS-F004).\n\nRecommendation: The product owner should decide Q-009, Q-010 and Q-005 first, then Q-016, Q-015 and Q-003. Engineering should add the customer drop-off action once designed, tie collection and return to door events, and retest in build 19 with an isolated backend and test accounts. These are proposals for the authorized decision-maker, not approved requirements.\n\nEvidence: source verified (build 16); runtime pending; business decision pending: Q-009, CF-001, Q-010, Q-021, CF-021, Q-016, Q-015, Q-003, Q-005, CF-004.",
+      "updatedAt": "2026-12-26T16:32:55.673Z"
+    },
+    {
+      "key": "DF-002/DR-015",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The customer can submit a screenshot or receipt as payment proof. The rule is clear; formats, size and deadline are Q-002 details that do not change it. Implementation gap: the app uploads images from camera or gallery, but the server accepts any text as the proof link (DF-001-F007, DF-008-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-002-E012.",
+      "updatedAt": "2026-12-26T16:15:34.497Z"
+    },
+    {
+      "key": "DF-002/DS-018/UI-015",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the selected package determines which service types and durations are offered. Whether a package offers one-time, weekly or both is open under Q-009, and the package carries no such field in the design. The reviewer recommends that the product owner define this as part of the plan decision. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009. Ref: DF-002-E002.",
+      "updatedAt": "2026-12-26T16:15:28.516Z"
+    },
+    {
+      "key": "DF-002/DS-015/UI-014",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The dry-clean introduction explains the service before the customer continues, which suits a first visit, and the screen is clear enough to implement. Implementation gap: the source uses different step titles and lists drop-off before payment, unlike the designed sequence in which payment and proof come first. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:26.464Z"
+    },
+    {
+      "key": "DF-002/DS-017/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At package choice the help says customers can add items above the allowance and the total updates, but the source names fixed add-ons only and no extra-item control exists. Where the quantity is changed is open under Q-016 and Q-022 (DR-032). The product owner should decide before the help is approved here. Evidence: source verified (build 16); runtime pending; business decision pending: Q-016, Q-022. Ref: DF-002-E001, DF-002-E003.",
+      "updatedAt": "2026-12-26T16:15:27.981Z"
+    },
+    {
+      "key": "CF-004",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: a customer pays and uploads proof only after the vendor accepts the request. Correct UI-041 so that a request pending approval shows only the request with Accept and Reject and no payment proof block; receipts are reviewed in Payment Requests (UI-042, UI-043) after acceptance. The rule applies identically to breakfast (DF-001), dry cleaning (DF-002) and the vendor view (DF-006). A payment status on the accepted request detail may be added if product wants it.\nWhy: It is consistent with the designed text that payment follows vendor approval (DR-010, DR-031) and with the build. Source verified (build 16), runtime pending: the server accepts a proof only once payment is required or under verification (DF-001-E016), and the pending request detail has no receipt block (DF-006-E005).\nBusiness impact: No money moves before the vendor commits, so rejected or expired requests do not create refunds.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is linked to Q-003.",
+      "updatedAt": "2026-12-26T16:15:09.898Z"
+    },
+    {
+      "key": "DF-002/DR-032",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The help says customers can add items above the allowance and the total updates with the quantity. No screen in the design shows where the quantity is changed, and the source has no extra-item quantity (completed search, DF-002-F005). Q-016 and Q-022 should decide where it is set and how it is priced. Evidence: source verified (build 16); runtime pending; business decision pending: Q-016, Q-022. Ref: DF-002-E003.",
+      "updatedAt": "2026-12-26T16:15:35.566Z"
+    },
+    {
+      "key": "DF-002/DS-020/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the review step the help could explain the price and the return estimate, but its wording depends on the same open decisions as the review, Q-009 for the price and Q-010 with CF-021 for the return time, and it has no entry point here. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, CF-021. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:29.749Z"
+    },
+    {
+      "key": "DF-002/DS-024/UI-020",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At proof submission the payment screen must accept the receipt and show what happens next. Upload from camera or gallery exists in the source, and a re-upload is allowed under the original deadline. The state after submission and after a rejection is undefined and depends on Q-003 and CF-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, CF-004. Ref: DF-002-E011, DF-002-E012.",
+      "updatedAt": "2026-12-26T16:15:32.231Z"
+    },
+    {
+      "key": "DF-002/DS-016/UI-014",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the introduction must offer \"Continue\" to the packages. It does, and the source replaces the introduction with the dry-clean package list. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:26.998Z"
+    },
+    {
+      "key": "DF-002/DS-021",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "\"Submit Request\" should show the store policy overlay and, after acceptance, the waiting state. The overlay content, controls and decline path are not drawn (DR-011, DR-132). In the source the submission is idempotent and uses the server quote, but the dialog shows a fixed sentence instead of the store policy and records no acceptance. Q-015 must decide the policy and its record. Evidence: source verified (build 16); runtime pending; business decision pending: Q-015. Ref: DF-002-E008, DF-002-E009.",
+      "updatedAt": "2026-12-26T16:15:29.898Z"
+    },
+    {
+      "key": "DF-002/DS-018",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The customer picks One-Time Service or Weekly Subscription, and Subscription Duration appears only for weekly, as AC-1 requires. That part is clear, but what one-time means is open under Q-009 and CF-001: the source books one drop-off on each chosen day (DF-002-F004), while the help implies a single drop-off. The own-locker rule for both locations is open under Q-006. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009, CF-001, Q-006. Ref: DF-002-E004, DF-002-E005.",
+      "updatedAt": "2026-12-26T16:15:28.114Z"
+    },
+    {
+      "key": "DF-002/DR-014",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The transfer screen offers copy controls for the vendor bank name, account name and IBAN, which reduces transfer errors. The rule is clear, and the source has a copy control for each field. Implementation gap: the values come from live vendor records without review (SYS-F007). Evidence: source verified (build 16); runtime pending. Ref: DF-002-E011.",
+      "updatedAt": "2026-12-26T16:15:34.364Z"
+    },
+    {
+      "key": "DF-002/DR-134",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Activation follows the vendor's verification of the proof, and the customer is then notified. Which vendor decision activates and how it is communicated are open under Q-002 and Q-003. The source activates on confirmation and notifies, but a proof under review can expire (DF-001-F001), and a late activation shifts cycles (DF-002-F006). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, Q-002. Ref: DF-002-E012, DF-002-E013.",
+      "updatedAt": "2026-12-26T16:15:36.115Z"
+    },
+    {
+      "key": "DF-002/DS-016/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After the introduction the help could explain the dry-clean sequence, but no control opens it from the package list. The designed English and Arabic texts also differ on who sets the return time (DR-139, CF-021). The product owner should settle that wording and decide placement. Evidence: source verified (build 16); runtime pending; business decision pending: CF-021. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:27.398Z"
+    },
+    {
+      "key": "DF-002/DR-010",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The dry-clean review offers \"Submit Request\" and says payment follows vendor approval. This sequence is stated by the ticket completion condition and its acceptance criteria, so the rule is clear enough to implement; for subscriptions the design itself answers the timing part of Q-002. CF-004 should be closed by removing the vendor's proof block on pending requests. The source accepts proof only after approval. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E007, DF-002-E008.",
+      "updatedAt": "2026-12-26T16:15:33.830Z"
+    },
+    {
+      "key": "DF-002/DS-022",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Accepting the vendor policy should lead to the waiting state. The transition is inferred and no acceptance control is drawn. In the source the dialog's confirm button is the only acceptance; a pending request can still be cancelled, and the approval deadline expires it. Q-015 should decide the acceptance action and the decline path. Evidence: source verified (build 16); runtime pending; business decision pending: Q-015. Ref: DF-002-E008, DF-002-E009, DF-002-E013.",
+      "updatedAt": "2026-12-26T16:15:30.597Z"
+    },
+    {
+      "key": "DF-002/DS-015/UI-003",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "For the dry-clean entry the hub must present the Dry Cleaning card beside Daily Breakfast and the coming-soon card, and let the customer choose it. The design is clear, and the source shows the same cards. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:26.331Z"
+    },
+    {
+      "key": "DF-002/DS-184",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After payment is verified the customer should drop off clothes in the chosen locker at the chosen time. No deposit screen, door action or confirmation is designed; the step exists only in help text. In the source no customer action opens the drop-off compartment (DF-002-F001, completed search), and the vendor can mark items collected without a door event (DF-002-F003). Q-005 and Q-010 should decide door authority and proof of deposit. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005, Q-010. Ref: DF-002-E015, DF-002-E016.",
+      "updatedAt": "2026-12-26T16:15:32.897Z"
+    },
+    {
+      "key": "DF-002/DS-016",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "\"Continue\" on the dry-clean introduction opens the package list, as designed. The step is clear enough to implement, and the source performs the same transition. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:26.864Z"
+    },
+    {
+      "key": "DF-002/DS-023/UI-040",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor's request tabs are where the dry-clean request is approved. The screen is decided in DF-006, so no separate verdict is given here; its consistency with the customer's payment-after-approval sequence depends on closing CF-004. Evidence: source verified (build 16); runtime pending; business decision pending: CF-004. Ref: DF-002-E010.",
+      "updatedAt": "2026-12-26T16:15:31.831Z"
+    },
+    {
+      "key": "DF-002/DS-022/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "During policy acceptance the help would need to describe the store return and refund policy, which is not designed, and the help has no entry point at this step. Q-015 should define the policy first. Evidence: source verified (build 16); runtime pending; business decision pending: Q-015. Ref: DF-002-E001, DF-002-E009.",
+      "updatedAt": "2026-12-26T16:15:31.147Z"
+    },
+    {
+      "key": "DF-002/DS-185/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At collection the help matches the ready notification, but it states no collection deadline and no consequence of missing it. That limit is open under Q-010, and the help should state it once decided. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010. Ref: DF-002-E001, DF-002-E017.",
+      "updatedAt": "2026-12-26T16:15:33.430Z"
+    },
+    {
+      "key": "DF-002/DR-132",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor supplies the store policy during store application. No policy field exists in the vendor application, and no customer acceptance record exists (completed search). Q-015 must decide the policy version and how acceptance is recorded. Evidence: source verified (build 16); runtime pending; business decision pending: Q-015. Ref: DF-002-E009.",
+      "updatedAt": "2026-12-26T16:15:35.848Z"
+    },
+    {
+      "key": "DF-002/DS-020/UI-018",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "When the customer continues from weekly setup, the screen must validate the drop-off day and window and surface conflicts before the review. The validation is present in the source, but the screen still allows several days per week (DF-002-F004), and its terms wait for Q-009. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009. Ref: DF-002-E005, DF-002-E006.",
+      "updatedAt": "2026-12-26T16:15:29.482Z"
+    },
+    {
+      "key": "DF-002/DS-016/UI-003",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Back from the dry-clean package list returns to the Scheduled Services hub, giving a clear exit from this branch. The source pops back to the hub. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:27.264Z"
+    },
+    {
+      "key": "DF-002/DS-018/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "During type selection the help says a weekly subscription allows one drop-off per week, while the source accepts several days and its one-time copy invites more than one day (DF-002-F004). The help cannot be approved until Q-009 decides the plan terms. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009. Ref: DF-002-E001, DF-002-E005.",
+      "updatedAt": "2026-12-26T16:15:28.664Z"
+    },
+    {
+      "key": "DF-002/DR-018",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "\"Subscription Duration\" appears only for \"Weekly Subscription\" and is hidden for \"One-Time Service\". The rule is clear, satisfies AC-1 and is built in the source. Who chooses the duration values is a Q-010 and Q-021 detail that does not change the show and hide rule. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E004.",
+      "updatedAt": "2026-12-26T16:15:34.897Z"
+    },
+    {
+      "key": "DF-002/DS-021/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At submission the dry-clean help describes waiting for store approval, but it does not mention the store policy, and no control opens it from the review. The policy content depends on Q-015, and a verdict should follow that decision. Evidence: source verified (build 16); runtime pending; business decision pending: Q-015. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:30.448Z"
+    },
+    {
+      "key": "DF-002/DS-020/UI-019",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Review and Confirm should show type, start date, duration, total drop-offs, day and time, estimated return, locker and monthly price (DR-020). Whether the price is monthly or for the whole term, and which window belongs on review, is open under Q-009 and Q-010. The source shows the term total and omits the collection window (DF-002-F008). Evidence: source verified (build 16); runtime pending; business decision pending: Q-009, Q-010. Ref: DF-002-E007.",
+      "updatedAt": "2026-12-26T16:15:29.614Z"
+    },
+    {
+      "key": "DF-002/DS-016/UI-015",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Arriving from the introduction, the package list must let the customer compare packages by contents, allowance and price. The allowance that distinguishes the packages is open under Q-016 and absent in the source (DF-002-F005), so the comparison the design intends cannot be confirmed. A verdict should follow Q-016. Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-002-E002, DF-002-E003.",
+      "updatedAt": "2026-12-26T16:15:27.131Z"
+    },
+    {
+      "key": "DF-002/DS-024/UI-043",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor's proof detail offers confirmation, rejection and a request for a new proof. In the source both rejection and a new-proof request keep the request under review with the original deadline. What each outcome should do is open under Q-003, and the screen is decided in DF-006. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-002-E012.",
+      "updatedAt": "2026-12-26T16:15:32.765Z"
+    },
+    {
+      "key": "DF-002/DS-019",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "\"Continue\" leads to the weekly setup with a start date, weekly drop-off day and time window. The drawn screen is weekly only and the one-time path is not drawn, so half of this step has no design. Who sets the return time is open under Q-010 and CF-021, and the plan terms under Q-009. In the source the server computes the return date. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, CF-021, Q-009. Ref: DF-002-E005, DF-002-E006.",
+      "updatedAt": "2026-12-26T16:15:28.798Z"
+    },
+    {
+      "key": "DF-002/DS-184/UI-020",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After activation the approved request screen is the only designed place where a drop-off action could sit, but no such action is drawn, and the source shows none on any screen. A deposit action and its door step should be designed under Q-005 before this screen can be judged for the drop-off. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-002-E011, DF-002-E015.",
+      "updatedAt": "2026-12-26T16:15:33.030Z"
+    },
+    {
+      "key": "DF-002/DR-139",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The designed Arabic help says the vendor determines the return time; the English omits that qualification. In the source the vendor sets turnaround and windows and the customer picks a window, while the app copy omits the vendor qualification in both languages. Who sets the return time is open under Q-009 and CF-021. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009, CF-021. Ref: DF-002-E001, DF-002-E005.",
+      "updatedAt": "2026-12-26T16:15:36.647Z"
+    },
+    {
+      "key": "DF-002/DS-021/UI-011",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean policy overlay is a placeholder described by a note, without text or accept and decline controls. In the source a confirmation dialog without the store policy stands in, and acceptance is not recorded (DF-001-F006 applies equally). Q-015 should decide which services need consent and what declining does. Evidence: source verified (build 16); runtime pending; business decision pending: Q-015. Ref: DF-002-E008, DF-002-E009.",
+      "updatedAt": "2026-12-26T16:15:30.166Z"
+    },
+    {
+      "key": "DF-002/DR-006",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Dry-clean package lists carry \"Trusted Vendors\", \"Pause Anytime\" and \"Cancel Anytime\". The cancellation badge conflicts with the vendor-reviewed cancellation path (CF-003), and the pause and refund rules are open under Q-009 and Q-008. In the source pause is offered only when the subscription is active, and a cancellation opens no refund record. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009, CF-003. Ref: DF-002-E002, DF-002-E018.",
+      "updatedAt": "2026-12-26T16:15:36.515Z"
+    },
+    {
+      "key": "DF-002/DR-017",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Drop-off and pickup lockers are chosen separately and may be the same. The source supports both, but whether every package offers separate lockers, and whether the customer must own either locker, is open under Q-006 and Q-010. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006, Q-010. Ref: DF-002-E004.",
+      "updatedAt": "2026-12-26T16:15:34.763Z"
+    },
+    {
+      "key": "DF-002/DR-031",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Service help describes selecting the service, submitting, waiting for store approval, paying and uploading proof. The sequence is clear and matches the dry-clean flow. Implementation gap: the in-app introduction lists drop-off before payment, out of the designed order. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:35.432Z"
+    },
+    {
+      "key": "DF-002/DS-019/UI-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the setup step the help in the source says the customer picks the collection time, while the designed Arabic copy says the vendor determines the return time (DR-139). Who sets it is open under CF-021 and Q-009; the product owner should decide so that the help and the setup agree. Evidence: source verified (build 16); runtime pending; business decision pending: CF-021, Q-009. Ref: DF-002-E001, DF-002-E005.",
+      "updatedAt": "2026-12-26T16:15:29.199Z"
+    },
+    {
+      "key": "DF-002/DS-015/UI-015",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "When the customer arrives at the package list from the hub, each package should state its item allowance, for example up to five, eight or twelve items. Whether allowances are a catalogue field, and who sets them, is open under Q-016, and the source shows vendor-category chips with no allowance (DF-002-F005). The product owner should decide the allowance field before this screen is approved. Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-002-E002.",
+      "updatedAt": "2026-12-26T16:15:26.598Z"
+    },
+    {
+      "key": "DF-002/DS-022/UI-019",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the review sits behind the overlay and is where the customer returns on decline. The design does not define the decline or dismissal path; in the source the dialog's cancel returns here. Q-015 should settle what declining means for the request. Evidence: source verified (build 16); runtime pending; business decision pending: Q-015. Ref: DF-002-E007.",
+      "updatedAt": "2026-12-26T16:15:31.013Z"
+    },
+    {
+      "key": "DF-002/DR-012",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The submitted screen tells the customer to await vendor approval and a notification. The rule is clear, and the source text matches it for dry cleaning. The state after a rejection or expiry is a separate Q-007 matter. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E008.",
+      "updatedAt": "2026-12-26T16:15:34.097Z"
+    },
+    {
+      "key": "DF-002/DR-033",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The help limits a weekly subscription to one drop-off per week, while the source accepts more than one drop-off day per week (DF-002-F004). Whether the limit stands is part of the plan decision under Q-009; the product owner should confirm it so that setup and help agree. Evidence: source verified (build 16); runtime pending; business decision pending: Q-009. Ref: DF-002-E005.",
+      "updatedAt": "2026-12-26T16:15:35.715Z"
+    },
+    {
+      "key": "DF-002/DS-023/UI-020",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The approved dry-clean request shows the amount, bank details with copy controls, an exact-amount warning, a countdown and the upload. These instructions are clear enough to implement and mirror the breakfast payment screen. Implementation gaps: the countdown continues while the proof is reviewed (DF-001-F001), and bank details come from live vendor records (SYS-F007). Review outcomes are decided at DS-024 under Q-003. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E011.",
+      "updatedAt": "2026-12-26T16:15:31.548Z"
+    },
+    {
+      "key": "DF-002/DR-138",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The breakfast help promises a notification when breakfast reaches the locker. The rule is clear, the source sends a delivered notification for breakfast, and the rule is assessed in DF-001; it is recorded here because the handoff links it to the dry-clean introduction step. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E014, DF-002-E016.",
+      "updatedAt": "2026-12-26T16:15:36.382Z"
+    },
+    {
+      "key": "DF-002/DR-004",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The hub offers two scheduled services, Daily Breakfast tagged \"Popular\" and Dry Cleaning, with others shown as coming soon. The rule is clear for the dry-clean entry, and the source shows the same cards. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E001.",
+      "updatedAt": "2026-12-26T16:15:33.697Z"
+    },
+    {
+      "key": "DF-002/DS-022/UI-012",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Once the policy is accepted, the waiting screen appears as designed and offers a way back to the hub. The source shows it after confirmation, and the message is clear enough to implement. Evidence: source verified (build 16); runtime pending. Ref: DF-002-E008.",
+      "updatedAt": "2026-12-26T16:15:30.881Z"
+    },
+    {
+      "key": "DF-002/DS-024",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "\"Submit Payment Proof\" sends the receipt for vendor review, and the annotations describe successive notices for payment, deposit, cleaning and pickup. Who verifies, the review deadline and rejection outcomes are open under Q-003. In the source a proof under review can expire (DF-001-F001), a late activation shifts cycles (DF-002-F006), and two notices are missing (DF-002-F007). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-002-E012, DF-002-E013, DF-002-E014.",
+      "updatedAt": "2026-12-26T16:15:32.097Z"
+    }
+  ]
+}

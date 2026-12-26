@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. The locker dashboard opens an intro with *Start Now*. A five-step wizard follows. (1) *Receiver*: a phone lookup with a verified-name card. (2) *Package*: type, size, title and an optional description. (3) *Lockers*: the sender location, the recipient's locker or address, a time and an availability check. (4) *Delivery person*: optional phone lookup and a fee acknowledgement. (5) *Review*: the server's terms and an accept box. *Create order* re-checks both lockers on the server. When the recipient is registered and has a location, it holds a recipient door. It always holds a sender door with a six-digit access code. It creates a USER_LOCKER_DISPATCH order: CONFIRMED, cash on delivery, payment pending, zero price. It then invites the courier by push and SMS. The deposit screen opens the sender door once, uploads a photo and confirms the deposit. No QR code or access code is shown; the courier works from an SMS link. |
 | Main observations | Source-derived. Strong points: the caller comes from the token, and guest tokens are refused. The server re-checks both lockers at create and chooses the doors by size. Each door leg opens once, with an exception based on the board's own reading. A deposit leg cannot open a compartment that holds another delivery's parcel. The sender's subscription must cover the slot, and the end date is checked. Defects: (1) The recipient and courier lookups return any account's name, stored phone number, user ID and locker sites. They also accept a user ID, e-mail or name in place of a phone (DF-015-F001). (2) Every dispatch hold is auto-assigned a platform captain. That captain can open the compartment and use up the invited courier's single opening (DF-015-F002). (3) Locker delivery trusts the recipient account ID sent by the app (DF-015-F003). (4) A deposit can be confirmed without opening the door, and any URL is accepted as proof (DF-015-F004). (5) A dispatch has no deadline before deposit, and the sender cannot retrieve a deposited parcel (DF-015-F005). (6) Creation is not idempotent and leaves a recipient hold behind on failure (DF-015-F006). (7) Cancellation leaves the courier invitation live (DF-015-F007). (8) No QR code or access code follows the deposit, unlike the design (DF-015-F008). (9) The mapping error is English only and suggests an action the screen does not offer (DF-015-F009). The delivery fee is agreed outside the app. Server texts are English only (DF-031-F007). |
 | Evidence limitations | Not observed in build 19. The flow needs sign-in, a backend, fictional sender and recipient accounts with subscriptions, a fictional courier and locker hardware. Runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). The source declares build 16 (D07). Configuration was not read, so these are unknown: the push and SMS switches, the invitation lifetime, the collection grace period, the public link host and which hardware path is live. No hardware was contacted. |
-| Overall draft assessment | Implementation: *Confirmed Mismatch* for the flow, on exact source citations. DS-155 issues no QR code or access code (UI-115, UI-256, UI-257, DR-107). An unregistered recipient gets no stop message (DR-181). All other items are *Unverified*, and their source readings are mostly consistent. Design: 31 items are proposed for approval. 31 items, including the whole flow, stay *Notes only*. They wait for decisions on Q-006, Q-005, CF-009 and CF-024, and for an owner of the terms wording (DR-177). Nine findings: one Critical, two High, five Medium, one Low. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 30 Approve, 0 Reject, 31 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Confirmed Mismatch* for the flow, on exact source citations. DS-155 issues no QR code or access code (UI-115, UI-256, UI-257, DR-107). An unregistered recipient gets no stop message (DR-181). All other items are *Unverified*, and their source readings are mostly consistent. Design: 31 items are proposed for approval. 31 items, including the whole flow, stay *Notes only*. They wait for decisions on Q-006, Q-005, CF-009 and CF-024, and for an owner of the terms wording (DR-177). Nine findings: one Critical, two High, five Medium, one Low. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 14/14 · screen-at-step items 32/32 · rules 15/15 · acceptance criteria 4/4 · linked Q 2 · linked CF 2 · findings 9 |
 
@@ -615,7 +615,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | The help (English and Arabic) says *The app checks which doors are free*; it does not mention the reservation. |
 | Exceptions | The recipient door is reserved only for a registered recipient with a location. |
 | Consistency | Partly consistent |
-| Design decision | Approve |
+| Design decision | Notes only |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-015-E004, DF-015-E007 |
@@ -1272,7 +1272,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -1331,7 +1331,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-015/DR-124` | Approve | Unverified | Partially Collected | DF-015-E005 | Review shows a time-window clause. |
 | `DF-015/DR-125` | Notes only | Unverified | Partially Collected | DF-015-E009 | Instructions shown; order not enforced; proof waits for Q-005. |
 | `DF-015/DR-127` | Notes only | Unverified | Partially Collected | DF-015-E002, DF-015-E004 | Branches on registration and locations; waits for Q-006. |
-| `DF-015/DR-128` | Approve | Unverified | Partially Collected | DF-015-E004, DF-015-E007 | Both lockers are checked and reserved; the help mentions only the check. |
+| `DF-015/DR-128` | Notes only | Unverified | Partially Collected | DF-015-E004, DF-015-E007 | Both lockers are checked and reserved; the help mentions only the check. |
 | `DF-015/DR-177` | Notes only | Unverified | Partially Collected | DF-015-E005 | Liability and compliance clauses present, English only; owner needed. |
 | `DF-015/DR-178` | Approve | Unverified | Partially Collected | DF-015-E005 | Final button creates the dispatch; labelled *Create order*. |
 | `DF-015/DR-179` | Notes only | Unverified | Partially Collected | DF-015-E004 | Locker or address choice built; waits for Q-006. |
@@ -1360,6 +1360,47 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 62 of 62 flow items and 4 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-015 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:48.357Z) |
+| Native submission status | Submitted in the explorer and exported natively; 66 records in the flow export |
+| Expected scoped decision items | 62 |
+| Submitted scoped decision items | 62 |
+| Approved count | 30 |
+| Rejected count | 0 |
+| Notes-only count | 32 |
+| Linked questions answered | 2 (Q-005, Q-006) |
+| Linked conflicts answered | 2 (CF-009, CF-024) |
+| Missing review items | 0 |
+| Pending management decisions | CF-009, CF-024, Q-005, Q-006 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `b4707c57cd534cdcf131daf122ea3f60136f2405bf24095d8b84014f38cc1761`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The locker-to-locker dispatch design is clear from the recipient lookup through the locker check and review, and the build 16 source implements that part with server checks of both lockers. The deposit and the courier hand-over cannot be approved until the company decides who may reserve and open each dispatch door, what proves the deposit and which credential the courier receives. Nothing was observed in build 19, because runtime inspection stopped at the sign-in boundary.
+- **Main strengths.** The recipient is verified by mobile number before any parcel details are entered, both lockers are checked before the review and again at creation, a full recipient locker blocks the sender with a reason, and a missing hardware mapping has its own error state.
+- **Main concerns.** The recipient and courier lookups return another account's name, phone number, user ID and locker locations for any identifier (DF-015-F001, Critical). Every hold is auto-assigned a platform captain who can open the compartment (DF-015-F002), and the create trusts the recipient account ID sent by the app (DF-015-F003). A deposit can be confirmed without the door having been opened (DF-015-F004), a dispatch has no deadline before deposit and no retrieval path after it (DF-015-F005), a failed creation can leave a hold behind (DF-015-F006), and cancelling leaves the courier invitation live (DF-015-F007). After deposit no QR code or access code is shown, while the design depicts one (DF-015-F008).
+- **Remaining implementation risks.** Build 19 equivalence is unproven. The locker board, SMS delivery and the hand-over to the courier relay (DF-016) were not exercised. The terms and the deposit window wording have no owner, and server messages reach the sender in English only.
+- **Remaining business decisions.** Q-005 (door authority, the courier credential and deposit proof), Q-006 (routes for recipients without a locker or without an account), CF-009 (wizard shape and parcel labels) and CF-024 (order of address and parcel details).
+- **Recommended improvements.** Keep the lookup, parcel, locker and review structure as designed, and treat the lookup exposure, captain auto-assignment, recipient identity, deposit gating, failure clean-up and invitation cancellation as engineering corrections. The product owner must decide Q-005, Q-006, CF-009 and CF-024; the deposit and hand-over steps should then be re-reviewed together with DF-016 in an isolated build 19 test environment.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 1 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-015/DR-128` | Approve | Notes only | The help describes reserving a door on the recipient's subscription, which is the open Q-005 question that already governs the create step (DS-154); the rule is now treated consistently with that step. |

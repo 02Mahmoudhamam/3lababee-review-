@@ -1,0 +1,75 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:53.856Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-019"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-019/DS-180",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design leaves both destinations undrawn. In the source, \"Yes, buy another locker\" opens the normal purchase flow on the same screen, and the previous-request choice opens \"Track Locker Order\" with one tracking card per pending request but no withdrawal for customers who already hold a locker (DF-019-F001). The server accepts a new purchase whatever is pending. Whether a second purchase is allowed, and whether the previous request can be cancelled from here, is for the product owner to decide under Q-014; the reviewer recommends offering withdrawal wherever the server permits it. Evidence: source verified (build 16); runtime pending; business decision pending: Q-014. Ref: DF-019-E001, DF-019-E004, DF-019-E006.",
+      "updatedAt": "2026-12-26T16:17:41.659Z"
+    },
+    {
+      "key": "DF-019/DS-179/UI-001",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step Home must offer the locker purchase entry that starts the flow. The source shows the \"Buy your locker\" tile among the six Home entries and opens the purchase screen with the customer's identity, which is all this step needs from Home. Which other entries are live is a DR-001 matter and does not affect this entry. No visual equivalence with the design is claimed. Evidence: source verified (build 16); runtime pending. Ref: DF-019-E003.",
+      "updatedAt": "2026-12-26T16:17:41.392Z"
+    },
+    {
+      "key": "DF-019/DR-003",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule requires the pending prompt to offer buying another locker or viewing the previous request, and both options exist in the source. The rule's own product decision, where each option leads and whether a pending purchase may be cancelled from there, is open under Q-014, and the server currently accepts a repeat purchase regardless. The product owner should decide Q-014; the reviewer recommends that the previous-request view then offer withdrawal wherever the server allows it (DF-019-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-014. Ref: DF-019-E001, DF-019-E006.",
+      "updatedAt": "2026-12-26T16:17:42.058Z"
+    },
+    {
+      "key": "DF-019/DS-179",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"Buy Your Locker\" with a request awaiting approval should show the pending notice before any new purchase starts, and the step is clear enough to implement under any answer to Q-014, which governs the choices offered next. In the source the screen loads the customer's requests, keeps those awaiting approval and shows the prompt; a failed check blocks purchase until \"Retry\". Implementation gap: the prompt is a full page rather than the designed modal, and a missing user identifier shows a fixed English \"Invalid user\" text. Evidence: source verified (build 16); runtime pending. Ref: DF-019-E001, DF-019-E003, DF-019-E004.",
+      "updatedAt": "2026-12-26T16:17:41.259Z"
+    },
+    {
+      "key": "Q-014",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: an operations administrator approves locker purchases and confirms payments in the CMS; operations record Preparing, Out for delivery and Delivered, and \"Confirm Delivery\" records Delivered; the locker is activated only when payment is confirmed and delivery is recorded. While a purchase awaits approval, the customer may view it, buy another locker after the prompt, and withdraw it. Once it is approved, the customer sees the payment instructions and may pay and upload a receipt, because money is due only after approval (Q-002, DF-027 context); withdrawal stays available until money has been sent, and later cancellations go through support with a recorded refund. Product sets a time limit and a reminder for unpaid requests. In the pending prompt (DF-019), \"Buy another\" opens the purchase flow and \"View previous request\" opens that request's tracking view, with withdrawal offered wherever the server allows it.\nWhy: Source verified (build 16), runtime pending: activation requires payment but not delivery, and every action after approval is an administrator API with no CMS page (SYS-F004); the app offers no payment step (DF-027-F001); the previous-request view offers no withdrawal (DF-019-F001).\nBusiness impact: Customers get access only to a paid and delivered locker, operations get a tool for every stage, and unpaid requests stop accumulating.\nDecision owner: The authorized company decision-maker (product and operations ownership). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. DF-019 and DF-027 are held by it. Outstanding: the unpaid time limit, operations staffing, and the CMS pages. This answer follows a correction proposed to the shared record so that payment timing matches Q-002.",
+      "updatedAt": "2026-12-26T16:17:42.091Z"
+    },
+    {
+      "key": "DF-019/DR-001",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "In this flow the rule matters only for the locker purchase entry, which is present. The source has six Home tiles with English and Arabic labels; \"Smart Shop\" is singular, only the \"Buy your locker\" variant of the locker entry exists, and \"My Delivery\" carries a coming-soon note. Which entries open a destination in the release is the rule's own open decision under Q-018 and Q-022, so the rule as a whole cannot be approved from this flow. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018, Q-022. Ref: DF-019-E003.",
+      "updatedAt": "2026-12-26T16:17:41.925Z"
+    },
+    {
+      "key": "DF-019/DS-179/UI-002",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the prompt must tell the customer that a purchase is already pending and ask whether to buy another. The source copy matches, but the screen is a full page under the \"Buy new lockers\" bar instead of the designed modal, has no separate \"Locker Purchase Pending\" title, and labels the second action \"Follow the previous request\". Because the prompt's question itself presumes that a repeat purchase is allowed, its content cannot be approved until the product owner decides Q-014. Evidence: source verified (build 16); runtime pending; business decision pending: Q-014. Ref: DF-019-E001, DF-019-E002.",
+      "updatedAt": "2026-12-26T16:17:41.525Z"
+    },
+    {
+      "key": "DF-019",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: the designed flow, a pending-purchase prompt reached from the Home locker tile with two choices, is clear and is built in the source in English and Arabic, but where both choices lead and whether a second purchase is allowed while one is pending remain open under Q-014, so the flow as a whole cannot receive a verdict yet. Nothing was observed in build 19, which stopped at the sign-in boundary.\n\nMain strengths: the Home entry and the pending check are implemented as designed; a failed check blocks purchase until \"Retry\" rather than letting a duplicate through; the prompt copy matches the design.\n\nMaterial gaps: the prompt is a full page, not the designed modal, and the second action reads \"Follow the previous request\" rather than \"View Previous Request\". A customer who already holds a locker cannot withdraw a pending purchase in the app, although the server would accept it (DF-019-F001). Neither destination lets the customer pay (DF-027-F001).\n\nBlocking decisions: Q-014 (repeat purchase while one is pending, and the destination and actions of the previous-request view). Q-018 and Q-022 govern which Home entries are live in the release.\n\nRemaining implementation risks: the server accepts a new purchase whatever is pending, so the prompt is the only guard; payment, refund and duplicate-creation gaps recorded in DF-027 also reach this flow.\n\nRecommendation: the product owner should decide Q-014 first; then the team should align the previous-request view with that decision, offer withdrawal on every pending card the server allows to be withdrawn, and retest with and without an existing subscription in a non-production environment.\n\nEvidence: source verified (build 16); runtime pending; business decision pending: Q-014, Q-018, Q-022.",
+      "updatedAt": "2026-12-26T16:33:06.789Z"
+    },
+    {
+      "key": "DF-019/DS-180/UI-002",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the prompt must route the customer through one of its two actions. Both actions exist in the source, and Back returns from the tracking view to the prompt; after choosing to buy another locker, Back on the location step leaves the screen instead of returning to the prompt. The second label differs from the design. The actions cannot be approved until Q-014 fixes their destinations and the cancellation option. Implementation gap: the tracking cards omit withdrawal for subscribers (DF-019-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-014. Ref: DF-019-E001, DF-019-E005.",
+      "updatedAt": "2026-12-26T16:17:41.792Z"
+    }
+  ]
+}

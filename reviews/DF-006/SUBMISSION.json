@@ -1,0 +1,376 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:35.923Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-006"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-006/DS-049/UI-040",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The New tab lists cards \"Pending Approval\" with \"Accept\" and \"Reject\". The layout is clear, but the cards label plans \"Daily Plan / Weekly Plan / Monthly Plan\", one of the vocabularies in conflict under CF-001, so the card wording cannot be fixed until the product owner decides the plan names under Q-009. Implementation gap: the build shows the stored plan names (one time, 2 weeks, 1, 2 or 3 months), and list items include the full phone number (DF-006-F001). Evidence: source verified (build 16); runtime pending; business decision pending: CF-001, Q-009. Ref: DF-006-E004, DF-006-E017.",
+      "updatedAt": "2026-12-26T16:15:56.462Z"
+    },
+    {
+      "key": "DF-006/DS-049/UI-039",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the Requests counter on Manage Services must show pending requests and open the list, which is clear. In the source the counter shows the pending count and opens the request list. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E002.",
+      "updatedAt": "2026-12-26T16:15:56.329Z"
+    },
+    {
+      "key": "DF-006/DS-056",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening Orders from Manage Services to follow today's service orders is clear. In the source the Orders counter shows today's cycle count and opens today's operations with a date switcher, and a morning notification gives the day's counts. Implementation gap: order cards show the customer's full phone number (DF-006-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E002, DF-006-E014.",
+      "updatedAt": "2026-12-26T16:15:58.896Z"
+    },
+    {
+      "key": "DF-006/DS-057/UI-046",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The order details, showing customer, delivery locker with its identifier and status, package and time slot, are clear and appropriate for an active order. This approval covers the displayed content; which status changes the vendor may make is open under Q-007 (DR-050). Implementation gap: there is no separate screen, and the customer's full phone number is shown without a time limit (DF-006-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E014, DF-006-E017.",
+      "updatedAt": "2026-12-26T16:15:59.564Z"
+    },
+    {
+      "key": "DF-006/DS-055/UI-040",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the requests screen only needs its tab bar to switch to Cancel Requests, and the design shows this clearly. In the source the Cancel Requests tab is one of five tabs. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E004.",
+      "updatedAt": "2026-12-26T16:15:58.630Z"
+    },
+    {
+      "key": "Q-009",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: plans are contract durations priced per delivery (breakfast) or per pickup (dry cleaning). Breakfast (DF-004, DF-001): One-Time covers the first week with one delivery on each selected day, followed by 2 Weeks and Full Month; several delivery days may be chosen; package and add-on prices are per delivery, and the review shows the total. Dry cleaning (DF-005, DF-002): One-Time Service is exactly one drop-off; a Weekly Subscription has one drop-off day a week for 2 weeks or 1, 2 or 3 months; the review shows the total and the price per drop-off. Pause and resume (DF-003): the balance counts deliveries or pickups left and does not change during a pause; a pause is allowed up to a cut-off before the next cycle and for a maximum length set by the decision-maker; resume offers the original schedule or another date, days and time among available slots, without vendor approval, and the vendor is notified. Vendor view (DF-006): vendors see deliveries remaining and pauses; a delivery the vendor marks failed is notified and made up by extending the end date, or refunded under the store policy where a make-up is impossible.\nWhy: It matches the server model, the quote and the cycle generator. Source verified (build 16), runtime pending: dry cleaning accepts several drop-off days a week, unlike the design (DF-002-F004); resume offers no schedule choice (DF-003-F003); failed cycles are neither notified nor made up (DF-006-F003).\nBusiness impact: Customers buy and see one consistent unit, vendors can plan around bounded pauses, and a failed delivery has a defined outcome.\nDecision owner: The authorized company decision-maker (product and commercial). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is the DF-001 branch decision and holds plan items in DF-002 to DF-006. Outstanding: the pause cut-off and maximum length; the vocabulary is settled with CF-001, CF-002 and Q-021.",
+      "updatedAt": "2026-12-26T16:15:09.665Z"
+    },
+    {
+      "key": "DF-006/DS-058/UI-047",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The subscriber list, \"Customers subscribed to your service\", with filters and a name search, is clear and appropriate. Implementation gap: the build adds \"Payment confirmed\" and \"Completed\" filters, its All filter includes requests that never became subscriptions (DF-006-F005), and the details load the full phone number with no time limit (DF-006-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E016, DF-006-E017.",
+      "updatedAt": "2026-12-26T16:15:59.963Z"
+    },
+    {
+      "key": "DF-006/DR-046",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Manage Services with Subscribers, Orders, Total Revenue and Requests counters, service cards and \"Add Service\" is clear, but the rule's \"Delete\" has no defined effect on active subscriptions, and the handoff asks exactly that (Q-018). Because deleting a service can affect paying customers, the product owner must decide before approval. Implementation gap: Delete deactivates a package and leaves existing subscriptions running, no endpoint deletes a service, and Subscribers counts every request status (DF-006-F005). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-006-E002.",
+      "updatedAt": "2026-12-26T16:16:00.363Z"
+    },
+    {
+      "key": "DF-006/DS-054",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor chooses \"Accept\", \"Reject\" or \"Request New Proof\" on a payment at \"Pending Payment approval\", but the design does not say how Reject differs from Request New Proof, which state, deadline and notice follow each, or whether expiry waits while a proof is under review (Q-003). The product owner must decide these outcomes. Implementation gap: both rejection paths keep the request in verification under the original deadline with the same message, and a receipt sent on time can still expire the request (DF-001-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-006-E011, DF-006-E012.",
+      "updatedAt": "2026-12-26T16:15:58.231Z"
+    },
+    {
+      "key": "DF-006/DR-049",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule gives the vendor a \"Cancel Requests\" tab whose only drawn card is already \"Canceled\" with no actions, and the handoff asks which vendor control approves or declines an active cancellation (Q-008). This conflicts with DR-025 in DF-003 (CF-003). The product owner must decide whether vendors approve cancellations; the tab then needs either decision controls or a clear record title. Implementation gap: cancellations take effect immediately and the tab is read-only, with no refund record (DF-003-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-008, CF-003. Ref: DF-006-E019.",
+      "updatedAt": "2026-12-26T16:16:00.763Z"
+    },
+    {
+      "key": "CF-001",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: one plan vocabulary keyed to the stored durations, used on every surface in both languages. Breakfast (DF-004, DF-001): One-Time, captioned as one week with one delivery on each selected day, then 2 Weeks and Full Month, on customer setup, help texts, the vendor introduction, package chips and request cards; the vendor introduction no longer offers daily, weekly or monthly plans. Dry cleaning (DF-005, DF-002): One-Time Service (one drop-off) and Weekly Subscription for 2 Weeks, Full Month, 2 Months or 3 Months, on vendor and customer screens; the dry-clean introduction drops the cadence chips. Vendor cards (DF-006): request, order and subscriber cards use the same names as setup and checkout.\nWhy: Plans are durations on the server, not cadences. Source verified (build 16), runtime pending: the server stores one time, 2 weeks, 1 month, 2 months and 3 months (DF-004-E013), and the customer caption reads \"Try the service once\" although One-Time covers each selected day in the first week (DF-001-E009).\nBusiness impact: Vendors stop advertising cadences customers cannot buy, and customers see the same plan on every screen.\nDecision owner: The authorized company decision-maker (product and copy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is settled together with Q-009 and Q-021.",
+      "updatedAt": "2026-12-26T16:15:09.831Z"
+    },
+    {
+      "key": "DF-006/DS-056/UI-045",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Today's Orders\" list, showing the day's service orders with customer, plan and amount, is clear enough to implement; plan labels follow CF-001 but do not change the list structure. Implementation gap: the build groups orders by time slot rather than by plan, shows no amount, and shows the customer's full phone number (DF-006-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E014.",
+      "updatedAt": "2026-12-26T16:15:59.163Z"
+    },
+    {
+      "key": "DF-006/DS-058",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening Subscribers from Manage Services for an active service is clear and meets acceptance criterion AC-3. In the source the counter opens a list with status filters and a name search, and a subscription whose activation failed offers \"Retry activation\". Implementation gap: the count and the All filter include requests that never became subscriptions (DF-006-F005). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E016.",
+      "updatedAt": "2026-12-26T16:15:59.697Z"
+    },
+    {
+      "key": "DF-006/DS-048/UI-039",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the Manage Services screen only needs a visible \"Add Service\" action, which the design provides. In the source the button opens the service chooser. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E002.",
+      "updatedAt": "2026-12-26T16:15:55.930Z"
+    },
+    {
+      "key": "DF-006/DS-056/UI-039",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the Orders counter on Manage Services must open the day's orders, which is clearly designed. In the source the counter shows today's cycle count. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E002.",
+      "updatedAt": "2026-12-26T16:15:59.030Z"
+    },
+    {
+      "key": "DF-006/DS-050",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening a new request to see its details is clear and meets acceptance criterion AC-1, with \"Accept\" and \"Reject\" on the details. In the source the details show status, approval countdown, customer, package, plan, add-ons, locations, instructions and a schedule preview. Implementation gap: the full phone number is shown for every status (DF-006-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E005, DF-006-E017.",
+      "updatedAt": "2026-12-26T16:15:56.731Z"
+    },
+    {
+      "key": "DF-006/DS-052",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Switching to the Payment Requests tab to see proofs awaiting review is a clear step. Implementation gap: in the source the tab shows the receipt queue rather than the accepted requests, so accepted requests without a receipt appear in no tab, and receipts of expired, cancelled or confirmed subscriptions stay listed (DF-006-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E010, DF-006-E011.",
+      "updatedAt": "2026-12-26T16:15:57.430Z"
+    },
+    {
+      "key": "DF-006/DS-049",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening Requests for a selected service to review new requests is clear. In the source the Requests counter opens a list with five tabs (New, Payment Requests, Cancel Requests, Rejected, Expired), each loaded for the vendor's active store. Implementation gap: list items carry the customer's full phone number in every status, with no time limit (DF-006-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E004, DF-006-E017.",
+      "updatedAt": "2026-12-26T16:15:56.196Z"
+    },
+    {
+      "key": "DF-006/DS-054/UI-043",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the decision step the screen's three buttons must each lead to a defined outcome, and Q-003 has not defined how Reject and Request New Proof differ, so the button set and their confirmations cannot be fixed. Implementation gap: \"Confirm\" asks for no confirmation before marking the payment confirmed and attempting activation; \"Reject\" offers \"Invalid proof\" or \"Amount mismatch\"; both rejection paths have the same effect on the request. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-006-E010, DF-006-E011.",
+      "updatedAt": "2026-12-26T16:15:58.363Z"
+    },
+    {
+      "key": "DF-006/DS-047/UI-039",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "On arrival the Manage Services screen shows Subscribers, Orders, Total Revenue and Requests, a card per service with status, time, package, areas and plans, \"Delete\", \"Edit\" and \"Add Service\". The counters and cards are clear, but what \"Delete\" does to active subscriptions is open (DR-046, Q-018), and it affects customers who have paid. The product owner should decide whether a service with active subscribers can be deleted and what happens to them. Implementation gap: \"Delete\" deactivates a package and leaves its subscriptions running; no service can be deleted; a Payments counter is added. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-006-E002.",
+      "updatedAt": "2026-12-26T16:15:55.530Z"
+    },
+    {
+      "key": "DF-006/DS-053/UI-042",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the Payment Requests card only needs to open the proof review, which is clear. In the source the review screen reloads the queue and selects the receipt by its identifier. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E010.",
+      "updatedAt": "2026-12-26T16:15:57.964Z"
+    },
+    {
+      "key": "Q-008",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Subscriptions (DF-001, DF-003, DF-006): the customer may cancel at any stage without vendor approval. Before approval, and before payment with no receipt sent, cancellation is immediate and free and the reserved schedule is released. Once a receipt is under review or a payment is confirmed, cancellation opens a refund record automatically; the vendor decides the refund under its published policy (Q-015), records the outcome, and the customer is told by push and on the detail screen. For active or paused subscriptions, cycles inside a cut-off set by the decision-maker stay due. The vendor's \"Cancel Requests\" tab becomes an information list (CF-003). Completed shop orders (DF-022): eligible orders are completed shop orders with a real store, within the store's window counted from receipt (collection for locker orders, hand-over otherwise); the store decides returns, exchanges and refunds under its published policy and records the outcome (CF-017). Cancellation before completion follows Q-007.\nWhy: The handoff already places the refund with the vendor (DR-136), so an approval step adds a state without changing who decides on money. Source verified (build 16), runtime pending: customer cancellations open no refund record (DF-001-F001), and checkout asks customers to accept a store policy that no store can publish (DF-022-F005).\nBusiness impact: Every paid cancellation leaves a traceable refund outcome, the \"Cancel Anytime\" promise stays true, and vendors keep committed same-day cycles.\nDecision owner: The authorized company decision-maker (commercial and legal). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the cut-off, confirmation of the 48-hour default window and whether stores may set their own, and who reviews store policies.",
+      "updatedAt": "2026-12-26T16:15:09.764Z"
+    },
+    {
+      "key": "DF-006/DR-034",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dashboard content rule is decided in DF-009, where CF-011 and Q-018 govern the counters, tabs and Orders Summary entries. In this flow only the My Services card matters, and in the source it opens Manage Services; the Orders Summary has no \"Returned\" entry. Evidence: source verified (build 16); runtime pending; business decision pending: CF-011, Q-018. Ref: DF-006-E001.",
+      "updatedAt": "2026-12-26T16:16:00.229Z"
+    },
+    {
+      "key": "DF-006/DS-052/UI-040",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the requests screen only needs a tab bar that switches to Payment Requests, and the design provides it. In the source the tab bar switches among five tabs. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E004.",
+      "updatedAt": "2026-12-26T16:15:57.564Z"
+    },
+    {
+      "key": "Q-003",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, with one rule for orders and subscriptions. The vendor, as the account holder, verifies the transfer receipt within a review time set by product, and either confirms the payment or asks for a new receipt with a reason (invalid proof, amount mismatch, unclear). What the DF-001 and DF-002 contexts call a rejection is this reason-coded request; no outcome is terminal. Each request for a new receipt gives the customer a fresh upload window. While a receipt awaits review the customer's deadline is paused, and overdue reviews move to an operations queue in the CMS. Orders (DF-009): confirmation moves the order to confirmed so preparation can start. Subscriptions (DF-001, DF-002, DF-006): confirmation activates the subscription and notifies the customer; unlike orders, the build does not pause expiry during review, so that pause must be added. A paid order or subscription ends only through cancellation with a recorded refund (Q-007, Q-008).\nWhy: Only the account holder can confirm that the money arrived, and the build already supports vendor verification; the gap is ownership of stalled reviews. Source verified (build 16), runtime pending: subscription requests expire while a receipt awaits review and late confirmations are refused (DF-001-F001); a new-proof request on an order does not reopen the window (DF-008-F001); no CMS page exists for the overdue-review queue (SYS-F004).\nBusiness impact: Customers who paid on time are no longer expired or stranded, vendors keep control of verification, and operations gain a safety net for reviews that stall.\nDecision owner: The authorized company decision-maker (product and commercial). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the vendor review time, the upload window, staffing of the operations queue, and the screen wording (Q-019, CF-007).",
+      "updatedAt": "2026-12-26T16:15:09.699Z"
+    },
+    {
+      "key": "DF-006/DS-052/UI-042",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The Payment Requests tab listing requests at \"Pending Payment approval\" with their payment proof is clear for this step. What each inline action leads to is decided at DS-054 under Q-003. Implementation gap: the queue filters only on the receipt status, so proofs of subscriptions that left payment verification stay listed and counted (DF-006-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E010, DF-006-E011.",
+      "updatedAt": "2026-12-26T16:15:57.697Z"
+    },
+    {
+      "key": "DF-006/DS-048/UI-029",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Reaching the chooser \"What service do you offer?\" from Manage Services is the correct destination for adding a service. In the source both cards are shown, breakfast with a \"Popular\" badge, and a type already offered is dimmed; setup is assessed in DF-004 and DF-005. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E003.",
+      "updatedAt": "2026-12-26T16:15:56.063Z"
+    },
+    {
+      "key": "DF-006/DS-050/UI-041",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The pending request details show a \"Payment Proof, Approval Need\" block while the status is still \"Pending Approval\", although the rest of the design requests payment only after the vendor accepts (CF-004). Which side changes depends on the product owner's decision under CF-004 and Q-003 on when proof may be submitted and reviewed; the review expects proof to follow acceptance, as in DF-001. Implementation gap: the build shows no proof block on the details, and shows the full phone number (DF-006-F001). Evidence: source verified (build 16); runtime pending; business decision pending: CF-004, Q-003. Ref: DF-006-E005.",
+      "updatedAt": "2026-12-26T16:15:57.014Z"
+    },
+    {
+      "key": "DF-006/DR-051",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Listing subscribers with All, Active, Paused and Canceled filters and a customer-name search is clear; Q-009 governs pause rules, not whether a paused state exists. Implementation gap: the build adds \"Payment confirmed\" and \"Completed\" filters and searches on the device; All includes requests that never became subscriptions (DF-006-F005). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E016.",
+      "updatedAt": "2026-12-26T16:16:01.029Z"
+    },
+    {
+      "key": "CF-004",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: a customer pays and uploads proof only after the vendor accepts the request. Correct UI-041 so that a request pending approval shows only the request with Accept and Reject and no payment proof block; receipts are reviewed in Payment Requests (UI-042, UI-043) after acceptance. The rule applies identically to breakfast (DF-001), dry cleaning (DF-002) and the vendor view (DF-006). A payment status on the accepted request detail may be added if product wants it.\nWhy: It is consistent with the designed text that payment follows vendor approval (DR-010, DR-031) and with the build. Source verified (build 16), runtime pending: the server accepts a proof only once payment is required or under verification (DF-001-E016), and the pending request detail has no receipt block (DF-006-E005).\nBusiness impact: No money moves before the vendor commits, so rejected or expired requests do not create refunds.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is linked to Q-003.",
+      "updatedAt": "2026-12-26T16:15:09.898Z"
+    },
+    {
+      "key": "DF-006/DR-054",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The help text says managing a service covers editing, packages, availability status, reviewing requests and payments, following active orders, and following pause, resume and cancel requests. The handoff leaves open where a vendor changes availability or manages pause and resume requests (Q-018, Q-022), and the customer design has no vendor step for pause or resume. The product owner should decide these responsibilities before the help is approved. Implementation gap: pause and resume appear to the vendor only as a \"Paused\" filter, cancellations are read-only, and the help does not exist (DF-006-F006). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018, Q-022. Ref: DF-006-E016, DF-006-E021.",
+      "updatedAt": "2026-12-26T16:16:01.163Z"
+    },
+    {
+      "key": "DF-006/DS-050/UI-040",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the list only needs each request card to open its details, and the design shows that clearly; the plan labels on the cards are assessed at DS-049 under CF-001. In the source a card tap opens \"Request Details\". Evidence: source verified (build 16); runtime pending. Ref: DF-006-E004.",
+      "updatedAt": "2026-12-26T16:15:56.880Z"
+    },
+    {
+      "key": "DF-006/DS-057",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening an order to see its details is clear. Implementation gap: the source has no separate order-details screen; each card shows the details inline with actions to mark delivered, collected or returned, open the locker, assign a captain or report a problem; a failed delivery is neither notified to the customer nor made up (DF-006-F003), and marking delivered needs no record of a door opening. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E014, DF-006-E015.",
+      "updatedAt": "2026-12-26T16:15:59.297Z"
+    },
+    {
+      "key": "CF-003",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: cancellation is immediate at every stage, without vendor approval. Customer side (DF-001): before payment nothing is owed; after a receipt is sent or a payment confirmed, cancelling opens a refund case and the refund follows the vendor's published policy; the \"Cancel Anytime\" badge gains a short refunds qualifier worded by product, and the cancel confirmation says the same. Cancellation dialog (DF-003): UI-024 becomes an immediate-cancellation dialog stating the cut-off and the refund path, not a request sent for approval. Vendor tab (DF-006): \"Cancel Requests\" becomes a read-only record of customer cancellations with reasons and refund status, possibly renamed \"Cancellations\".\nWhy: The build is already immediate, and the handoff places the refund decision with the vendor in any case (DR-136). Source verified (build 16), runtime pending: cancellation is immediate in any non-terminal state (DF-001-E018), the vendor tab lists cancellations already made (DF-003-E022), and no customer cancellation opens a refund case (DF-001-F001).\nBusiness impact: The marketing promise stays honest, customers know that refunds follow the vendor's policy, and vendors are not given an approval queue without a deadline.\nDecision owner: The authorized company decision-maker (cancellation and refund policy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided with Q-008, which sets the cut-off and the refund record.",
+      "updatedAt": "2026-12-26T16:15:09.865Z"
+    },
+    {
+      "key": "DF-006/DS-047/UI-028",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the dashboard's role is to offer the My Services card with \"Manage Services\", which is clearly designed. The counters, tabs and Orders Summary on the same screen are decided in DF-009 under CF-011 and do not affect this entry. In the source the card opens the services management screen. Visual equivalence is not claimed. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E001.",
+      "updatedAt": "2026-12-26T16:15:55.396Z"
+    },
+    {
+      "key": "DF-006/DS-049/UI-152",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "When the vendor opens requests, the help should explain reviewing new requests and payment proofs. Reviewing new requests is clear, but the proof outcomes depend on Q-003 (whether \"Reject\" differs from \"Request New Proof\"), so this section of the help cannot be finalised yet. Implementation gap: no vendor help exists (DF-006-F006). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-006-E021.",
+      "updatedAt": "2026-12-26T16:15:56.596Z"
+    },
+    {
+      "key": "DF-006/DS-058/UI-039",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the Subscribers counter on Manage Services must open the subscriber list, which is clear. Implementation gap: the counter is the size of the unfiltered list, including pending, rejected and expired requests, so the vendor's main metric is overstated (DF-006-F005). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E002, DF-006-E016.",
+      "updatedAt": "2026-12-26T16:15:59.830Z"
+    },
+    {
+      "key": "DF-006/DR-047",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Letting the vendor accept or reject a new request at \"Pending Approval\", from the list or from its details, is clear, and the linked questions do not change it. In the source both actions exist in both places, rejection requires a reason sent to the customer, acceptance reserves lockers and starts the payment window, and a repeated call returns the current state. Implementation gap: acceptance skips the capacity check (DF-001-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E007, DF-006-E008.",
+      "updatedAt": "2026-12-26T16:16:00.497Z"
+    },
+    {
+      "key": "DF-006/DR-048",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A payment request at \"Pending Payment approval\" showing the proof with \"Accept\", \"Reject\" and \"Request New Proof\" is the right structure, but the handoff asks what distinguishes Reject from Request New Proof (Q-003), and the answer determines states, deadlines and customer notices. The product owner must decide before approval; the review recommends pausing the payment deadline while a proof is under review. Implementation gap: both rejections keep the request in verification under the original deadline (DF-001-F001), and stale proofs stay queued (DF-006-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-006-E011, DF-006-E012.",
+      "updatedAt": "2026-12-26T16:16:00.630Z"
+    },
+    {
+      "key": "DF-006",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The vendor's management of service requests and subscriptions is a clear and largely implementable design: Manage Services, adding a service, new requests with Accept and Reject, payment proof review, cancellations, today's orders and subscribers. Of the 45 component items, 31 are approved and 14 are Notes only; none is rejected. The flow as a whole stays Notes only because proof outcomes, cancellation authority and service deletion depend on open decisions. Implementation statements are source verified (build 16); no step was observed in build 19.\n\nMain strengths: Every step exists in the source in English and Arabic. Identity comes from the signed-in token and every endpoint checks store ownership. Acceptance locks the request, reserves locker legs and starts the payment window; rejection requires a reason; decisions notify the customer; repeated calls are safe.\n\nMaterial gaps: The design does not define how \"Reject\" differs from \"Request New Proof\" (Q-003); the Cancel Requests tab has no decision control while DF-003 designs vendor approval (CF-003); a pending request shows a proof block before payment is requested (CF-004); request cards use a plan vocabulary in conflict (CF-001); \"Delete\" has no defined effect on active subscribers.\n\nBlocking decisions: Q-003 (proof outcomes, deadlines and expiry during review); Q-008 and CF-003 (cancellation authority and refunds); CF-004 (when proof may be submitted); CF-001 and Q-009 (plan names, failed-delivery entitlement); Q-018 and Q-022 (service deletion, availability, pause and resume handling, help content).\n\nRemaining implementation risks: The vendor receives every customer's full phone number in any status with no time limit, a personal-data defect rated High (DF-006-F001). Stale proofs stay in the review queue and can be rejected after the request ended (DF-006-F002). A failed delivery is not notified or made up (DF-006-F003). A receipt under review can still expire and acceptance skips the capacity check (DF-001-F001, DF-001-F003). The proof notification opens a screen without the proof (DF-006-F004), and the Subscribers count is overstated (DF-006-F005).\n\nRecommendation: Engineering should correct DF-006-F001 regardless of the open decisions. The product owner should decide Q-003, then CF-003 with Q-008, then CF-004 and the deletion rule. Afterwards the proof queue, failed-delivery handling and help should be aligned and every branch retested in both languages with fictional vendor and customer accounts on an isolated environment. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, Q-008, Q-009, CF-001, CF-003, CF-004.",
+      "updatedAt": "2026-12-26T16:16:01.297Z"
+    },
+    {
+      "key": "DF-006/DS-057/UI-045",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the list only needs each order to open its details, which the design shows clearly. In the source the details are carried inline on each card rather than on a separate screen. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E014.",
+      "updatedAt": "2026-12-26T16:15:59.430Z"
+    },
+    {
+      "key": "DF-006/DS-048",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Pressing \"Add Service\" to open the service chooser is clear and needs no product decision. In the source it opens the chooser with Daily Breakfast and Dry Cleaning, each leading to its own setup (DF-004, DF-005). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E002, DF-006-E003.",
+      "updatedAt": "2026-12-26T16:15:55.797Z"
+    },
+    {
+      "key": "DF-006/DS-053/UI-043",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On opening, the proof review details must show the proof with the request and amount so the vendor can check the transfer, and the design does so clearly; the three decision buttons are assessed at DS-054 under Q-003. Implementation gap: the build uses a separate receipt screen rather than the request details, and accepts any non-blank receipt address. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E010, DF-006-E011.",
+      "updatedAt": "2026-12-26T16:15:58.097Z"
+    },
+    {
+      "key": "DF-006/DS-055/UI-044",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The Cancel Requests tab draws one card with status \"Canceled\" and no actions, while DF-003 designs active cancellations as requests sent to the vendor for approval. Under vendor approval this tab would need approve and decline controls; under immediate cancellation it is a record. The product owner must decide under CF-003 and Q-008 and, if approval stays, add the controls, a response deadline and the refund record. Implementation gap: the build lists cancellations that already took effect, with no action and no refund record (DF-003-F001). Evidence: source verified (build 16); runtime pending; business decision pending: CF-003, Q-008. Ref: DF-006-E004, DF-006-E019.",
+      "updatedAt": "2026-12-26T16:15:58.764Z"
+    },
+    {
+      "key": "DF-006/DS-055",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Switching to the Cancel Requests tab to inspect customer cancellations is a clear step and meets acceptance criterion AC-3. Whether the tab holds requests to approve or a record of cancellations is decided under CF-003 and Q-008 at UI-044 and DR-049, not by the tab switch. In the source the tab lists the store's cancelled subscriptions with the customer's reason on the details. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E004, DF-006-E019.",
+      "updatedAt": "2026-12-26T16:15:58.497Z"
+    },
+    {
+      "key": "DF-006/DS-051/UI-041",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the details screen must offer \"Accept\" and \"Reject\", which the design shows clearly and which no open decision changes; the proof block on the same screen is assessed at DS-050 under CF-004. In the source a locker conflict on acceptance shows the conflicting dates, and rejection opens a sheet with a required reason. Evidence: source verified (build 16); runtime pending. Ref: DF-006-E005, DF-006-E007.",
+      "updatedAt": "2026-12-26T16:15:57.280Z"
+    },
+    {
+      "key": "DF-006/DR-050",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Listing service orders per day with customer, plan and amount, and showing order details with customer, delivery locker identifier and status, and time slot, is clear and implementable. The open question whether the vendor may mark a scheduled order delivered (Q-007) concerns actions the rule does not state; the product owner should still decide it. Implementation gap: the build lists by slot without an amount, and lets the vendor mark a cycle delivered without a recorded door opening; a failed cycle is not notified to the customer (DF-006-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E014, DF-006-E015.",
+      "updatedAt": "2026-12-26T16:16:00.896Z"
+    },
+    {
+      "key": "DF-006/DS-047/UI-152",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Services, How to Manage\" help is a useful idea, but at this entry step its overview describes changing a service's availability status and following pause, resume and cancel requests, which the handoff leaves open (DR-054: Q-018, Q-022) and which conflict with customer-side designs where pause is immediate and cancellation is unresolved (Q-009, CF-003). The help text should be finalised after those decisions. Implementation gap: no vendor help exists (DF-006-F006). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018, CF-003. Ref: DF-006-E021.",
+      "updatedAt": "2026-12-26T16:15:55.664Z"
+    },
+    {
+      "key": "DF-006/DS-051",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Accepting or rejecting a pending request, with the status changed and the customer notified, is clear and implementable (DR-047). In the source acceptance locks the request, regenerates the schedule, reserves every locker leg and starts a payment deadline, and rejection requires a reason sent to the customer. Implementation gap: acceptance does not re-check slot capacity, so accepted orders can exceed the limit (DF-001-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E007, DF-006-E008.",
+      "updatedAt": "2026-12-26T16:15:57.147Z"
+    },
+    {
+      "key": "DF-006/DS-058/UI-152",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "From the subscriber list the help should explain following active subscribers, including pause, resume and cancel requests. The handoff leaves open where a vendor manages pause and resume requests (DR-054, Q-018), and the customer design pauses without vendor involvement while cancellation authority is open (Q-009, CF-003), so this section cannot be finalised. Implementation gap: no vendor help exists (DF-006-F006). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018, Q-009. Ref: DF-006-E021.",
+      "updatedAt": "2026-12-26T16:16:00.097Z"
+    },
+    {
+      "key": "DF-006/DS-053",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening a payment request to review its proof is clear and meets acceptance criterion AC-2. In the source a receipt card opens a review screen with the zoomable receipt, customer, package, amount and a countdown to the payment deadline. Implementation gap: the \"Payment proof uploaded\" notification opens request details that show no proof (DF-006-F004), and receipts are served from a public path (SYS-F014). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E010, DF-006-E013.",
+      "updatedAt": "2026-12-26T16:15:57.831Z"
+    },
+    {
+      "key": "DF-006/DS-047",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Selecting \"Manage Services\" on the vendor dashboard to open the services management screen is a clear entry point. In the source the My Services card shows \"Manage Services\" when the vendor has services, and also when the load fails, and the entry screen loads services, pending requests, receipts awaiting review, today's cycles and subscriptions. Implementation gap: the Subscribers counter includes requests that never became subscriptions (DF-006-F005). Evidence: source verified (build 16); runtime pending. Ref: DF-006-E001, DF-006-E002.",
+      "updatedAt": "2026-12-26T16:15:55.264Z"
+    }
+  ]
+}

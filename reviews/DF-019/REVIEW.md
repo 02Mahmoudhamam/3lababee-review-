@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. On opening the buy-locker screen, the app loads the customer's purchase requests and keeps those at the *Pending approval* stage. If any exist, a full-page prompt replaces the purchase flow, with two actions. *Yes, buy another locker* continues to the purchase flow (DF-027). *Follow the previous request* shows a tracking card for each pending request. No server rule limits the number of pending requests. |
 | Main observations | Source-derived. Both designed actions exist in English and Arabic, and the prompt copy matches DR-003. The prompt is a full page under the app bar rather than the designed modal. The second action reads *Follow the previous request* instead of *View Previous Request*. A failed check blocks purchase until *Retry* succeeds. Neither the previous-request view nor Manage my lockers offers withdrawal to a customer who already holds a subscription (DF-019-F001). While pending, the customer sees no amount due and has no way to pay (DF-027-F001). There is no time-out. |
 | Evidence limitations | Not observed in build 19. The flow needs sign-in, a backend and a fictional customer with a pending purchase. Runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06), so the modal is known only from the handoff text. Code equivalence with build 19 is not proven (D07). |
-| Overall draft assessment | Consistent with the design in the source but not verified at runtime, so every item is *Unverified* with *Partially Collected* evidence. Design: *Notes only* until Q-014 decides what a customer may do while a purchase is pending and where the two actions lead. UI-001 is proposed for approval. DR-001 waits for the rule's own product decision on the other Home entries (Q-018, Q-022). One Medium finding. DF-027-F001, DF-027-F003 and DF-027-F004 also apply. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 2 Approve, 0 Reject, 5 Notes only; whole flow Notes only. Draft before revalidation: Consistent with the design in the source but not verified at runtime, so every item is *Unverified* with *Partially Collected* evidence. Design: *Notes only* until Q-014 decides what a customer may do while a purchase is pending and where the two actions lead. UI-001 is proposed for approval. DR-001 waits for the rule's own product decision on the other Home entries (Q-018, Q-022). One Medium finding. DF-027-F001, DF-027-F003 and DF-027-F004 also apply. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 2/2 · screen-at-step items 3/3 · rules 2/2 · acceptance criteria 2/2 · linked Q 1 · linked CF 0 · findings 1 |
 
@@ -93,7 +93,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | The check fails: *We couldn't check your previous locker purchase. Retry before starting another request.* with *Retry*. Purchase is blocked until the check succeeds (DF-019-E001). No user ID: a fixed English *Invalid user* text (DF-019-E001). |
 | Screens | UI-001, UI-002 |
 | Rules | DR-001, DR-003 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -323,12 +323,12 @@ The payment, refund and concurrency gaps that a pending purchase also faces are 
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-019 (whole flow) | Notes only | Unverified | Partially Collected | DF-019-E001, DF-019-E002, DF-019-E004, DF-019-E006 | In the source, the pending-purchase prompt and both actions are built in English and Arabic. Not yet observed in build 19 (no test account or backend). It is a full page rather than a modal. Pending behaviour and destinations wait for Q-014. |
-| `DF-019/DS-179` | Notes only | Unverified | Partially Collected | DF-019-E001, DF-019-E002, DF-019-E003, DF-019-E004 | *Buy your locker* checks for requests awaiting approval and shows the prompt if any exist. A failed check blocks purchase until Retry. |
+| `DF-019/DS-179` | Approve | Unverified | Partially Collected | DF-019-E001, DF-019-E002, DF-019-E003, DF-019-E004 | *Buy your locker* checks for requests awaiting approval and shows the prompt if any exist. A failed check blocks purchase until Retry. |
 | `DF-019/DS-179/UI-001` | Approve | Unverified | Partially Collected | DF-019-E003 | Home offers the *Buy your locker* tile among the six entries. |
 | `DF-019/DS-179/UI-002` | Notes only | Unverified | Partially Collected | DF-019-E001, DF-019-E002 | A full-page prompt with the designed copy. The second action reads *Follow the previous request*. |
 | `DF-019/DS-180` | Notes only | Unverified | Partially Collected | DF-019-E001, DF-019-E002, DF-019-E004, DF-019-E005, DF-019-E006, DF-019-E007 | Buy another opens the purchase flow. Follow the previous request shows its tracking card, without withdrawal for customers who already hold a locker. |
@@ -354,6 +354,47 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 8 of 8 flow items and 1 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-019 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:53.856Z) |
+| Native submission status | Submitted in the explorer and exported natively; 9 records in the flow export |
+| Expected scoped decision items | 8 |
+| Submitted scoped decision items | 8 |
+| Approved count | 2 |
+| Rejected count | 0 |
+| Notes-only count | 6 |
+| Linked questions answered | 1 (Q-014) |
+| Linked conflicts answered | 0 |
+| Missing review items | 0 |
+| Pending management decisions | Q-014 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `382473f70be6a995a6006c9ae99fa146c84dd18c409b3b3d1793f1fd6cdda767`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** the designed flow, a pending-purchase prompt reached from the Home locker tile with two choices, is clear and is built in the source in English and Arabic, but where both choices lead and whether a second purchase is allowed while one is pending remain open under Q-014, so the flow as a whole cannot receive a verdict yet. Nothing was observed in build 19, which stopped at the sign-in boundary.
+- **Main strengths.** the Home entry and the pending check are implemented as designed; a failed check blocks purchase until "Retry" rather than letting a duplicate through; the prompt copy matches the design.
+- **Main concerns.** the prompt is a full page, not the designed modal, and the second action reads "Follow the previous request" rather than "View Previous Request". A customer who already holds a locker cannot withdraw a pending purchase in the app, although the server would accept it (DF-019-F001). Neither destination lets the customer pay (DF-027-F001).
+- **Remaining implementation risks.** the server accepts a new purchase whatever is pending, so the prompt is the only guard; payment, refund and duplicate-creation gaps recorded in DF-027 also reach this flow.
+- **Remaining business decisions.** Q-014 (repeat purchase while one is pending, and the destination and actions of the previous-request view). Q-018 and Q-022 govern which Home entries are live in the release.
+- **Recommended improvements.** the product owner should decide Q-014 first; then the team should align the previous-request view with that decision, offer withdrawal on every pending card the server allows to be withdrawn, and retest with and without an existing subscription in a non-production environment.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 1 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-019/DS-179` | Notes only | Approve | The step itself, checking for a pending request and showing the notice before purchase, is clear and appropriate under every answer to Q-014; the open question governs the choices at DS-180, not this step. |

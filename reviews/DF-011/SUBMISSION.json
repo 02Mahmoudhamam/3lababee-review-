@@ -1,0 +1,306 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:42.840Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-011"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-011/DR-092",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The inline failure message is built and keeps the captain on step 1. The handoff marks this rule's interpretation as uncertain, and which attempts use the message and what retry limits apply are open under Q-011 and Q-004; the server currently allows unlimited attempts (DF-011-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-011-E005, DF-011-E010, DF-011-F001.",
+      "updatedAt": "2026-12-26T16:16:50.061Z"
+    },
+    {
+      "key": "DF-011/DR-164",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The verification-success note calls for a notification to the captain; the build shows only an in-screen message and sends no push or SMS. What the notification means, and what happens if it cannot be delivered, are open under Q-011 and Q-024. Evidence: source verified (build 16); runtime pending; business decision pending: Q-024. Ref: DF-011-E005, DF-011-E017.",
+      "updatedAt": "2026-12-26T16:16:50.594Z"
+    },
+    {
+      "key": "DF-011/DS-110",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "A failed check should keep the captain on step 1 with an inline failure message, which is clear and meets AC-2 in the source: \"Failed to Verify please try again\" appears under the boxes and clears when the captain edits. Retry limits are open under Q-011 but would add a limit, not change this path. Implementation gaps: a lost connection is reported as a failed verification, and the server sets no attempt limit on four digits (DF-011-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-011-E005, DF-011-E010, DF-011-F001.",
+      "updatedAt": "2026-12-26T16:16:47.129Z"
+    },
+    {
+      "key": "DF-011/DR-090",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The depicted onboarding path beginning with the vendor's invitation link is clear, and in build 19 the activation link opened the captain wizard directly on a cold start, before onboarding and sign-in. Whether other entry routes are allowed is open under Q-011 but does not change this one. Implementation gap: an already activated captain can join a team without any link (DF-010-F001). Evidence: partially observed in build 19 (offline, entry only); source verified (build 16); runtime pending. Ref: DF-011-E001, DF-011-E003, DF-011-E009.",
+      "updatedAt": "2026-12-26T16:16:49.795Z"
+    },
+    {
+      "key": "DF-011/UI-082",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor's Delivery Team screen is assessed in DF-010, where its verdict is recorded. In this flow it matters only as the place where the activation result appears: the Pending Activation entry turns Active when the captain submits the profile. Evidence: source verified (build 16); runtime pending. Ref: DF-011-E014, DF-011-E015.",
+      "updatedAt": "2026-12-26T16:16:49.128Z"
+    },
+    {
+      "key": "DF-011/UI-085",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor's Pending Activation entry belongs to DF-010. This flow's completion turns it Active immediately, with no review step in between, which is the open activation question under Q-011 (DF-011-F005). Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-011-E014, DF-011-E015.",
+      "updatedAt": "2026-12-26T16:16:49.527Z"
+    },
+    {
+      "key": "DF-011/DS-114/UI-093",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At submission the profile screen enables \"Done\" only after the three documents and a vehicle type are provided, but the server does not repeat the document requirement (DF-011-F004). Whether submission should activate the captain or start a review is open under Q-011, so the screen's completion behaviour keeps no verdict. Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-011-E007, DF-011-E012.",
+      "updatedAt": "2026-12-26T16:16:48.861Z"
+    },
+    {
+      "key": "DF-011/DS-107",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening the vendor's invitation link should lead to the captain welcome, and this is the designed entry route. In build 19, offline, the activation link opened the wizard directly, ahead of onboarding and sign-in, and stopped at \"Can't reach the server. Check your connection and try again.\" with \"Retry\"; the welcome needs the invitation from the server and was not reached. Whether other entry routes are allowed is open under Q-011 and does not change this route. Implementation gaps: the link never expires (DF-011-F002), and the error view offers only \"Retry\" (DF-011-F007). Evidence: partially observed in build 19 (offline, entry only); source verified (build 16); runtime pending. Ref: DF-011-E001, DF-011-E003, DF-011-F007.",
+      "updatedAt": "2026-12-26T16:16:45.911Z"
+    },
+    {
+      "key": "DF-011/DS-107/UI-087",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The welcome screen with \"Welcome to 3lababee!\", the vendor's name, \"as a Delivery Captain\", a note to verify and complete the profile, and \"Get Started\" is clear and built. It was not reached in build 19, because the offline run stopped at the load error before it. Evidence: source verified (build 16); runtime pending. Ref: DF-011-E001, DF-011-E004.",
+      "updatedAt": "2026-12-26T16:16:46.179Z"
+    },
+    {
+      "key": "DF-011/DS-113",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Continue on a valid password should save it and open \"Complete Your Profile\", which is clear and built; the account is created or linked here, so a captain who stops can sign in and resume. Q-011 governs document review after submission, not this transition. Implementation gaps: the link can re-set this account's password until the profile is submitted (DF-011-F002), an administrator-deactivated account is re-enabled (DF-011-F006), and the app and server password rules differ at the edges. Evidence: source verified (build 16); runtime pending. Ref: DF-011-E006, DF-011-E011, DF-011-F002.",
+      "updatedAt": "2026-12-26T16:16:48.328Z"
+    },
+    {
+      "key": "DF-011/UI-083",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor's Add Captain screen belongs to DF-010 and is decided there. It creates the invitation this flow consumes; the server invitation needs a name, a Jordanian mobile number and a vehicle type. Evidence: source verified (build 16); runtime pending. Ref: DF-011-E014.",
+      "updatedAt": "2026-12-26T16:16:49.262Z"
+    },
+    {
+      "key": "DF-011/DS-108",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Get Started should open step 1, \"Verify your Number\"; the build shows \"Step 1 of 3\", the instruction to enter the last four digits of the number registered by the vendor, the masked number and four boxes. Whether the captain enters registered digits or a newly sent code is the open conflict CF-013, which would change what this step asks for. The server mask also leaves every digit except the four requested visible, which Q-024 should settle. Evidence: source verified (build 16); runtime pending; business decision pending: CF-013, Q-024. Ref: DF-011-E005, DF-011-E010.",
+      "updatedAt": "2026-12-26T16:16:46.313Z"
+    },
+    {
+      "key": "DF-011",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The designed invitation journey, from the vendor's SMS link through phone verification, password creation and the profile with three required documents, is clear and is built end to end in the supplied source. Build 19 was observed only at the entry: offline, the activation link opened the wizard directly and stopped at a network error before the welcome screen. The flow stays Notes only because activation authority, document review and the verification method are open decisions.\n\nMain strengths: The link routes straight to the activation wizard; the welcome, the step 1 masked number with four digit boxes, the inline \"Failed to Verify please try again\" message, the password rules (checked in the app and on the server) and the profile form with three required document cards match the design; and a captain who stops after step 2 can sign in and resume.\n\nMaterial gaps: The server does not require the step 1 phone check and sets no attempt limit (DF-011-F001). The link stays a reusable credential that can re-set the account password until submission and never expires (DF-011-F002, High). Identity and criminal-record documents are stored in a publicly served folder (DF-011-F003, High). Required documents are enforced only in the app (DF-011-F004). Activation re-enables an administrator-deactivated account (DF-011-F006, High). The error view offers only \"Retry\" (DF-011-F007).\n\nBlocking decisions: Q-011 (entry routes, retry limits, who reviews documents and when a captain may start work), Q-024 (invitation wording, masking, notifications) and CF-013 (registered digits versus a sent code). In the current build, submission activates the captain at once with no review (DF-011-F005); this needs a business decision, not only a fix.\n\nRemaining implementation risks: the full link is written to the device log, server messages are English only, a fresh activation ends at sign-in rather than the dashboard (DF-011-F008), and there is no runtime evidence beyond the offline entry.\n\nRecommendation: Enforce the phone check and an attempt limit on the server, expire and replace invitation links, restrict document access to authorized reviewers, require the documents on the server and preserve administrator deactivation. The product owner should decide Q-011 and CF-013. Retest the journey on build 19 with a genuine test invitation in an isolated environment. Evidence: partially observed in build 19 (offline, entry only); source verified (build 16); runtime pending; business decision pending: Q-011, Q-024, CF-013.",
+      "updatedAt": "2026-12-26T16:16:51.128Z"
+    },
+    {
+      "key": "DF-011/DR-166",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The non-criminal certificate is marked required with validity within the last three months. The requirement is clear, but the validity condition needs someone or something to check the date, and who checks and accepts the document is open under Q-011. In the build the three months is only a caption, the server does not require the file, and the document is publicly served (DF-011-F003, DF-011-F004). Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-011-E007, DF-011-E012, DF-011-E016.",
+      "updatedAt": "2026-12-26T16:16:50.860Z"
+    },
+    {
+      "key": "DF-011/DS-112/UI-092",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Step 2, \"Create Password\", with password and confirmation fields, four live rule rows and a mismatch message, is clear and built. The build adds an undesigned variant that asks for the existing account's password when the number already has one, which the product owner should confirm under Q-024. Evidence: source verified (build 16); runtime pending. Ref: DF-011-E006.",
+      "updatedAt": "2026-12-26T16:16:48.194Z"
+    },
+    {
+      "key": "DF-011/DR-091",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Step 1 asks for the last four digits of the vendor-registered number, masked, with a resend timer, and the build has all three. A resend timer implies a sent code while the instruction asks for registered digits; CF-013 under Q-011 and Q-024 must decide which, and the server sets no attempt limit (DF-011-F001). Evidence: source verified (build 16); runtime pending; business decision pending: CF-013. Ref: DF-011-E005, DF-011-E010, DF-011-F001.",
+      "updatedAt": "2026-12-26T16:16:49.928Z"
+    },
+    {
+      "key": "Q-024",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Invitation: an SMS in the vendor's language or bilingual (Q-023), with the vendor's name and an expiry date; a resend sends a new link and voids the old one. Masking: only the country code and the last two digits are shown. Timer: 45 seconds between code resends, at most 3 per hour, kept only if CF-013 adopts a sent code, otherwise removed. Password fields: the designed rule (DR-093) unchanged, with one definition of a special character shared by app and server; the existing-account variant reads \"Enter your 3lababee password\" and links to recovery. Document errors: per card, for file type, size limit, upload failure and a certificate older than three months. Completion: \"Profile submitted, pending review\" (or the dashboard if no review is adopted under Q-011), opened without a second sign-in. \"Phone Verified!\" is an in-screen message.\nWhy: It removes copy that refers to absent behaviour. Partially observed in build 19: the offline error state offers only Retry (DF-011-F007). Source verified (build 16), runtime pending: the 45-second timer resends nothing, and a fresh activation ends at sign-in (DF-011-F008).\nBusiness impact: Invited captains get a clear, expiring invitation and accurate feedback, which reduces vendor support calls during onboarding.\nDecision owner: The authorized company decision-maker (copy, link lifetime, review screen). Mahmoud Hamam approves only the engineering reading (field rules and error codes).\nStatus: Open. It depends on the Q-011 and CF-013 decisions.",
+      "updatedAt": "2026-12-26T16:16:50.944Z"
+    },
+    {
+      "key": "DF-011/DS-108/UI-087",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the welcome screen's \"Get Started\" must open step 1, which the build does without a network call. The control is clear and independent of the verification-method conflict. Evidence: source verified (build 16); runtime pending. Ref: DF-011-E004.",
+      "updatedAt": "2026-12-26T16:16:46.446Z"
+    },
+    {
+      "key": "DF-011/DS-113/UI-093",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On arrival at step 3, \"Complete Your Profile\" shows the photo, prefilled name, masked phone, vehicle type, plate and three document cards marked \"Required\", meeting AC-3 in the source. The form is clear enough to implement; who reviews the documents is the open question judged at DS-114. Implementation gap: files go through a public upload endpoint into a publicly served folder (DF-011-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-011-E007, DF-011-E013, DF-011-F003.",
+      "updatedAt": "2026-12-26T16:16:48.594Z"
+    },
+    {
+      "key": "DF-011/DS-112",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Proceeding to \"Create Password\" only after a successful check is clear and is what the app does, automatically and without a \"Proceed\" tap. Implementation gap: the server keeps no verified state, so the password and completion calls accept the link alone and the step order is enforced only by the app (DF-011-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-011-E005, DF-011-E011, DF-011-F001.",
+      "updatedAt": "2026-12-26T16:16:47.928Z"
+    },
+    {
+      "key": "DF-011/DS-111",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "On success the screen shows \"Phone Verified! Your phone number has been successfully verified.\" for about a second and moves to step 2 without a tap. The design's note says the success is sent as a notification; no push, SMS or in-app notification is sent, and whether the in-screen message satisfies that is open under Q-024 (DR-164). Evidence: source verified (build 16); runtime pending; business decision pending: Q-024. Ref: DF-011-E005, DF-011-E017.",
+      "updatedAt": "2026-12-26T16:16:47.527Z"
+    },
+    {
+      "key": "DF-011/DS-112/UI-089",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the move to step 2 the four-digit state is the screen being left; its resend countdown and \"Retry\" remain the open CF-013 content. The transition itself is approved at DS-112. Evidence: source verified (build 16); runtime pending; business decision pending: CF-013. Ref: DF-011-E005.",
+      "updatedAt": "2026-12-26T16:16:48.062Z"
+    },
+    {
+      "key": "DF-011/DS-113/UI-092",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step \"Continue\" stays blocked until every rule passes and both fields match, then saves the password and opens step 3. Implementation gap: the app counts an Arabic letter as a special character while the server does not, so a password the app accepts can be refused with an English message. Evidence: source verified (build 16); runtime pending. Ref: DF-011-E006, DF-011-E011.",
+      "updatedAt": "2026-12-26T16:16:48.461Z"
+    },
+    {
+      "key": "DF-011/DS-114",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Done should complete onboarding and lead to the captain dashboard. The build activates the captain immediately with no review state, stores the documents, and on a fresh activation opens sign-in rather than the dashboard (DF-011-F008). Who reviews the documents and when a captain may start work are open under Q-011 (DF-011-F005), and the server activates even without the documents (DF-011-F004). Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-011-E007, DF-011-E012, DF-011-E016.",
+      "updatedAt": "2026-12-26T16:16:48.728Z"
+    },
+    {
+      "key": "DF-011/DR-095",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The captain dashboard rule belongs to DF-012 and DF-013, where its verdict is recorded; the source dashboard matches the rule's content. How a captain changes online status is open under Q-018. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-011-E018.",
+      "updatedAt": "2026-12-26T16:16:50.461Z"
+    },
+    {
+      "key": "DF-011/UI-084",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor's \"Invitation Sent!\" confirmation belongs to DF-010. For this flow, the SMS that carries the link is sent asynchronously after the invitation is saved, and the vendor is not told if it fails (DF-010-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-011-E014.",
+      "updatedAt": "2026-12-26T16:16:49.395Z"
+    },
+    {
+      "key": "DF-011/DS-109",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Entering four digits enables \"Continue\", and the boxes accept digits only and move focus as the captain types. Under the boxes, \"Didn't receive the code?\" counts down and then offers \"Retry\", which only clears the boxes and restarts the timer; no code is sent. The resend wording implies a sent code, which is the open conflict CF-013. Evidence: source verified (build 16); runtime pending; business decision pending: CF-013. Ref: DF-011-E005.",
+      "updatedAt": "2026-12-26T16:16:46.711Z"
+    },
+    {
+      "key": "DF-011/DS-107/UI-086",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The invitation message is a reference mock that says the vendor \"has added you as a delivery captain\" with a link to complete the account. The build's SMS, sent from DF-010, says the captain has been invited to join the store's delivery team and links to account set-up, in English only. The wording, language and link lifetime are open under Q-024 and should be decided before approval. Evidence: source verified (build 16); runtime pending; business decision pending: Q-024. Ref: DF-011-E014.",
+      "updatedAt": "2026-12-26T16:16:46.044Z"
+    },
+    {
+      "key": "DF-011/DS-114/UI-094",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The captain dashboard is reached after sign-in on a fresh activation, or directly on resume; its content is assessed in DF-012 and DF-013. Whether a new captain may reach it before documents are reviewed is open under Q-011. Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-011-E007, DF-011-E018.",
+      "updatedAt": "2026-12-26T16:16:48.994Z"
+    },
+    {
+      "key": "DF-011/DS-109/UI-088",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "While the captain types, step 1 keeps the masked number visible above the boxes, so the captain sees every digit except the four being asked for. Whether that masking is acceptable is part of Q-024, and the step's purpose depends on CF-013, so this use of the screen keeps no verdict. Evidence: source verified (build 16); runtime pending; business decision pending: CF-013, Q-024. Ref: DF-011-E005.",
+      "updatedAt": "2026-12-26T16:16:46.844Z"
+    },
+    {
+      "key": "DF-011/DS-110/UI-089",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the failure step the four-digit state carries the same resend countdown and \"Retry\" control, which send nothing. A captain who fails may wait for a code that never comes; CF-013 should settle whether this control exists, after which the state can be judged. Evidence: source verified (build 16); runtime pending; business decision pending: CF-013. Ref: DF-011-E005.",
+      "updatedAt": "2026-12-26T16:16:47.261Z"
+    },
+    {
+      "key": "DF-011/DS-111/UI-089",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Before the success message appears, the four-digit state shows a resend control that has no function in the build. The success path itself is unaffected, but the state's content depends on CF-013, so it keeps no verdict here. Evidence: source verified (build 16); runtime pending; business decision pending: CF-013. Ref: DF-011-E005.",
+      "updatedAt": "2026-12-26T16:16:47.662Z"
+    },
+    {
+      "key": "DF-011/DR-086",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The invitation rule is decided in DF-010, where the vendor invites by name and mobile and the confirmation describes an SMS link. From this flow, the build also requires a vehicle type, and who reviews and activates invited captains is open under Q-011. Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-011-E014.",
+      "updatedAt": "2026-12-26T16:16:49.661Z"
+    },
+    {
+      "key": "DF-011/DS-108/UI-088",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The empty step 1 screen shows \"Step 1 of 3\", the instruction, the masked number and four boxes kept left to right in both languages. Its content depends on CF-013 (digits versus code) and on Q-024 for how much of the number to mask; the build shows the country code and every digit except the four asked for. Evidence: source verified (build 16); runtime pending; business decision pending: CF-013. Ref: DF-011-E005, DF-011-E010.",
+      "updatedAt": "2026-12-26T16:16:46.578Z"
+    },
+    {
+      "key": "Q-011",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. Sign-in and recovery for every role (DF-024): keep the implemented verification (one code by e-mail and SMS; only verified, active accounts sign in); one attempt limit per issued code across the code check and the reset (proposed 5), voided at the limit; 3 recovery requests per number per hour and a 90-second resend wait; stable error codes with localized messages for each failure case; deactivated or locked accounts are never reactivated by phone verification. Whether the phone step may reveal registration is a product choice; engineering recommends it only with limits per number and per network address. Vendors (DF-028): open self-registration; an administrator reviews the CMS-published shop documents; a rejection carries a required reason shown in the app and by e-mail; correction and resubmission are allowed; the reviewer is recorded; first, the review endpoints are restricted to administrators and the documents made private. Captains (DF-011): invitation by a vendor only; step 1 verifies a code sent to the invited number (CF-013); the link expires (proposed 7 days); submission puts the captain in pending review until operations check the licences and the certificate date; documents are private; joining a second team needs the captain's acceptance.\nWhy: Captains and vendors handle customer data, parcels and money. Partially observed in build 19 offline (the phone step and the captain wizard entry); otherwise source verified (build 16): the code check has no attempt limit (DF-024-F001), and captains are activated on submission with nobody reviewing their documents (DF-011-F005). Runtime pending.\nBusiness impact: It closes account-takeover and lockout paths, gives customers and support clear messages, and keeps unvetted captains and stores away from customers.\nDecision owner: The authorized company decision-maker (product: registration disclosure, messages, deactivation; vendor eligibility and review time; captain reviewer, timing and consent). Mahmoud Hamam approves only the engineering reading (limits and error contract).\nStatus: Open. It blocks DF-028 and holds DF-011 and DF-024 items. Outstanding: eligibility criteria, target review times and the disclosure choice.",
+      "updatedAt": "2026-12-26T16:16:50.911Z"
+    },
+    {
+      "key": "DF-011/DR-165",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Marking driver and vehicle licence uploads as required is explicit, appropriate for a delivery role and clear enough to implement. Who reviews the licences and how corrections are requested is open under Q-011, which governs review rather than the requirement. Implementation gaps: only the app enforces it, the server activates without the documents and accepts any link (DF-011-F004), and nobody reviews them before activation (DF-011-F005). Evidence: source verified (build 16); runtime pending. Ref: DF-011-E007, DF-011-E012, DF-011-F004.",
+      "updatedAt": "2026-12-26T16:16:50.727Z"
+    },
+    {
+      "key": "DF-011/DR-093",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The password rule (at least 8 characters, an upper-case letter, a number and a special character, confirmed) is explicit and enforced in the app and on the server. Implementation gap: the two disagree at the edges, since the app treats an Arabic letter as special and the server trims spaces before checking. Evidence: source verified (build 16); runtime pending. Ref: DF-011-E006, DF-011-E011.",
+      "updatedAt": "2026-12-26T16:16:50.194Z"
+    },
+    {
+      "key": "DF-011/DS-109/UI-089",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "With four digits entered, the screen shows \"resend in 00:45\" and then a \"Retry\" control that sends nothing. A resend countdown only makes sense if a code is sent, so the state contradicts the instruction to enter registered digits; CF-013 should decide which model applies before the state is approved. Evidence: source verified (build 16); runtime pending; business decision pending: CF-013. Ref: DF-011-E005.",
+      "updatedAt": "2026-12-26T16:16:46.978Z"
+    },
+    {
+      "key": "DF-011/DR-094",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The profile requests photo, full name, phone, vehicle type and plate, with requiredness only where the design marks it; this is clear and built. The linked question on who reviews documents and when the captain may start work governs completion at DS-114, not these fields. Implementation note: the build requires the vehicle type and the documents and leaves the other fields optional. Evidence: source verified (build 16); runtime pending. Ref: DF-011-E007, DF-011-E012.",
+      "updatedAt": "2026-12-26T16:16:50.328Z"
+    },
+    {
+      "key": "DF-011/DS-110/UI-090",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The inline \"Failed to Verify please try again\" message on the same screen is the designed failure state and is built. Implementation gap: the same message appears for network and server errors, so the captain cannot tell a wrong entry from a lost connection. Evidence: source verified (build 16); runtime pending. Ref: DF-011-E005.",
+      "updatedAt": "2026-12-26T16:16:47.394Z"
+    },
+    {
+      "key": "DF-011/DS-111/UI-091",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The success banner uses the designed text and shows on the same screen for 0.9 seconds before the wizard moves on. Whether \"sent as a notification\" means this banner or a push or SMS is open under Q-024; if a separate notification is required, the screen alone does not meet the design. Evidence: source verified (build 16); runtime pending; business decision pending: Q-024. Ref: DF-011-E005, DF-011-E017.",
+      "updatedAt": "2026-12-26T16:16:47.794Z"
+    },
+    {
+      "key": "CF-013",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision (DF-011): a newly sent code. When the captain taps \"Get Started\", a code is sent to the invited number; it is verified with a small number of attempts and a short validity (proposed 5 attempts and 10 minutes); a resend is allowed after 45 seconds, at most 3 times per hour; the server records the verified state and requires it for the password and profile steps. If codes are declined, keep the last-four-digits check and remove the resend control.\nWhy: It matches the designed timer and makes step 1 a real check that the captain holds the number. Source verified (build 16): the server compares the digits with the invited number, neither records the result nor requires it later, sets no attempt limit, and the resend only clears the boxes (DF-011-F001). Partially observed: only the offline entry of the wizard was reached in build 19; runtime pending otherwise.\nBusiness impact: A forwarded link, or someone who knows the number, can no longer activate a captain account; the cost is SMS and a gateway dependency shared with sign-in.\nDecision owner: The authorized company decision-maker (product and SMS cost). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is tied to Q-011 and Q-024.",
+      "updatedAt": "2026-12-26T16:16:50.977Z"
+    }
+  ]
+}

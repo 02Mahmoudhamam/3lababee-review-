@@ -1,0 +1,474 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:48.357Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-015"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-015/DR-179",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A registered recipient with a locker may receive at a locker or at a location. The build offers both choices, but the routing rules for recipients are the open Q-006 decision, and this rule is assessed in full in DF-017. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:25.709Z"
+    },
+    {
+      "key": "DF-015/DS-154/UI-133",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the create step UI-133 carries the final action. The design labels it \"Create dispatch\", while the build shows \"Create order\", which is less precise for the sender; the button is enabled only after the terms are accepted. The reviewer recommends the design's label, and the terms wording still needs an owner (DR-177). Evidence: source verified (build 16); runtime pending. Ref: DF-015-E005, DF-015-E007.",
+      "updatedAt": "2026-12-26T16:17:20.193Z"
+    },
+    {
+      "key": "DF-015/DS-232/UI-185",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "UI-185, the parcel recipient lookup on the board, matches the receiver step of the mock and asks only for the mobile number, which is the minimal input the step needs and is clear enough to implement. No visual equivalence is claimed because Figma is unavailable. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E002.",
+      "updatedAt": "2026-12-26T16:17:21.010Z"
+    },
+    {
+      "key": "DF-015/DS-235",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Checking both lockers confirms a free door for the sender's deposit and for the recipient's delivery before the sender commits, and a full recipient locker blocks \"Continue\" with a reason; the design is clear enough to implement. Implementation gap: the check runs on the recipient account ID sent by the app rather than one derived from the phone (DF-015-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004, DF-015-F003.",
+      "updatedAt": "2026-12-26T16:17:22.077Z"
+    },
+    {
+      "key": "DF-015/DS-154/UI-134",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "A successful create opens the \"Deposit in locker\" screen with the door and size from the server response, which is the designed transition and clear enough to implement. Implementation gap: when the deposit screen is reopened later from the order list, the door number is not passed, so the sender sees no door. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E007, DF-015-E009.",
+      "updatedAt": "2026-12-26T16:17:20.327Z"
+    },
+    {
+      "key": "DF-015/DS-233/UI-258",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "UI-258 holds the parcel type, size and description on the board. The build's parcel step has the same fields, with the type selector labelled \"Order Description\". The proposed CF-009 answer renames it \"Parcel type\"; the product owner should confirm. Evidence: source verified (build 16); runtime pending; business decision pending: CF-009. Ref: DF-015-E003.",
+      "updatedAt": "2026-12-26T16:17:21.544Z"
+    },
+    {
+      "key": "DF-015/DS-233/UI-186",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Leaving the verified recipient result on the board with \"Continue\" opens the parcel details, the expected move once the recipient is confirmed, and is clear enough to implement. The result screen itself is unaffected by CF-009, which concerns the steps that follow it. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E002.",
+      "updatedAt": "2026-12-26T16:17:21.410Z"
+    },
+    {
+      "key": "DF-015/DS-152/UI-131",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "When the sender leaves the parcel step, UI-131 should block \"Continue\" until the required fields are complete. The build requires a type and the \"What are you sending?\" title, and the size is chosen here rather than on the design's lockers screen. Which fields are required and how they are named follow CF-009. Evidence: source verified (build 16); runtime pending; business decision pending: CF-009. Ref: DF-015-E003.",
+      "updatedAt": "2026-12-26T16:17:19.393Z"
+    },
+    {
+      "key": "DF-015/DS-153",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Checking availability for both lockers before the review meets the second acceptance criterion and is clear enough to implement. The build calls the server for both legs and checks again at creation. Implementation gap: changing the time after a successful check keeps the old result, so the sender can continue with a check that no longer matches the chosen time. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:19.660Z"
+    },
+    {
+      "key": "DF-015/DS-238",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "A missing hardware mapping produces its own error state at the deposit step, which meets the fourth acceptance criterion and is clear enough to implement. Implementation gap: the sender sees the server's English sentence, which suggests trying another locker that the deposit step cannot offer, and the app's own English and Arabic text for this error is never used (DF-015-F009). Evidence: source verified (build 16); runtime pending. Ref: DF-015-E012, DF-015-F009.",
+      "updatedAt": "2026-12-26T16:17:23.293Z"
+    },
+    {
+      "key": "DF-015/DS-235/UI-259",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "UI-259 shows both lockers available with the assigned sender and recipient doors, and notes when a larger door is used, which gives the sender a clear confirmation before the review and is clear enough to implement. No visual equivalence is claimed because Figma is unavailable. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:22.344Z"
+    },
+    {
+      "key": "Q-005",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: every door opening is bound on the server to a named party and recorded. Receive booking (DF-014): the holder and active managers book doors only at their subscribed location; the external courier opens the booked door once inside the window; deposit proof is the board's closed-door and contents reading, with a photo only if dispute evidence is wanted; collection is the owner's session-bound opening; only the owner or an operator cancels, never after the door has opened. Dispatch (DF-015): only the sender (deposit), the invited courier (pickup and drop-off) and the recipient (collection) may open its doors, with no auto-assigned platform captain; the courier credential is the link plus a one-time code, and no QR is issued. Relay (DF-016): a leg completes only after a successful opening of its door, plus a door-closed statement where the board cannot report; the recipient is told after the deposit. Shared lockers (DF-021): \"Limited\" means a number of doors at a time chosen at booking and \"Full\" means any idle door without member management; only the holder or an operator grants Full or management, and every invitee must accept; one door policy applies on every endpoint; removal or expiry ends idle-door control and new bookings at once, leaving collection-only access to parcels and stored items for a grace period; every opening is visible to the holder and operations.\nWhy: Physical access is a high-impact area under review decision D02, so it must be enforced on the server, not in the app. Source verified (build 16), runtime pending: booked doors are not bound to the subscription (DF-014-F001), relay custody taps are not tied to door openings (DF-016-F001), and an older endpoint lets any accepted member open an idle door (DF-021-F002).\nBusiness impact: Owners, senders and recipients can rely on a recorded opening when a parcel is disputed, and nobody outside the named parties can open a door.\nDecision owner: The authorized company decision-maker (roles and proof). Mahmoud Hamam approves only the engineering reading and the enforcement design.\nStatus: Open. DF-021 is blocked as a whole until it is answered. Outstanding: the grace period, the deposit photo, and recipient consent before a dispatch reserves their door.",
+      "updatedAt": "2026-12-26T16:17:17.376Z"
+    },
+    {
+      "key": "DF-015/DS-234/UI-258",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the hand-over from the board's parcel details to the lockers, UI-258 should keep \"Continue\" disabled until the required parcel fields are filled. The build requires a type and a title. Which fields are required, and their names, follow the CF-009 decision on the parcel step. Evidence: source verified (build 16); runtime pending; business decision pending: CF-009. Ref: DF-015-E003.",
+      "updatedAt": "2026-12-26T16:17:21.810Z"
+    },
+    {
+      "key": "DF-015/DR-177",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The displayed terms include liability and compliance language, and the design leaves the ownership of that wording open. The build shows server-supplied terms in English only. Because the terms carry legal effect, the company's legal or product owner must approve the wording and provide an Arabic version before the review step can be approved. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E005.",
+      "updatedAt": "2026-12-26T16:17:25.443Z"
+    },
+    {
+      "key": "DF-015/DS-238/UI-134",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On the deposit screen \"Open sender locker\" should fail visibly when the door has no hardware mapping, leaving the sender on the screen with the dispatch intact. The build does this: the opening fails, the screen stays and the order remains confirmed. Implementation gap: after a normal opening, the success banner repeats the button label instead of the server's instruction. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E009, DF-015-E012.",
+      "updatedAt": "2026-12-26T16:17:23.426Z"
+    },
+    {
+      "key": "DF-015/UI-249",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "UI-249 is the receive flow's availability form. The dispatch reuses the same server availability check, with send and receive types, but not this screen, and the handoff does not say what role the screen plays in DF-015. It is assessed in DF-014. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:23.694Z"
+    },
+    {
+      "key": "DF-015/DS-152/UI-132",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Arriving on UI-132, the sender sees the sender location, the recipient's locker, the deposit date and time and \"Check locker availability\", which is the designed content and clear enough to implement. The size, shown on the design's lockers screen, is chosen on the parcel step in the build, an acceptable rearrangement that keeps the same information. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:19.527Z"
+    },
+    {
+      "key": "DF-015/DR-124",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The review displays the reservation and time-window condition, so the sender accepts the deposit deadline knowingly; the rule is clear enough to implement. Implementation gap: the condition appears only in server-supplied English terms, and the server does not enforce a deposit deadline (DF-015-F005). Evidence: source verified (build 16); runtime pending. Ref: DF-015-E005, DF-015-F005.",
+      "updatedAt": "2026-12-26T16:17:24.909Z"
+    },
+    {
+      "key": "DF-015/DS-153/UI-133",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Moving from the check to UI-133, the review should let the sender confirm the recipient, both lockers and the time before creating the dispatch. The build's review shows only the server's terms and an acceptance box, so the sender never sees a summary before committing. The terms wording has no named owner (DR-177); the reviewer recommends adding a summary, which the product owner should confirm. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E005.",
+      "updatedAt": "2026-12-26T16:17:19.926Z"
+    },
+    {
+      "key": "DF-015/DS-236/UI-259",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Leaving the both-available state with \"Continue\" moves the sender on toward the review, the expected exit, and is clear enough to implement. The stale-check gap after a time change is recorded at the availability step, not here. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:22.611Z"
+    },
+    {
+      "key": "DF-015/UI-257",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "UI-257 shows the receive flow's code and pickup details. The dispatch has no equivalent screen, and the sender is not told what the courier received. If Q-005 keeps a link and one-time code, the dispatch should instead confirm to the sender that the courier was notified and show the order's doors and window. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-015-E014, DF-015-F008.",
+      "updatedAt": "2026-12-26T16:17:24.094Z"
+    },
+    {
+      "key": "DF-015/DS-236/UI-133",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Arriving on UI-133 from the check, the sender should see a summary and the terms. The build shows only the terms, and when both legs pass the terms text appears twice because each leg returns it. The terms wording has no owner (DR-177); the reviewer recommends showing it once, together with a summary of the recipient, lockers, time and courier. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E005.",
+      "updatedAt": "2026-12-26T16:17:22.760Z"
+    },
+    {
+      "key": "DF-015/UI-255",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "UI-255 is the reservation disclaimer of the receive flow. The dispatch review shows the same disclaimer text plus dispatch sentences, so one wording serves two services without a named owner (DR-177). The reviewer recommends that a single owner approve both texts; the screen itself is decided in DF-014. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E005.",
+      "updatedAt": "2026-12-26T16:17:23.827Z"
+    },
+    {
+      "key": "DF-015/DR-121",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Finding the recipient by mobile number and checking smart-locker use before the parcel details is a clear and appropriate rule. Implementation gap: the server accepts identifiers other than phone numbers and returns more personal data than the step displays (DF-015-F001, Critical); it should accept only a phone number and return only what the sender needs to see. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E002, DF-015-F001.",
+      "updatedAt": "2026-12-26T16:17:24.509Z"
+    },
+    {
+      "key": "CF-009",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: ship the built step order (Receiver, Package, Lockers, the optional Delivery person step, Review). The step-2 type selector is labelled \"Parcel type\", with \"What are you sending?\" as the title field, and for a registered recipient the locker or address choice stays inside Lockers (DF-015). DF-017 adds, on top of the DF-015 answer, the recipient's status shown on the Receiver step and a Review summary of the parcel, recipient, destination, sender locker, time and delivery person before the terms and \"Create\". DR-120, DR-122 and the boards are updated to this sequence.\nWhy: The parcel size is needed before doors are chosen, and the server checks destination, slot and size together. Source verified (build 16), runtime pending: five steps with the destination inside Lockers, \"Order Description\" over the type selector (DF-015-E003), and a review that shows only the terms (DF-017-E009).\nBusiness impact: Senders learn the recipient's status early and confirm the details before creating a dispatch.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. DF-017 stays blocked until Q-006 selects the board.",
+      "updatedAt": "2026-12-26T16:17:26.159Z"
+    },
+    {
+      "key": "DF-015/DR-107",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This receive-flow rule, that a booking produces a QR code and a copyable code, is linked to the dispatch through the reused post-deposit picture. The dispatch build issues a courier invitation by SMS instead, and the access code in the create response is not displayed (DF-015-F008). Whether the rule applies to dispatch is the Q-005 courier credential decision; the rule itself is assessed in DF-014. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-015-E006, DF-015-E014, DF-015-F008.",
+      "updatedAt": "2026-12-26T16:17:24.243Z"
+    },
+    {
+      "key": "DF-015/DR-181",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "An unregistered recipient should see a stop message. The build shows a banner but does not stop the sender from continuing, which contradicts the rule if Q-006 keeps the stop. The reviewer recommends a hard stop until Q-006 defines another route. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-015-E002, DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:25.976Z"
+    },
+    {
+      "key": "DF-015/DS-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "\"Look up\" checks the recipient by mobile number and shows a verified name before the sender continues, which meets the first acceptance criterion and is clear enough to implement. Implementation gap: the server accepts any identifier of eight or more characters, including account numbers, e-mail addresses and names, and returns the account's user ID, stored phone number and locker locations in addition to the name (DF-015-F001, Critical); it must accept only a phone number and return only what the sender needs. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E002, DF-015-F001.",
+      "updatedAt": "2026-12-26T16:17:18.443Z"
+    },
+    {
+      "key": "DF-015/DS-235/UI-132",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At the check step UI-132 hosts \"Check locker availability\" for both legs, and the result decides whether the sender may continue. The build's check covers the sender and recipient legs in one call, which matches the design and is clear enough to implement. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:22.210Z"
+    },
+    {
+      "key": "DF-015/DS-234",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing the sender location, the recipient's locker and the deposit time is the core of a locker-to-locker booking and is clear enough to implement. The build offers the sender's subscribed locations, the recipient's locker locations and a time picker shared with the gift flow. Implementation gap: a failed load of the sender's locations looks the same as having no subscription. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:21.676Z"
+    },
+    {
+      "key": "DF-015/DS-238/UI-260",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "UI-260 shows the hardware mapping error as a banner on the deposit screen, which is the designed state and clear enough to implement. Implementation gap: the banner should offer a next step the sender can actually take, such as cancelling and rebooking or contacting support, and should use the app's localized text in both languages (DF-015-F009). Evidence: source verified (build 16); runtime pending. Ref: DF-015-E012, DF-015-F009.",
+      "updatedAt": "2026-12-26T16:17:23.559Z"
+    },
+    {
+      "key": "DF-015/DS-152",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "\"Continue\" from the parcel step moves to the lockers step once a type and a title are given. The transition is sound, but CF-009 decides whether a separate destination stage intervenes, and CF-024 decides whether the address precedes the parcel details for a recipient without a locker. Evidence: source verified (build 16); runtime pending; business decision pending: CF-009, CF-024. Ref: DF-015-E003, DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:19.260Z"
+    },
+    {
+      "key": "DF-015/UI-256",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "UI-256 is the receive flow's QR view with a hidden code. The dispatch shows no QR code after deposit, and the courier receives an SMS link and a one-time code (DF-015-F008). Whether the dispatch needs a QR view at all depends on the courier credential decided under Q-005. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-015-E014, DF-015-F008.",
+      "updatedAt": "2026-12-26T16:17:23.960Z"
+    },
+    {
+      "key": "DF-015/DS-155/UI-115",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After deposit the design shows UI-115, the receive flow's \"Receive New Order\" picture with a QR code and an \"Access code\", reused through a handoff alias. The build shows a \"Done\" message and returns; the courier receives an SMS link and a one-time code instead, and the access code in the server response is not displayed (DF-015-F008). Whether the courier credential is a QR code or a link is decided under Q-005; whichever is chosen, the dispatch should have its own post-deposit state telling the sender what the courier receives, aligned with DF-016 and DR-182. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-015-E009, DF-015-E014, DF-015-F008.",
+      "updatedAt": "2026-12-26T16:17:20.743Z"
+    },
+    {
+      "key": "DF-015/DR-182",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The sender supplies the courier's phone and the courier receives a link, which is a clear and implementable rule that matches the build and the proposed Q-005 answer; the reused QR picture after deposit is recorded at DS-155. Implementation gap: cancelling the dispatch leaves the courier's invitation live and the courier uninformed (DF-015-F007). Evidence: source verified (build 16); runtime pending. Ref: DF-015-E006, DF-015-E010, DF-015-F007.",
+      "updatedAt": "2026-12-26T16:17:26.110Z"
+    },
+    {
+      "key": "DF-015/DR-178",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The review offers a final \"Create dispatch\" action, which is the correct commitment point and is clear enough to implement; the partially cropped sentence about photographing the locker should be supplied in full in the design. The build enables the button only after the terms are accepted. Implementation gap: the build's final button reads \"Create order\" instead of \"Create dispatch\", which is less precise for the sender. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E005, DF-015-E007.",
+      "updatedAt": "2026-12-26T16:17:25.576Z"
+    },
+    {
+      "key": "DF-015/DS-151",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "\"Continue\" from the verified recipient moves to the parcel step. The build follows that order with five steps, but CF-009 still considers a six-stage board that puts a separate destination stage right after the lookup, and CF-024 decides whether the address comes before the parcel details for a recipient without a locker. Until those are settled, what follows this \"Continue\" is not fixed; the reviewer supports the proposed answers, which keep the built order. Evidence: source verified (build 16); runtime pending; business decision pending: CF-009, CF-024. Ref: DF-015-E001, DF-015-E003.",
+      "updatedAt": "2026-12-26T16:17:18.860Z"
+    },
+    {
+      "key": "DF-015/DS-150/UI-130",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "UI-130 shows the verified recipient card with the recipient's name, confirming to the sender that the right person was found before any parcel details are entered. The build's card shows the name but not the design's smart-locker line; the recipient's lockers appear on the lockers step instead, which is acceptable. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E002.",
+      "updatedAt": "2026-12-26T16:17:18.727Z"
+    },
+    {
+      "key": "DF-015/DR-123",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The lockers step takes the sender's and recipient's lockers, a deposit time and a size, with a check before \"Continue\", which is clear and implementable. The build moves the size to the parcel step and keeps the rest, an acceptable arrangement. Implementation gap: a time change after the check does not reset the result. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:24.776Z"
+    },
+    {
+      "key": "DF-015/DR-120",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The four-step mock shows Recipient, Parcel, Lockers and Review, while the build has five steps with a delivery person step and the board shows six stages. Which wizard ships is CF-009; the proposed answer keeps the five built steps and updates the design to match. Evidence: source verified (build 16); runtime pending; business decision pending: CF-009. Ref: DF-015-E001, DF-015-E003.",
+      "updatedAt": "2026-12-26T16:17:24.376Z"
+    },
+    {
+      "key": "DF-015/DS-237",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Depositing the parcel and recording its placement closes the sender's part of the dispatch. The build records placement as an image address and timestamps and accepts the confirmation without a recorded door opening (DF-015-F004). The sender's open also ignores the hold's status and window, and nothing lets the sender retrieve the parcel after deposit (DF-015-F005). What counts as proof of deposit is the open Q-005 decision. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-015-E009, DF-015-F004, DF-015-F005.",
+      "updatedAt": "2026-12-26T16:17:22.893Z"
+    },
+    {
+      "key": "DF-015/DS-154",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Creating the dispatch holds a door in each locker and invites the sender's courier. The build does this, but every hold is also auto-assigned a platform captain who can open the compartment (DF-015-F002), the recipient's hold is made on the account ID sent by the app (DF-015-F003), and a failure after the first hold leaves it behind (DF-015-F006). Who may reserve the recipient's door and open each compartment is the open Q-005 decision; the three defects should be corrected regardless. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-015-E007, DF-015-E008, DF-015-F002.",
+      "updatedAt": "2026-12-26T16:17:20.060Z"
+    },
+    {
+      "key": "DF-015/DS-232",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "This lookup step on the board version of the wizard is the same recipient lookup as DS-150 and is clear enough to implement. Implementation gap: the same over-broad lookup applies, returning another account's user ID, stored phone number and locations, and the courier lookup shares the defect (DF-015-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-015-E002, DF-015-F001.",
+      "updatedAt": "2026-12-26T16:17:20.877Z"
+    },
+    {
+      "key": "DF-015/DS-237/UI-133",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the deposit stage UI-133 is the review the sender left with \"Create order\", the action that created the holds now being used. The final label should read \"Create dispatch\", as designed. The terms accepted here, including the deposit time window, still have no wording owner (DR-177). Evidence: source verified (build 16); runtime pending. Ref: DF-015-E005, DF-015-E007.",
+      "updatedAt": "2026-12-26T16:17:23.027Z"
+    },
+    {
+      "key": "DF-015/DR-125",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The deposit instructions ask the sender to open the locker, photograph the parcel inside and confirm the door is closed. The build shows these instructions but does not enforce their order: a photo and a confirmation are accepted without a recorded opening (DF-015-F004). What proves the deposit is the open Q-005 decision; the proposed answer combines a recorded opening, an uploaded photo and the board's reading where available. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-015-E009, DF-015-F004.",
+      "updatedAt": "2026-12-26T16:17:25.042Z"
+    },
+    {
+      "key": "DF-015/DS-151/UI-131",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "UI-131 is the parcel step. The design labels the type selector \"Order Description\" in one picture and \"Parcel type\" in another, and the build uses \"Order Description\" followed by the size, \"What are you sending?\" and an optional description, so the label does not describe its field. The proposed CF-009 answer renames it \"Parcel type\" and keeps the title field; the product owner must confirm the labels and the wizard shape. Evidence: source verified (build 16); runtime pending; business decision pending: CF-009. Ref: DF-015-E003.",
+      "updatedAt": "2026-12-26T16:17:19.126Z"
+    },
+    {
+      "key": "DF-015/DR-127",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The lookup branches on whether the recipient is registered and has a smart locker. The build branches on registration and locker locations, but the routes for recipients without a locker or without an account are the open Q-006 decision, which DF-017 owns. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-015-E002, DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:25.176Z"
+    },
+    {
+      "key": "Q-006",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. Shop checkout (DF-026, DF-007, DF-008): the cart stays route-neutral and the route is chosen at checkout. Locker delivery needs a live owned or shared subscription, within its term, at a location the shop serves; address delivery is open to any signed-in customer whose pin lies in the shop's delivery area, and a shop with no zone or radius should not offer it (product to confirm). Required fields: pin, address line, and building or landmark. Without an available locker the app says why and offers address delivery and the locker purchase; no blocked cart, and no Fast Delivery until a service level is defined. Dispatch (DF-015, DF-017): a registered recipient with a locker receives at a locker or an address, one without a locker at an address; an unregistered recipient sees the stop message with Back; a failed recipient check asks the sender to retry. Who fulfils the dispatch address branch is not yet proposed; as built, it is the delivery person the sender invites. Gifts (DF-020): locker-only for both origins (CF-020); the lookup stays neutral, and a recipient without an active locker cannot receive a gift yet; a per-gift decline and the end state of an uncollected gift are proposed for decision. Breakfast (DF-001): locker-only, with an active locker subscription at a served location enforced on the server; Locker Required offers Buy a Locker, or Not Now back to the package.\nWhy: Source verified (build 16), runtime pending: the no-locker gate offers only the purchase (DF-007-E004), unregistered dispatch recipients are not stopped (DF-017-F001), and the breakfast locker rule exists only in the app (DF-001-F005).\nBusiness impact: Customers without a locker can still buy, recipients' privacy is protected, and no delivery speed is promised that operations cannot meet.\nDecision owner: The authorized company decision-maker (product and commercial: routes, fallback, Fast Delivery). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. DF-017 is blocked by it. Outstanding: dispatch address fulfilment, sends to non-users, shops without zones, gift decline. The DF-017 and DF-020 segments follow a correction proposed to the shared record.",
+      "updatedAt": "2026-12-26T16:15:09.798Z"
+    },
+    {
+      "key": "DF-015/DR-122",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The parcel step asks for a type, a size matching a locker door, what is being sent and a description. The build asks for all four, with a required title and an optional description, but labels the type \"Order Description\". The proposed CF-009 answer renames the label \"Parcel type\" and updates the rule; the product owner should confirm. Evidence: source verified (build 16); runtime pending; business decision pending: CF-009. Ref: DF-015-E003.",
+      "updatedAt": "2026-12-26T16:17:24.643Z"
+    },
+    {
+      "key": "DF-015/DS-149/UI-129",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At the start of the wizard UI-129 asks for the recipient's mobile number with a \"Look up\" action, which is the right first input for a locker-to-locker dispatch and is clear enough to implement. The build shows the step with a country code and a phone field. Its progress indicator shows five steps against four in the design, which CF-009 settles without changing this screen's purpose. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E001, DF-015-E002.",
+      "updatedAt": "2026-12-26T16:17:18.310Z"
+    },
+    {
+      "key": "DF-015/DS-233",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Entering the parcel details captures the type, size, a required title and an optional description. The build collects these fields, but the type selector carries the \"Order Description\" label, and the position of this step relative to the destination is open. The labels and wizard shape are CF-009, and for a recipient without a locker the order of address and parcel is CF-024. Evidence: source verified (build 16); runtime pending; business decision pending: CF-009, CF-024. Ref: DF-015-E003.",
+      "updatedAt": "2026-12-26T16:17:21.276Z"
+    },
+    {
+      "key": "DF-015/DS-232/UI-186",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At the lookup step UI-186 is the verified recipient result, showing the found recipient's name so the sender can confirm before continuing. The build shows the same verified card as UI-130. The screen should show no more than the name, consistent with the correction recorded under DF-015-F001. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E002, DF-015-F001.",
+      "updatedAt": "2026-12-26T16:17:21.143Z"
+    },
+    {
+      "key": "DF-015/DS-149",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "\"Start Now\" on the dispatch introduction opens the wizard at the recipient step, which is the designed entry and is clear enough to implement. Every wizard shape considered under CF-009 starts with the recipient lookup, so that decision does not change this step. The introduction is reached from the locker dashboard in English and Arabic. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E001.",
+      "updatedAt": "2026-12-26T16:17:18.043Z"
+    },
+    {
+      "key": "DF-015/DR-180",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A registered recipient without a locker follows an address path. The build provides that path inside the lockers step, with the address after the parcel details. Whether the route is offered is Q-006 and its order is CF-024; DF-017 owns the full assessment. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006, CF-024. Ref: DF-015-E004, DF-015-E007.",
+      "updatedAt": "2026-12-26T16:17:25.843Z"
+    },
+    {
+      "key": "DF-015/DS-150/UI-129",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At the lookup step UI-129 validates the mobile number format before calling the server, which avoids needless failed lookups; the screen is clear enough to implement. Implementation gap: the server does not repeat the phone-only restriction, so the over-broad lookup can be called directly with other identifiers (DF-015-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-015-E002, DF-015-F001.",
+      "updatedAt": "2026-12-26T16:17:18.578Z"
+    },
+    {
+      "key": "DF-015/DR-128",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dispatch help says both lockers are checked and suitable doors reserved. The build checks and reserves both, holding a door on the recipient's subscription and consuming their allowance without their consent, while the help mentions only the check. Whether the sender may reserve the recipient's door outright, or only after the recipient accepts, is the open Q-005 question recorded at the create step, so the help cannot be approved until that is decided. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-015-E001, DF-015-E007, DF-015-E008.",
+      "updatedAt": "2026-12-26T16:17:25.310Z"
+    },
+    {
+      "key": "DF-015/DS-236",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "\"Continue\" from a successful check leads to the review and then to dispatch creation, which is the designed order and clear enough to implement. The build inserts a delivery person step before the review, where the sender names the courier by phone, consistent with DR-182. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004, DF-015-E005.",
+      "updatedAt": "2026-12-26T16:17:22.476Z"
+    },
+    {
+      "key": "CF-024",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: for every dispatch recipient, parcel details come first; for a registered recipient without a locker, the address is then entered in the Lockers step together with the sender's locker and the time (the UI-141 order) in both DF-015 and DF-017. UI-262's address-first order is not used.\nWhy: The parcel size chosen first feeds the locker check in the same step as the address, and moving the address first gives no benefit because the dispatch address route has no service-area rule that could stop early. Source verified (build 16), runtime pending (DF-015-E004, DF-017-E005).\nBusiness impact: Senders follow one step order for every recipient, with no change to the built code.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. DF-017 remains blocked by Q-006.",
+      "updatedAt": "2026-12-26T16:17:26.209Z"
+    },
+    {
+      "key": "DF-015/DS-155",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The sender opens the sender locker, photographs the parcel inside and confirms the door is closed, which meets the third acceptance criterion in outline. In the build the photo and the confirmation do not depend on the door having been opened and any image address is accepted as proof (DF-015-F004), there is no deadline before deposit and no retrieval path after it (DF-015-F005), and no QR code or access code follows (DF-015-F008). What proves the deposit and which credential the courier receives are the open Q-005 decision. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-015-E009, DF-015-F004, DF-015-F005.",
+      "updatedAt": "2026-12-26T16:17:20.476Z"
+    },
+    {
+      "key": "DF-015/DS-151/UI-130",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Leaving the verified recipient card with \"Continue\" is the natural exit once the recipient is confirmed, and the card is clear enough to implement. Which step comes next is open under CF-009 and recorded at the step itself; the card's own content and action are unaffected. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E002.",
+      "updatedAt": "2026-12-26T16:17:18.994Z"
+    },
+    {
+      "key": "DF-015/DS-153/UI-132",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At the check step UI-132 runs the check and enables \"Continue\" only when the result is ready and a sender door is assigned, which is the correct gate and clear enough to implement. Implementation gap: a refused check shows the server's English reason to Arabic users as well. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:19.793Z"
+    },
+    {
+      "key": "DF-015/DS-155/UI-134",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the deposit step UI-134 offers \"Open sender locker\", \"Take photo inside locker\" and \"Locker closed with parcel inside\". The build shows the three actions and the courier card, but the photo and confirm actions are available even if the door was never opened. The reviewer recommends enabling them only after a recorded opening, and the product owner should settle the proof under Q-005. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-015-E009, DF-015-F004.",
+      "updatedAt": "2026-12-26T16:17:20.610Z"
+    },
+    {
+      "key": "DF-015/DS-234/UI-132",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On UI-132 the sender picks the two lockers and the deposit date and time, which is the designed content of the lockers step and clear enough to implement. In the app the recipient's lockers come from the lookup, so the sender chooses only among the recipient's own locations. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E004.",
+      "updatedAt": "2026-12-26T16:17:21.943Z"
+    },
+    {
+      "key": "DF-015",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The locker-to-locker dispatch design is clear from the recipient lookup through the locker check and review, and the build 16 source implements that part with server checks of both lockers. The deposit and the courier hand-over cannot be approved until the company decides who may reserve and open each dispatch door, what proves the deposit and which credential the courier receives. Nothing was observed in build 19, because runtime inspection stopped at the sign-in boundary.\n\nMain strengths: The recipient is verified by mobile number before any parcel details are entered, both lockers are checked before the review and again at creation, a full recipient locker blocks the sender with a reason, and a missing hardware mapping has its own error state.\n\nMaterial gaps: The recipient and courier lookups return another account's name, phone number, user ID and locker locations for any identifier (DF-015-F001, Critical). Every hold is auto-assigned a platform captain who can open the compartment (DF-015-F002), and the create trusts the recipient account ID sent by the app (DF-015-F003). A deposit can be confirmed without the door having been opened (DF-015-F004), a dispatch has no deadline before deposit and no retrieval path after it (DF-015-F005), a failed creation can leave a hold behind (DF-015-F006), and cancelling leaves the courier invitation live (DF-015-F007). After deposit no QR code or access code is shown, while the design depicts one (DF-015-F008).\n\nBlocking decisions: Q-005 (door authority, the courier credential and deposit proof), Q-006 (routes for recipients without a locker or without an account), CF-009 (wizard shape and parcel labels) and CF-024 (order of address and parcel details).\n\nRemaining implementation risks: Build 19 equivalence is unproven. The locker board, SMS delivery and the hand-over to the courier relay (DF-016) were not exercised. The terms and the deposit window wording have no owner, and server messages reach the sender in English only.\n\nRecommendation: Keep the lookup, parcel, locker and review structure as designed, and treat the lookup exposure, captain auto-assignment, recipient identity, deposit gating, failure clean-up and invitation cancellation as engineering corrections. The product owner must decide Q-005, Q-006, CF-009 and CF-024; the deposit and hand-over steps should then be re-reviewed together with DF-016 in an isolated build 19 test environment.\n\nEvidence: source verified (build 16); runtime pending; business decision pending: Q-005, Q-006, CF-009, CF-024.",
+      "updatedAt": "2026-12-26T16:33:02.791Z"
+    },
+    {
+      "key": "DF-015/DS-237/UI-134",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the placement step UI-134 should guide the sender through opening, placing, photographing and confirming. The build's deposit screen is also reached from the order list for a confirmed dispatch, but then without the door number, which can leave the sender unsure which door to use. The proof requirements are the Q-005 decision; the door number should always be shown. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-015-E009.",
+      "updatedAt": "2026-12-26T16:17:23.160Z"
+    },
+    {
+      "key": "DF-015/DS-149/UI-128",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The introduction presents \"Schedule Order Dispatch\" with the Secure, Fast and Flexible benefits and \"Start Now\", which suits the entry point and is clear enough to implement. The design's \"Flixable\" is read as a typo and should be corrected to \"Flexible\" in the design source; the build already uses the correct word. No visual equivalence is claimed because Figma is unavailable. Evidence: source verified (build 16); runtime pending. Ref: DF-015-E001.",
+      "updatedAt": "2026-12-26T16:17:18.176Z"
+    }
+  ]
+}

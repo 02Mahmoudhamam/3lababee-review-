@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | On Order Details, a completed order in customer view shows a *Returns & Exchanges* card. The card offers *WhatsApp Vendor* and *Call Vendor* with the store's published number. The server sends that number only to the buyer of a completed order. The buttons work only inside the store's window, 48 hours by default, counted from the completion record. A tap hands off to the dialler or WhatsApp. Nothing is recorded, and the order stays completed. |
 | Main observations | Source-derived only; nothing was observed in build 19. AC-1 is partly met: there is no labelled request action, and the card itself is the entry. AC-2 is met in the source. The card also appears on completed orders that have no store (DF-022-F001). An order completed through the CMS manual override has no usable window (DF-022-F002). Return contacts and outcomes are neither recorded nor counted (DF-022-F003). A daily job completes locker orders that were never collected after three days. This starts the window and blocks collection (DF-022-F004). At checkout, customers agree to a vendor return policy that is never published (DF-022-F005). The customer order-list endpoint returns any user's orders to any caller (DF-022-F006, an instance of SYS-F013). The order details endpoint itself is bound to the caller. No captain data reaches the customer on a completed order. |
 | Evidence limitations | The flow is behind sign-in, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). The source declares build 16, and equivalence with build 19 is not assumed (D07). Configuration files were not opened: the configured technical store ID, the date serialisation and timeouts are unknown. |
-| Overall draft assessment | Implementation: *Unverified* for every item. The source reading is partly consistent for both steps and for the rule. Design: *Notes only* for every item until Q-008 (eligibility and refund ownership) and CF-017 (who records a return) are decided. UI-166 also has no defined navigation endpoint. Six findings: one Critical (DF-022-F006, an SYS-F013 instance), one High (DF-022-F004) and four Medium. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 2 Approve, 0 Reject, 5 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Unverified* for every item. The source reading is partly consistent for both steps and for the rule. Design: *Notes only* for every item until Q-008 (eligibility and refund ownership) and CF-017 (who records a return) are decided. UI-166 also has no defined navigation endpoint. Six findings: one Critical (DF-022-F006, an SYS-F013 instance), one High (DF-022-F004) and four Medium. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 2/2 · screen-at-step items 4/4 · rules 1/1 · acceptance criteria 2/2 · linked Q 1 · linked CF 1 · findings 6 |
 
@@ -123,7 +123,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Implemented: no dialler gives "Could not open the phone app"; WhatsApp missing gives "Could not open WhatsApp". A double tap is ignored while a launch is in progress. Unverified: offline behaviour after the hand-off belongs to the external app (DF-022-E003). |
 | Screens | UI-156, UI-027 |
 | Rules | DR-029 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -138,7 +138,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS | UI | Figma node | State or variant | Design decision | Implementation assessment | Evidence status | Evidence IDs | Assessment notes |
 |---|---|---|---|---|---|---|---|---|
 | DS-248 | UI-201 | Sites 2321:1024 | Completed order returns: Screen | Notes only | Unverified | Partially Collected | DF-022-E002, DF-022-E003 | Source-derived: no separate screen exists. The *Returns & Exchanges* card on Order Details is the return surface for a completed order. The handoff marks this transition as off-screen or unverified (Canvas annotation, note 2321:1133). Eligibility is open under Q-008. The node was not viewed (D06). |
-| DS-197 | UI-156 | Design 5255:1222 | Vendor returns contact panel: Standalone action panel | Notes only | Unverified | Partially Collected | DF-022-E003, DF-022-E004 | Source-derived: an inline card, not a standalone panel. It shows a title with an info button, the body "For returns or exchanges, please contact the vendor directly via WhatsApp or phone", the window line with a countdown in a live region, an explanation line when a channel is unavailable, and two full-width buttons. The window and its states are not in the handoff text. The design verdict waits for Q-008 and CF-017. |
+| DS-197 | UI-156 | Design 5255:1222 | Vendor returns contact panel: Standalone action panel | Approve | Unverified | Partially Collected | DF-022-E003, DF-022-E004 | Source-derived: an inline card, not a standalone panel. It shows a title with an info button, the body "For returns or exchanges, please contact the vendor directly via WhatsApp or phone", the window line with a countdown in a live region, an explanation line when a channel is unavailable, and two full-width buttons. The window and its states are not in the handoff text. The design verdict waits for Q-008 and CF-017. |
 | DS-197 | UI-027 | Design 5164:1097 | "My Order": tabs Shop orders / Receive / Send. order cards. "For returns or exchanges, please contact the vendor directly…": Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-022-E001, DF-022-E004 | Source-derived: My Orders has the tabs *Shop orders*, *Receive* and *Send*. The return text appears on Order Details for a completed order, not on the list or its cards. Whether the design means the list or the detail cannot be checked, because the reference image was not viewed (D06). |
 | — | UI-166 | Sites 413:1444 | My orders list: Screen | Notes only | Unverified | Partially Collected | DF-022-E001 | No step or rule, and the handoff marks the navigation endpoint unverified. Source-derived: the customer list calls `/api/v1/users/{userId}/orders` (and `/by-statuses`). The server takes the user ID from the path with no caller check. Each item carries delivery addresses and recipient phone numbers (DF-022-F006; SYS-F013). The locker code, courier details and PIN in the other order-list endpoints are covered by DF-007-F002 and DF-008-E015. |
 
@@ -561,15 +561,15 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-022 (whole flow) | Notes only | Unverified | Partially Collected | DF-022-E002, DF-022-E003, DF-022-E005, DF-022-E006, DF-022-E008 | In the source, a completed order shows a returns card with phone and WhatsApp to the store's published number, inside a per-store window, and records nothing. Build 19 was not observed past sign-in. The design verdict waits for Q-008 (eligibility and refund ownership) and CF-017 (who records a return). |
 | `DF-022/DS-248` | Notes only | Unverified | Partially Collected | DF-022-E001, DF-022-E002, DF-022-E004, DF-022-E005, DF-022-E010 | In the source, the card appears inline on a completed order in customer view; there is no separate request action. Which completed orders are eligible is open under Q-008. |
 | `DF-022/DS-248/UI-201` | Notes only | Unverified | Partially Collected | DF-022-E002, DF-022-E003 | No separate screen exists in the source; the Order Details card is the return surface. The design marks this transition unverified, and eligibility is open under Q-008. |
-| `DF-022/DS-197` | Notes only | Unverified | Partially Collected | DF-022-E003, DF-022-E004, DF-022-E005, DF-022-E006, DF-022-E012 | In the source, phone and WhatsApp use the store's published number, with no fallback, inside a store window of 48 hours by default. Nothing is recorded. Waits for Q-008 and CF-017. |
-| `DF-022/DS-197/UI-156` | Notes only | Unverified | Partially Collected | DF-022-E003, DF-022-E004 | The source builds an inline card with a window line and two buttons, not a standalone panel. The window states are not in the design. Waits for Q-008 and CF-017. |
+| `DF-022/DS-197` | Approve | Unverified | Partially Collected | DF-022-E003, DF-022-E004, DF-022-E005, DF-022-E006, DF-022-E012 | In the source, phone and WhatsApp use the store's published number, with no fallback, inside a store window of 48 hours by default. Nothing is recorded. Waits for Q-008 and CF-017. |
+| `DF-022/DS-197/UI-156` | Approve | Unverified | Partially Collected | DF-022-E003, DF-022-E004 | The source builds an inline card with a window line and two buttons, not a standalone panel. The window states are not in the design. Waits for Q-008 and CF-017. |
 | `DF-022/DS-197/UI-027` | Notes only | Unverified | Partially Collected | DF-022-E001, DF-022-E004 | My Orders has the designed tabs. The return text is on Order Details, not on the list. Whether the design means the list or the detail needs confirmation. |
 | `DF-022/UI-166` | Notes only | Unverified | Partially Collected | DF-022-E001 | Related list with no step; its navigation endpoint is undefined in the design. In the source, the list endpoint returns any user's orders to any caller (DF-022-F006). |
 | `DF-022/DR-029` | Notes only | Unverified | Partially Collected | DF-022-E003, DF-022-E005, DF-022-E006, DF-022-E008, DF-022-E013 | The source applies the rule through the store's published number and window. It also applies to orders without a store, and nothing is recorded. Eligibility (Q-008) and outcome ownership (CF-017) are open. |
@@ -593,6 +593,48 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 8 of 8 flow items and 2 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-022 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:58.005Z) |
+| Native submission status | Submitted in the explorer and exported natively; 10 records in the flow export |
+| Expected scoped decision items | 8 |
+| Submitted scoped decision items | 8 |
+| Approved count | 2 |
+| Rejected count | 0 |
+| Notes-only count | 6 |
+| Linked questions answered | 1 (Q-008) |
+| Linked conflicts answered | 1 (CF-017) |
+| Missing review items | 0 |
+| Pending management decisions | CF-017, Q-008 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `b0888ebda6c11627e977e022a4fe471ad881016eab249a0b403e3730a216956f`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** the designed contact step, phone or WhatsApp to the store from a completed shop order, is clear and is built in the source, but which completed orders are eligible and who owns the return or refund afterwards remain open under Q-008 and CF-017, so the flow as a whole cannot receive a verdict. Nothing was observed in build 19 beyond the sign-in boundary.
+- **Main strengths.** the returns card uses the store's published number with clear unavailable, ended and unconfirmed states, a server-evaluated window and screen-reader labels; all card strings exist in English and Arabic.
+- **Main concerns.** the card appears on completed orders that have no store (DF-022-F001); orders completed by the CMS override show the contact as unconfirmed (DF-022-F002); nothing records a contact or outcome, so returns cannot be counted (DF-022-F003); the nightly job completes uncollected locker orders, starting the window and blocking collection (DF-022-F004); checkout asks customers to accept a vendor policy that is never shown (DF-022-F005, SYS-F020); and the customer order list can be read for any user (DF-022-F006, SYS-F013).
+- **Remaining implementation risks.** the window length and default come from store settings editable only through the API; the WhatsApp chat opens with no order reference.
+- **Remaining business decisions.** Q-008 (eligible orders, window and refund ownership) and CF-017 (who records the outcome).
+- **Recommended improvements.** the order-list exposure and the locker auto-completion should be corrected first regardless of the open decisions. The product owner should decide Q-008 and CF-017; the reviewer's proposal is store-owned returns under a published policy, with the outcome recorded on the order. Retest in a non-production environment afterwards.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 2 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-022/DS-197` | Notes only | Approve | The contact step itself, phone or WhatsApp to the store as DR-029 states, is clear and holds under every option in Q-008 and CF-017, which govern eligibility and what happens after the contact. |
+| `DF-022/DS-197/UI-156` | Notes only | Approve | The panel's content, the store contact options for a return or exchange, is clear and appropriate under every pending option; the open decisions concern eligibility and outcome ownership, not the panel. |

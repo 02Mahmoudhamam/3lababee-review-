@@ -1,0 +1,82 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:58.005Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-022"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-022/DS-197/UI-027",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This reference image shows \"My Order\" with the return text, but it is ambiguous whether the design places the return text on the order list or on a completed order's detail. The source has the \"Shop orders\", \"Receive\" and \"Send\" tabs and shows the return text only on Order Details. The reviewer recommends that the product team confirm that the detail page is the intended surface; no visual comparison was possible because the reference image was not viewed. Evidence: source verified (build 16); runtime pending. Ref: DF-022-E001, DF-022-E004.",
+      "updatedAt": "2026-12-26T16:17:52.276Z"
+    },
+    {
+      "key": "DF-022/DS-197",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Contacting the store by phone or WhatsApp is clear enough to implement and matches the rule for shop orders; Q-008 and CF-017 govern which orders qualify and what happens after the contact, not the contact itself. Implementation gap: both channels use only the store's published number with no fallback, the buttons are disabled outside a per-store window that the design does not show, the WhatsApp chat opens with no order reference, and nothing is recorded (DF-022-F003). Evidence: source verified (build 16); runtime pending; business decision pending: Q-008, CF-017. Ref: DF-022-E003, DF-022-E006.",
+      "updatedAt": "2026-12-26T16:17:51.993Z"
+    },
+    {
+      "key": "DF-022/DS-197/UI-156",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the panel must present the store's phone and WhatsApp options for a return or exchange, and the designed content is clear and appropriate. Implementation gap: the source builds an inline card rather than a standalone panel, adds a window line with unavailable, ended and unconfirmed states that the design does not describe, and shows the card on completed orders with no store (DF-022-F001) or with an unconfirmed window after a CMS override (DF-022-F002). The window states should be added to the design once Q-008 settles the window. Evidence: source verified (build 16); runtime pending; business decision pending: Q-008. Ref: DF-022-E003, DF-022-E004.",
+      "updatedAt": "2026-12-26T16:17:52.142Z"
+    },
+    {
+      "key": "DF-022/DR-029",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule sends returns and exchanges on shop orders to the store by phone or WhatsApp, and the source applies it through the store's published number inside a store window, 48 hours by default. The rule's own product decision, which completed orders are eligible, is open under Q-008, and who records the outcome is open under CF-017. The source also applies the rule to orders without a store (DF-022-F001) and to uncollected locker orders completed by the nightly job (DF-022-F004). Evidence: source verified (build 16); runtime pending; business decision pending: Q-008, CF-017. Ref: DF-022-E003, DF-022-E006, DF-022-E010.",
+      "updatedAt": "2026-12-26T16:17:52.542Z"
+    },
+    {
+      "key": "Q-008",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Subscriptions (DF-001, DF-003, DF-006): the customer may cancel at any stage without vendor approval. Before approval, and before payment with no receipt sent, cancellation is immediate and free and the reserved schedule is released. Once a receipt is under review or a payment is confirmed, cancellation opens a refund record automatically; the vendor decides the refund under its published policy (Q-015), records the outcome, and the customer is told by push and on the detail screen. For active or paused subscriptions, cycles inside a cut-off set by the decision-maker stay due. The vendor's \"Cancel Requests\" tab becomes an information list (CF-003). Completed shop orders (DF-022): eligible orders are completed shop orders with a real store, within the store's window counted from receipt (collection for locker orders, hand-over otherwise); the store decides returns, exchanges and refunds under its published policy and records the outcome (CF-017). Cancellation before completion follows Q-007.\nWhy: The handoff already places the refund with the vendor (DR-136), so an approval step adds a state without changing who decides on money. Source verified (build 16), runtime pending: customer cancellations open no refund record (DF-001-F001), and checkout asks customers to accept a store policy that no store can publish (DF-022-F005).\nBusiness impact: Every paid cancellation leaves a traceable refund outcome, the \"Cancel Anytime\" promise stays true, and vendors keep committed same-day cycles.\nDecision owner: The authorized company decision-maker (commercial and legal). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the cut-off, confirmation of the 48-hour default window and whether stores may set their own, and who reviews store policies.",
+      "updatedAt": "2026-12-26T16:15:09.764Z"
+    },
+    {
+      "key": "DF-022/DS-248",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The step should expose the return or exchange route on a completed order. In the source there is no separate \"Request Return or Exchange\" action; a \"Returns & Exchanges\" card appears inline on Order Details whenever the order is completed and the viewer is the customer, with no order-type condition (DF-022-F001). Which completed orders qualify, and for how long, is the open decision under Q-008, so the step cannot be approved; the reviewer proposes completed shop orders with a real store, counted from receipt. Evidence: source verified (build 16); runtime pending; business decision pending: Q-008. Ref: DF-022-E002, DF-022-E005.",
+      "updatedAt": "2026-12-26T16:17:51.725Z"
+    },
+    {
+      "key": "DF-022/DS-248/UI-201",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design names a \"Completed order returns\" screen but marks the transition into it as unverified. The source has no such screen; the inline card on Order Details is the only return surface, and a delivered locker order shows no card until it is collected. Whether a dedicated screen is intended, and for which orders, cannot be settled until Q-008 defines eligibility. Implementation gap: orders completed by the CMS override show the window as unconfirmed (DF-022-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-008. Ref: DF-022-E002, DF-022-E003.",
+      "updatedAt": "2026-12-26T16:17:51.859Z"
+    },
+    {
+      "key": "CF-017",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: after completion, no actor changes a shop order's status. Shop orders (DF-022): after the customer contacts the store, the store records the return or exchange outcome on the completed order (return accepted, exchange or declined, with any refund it reports); the \"Returned\" counter counts recorded returns; the CMS manual override must not reopen or rewrite terminal orders. Until this is built, the dashboard shows no \"Returned\" counter. Service cancellations (DF-003): a refund case opens automatically for paid cancellations, and the vendor records the outcome (refunded, partly refunded or declined) where operations can see it. Cancellation status follows Q-007.\nWhy: It keeps the order state machine intact and gives the designed counter a real source. Source verified (build 16), runtime pending: no returned status or return record exists, and the only tools that change a completed order are CMS overrides that bypass the guard and write wrong history (DF-022-F002); refund cases exist only through the API (DF-003-E021).\nBusiness impact: Returns become visible and countable without reopening completed orders, and the store remains the decision-maker on money it holds.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-008.",
+      "updatedAt": "2026-12-26T16:15:42.564Z"
+    },
+    {
+      "key": "DF-022",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: the designed contact step, phone or WhatsApp to the store from a completed shop order, is clear and is built in the source, but which completed orders are eligible and who owns the return or refund afterwards remain open under Q-008 and CF-017, so the flow as a whole cannot receive a verdict. Nothing was observed in build 19 beyond the sign-in boundary.\n\nMain strengths: the returns card uses the store's published number with clear unavailable, ended and unconfirmed states, a server-evaluated window and screen-reader labels; all card strings exist in English and Arabic.\n\nMaterial gaps: the card appears on completed orders that have no store (DF-022-F001); orders completed by the CMS override show the contact as unconfirmed (DF-022-F002); nothing records a contact or outcome, so returns cannot be counted (DF-022-F003); the nightly job completes uncollected locker orders, starting the window and blocking collection (DF-022-F004); checkout asks customers to accept a vendor policy that is never shown (DF-022-F005, SYS-F020); and the customer order list can be read for any user (DF-022-F006, SYS-F013).\n\nBlocking decisions: Q-008 (eligible orders, window and refund ownership) and CF-017 (who records the outcome).\n\nRemaining implementation risks: the window length and default come from store settings editable only through the API; the WhatsApp chat opens with no order reference.\n\nRecommendation: the order-list exposure and the locker auto-completion should be corrected first regardless of the open decisions. The product owner should decide Q-008 and CF-017; the reviewer's proposal is store-owned returns under a published policy, with the outcome recorded on the order. Retest in a non-production environment afterwards.\n\nEvidence: source verified (build 16); runtime pending; business decision pending: Q-008, CF-017.",
+      "updatedAt": "2026-12-26T16:33:09.672Z"
+    },
+    {
+      "key": "DF-022/UI-166",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"My orders\" list is linked to the flow without a step, and the design marks its navigation endpoint unverified, so there is no designed behaviour to approve here. Implementation gap: the list is requested by a user identifier taken from the request path with no check against the caller, so any signed-in or guest caller can read another customer's orders, including delivery addresses and recipient phone numbers (DF-022-F006, SYS-F013). This should be corrected before release regardless of the open design questions. Evidence: source verified (build 16); runtime pending. Ref: DF-022-E001, DF-022-E005.",
+      "updatedAt": "2026-12-26T16:17:52.410Z"
+    }
+  ]
+}

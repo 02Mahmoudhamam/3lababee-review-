@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. A *Delivery* card on the vendor dashboard opens a Delivery menu with four tiles. *Delivery Settings* stores a shared-delivery switch, a radius and a matching window per store. The server uses them when a captain is assigned, and a 30-second matcher adds other opted-in stores' orders to the captain's trip. *Delivery Team* lists the store's captains under Active and Pending tabs, refreshed every 10 seconds, with Resend and Remove. *Add Captain* takes a name, a Jordanian mobile number and a vehicle. For a new number the server stores a Pending Activation entry with a random invitation code and queues an SMS link after commit; the app shows *Invitation Sent!*. A number that already belongs to an activated captain is added as Active at once. |
 | Main observations | The designed steps, the Pending Activation entry and the confirmation exist in the source in English and Arabic. The server scopes the roster and every roster action to the caller's own store. Seven findings: an activated captain is added to a store without the captain's acceptance (DF-010-F001, High); a store's re-invitation lifts an administrator's suspension (DF-010-F002, High); removal ignores orders the captain carries (DF-010-F003); the confirmation does not depend on the SMS (DF-010-F004); invitation SMS have no eligibility or rate controls (DF-010-F005); invitation links never expire (DF-010-F006); availability is written per team, so a busy captain reads as online to a second store (DF-010-F007). Operations have no CMS page for captains or delivery settings (SYS-F004). |
 | Evidence limitations | Not observed in build 19: the entry needs sign-in, an active shop and a backend, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). SMS gateway configuration was not read. Captain-side effects are traced only as far as this flow needs them (DF-011, DF-012). |
-| Overall draft assessment | Every item is *Unverified* with *Partially Collected* evidence. Design: *Approve* proposed for DS-104, DS-106, UI-084 at both steps and UI-085. *Notes only* elsewhere until Q-012, CF-011, CF-014 and CF-016 are decided, and for the DF-011 screens and rules assessed there. Seven findings: two High, five Medium. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 14 Approve, 0 Reject, 22 Notes only; whole flow Notes only. Draft before revalidation: Every item is *Unverified* with *Partially Collected* evidence. Design: *Approve* proposed for DS-104, DS-106, UI-084 at both steps and UI-085. *Notes only* elsewhere until Q-012, CF-011, CF-014 and CF-016 are decided, and for the DF-011 screens and rules assessed there. Seven findings: two High, five Medium. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 7/7 · screen-at-step items 18/18 · rules 11/11 · acceptance criteria 3/3 · linked Q 3 · linked CF 3 · findings 7 |
 
@@ -98,7 +98,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | A shop that is not active does not reach vendor view (DF-029-E012). The menu makes no network call. |
 | Screens | UI-060, UI-080 |
 | Rules | DR-034, DR-083 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -167,7 +167,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Load failure: the error and *Retry*; background refresh failures are silent. Another store's captain ID: refused with 401 rather than 403; an unknown ID: 400 (DF-010-E020). |
 | Screens | UI-080, UI-082 |
 | Rules | DR-083, DR-085 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -213,7 +213,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Offline or timeout: a message, and the button is enabled again. A timeout after the server committed: a retry gets the pending dialog. Two concurrent sends: the unique key refuses the second with a generic 409 message. A store that is not active is not refused (DF-010-F005). |
 | Screens | UI-083, UI-084 |
 | Rules | DR-086, DR-163 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -255,11 +255,11 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-101 | UI-080 | Design 4570:966 | "Delivery" menu: Delivery Settings / Delivery Team: Primary screen | Notes only | Unverified | Partially Collected | DF-010-E001 | The *Delivery Settings* tile opens UI-081. Same screen-level note as at DS-100. |
 | DS-101 | UI-081 | Design 4570:1281 | "Delivery Setting": Enable Shared Delivery, radius, matching time window — Save Settings: Primary screen | Notes only | Unverified | Partially Collected | DF-010-E003 | Implemented as `VendorDeliverySettingsScreen`: title *Delivery Setting* (the menu tile says *Delivery Settings*), switch, description, radius and window dropdowns, and *Save Settings*. The options are presets; whether the pictured values are defaults or limits is open (DR-162, Q-012). The dropdowns stay enabled while the switch is off (DF-010-R04). |
 | DS-102 | UI-081 | Design 4570:1281 | "Delivery Setting": Enable Shared Delivery, radius, matching time window — Save Settings: Primary screen | Notes only | Unverified | Partially Collected | DF-010-E003, DF-010-E004 | *Save Settings* keeps the vendor on the screen with *Delivery settings saved*. The designed destination is open (Q-012). |
-| DS-103 | UI-080 | Design 4570:966 | "Delivery" menu: Delivery Settings / Delivery Team: Primary screen | Notes only | Unverified | Partially Collected | DF-010-E001 | The *Delivery Team* tile opens UI-082. Same screen-level note as at DS-100. |
+| DS-103 | UI-080 | Design 4570:966 | "Delivery" menu: Delivery Settings / Delivery Team: Primary screen | Approve | Unverified | Partially Collected | DF-010-E001 | The *Delivery Team* tile opens UI-082. Same screen-level note as at DS-100. |
 | DS-103 | UI-082 | Design 4570:1146 | "Delivery Team": tabs Active / Pending. Add Captain: Primary screen | Notes only | Unverified | Partially Collected | DF-010-E007 | Implemented as `VendorDeliveryTeamScreen`: *Delivery Team* header, *Active (n)* and *Pending (n)* tabs, rows with name, phone, vehicle and availability chip, and a pinned *+ Add Captain*. The words *online*, *Busy*, *waiting for shared order* and *Offline* follow the team-list design. The assign list says *Available* for the same state, and the code declares the difference deliberate (CF-016). The verdict waits for CF-016 and Q-012. |
-| DS-104 | UI-082 | Design 4570:1146 | "Delivery Team": tabs Active / Pending. Add Captain: Primary screen | Notes only | Unverified | Partially Collected | DF-010-E007 | *+ Add Captain* opens UI-083. The screen-level dependency on CF-016 remains. |
-| DS-104 | UI-083 | Design 4570:1410 | "Add Captain": name, mobile — Send Invitation: Primary screen | Notes only | Unverified | Partially Collected | DF-010-E009 | Implemented as `VendorAddCaptainScreen`: name, mobile with a Jordan (+962) picker, and a required vehicle choice (Scooter, Car, Van) that UI-083 does not show. *Send Invitation* stays disabled until the form is valid. CF-014: the design's sample number uses +971 where other designs use +962; the build accepts only +962. |
-| DS-105 | UI-083 | Design 4570:1410 | "Add Captain": name, mobile — Send Invitation: Primary screen | Notes only | Unverified | Partially Collected | DF-010-E009, DF-010-E010 | *Send Invitation* posts the form; validation and conflict dialogs as described at DS-105. The verdict waits for CF-014 and for acceptance of the added vehicle field. |
+| DS-104 | UI-082 | Design 4570:1146 | "Delivery Team": tabs Active / Pending. Add Captain: Primary screen | Approve | Unverified | Partially Collected | DF-010-E007 | *+ Add Captain* opens UI-083. The screen-level dependency on CF-016 remains. |
+| DS-104 | UI-083 | Design 4570:1410 | "Add Captain": name, mobile — Send Invitation: Primary screen | Approve | Unverified | Partially Collected | DF-010-E009 | Implemented as `VendorAddCaptainScreen`: name, mobile with a Jordan (+962) picker, and a required vehicle choice (Scooter, Car, Van) that UI-083 does not show. *Send Invitation* stays disabled until the form is valid. CF-014: the design's sample number uses +971 where other designs use +962; the build accepts only +962. |
+| DS-105 | UI-083 | Design 4570:1410 | "Add Captain": name, mobile — Send Invitation: Primary screen | Approve | Unverified | Partially Collected | DF-010-E009, DF-010-E010 | *Send Invitation* posts the form; validation and conflict dialogs as described at DS-105. The verdict waits for CF-014 and for acceptance of the added vehicle field. |
 | DS-105 | UI-084 | Design 4570:1561 | "Invitation Sent!": Primary screen | Approve | Unverified | Partially Collected | DF-010-E011 | Implemented as `CaptainInviteSentScreen`: *Invitation Sent!*, *An invitation has been sent to*, the number entered (left to right), *The captain will receive an SMS with a link to his account to get started.* and *Done*. Arabic strings are present. CF-014 concerns only the design's sample number. Shown before the SMS is attempted (DF-010-F004), and not shown for an activated captain (DF-010-F001). Not observed in build 19. |
 | DS-106 | UI-084 | Design 4570:1561 | "Invitation Sent!": Primary screen | Approve | Unverified | Partially Collected | DF-010-E011, DF-010-E007 | *Done* closes the screen and returns to the team list, which reloads. |
 | DS-106 | UI-085 | Design 4570:1622 | Delivery Team with a "Pending Activation — Invitation sent" entry: State variant | Approve | Unverified | Partially Collected | DF-010-E007 | Implemented on the Pending tab: name, phone, *Pending Activation* chip, *Invitation sent* and the time. The vehicle chosen on UI-083 is not shown, and the screen opens on the Active tab (DF-010-R04). CF-016 concerns the active rows' availability words, not this entry. |
@@ -366,7 +366,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. |
 | Exceptions | An activated captain is added without an invitation (DF-010-F001). A suspended captain can be re-added (DF-010-F002). A failed SMS is only logged (DF-010-F004). There are no eligibility or rate controls (DF-010-F005). Links never expire (DF-010-F006). |
 | Consistency | Client and server apply the same Jordan-only rule. The SMS is English only, while the app is bilingual. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-010-E009, DF-010-E010, DF-010-E011, DF-010-E012, DF-010-E013, DF-010-E014 |
@@ -438,7 +438,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. |
 | Exceptions | A number already activated on any team is listed as Active at once, never Pending (DF-010-F001, DF-010-E014). |
 | Consistency | The status values and the client tab filters agree. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-010-E007, DF-010-E008, DF-010-E013, DF-010-E014, DF-010-E019 |
@@ -966,12 +966,12 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-010 (whole flow) | Notes only | Unverified | Partially Collected | DF-010-E001, DF-010-E003, DF-010-E004, DF-010-E007, DF-010-E008, DF-010-E009, DF-010-E010, DF-010-E011, DF-010-E018 | In the source, settings, roster, invitation and confirmation are built in English and Arabic, and the server scopes the team to the vendor's store. Not yet observed in build 19 (no test vendor account or backend). Open: Q-012 (shared-delivery authority, limits, status meanings), CF-011, CF-014, CF-016. Membership consent, link expiry and suspension need correction; operations have no CMS page. |
-| `DF-010/DS-100` | Notes only | Unverified | Partially Collected | DF-010-E001, DF-010-E002 | The entry is a Delivery card on the dashboard, not a fourth bottom tab, and the menu has four tiles. Depends on CF-011. |
+| `DF-010/DS-100` | Approve | Unverified | Partially Collected | DF-010-E001, DF-010-E002 | The entry is a Delivery card on the dashboard, not a fourth bottom tab, and the menu has four tiles. Depends on CF-011. |
 | `DF-010/DS-100/UI-060` | Notes only | Unverified | Partially Collected | DF-010-E001, DF-010-E002 | The build has three bottom tabs and a Delivery card instead of the Deliveries tab. Depends on CF-011; dashboard content is assessed with DF-009. |
 | `DF-010/DS-100/UI-080` | Notes only | Unverified | Partially Collected | DF-010-E001 | The menu adds Delivery Areas and Payment Details to the two designed parts; product confirmation needed. |
 | `DF-010/DS-101` | Notes only | Unverified | Partially Collected | DF-010-E003, DF-010-E004, DF-010-E005 | Switch, radius and window load from the store's settings. Who may enable shared delivery, and whether the values are defaults or limits, depend on Q-012. |
@@ -979,14 +979,14 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-010/DS-101/UI-081` | Notes only | Unverified | Partially Collected | DF-010-E003 | All designed controls exist with preset values. Defaults and limits depend on Q-012; the dropdowns stay enabled while the switch is off. |
 | `DF-010/DS-102` | Notes only | Unverified | Partially Collected | DF-010-E003, DF-010-E004, DF-010-E005, DF-010-E006 | Save stores the settings within server limits and stays on the screen with a confirmation. The designed destination is open (Q-012). |
 | `DF-010/DS-102/UI-081` | Notes only | Unverified | Partially Collected | DF-010-E003, DF-010-E004 | Save keeps the vendor on the screen with *Delivery settings saved*; destination open under Q-012. |
-| `DF-010/DS-103` | Notes only | Unverified | Partially Collected | DF-010-E007, DF-010-E008, DF-010-E015, DF-010-E016, DF-010-E020 | Active and Pending tabs over the store's own captains, refreshed every 10 seconds, with Resend and Remove. Status words depend on CF-016 and Q-012. Removal ignores orders on board, and availability is per team. |
-| `DF-010/DS-103/UI-080` | Notes only | Unverified | Partially Collected | DF-010-E001 | The Delivery Team tile opens the roster; same menu note as at DS-100. |
+| `DF-010/DS-103` | Approve | Unverified | Partially Collected | DF-010-E007, DF-010-E008, DF-010-E015, DF-010-E016, DF-010-E020 | Active and Pending tabs over the store's own captains, refreshed every 10 seconds, with Resend and Remove. Status words depend on CF-016 and Q-012. Removal ignores orders on board, and availability is per team. |
+| `DF-010/DS-103/UI-080` | Approve | Unverified | Partially Collected | DF-010-E001 | The Delivery Team tile opens the roster; same menu note as at DS-100. |
 | `DF-010/DS-103/UI-082` | Notes only | Unverified | Partially Collected | DF-010-E007 | Tabs, vehicle and status chips exist; the team list says *online* where the assign list says *Available* (CF-016). |
 | `DF-010/DS-104` | Approve | Unverified | Partially Collected | DF-010-E007, DF-010-E009 | *+ Add Captain* opens the form as designed. Not yet observed in build 19. |
-| `DF-010/DS-104/UI-082` | Notes only | Unverified | Partially Collected | DF-010-E007 | The pinned button opens Add Captain; the screen's status words depend on CF-016. |
-| `DF-010/DS-104/UI-083` | Notes only | Unverified | Partially Collected | DF-010-E009 | Name and +962 mobile as designed, plus a required vehicle choice. The country prefix depends on CF-014. |
-| `DF-010/DS-105` | Notes only | Unverified | Partially Collected | DF-010-E009, DF-010-E010, DF-010-E011, DF-010-E012, DF-010-E013, DF-010-E014, DF-010-E017 | A new number gets a Pending entry, an SMS link and the confirmation. Activated captains are added without acceptance; the confirmation does not depend on the SMS; links never expire. The invitation policy depends on Q-011 and Q-012. |
-| `DF-010/DS-105/UI-083` | Notes only | Unverified | Partially Collected | DF-010-E009, DF-010-E010 | The form validates locally and on the server and offers Resend or View team on a duplicate. Depends on CF-014 and acceptance of the vehicle field. |
+| `DF-010/DS-104/UI-082` | Approve | Unverified | Partially Collected | DF-010-E007 | The pinned button opens Add Captain; the screen's status words depend on CF-016. |
+| `DF-010/DS-104/UI-083` | Approve | Unverified | Partially Collected | DF-010-E009 | Name and +962 mobile as designed, plus a required vehicle choice. The country prefix depends on CF-014. |
+| `DF-010/DS-105` | Approve | Unverified | Partially Collected | DF-010-E009, DF-010-E010, DF-010-E011, DF-010-E012, DF-010-E013, DF-010-E014, DF-010-E017 | A new number gets a Pending entry, an SMS link and the confirmation. Activated captains are added without acceptance; the confirmation does not depend on the SMS; links never expire. The invitation policy depends on Q-011 and Q-012. |
+| `DF-010/DS-105/UI-083` | Approve | Unverified | Partially Collected | DF-010-E009, DF-010-E010 | The form validates locally and on the server and offers Resend or View team on a duplicate. Depends on CF-014 and acceptance of the vehicle field. |
 | `DF-010/DS-105/UI-084` | Approve | Unverified | Partially Collected | DF-010-E011 | Title, number, SMS note and Done as designed, in English and Arabic. CF-014 concerns only the design's sample number. |
 | `DF-010/DS-106` | Approve | Unverified | Partially Collected | DF-010-E007, DF-010-E008, DF-010-E011 | Done returns to the roster, which lists the captain as Pending Activation with the invitation time. |
 | `DF-010/DS-106/UI-084` | Approve | Unverified | Partially Collected | DF-010-E011, DF-010-E007 | Done closes the confirmation and reloads the roster. |
@@ -1000,11 +1000,11 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-010/DR-083` | Notes only | Unverified | Partially Collected | DF-010-E001 | Both designed parts exist; the build adds two more. Product confirmation needed (Q-012). |
 | `DF-010/DR-084` | Notes only | Unverified | Partially Collected | DF-010-E003, DF-010-E004, DF-010-E005 | Shared delivery is stored per store and enforced by the server at assignment and in the matcher; both stores must opt in. Who may enable it depends on Q-012. |
 | `DF-010/DR-085` | Notes only | Unverified | Partially Collected | DF-010-E007, DF-010-E008, DF-010-E016 | Active and Pending lists with vehicle and status. The mapping of status to assignability depends on Q-012 and CF-016. |
-| `DF-010/DR-086` | Notes only | Unverified | Partially Collected | DF-010-E009, DF-010-E010, DF-010-E011, DF-010-E012, DF-010-E013, DF-010-E014 | Invitation by name and mobile with an SMS link. Who reviews and activates invited captains (Q-011) is open; the build lets the captain's own completion activate. |
+| `DF-010/DR-086` | Approve | Unverified | Partially Collected | DF-010-E009, DF-010-E010, DF-010-E011, DF-010-E012, DF-010-E013, DF-010-E014 | Invitation by name and mobile with an SMS link. Who reviews and activates invited captains (Q-011) is open; the build lets the captain's own completion activate. |
 | `DF-010/DR-091` | Notes only | Unverified | Partially Collected | DF-010-E019 | Flow-level context only; assessed in DF-011. |
 | `DF-010/DR-093` | Notes only | Unverified | Partially Collected | DF-010-E019 | Flow-level context only; assessed in DF-011. |
 | `DF-010/DR-162` | Notes only | Unverified | Partially Collected | DF-010-E003, DF-010-E004, DF-010-E006 | Presets 1 to 20 km and 3 to 15 minutes; server limits 1 to 100 km and 1 to 60 minutes (administrators up to 120). Defaults or limits depend on Q-012. |
-| `DF-010/DR-163` | Notes only | Unverified | Partially Collected | DF-010-E007, DF-010-E008, DF-010-E013, DF-010-E014, DF-010-E019 | Pending Activation after invitation, Active after the captain completes activation. Who changes Pending Activation (Q-011) is open. |
+| `DF-010/DR-163` | Approve | Unverified | Partially Collected | DF-010-E007, DF-010-E008, DF-010-E013, DF-010-E014, DF-010-E019 | Pending Activation after invitation, Active after the captain completes activation. Who changes Pending Activation (Q-011) is open. |
 | `DF-010/DR-165` | Notes only | Unverified | Partially Collected | DF-010-E019 | Flow-level context only; assessed in DF-011. |
 | `DF-010/DR-166` | Notes only | Unverified | Partially Collected | DF-010-E019 | Flow-level context only; assessed in DF-011. |
 
@@ -1029,6 +1029,55 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 37 of 37 flow items and 6 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-010 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:41.456Z) |
+| Native submission status | Submitted in the explorer and exported natively; 43 records in the flow export |
+| Expected scoped decision items | 37 |
+| Submitted scoped decision items | 37 |
+| Approved count | 14 |
+| Rejected count | 0 |
+| Notes-only count | 23 |
+| Linked questions answered | 3 (Q-007, Q-012, Q-023) |
+| Linked conflicts answered | 3 (CF-011, CF-014, CF-016) |
+| Missing review items | 0 |
+| Pending management decisions | CF-011, CF-014, CF-016, Q-007, Q-012, Q-023 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `1d93253e42ea844a8c584a4224d655713b867c9c5bcab9149b6a960c1e785eb0`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The designed delivery-team flow, from the dashboard Delivery entry to the shared-delivery settings and to inviting a captain who then appears as Pending Activation, is clear and is built in the supplied source in English and Arabic. It was not observed in build 19, because runtime inspection stopped at sign-in. The flow stays Notes only because shared-delivery authority and limits, roster status meanings and the dashboard entry depend on open decisions.
+- **Main strengths.** The server scopes the roster to the signed-in vendor's store; the settings screen, the Add Captain form, "Invitation Sent!" and the Pending roster entry match the design; inputs are validated in the app and on the server; and the roster refreshes while visible.
+- **Main concerns.** A vendor can add a captain already activated on another team as Active without the captain's acceptance (DF-010-F001, High), and a vendor's re-invitation reverses an administrator suspension (DF-010-F002, High). Removing a captain ignores orders on board (DF-010-F003). "Invitation Sent!" appears even when no SMS is sent (DF-010-F004). Invitation SMS have no eligibility check or rate limit (DF-010-F005), links never expire (DF-010-F006), and availability is tracked per team row (DF-010-F007).
+- **Remaining implementation risks.** no CMS page for captain or settings operations, English-only SMS text, and no runtime evidence for any step.
+- **Remaining business decisions.** Q-012 (who may enable shared delivery, radius and window limits, status meanings, who may invite), Q-011 (invitation and activation policy), Q-007 (orders on board when a captain is removed), CF-011 (dashboard entry), CF-014 (sample country prefix) and CF-016 (availability words).
+- **Recommended improvements.** Require the captain's consent before joining another team, keep suspension separate from vendor removal, add a trip check to removal, record SMS outcomes, add expiry and rate limits to invitations, and track availability per person. The product owner should decide Q-012 and CF-016. Retest the flow on build 19 with test accounts in an isolated environment. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012, Q-007, CF-016.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 9 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-010/DS-100` | Notes only | Approve | The step (opening the delivery area from the dashboard) is clear; CF-011 governs whether the entry is a tab or a card, which is judged on UI-060. |
+| `DF-010/DS-103` | Notes only | Approve | Opening the team roster is clear and unaffected by the open status words, which are judged on UI-082 and DR-085; the removal and availability defects are implementation gaps. |
+| `DF-010/DS-103/UI-080` | Notes only | Approve | At this step the menu tile only needs to open the roster, which is clear; the question about the extra tiles is carried at DS-100 and DR-083. |
+| `DF-010/DS-104/UI-082` | Notes only | Approve | At this step the roster's role is to open Add Captain; CF-016 concerns the availability chips, not this control. |
+| `DF-010/DS-104/UI-083` | Notes only | Approve | The designed form (name and mobile with Send Invitation) is clear; the "+971" sample is a mock leftover under CF-014 and the vehicle field is a build addition. |
+| `DF-010/DS-105` | Notes only | Approve | Sending an invitation that produces a confirmation and a pending entry is clear and buildable; the consent, SMS-outcome, eligibility and expiry defects are implementation gaps. |
+| `DF-010/DS-105/UI-083` | Notes only | Approve | The form's submission behaviour is clear; CF-014 concerns the sample number, and the vehicle field is a build addition noted at DS-104. |
+| `DF-010/DR-086` | Notes only | Approve | Inviting by name and mobile with an SMS-link confirmation is explicit and buildable; who reviews and activates invited captains (Q-011) belongs to the DF-011 activation stage and does not change this rule. |
+| `DF-010/DR-163` | Notes only | Approve | Showing Pending Activation after an invitation is clear and buildable; Q-011 decides who later changes the status, which does not alter this rule. |

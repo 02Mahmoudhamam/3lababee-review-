@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Flutter captain shell: dashboard, order lists by status, Verify Pickup scanner, order details, delivery verification and the failure form. The API under `/api/v1/captain/**` takes the captain from the token and serves only the caller's assignments. `CaptainOrderService` runs the transitions: verify pickup (package code), out for delivery (order IN_TRANSIT), deliver (home: four-digit PIN; locker: scan the locker's QR, open the door, door check) and fail (reason, notes, keep custody), followed by a resolution step. Pickup and delivery photos are required by default. A job every 30 seconds by default matches shared orders. Door openings go through `LockerServiceClientImpl` to the device gateway or the legacy board. There is no CMS page. |
 | Main observations | Source-derived only; nothing was observed in build 19. The captain path is well bound to the authenticated captain. In the source, AC-1, AC-3 and AC-4 are met. AC-2 is met for the PIN entry, but home delivery has no QR option (DR-099). Nine findings. The customer's delivery PIN is returned by an order read that any token holder can call. Older delivery-person endpoints take the captain's ID from the request and skip the PIN, door and assignment checks. The pickup code is sent to the captain's app and is predictable. The server has no attempt limit on the PIN. A locker delivery needs no record that the door was opened. Cash on delivery becomes paid on confirmation, with no collection step. A cancellation during delivery strands the captain's job. Captain transitions are not serialized with other actors' changes. |
 | Evidence limitations | The flow is behind sign-in, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). The source declares build 16; equivalence with build 19 is not assumed (D07). Configuration values were not read: the photo-proof policy, the device-gateway switch, the default captain fee, the matching interval. No locker, board or device gateway was contacted. |
-| Overall draft assessment | Implementation: *Unverified* for every item except three *Confirmed Mismatch* items for the missing home-delivery QR option (DR-099; UI-104 at DS-123 and DS-124). The source reading is consistent for the dashboard, the lists, order details and status actions. It is partly consistent for shared matching, delivery verification, the failure form and cash. Design: *Notes only* for most items until Q-004, Q-013, CF-008 and CF-023, and the per-rule questions (Q-002, Q-007, Q-012), are decided. 21 presentational items are approved. Nine findings: one Critical, six High, one Medium, one Low. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 23 Approve, 1 Reject, 48 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Unverified* for every item except three *Confirmed Mismatch* items for the missing home-delivery QR option (DR-099; UI-104 at DS-123 and DS-124). The source reading is consistent for the dashboard, the lists, order details and status actions. It is partly consistent for shared matching, delivery verification, the failure form and cash. Design: *Notes only* for most items until Q-004, Q-013, CF-008 and CF-023, and the per-rule questions (Q-002, Q-007, Q-012), are decided. 21 presentational items are approved. Nine findings: one Critical, six High, one Medium, one Low. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 18/18 · screen-at-step items 38/38 · rules 16/16 · acceptance criteria 4/4 · linked Q 2 · linked CF 2 · findings 9 |
 
@@ -157,7 +157,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Unverified: a device clock that differs from the server's shifts the local countdown; the server's settlement is authoritative. |
 | Screens | UI-095, UI-097 |
 | Rules | DR-096, DR-098 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -180,7 +180,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Unverified: if the camera is denied or unavailable, manual entry remains. Implemented: a failed photo upload can be retried with the same idempotency key (DF-012-E011). |
 | Screens | UI-097, UI-098, UI-099 |
 | Rules | DR-097, DR-098 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -520,7 +520,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-115 | UI-095 | Design 4505:837 | "Waiting for shared orders" with countdown: Loading state | Notes only | Unverified | Partially Collected | DF-012-E003 | Source-derived: a countdown ring, opened from the *Waiting for shared order* pill. What "contracted vendors" means is open (DR-096). |
 | DS-116 | UI-095 | Design 4505:837 | "Waiting for shared orders" with countdown: Loading state | Notes only | Unverified | Partially Collected | DF-012-E003 | Source-derived: the screen does not react to a match and keeps counting to the original end. The push is the only signal. |
 | DS-116 | UI-096 | Design 4455:256 | Lock-screen push "New shared order added! Order #… has been added to your trip.": Reference image (mock) | Notes only | Unverified | Partially Collected | DF-012-E003 | Source-derived: the push reads "New shared order added!" / "An order has been added to your trip.". The default text has no order number, unlike the mock; whether a server template adds it is unverified. The decline option is open (Q-012). |
-| DS-117 | UI-095 | Design 4505:837 | "Waiting for shared orders" with countdown: Loading state | Notes only | Unverified | Partially Collected | DF-012-E003 | Source-derived: at zero the screen reads the status again and returns to the dashboard. |
+| DS-117 | UI-095 | Design 4505:837 | "Waiting for shared orders" with countdown: Loading state | Approve | Unverified | Partially Collected | DF-012-E003 | Source-derived: at zero the screen reads the status again and returns to the dashboard. |
 | DS-117 | UI-097 | Design 4505:1807 | Orders list "Assigned". cards "Delivery Assigned" with "Scan to Pick Up": Primary screen | Approve | Unverified | Partially Collected | DF-012-E001 | Source-derived: the Assigned chip lists Delivery Assigned jobs, each with *Scan to Pick Up*. |
 | DS-118 | UI-097 | Design 4505:1807 | Orders list "Assigned". cards "Delivery Assigned" with "Scan to Pick Up": Primary screen | Approve | Unverified | Partially Collected | DF-012-E001, DF-012-E004 | Source-derived: the card's *Scan to Pick Up* opens Verify Pickup and passes the package code. |
 | DS-118 | UI-098 | Design 4505:1499 | "Verify Pickup — Scan the package QR code or enter the package PIN": Primary screen | Notes only | Unverified | Partially Collected | DF-012-E004 | Source-derived: title, subtitle, pickup photo card, scanner and *Enter package PIN*. What the package PIN is remains open (Q-004; DF-012-F001). |
@@ -617,7 +617,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified at runtime. |
 | Exceptions | The dashboard adds dispatch-request and service-job cards that are not in the design (DF-012-E001). |
 | Consistency | Consistent with UI-094. |
-| Design decision | Approve |
+| Design decision | Notes only |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-012-E001 |
@@ -815,7 +815,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified at runtime. |
 | Exceptions | — |
 | Consistency | Matches the Arabic revision; differs from the English mock. |
-| Design decision | Notes only |
+| Design decision | Reject |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-012-E010 |
@@ -1349,7 +1349,7 @@ Session evidence RTB-E014 (session 1, the sign-in screen) is registered in [RUNT
 | Alternatives | Optimistic locking with a version column and a conflict message to the slower actor. |
 | Acceptance criteria | A concurrent delivery and cancellation produce one consistent outcome. The database refuses a second live assignment. |
 | Retest requirements | Non-production backend: a concurrency test with two clients for each pair of actions. |
-| Shared reference | [SYS-F015](../SHARED_FINDINGS.md#sys-f015--state-transitions-on-orders-and-locker-requests-are-not-serialised) (the same root cause in DF-009-F003 and DF-027-F004); this record keeps the delivery, cancellation and matcher impact |
+| Shared reference | [SYS-F015](../SHARED_FINDINGS.md#sys-f015--state-transitions-on-orders-and-locker-requests-are-not-serialised) (the same root cause in DF-009-F003, DF-018-F002 and DF-027-F004); this record keeps the delivery, cancellation and matcher impact, and the race between a captain step and a captain replacement is recorded with its custody impact in DF-018-F002 |
 | Status | Draft |
 
 ## 13. Recommendations
@@ -1398,7 +1398,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -1409,10 +1409,10 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-012/DS-116` | Notes only | Unverified | Partially Collected | DF-012-E003 | A job matches one order from any nearby shared-delivery vendor and pushes the captain. Matching scope is open. |
 | `DF-012/DS-116/UI-095` | Notes only | Unverified | Partially Collected | DF-012-E003 | In the source, the waiting screen does not react to a match. |
 | `DF-012/DS-116/UI-096` | Notes only | Unverified | Partially Collected | DF-012-E003 | A push exists in the source. Its default text has no order number. |
-| `DF-012/DS-117` | Notes only | Unverified | Partially Collected | DF-012-E001, DF-012-E003 | At zero the screen re-reads the status and returns to the dashboard. Depends on DR-096. |
-| `DF-012/DS-117/UI-095` | Notes only | Unverified | Partially Collected | DF-012-E003 | The countdown ends and the screen returns, in the source. |
+| `DF-012/DS-117` | Approve | Unverified | Partially Collected | DF-012-E001, DF-012-E003 | At zero the screen re-reads the status and returns to the dashboard. Depends on DR-096. |
+| `DF-012/DS-117/UI-095` | Approve | Unverified | Partially Collected | DF-012-E003 | The countdown ends and the screen returns, in the source. |
 | `DF-012/DS-117/UI-097` | Approve | Unverified | Partially Collected | DF-012-E001 | Clear Assigned list. Not observed in build 19. |
-| `DF-012/DS-118` | Notes only | Unverified | Partially Collected | DF-012-E001, DF-012-E004, DF-012-E011 | Scan or package code, after a pickup photo, in the source. What the package PIN is remains open (Q-004). |
+| `DF-012/DS-118` | Approve | Unverified | Partially Collected | DF-012-E001, DF-012-E004, DF-012-E011 | Scan or package code, after a pickup photo, in the source. What the package PIN is remains open (Q-004). |
 | `DF-012/DS-118/UI-097` | Approve | Unverified | Partially Collected | DF-012-E001, DF-012-E004 | The card action opens Verify Pickup. Not observed in build 19. |
 | `DF-012/DS-118/UI-098` | Notes only | Unverified | Partially Collected | DF-012-E004 | Scanner and manual entry in the source. Package PIN definition open (Q-004). |
 | `DF-012/DS-118/UI-099` | Notes only | Unverified | Partially Collected | DF-012-E004 | Torch and gallery buttons exist in the source. Reference image only. |
@@ -1461,7 +1461,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-012/DS-361/UI-109` | Notes only | Unverified | Partially Collected | DF-012-E010 | Three steps with call shortcuts in the source. Open under Q-013. |
 | `DF-012/DR-078` | Notes only | Unverified | Partially Collected | DF-012-E005, DF-012-E015 | Cash stays *Not Paid* until delivery in the source. Open under Q-002. |
 | `DF-012/DR-092` | Notes only | Unverified | Partially Collected | DF-012-E004, DF-012-E006 | Refusals leave the step open in the source. Open under CF-023 and Q-004. |
-| `DF-012/DR-095` | Approve | Unverified | Partially Collected | DF-012-E001 | Clear rule; implemented in the source, with two extra cards. Not observed in build 19. |
+| `DF-012/DR-095` | Notes only | Unverified | Partially Collected | DF-012-E001 | Clear rule; implemented in the source, with two extra cards. Not observed in build 19. |
 | `DF-012/DR-096` | Notes only | Unverified | Partially Collected | DF-012-E003 | Matches any nearby shared-delivery vendor in the source; "contracted" is undefined. Open under Q-012. |
 | `DF-012/DR-097` | Notes only | Unverified | Partially Collected | DF-012-E004 | Implemented in the source, but the code is known to the captain. Open under Q-004. |
 | `DF-012/DR-098` | Notes only | Unverified | Partially Collected | DF-012-E001, DF-012-E005, DF-012-E012 | The designed statuses and actions exist in the source. Actors per transition are open (Q-007). |
@@ -1472,7 +1472,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-012/DR-103` | Notes only | Unverified | Partially Collected | DF-012-E010 | Reason and notes in the source. Open under Q-013 and CF-008. |
 | `DF-012/DR-104` | Approve | Unverified | Partially Collected | DF-012-E001 | Clear rule; All, Delivered and Failed filters in the source. Not observed in build 19. |
 | `DF-012/DR-167` | Notes only | Unverified | Partially Collected | DF-012-E006, DF-012-E014 | Four digits in the source, with no server attempt limit. Open under Q-004. |
-| `DF-012/DR-168` | Notes only | Unverified | Partially Collected | DF-012-E010 | Seven reasons in both languages in the source. Open under CF-008. |
+| `DF-012/DR-168` | Reject | Unverified | Partially Collected | DF-012-E010 | Seven reasons in both languages in the source. Open under CF-008. |
 | `DF-012/DR-169` | Notes only | Unverified | Partially Collected | DF-012-E010 | Checklist and acknowledgement in the app only. Open under Q-013. |
 | `DF-012/DR-069` | Notes only | Unverified | Partially Collected | DF-012-E006, DF-012-E007 | The buyer sees the PIN in transit, but an open order read also returns it. Open under Q-002 and Q-004. |
 
@@ -1496,6 +1496,51 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 73 of 73 flow items and 4 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-012 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:44.222Z) |
+| Native submission status | Submitted in the explorer and exported natively; 77 records in the flow export |
+| Expected scoped decision items | 73 |
+| Submitted scoped decision items | 73 |
+| Approved count | 23 |
+| Rejected count | 1 |
+| Notes-only count | 49 |
+| Linked questions answered | 2 (Q-004, Q-013) |
+| Linked conflicts answered | 2 (CF-008, CF-023) |
+| Missing review items | 0 |
+| Pending management decisions | CF-008, CF-023, Q-004, Q-013 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `d5fa232314a62189ddea137cd54d3d6989e589628163335bac15894e8a45105a`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** the designed captain journey, from assignment through pickup verification, transit, PIN or locker delivery and failure reporting, is clear in most steps and is built in the source, with each step bound to the signed-in captain. The flow as a whole stays at Notes only because the hand-over credentials (Q-004), the failure reasons and pre-submission checks (Q-013, CF-008), the inline verification message (CF-023), cash handling (Q-002) and the shared-matching scope (Q-012) remain open. Nothing was observed in build 19.
+- **Main strengths.** the order lists and details follow the designed Assigned, Picked Up and Out for Delivery states; transit is refused until the pickup photo exists and all shared parcels are collected; delivery leads to a completion screen and the designed "Order successfully delivered" banner; the revised failure form with checklist and acknowledgement is built in both languages.
+- **Main concerns.** the customer's delivery PIN is returned by an order read that any token holder can call (DF-012-F002, Critical); the server has no attempt limit on the four-digit PIN (DF-012-F003); older delivery endpoints take the captain's identity from the request and skip the PIN, door and assignment checks (DF-012-F005); a locker delivery is accepted without a door-opening record (DF-012-F006); cancelling during delivery leaves the captain's job open (DF-012-F008); captain steps are not serialized with other changes (DF-012-F009).
+- **Remaining implementation risks.** the pickup code is held by the captain's app (DF-012-F001); cash becomes paid with no collection record (DF-012-F007); home delivery has no QR option (DF-012-F004); the waiting screen does not react to a match.
+- **Remaining business decisions.** Q-004 (package and delivery credentials, retry limits, QR option), Q-013 and CF-008 (one reason set in both languages and whether the acknowledgement is recorded), CF-023 (where the inline message appears), Q-002 (cash collection record), Q-007 (actor per transition) and Q-012 (matching scope and decline).
+- **Recommended improvements.** the PIN exposure, attempt limit, older endpoints, door-record gap and cancellation handling should be corrected before release regardless of the open decisions. The product owner should decide Q-004, Q-013, CF-008, CF-023 and Q-002; the team should then align the affected screens and retest the full journey with test captain and customer accounts in a non-production environment.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 5 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-012/DS-117` | Notes only | Approve | The end of the waiting window and the return to the assigned orders are clear under any matching scope; DR-096 governs which orders are matched during the wait, not how the wait ends. |
+| `DF-012/DS-117/UI-095` | Notes only | Approve | The countdown ending and closing the waiting screen is clear and independent of the open matching scope. |
+| `DF-012/DS-118` | Notes only | Approve | Opening Verify Pickup from an assigned order is clear; the credential question under Q-004 is decided at DS-119 and on the Verify Pickup screen, not at this navigation step. |
+| `DF-012/DR-095` | Approve | Notes only | The rule's own product decision, how a captain changes online status, is open under Q-018, and in this flow availability determines whether the triggering assignment can be received; this aligns the decision with DF-013. |
+| `DF-012/DR-168` | Notes only | Reject | The rule states two different reason sets for one failure form, five in English and seven in Arabic, so it cannot be built consistently as drawn; a Reject that names the deciding conflict follows the decision policy better than Notes only. |

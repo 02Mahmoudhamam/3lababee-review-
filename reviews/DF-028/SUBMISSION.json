@@ -1,0 +1,292 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:34:04.906Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-028"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-028/DS-241/UI-253",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the screen's role is submission: \"Complete info\" uploads the logo and documents and sends the registration once both pages are complete. That submit action is clear and implementable whatever documents Q-011 requires; the document content is judged at DS-240. Implementation gap: after a refused or failed submission the documents section empties and \"Complete info\" stays disabled until a field changes, although the selected files are still held (DF-028-F005), and files uploaded before a refused registration remain stored. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E004, DF-028-E005.",
+      "updatedAt": "2026-12-26T16:18:04.608Z"
+    },
+    {
+      "key": "DF-028/DS-242/UI-244",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the screen only has to open as the product's main details form when the vendor chooses \"Add product\", and the source does so through the Create product route. That role is clear and implementable. Which category-specific fields appear in the form is a Q-016 and DR-208 question judged at DS-243, not at this entry point. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E013, DF-028-E014.",
+      "updatedAt": "2026-12-26T16:23:56.111Z"
+    },
+    {
+      "key": "DF-028/DS-243/UI-229",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The variants empty state is the designed destination after product information. The source shows an empty state until the first variant is added and requires at least one valid variant before the product can be created. The state is clear and implementable. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E015.",
+      "updatedAt": "2026-12-26T16:18:05.558Z"
+    },
+    {
+      "key": "DF-028/DS-239/UI-180",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Become a vendor\" landing screen is the entry to self-registration, and the source implements it with a \"Continue\" action into the wizard for any signed-in user without a store. Whether any customer may self-register, or whether an invitation or eligibility check comes first, is the open Q-011 policy, and that answer decides what this screen must contain. Recommendation: once Q-011 is decided, the screen should also list the required documents and the review steps that follow, so applicants know what to prepare (DF-028-R03). Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-028-E001, DF-028-E002.",
+      "updatedAt": "2026-12-26T16:18:03.792Z"
+    },
+    {
+      "key": "DF-028/DS-247",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Requesting deletion of a category that still contains products and reaching the blocked state is clear and protects catalogue integrity (DR-201). The Q-016 question about a product added during deletion does not change the depicted state, and the source already refuses that case under a row lock. Implementation gap: deletion starts from the Manage categories row menu rather than from Edit category as the design describes. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E020.",
+      "updatedAt": "2026-12-26T16:18:07.308Z"
+    },
+    {
+      "key": "DF-028/DR-208",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Category-specific product fields are a sound principle, and the source implements them through category attribute templates that the server validates. Which fields and required flags apply to each category, and whether administrators own the templates or vendors define fields, is open under Q-016, and that choice can change the rule itself. Implementation gaps: templates are maintained only through an administrator API with no CMS page (SYS-F004), and the attribute write lacks an ownership check (DF-028-F004). Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-028-E014, DF-028-E019, DF-028-E022.",
+      "updatedAt": "2026-12-26T16:18:08.508Z"
+    },
+    {
+      "key": "DF-028/DS-246/UI-227",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step Edit category is the destination of the edit action and must let the vendor change the selected category. The source opens it from the row menu and saves through an ownership-checked update that refuses changes to another store's category. The screen's role here is clear and implementable. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E020.",
+      "updatedAt": "2026-12-26T16:18:07.174Z"
+    },
+    {
+      "key": "DF-028/DS-243",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Moving from product information to variants is a clear, implementable sequence. The source presents information, variants and media as sections of one scrolling form with a single \"Create\" button that scrolls to the first incomplete section; this replaces the designed \"Continue\" but keeps the order, so it is a structural difference rather than a defect. The category-specific fields in the information part are governed by DR-208 and Q-016 and do not change the sequence. Implementation gap: delivery fee and sales tax are saved store-wide by each product save, a choice Q-016 should confirm. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E013, DF-028-E014, DF-028-E015.",
+      "updatedAt": "2026-12-26T16:18:05.290Z"
+    },
+    {
+      "key": "DF-028/DS-247/UI-228",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The blocked-deletion dialog explains why a category cannot be deleted and disables \"Delete\" while products remain, as DR-201 depicts. The source blocks products and subcategories on the client, and the server also refuses attribute templates and archived products with a reason code. The state is clear and implementable. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E020.",
+      "updatedAt": "2026-12-26T16:18:07.575Z"
+    },
+    {
+      "key": "DF-028/DS-240",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Entering the physical address and supplying the shop documents is a clear second registration step. The source requires street, country, city and state and one file for each document type published in the CMS, and both client and server refuse a submission with a missing document. Which documents are required is a Q-011 policy choice that sets the content of the list, not the step itself. Implementation gaps: uploaded documents sit in the publicly served uploads folder (DF-028-F002), document types can be changed by any authenticated caller (DF-028-F001), and the section can wrongly show \"No documents required\" (DF-028-F005). Evidence: source verified (build 16); runtime pending. Ref: DF-028-E003, DF-028-E004, DF-028-E010.",
+      "updatedAt": "2026-12-26T16:18:04.074Z"
+    },
+    {
+      "key": "DF-028/DS-243/UI-189",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Create product is the container for the information, variants and media parts of product setup. The source implements it as one scrolling form with three sections and one \"Create\" button, which keeps the designed content and order. The screen is clear and implementable; Figma could not be opened, so no visual equivalence is claimed. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E013.",
+      "updatedAt": "2026-12-26T16:18:05.691Z"
+    },
+    {
+      "key": "DF-028/DS-365/UI-230",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the upload screen receives the imagery the vendor chooses after reading the guidance. The photo input itself is present and implementable, but the same screen carries the optional rotation upload whose vendor scope is open under Q-016, so the screen as designed is not yet approved, and the guidance it should sit beside is missing (DF-028-F006). Once Q-016 settles rotation imagery, this item can be decided together with DS-244. Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-028-E016, DF-028-E017.",
+      "updatedAt": "2026-12-26T16:18:06.508Z"
+    },
+    {
+      "key": "DF-028/UI-235",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Vendor settings is linked to this flow and to DF-031 without a step, and the handoff leaves its navigation endpoint unverified. In this flow its relevance is the profile header (logo, store name and contact e-mail) that opens the store-profile editor, a possible match for DR-207, whose note content is unavailable and whose product decision sits under Q-018. A verdict waits for that decision and for the support and switch entries judged in DF-031. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-028-E021.",
+      "updatedAt": "2026-12-26T16:18:07.842Z"
+    },
+    {
+      "key": "DF-028/UI-231",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "My Products catalog is linked to the flow without a step, and the handoff marks its navigation endpoint unverified. The source's product grid in My Shop offers edit, duplicate, QR code and delete, but no hide or publish control. Whether vendors need that control depends on the open Q-016 publication decision (new products live at once or after review), so no verdict is given yet (DF-028-R02). Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-028-E013.",
+      "updatedAt": "2026-12-26T16:18:07.708Z"
+    },
+    {
+      "key": "DF-028/DS-247/UI-227",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step Edit category is the designed origin of the deletion request for the selected category, as the handoff describes the transition to the blocked state. That placement is clear and implementable; the transition is inferred, like every other step in this flow, which is not a reason to withhold a verdict. Implementation gap: the source has no delete action on Edit category; deletion is offered from the Manage categories row menu, which still reaches the correct blocked state. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E020.",
+      "updatedAt": "2026-12-26T16:18:07.441Z"
+    },
+    {
+      "key": "DF-028/DS-240/UI-253",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the screen must collect the address and one upload slot for each required shop document. The source builds the slots from the CMS-published document types and accepts a gallery image or a PDF for each. Which documents are required, and who verifies them, is the open Q-011 policy, and that answer sets the content of this screen, so no verdict is given yet. Implementation gap: after a failed list load the section shows \"No documents required\" (DF-028-F005), and stored files are publicly served (DF-028-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-028-E003, DF-028-E004, DF-028-E010.",
+      "updatedAt": "2026-12-26T16:18:04.341Z"
+    },
+    {
+      "key": "DF-028/DR-205",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Asking vendors for clear photos on a clean background, and warning against blurry or dark photos, is clear, low-cost guidance that supports catalogue quality. Q-016 decides only whether some requirements should also block submission, which would be an additional rule. Implementation gap: the guidance is not implemented in any layer, confirmed by a completed search in both languages (DF-028-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-028-E016.",
+      "updatedAt": "2026-12-26T16:18:08.242Z"
+    },
+    {
+      "key": "DF-028",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The registration and catalogue journeys are designed clearly enough to build most steps, and the supplied source implements them end to end; nothing was observed in build 19 because the flow sits behind sign-in and no isolated test backend exists. Twenty-two of the 37 components are approved; fifteen wait for open decisions or for clearer design content.\n\nMain strengths: a two-page registration with documents enforced on client and server; an under-review screen that refreshes itself; a product form driven by category templates with variant and photo validation; category deletion blocked on client and server, including a product added during deletion.\n\nMaterial gaps: the provider review and administration endpoints accept any caller, including guest tokens (DF-028-F001, Critical); registration documents are publicly served (DF-028-F002) and product attributes can be overwritten by any caller (DF-028-F004), both High; the server stores a client-sent review status (DF-028-F003); the CMS cannot record a rejection reason (DF-028-F010); photo guidance is missing and vendors cannot add rotation imagery (DF-028-F006, DF-028-F007).\n\nBlocking decisions: Q-011 (who may register, which documents, who approves, how a rejection is communicated) and Q-016 (category fields, vendor rotation imagery, whether new products go live at once, and a hide control).\n\nRemaining implementation risks: runtime behaviour, push and e-mail delivery, upload limits and the customer visibility of incomplete or unapproved products are unverified; build 19 equivalence with the build 16 source is unproven.\n\nRecommendation: restrict the provider and document-type endpoints to administrators and move registration documents to private storage before release; then decide Q-011 and Q-016 and retest on an isolated backend with fictional accounts. Evidence: source verified (build 16); runtime pending; business decision pending: Q-011, Q-016.",
+      "updatedAt": "2026-12-26T16:18:08.724Z"
+    },
+    {
+      "key": "DF-028/DS-365",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Showing photo guidance before the vendor chooses product imagery is clear, low-cost and supports catalogue quality (DR-205). Q-016 decides only whether some photo requirements also block submission, which would add a rule rather than change this step. Implementation gap: a completed search of both languages, the backend and the CMS found no guidance; the media section shows only the formats and size line (DF-028-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-028-E016.",
+      "updatedAt": "2026-12-26T16:18:06.241Z"
+    },
+    {
+      "key": "DF-028/DS-241",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Submitting the completed application and waiting for review is the designed outcome, and the source posts the registration, saves the store inactive and under review, and notifies the owner and administrators. The second half of the step, the review itself, is undefined: who approves, within what time, how a rejection is communicated and whether the applicant may resubmit are the flow's blocking Q-011 decisions. Implementation gaps: the review endpoints accept any caller including guest tokens (DF-028-F001), the server stores the review status sent by the client (DF-028-F003), and the CMS cannot send a rejection reason (DF-028-F010). Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-028-E006, DF-028-E007, DF-028-E008.",
+      "updatedAt": "2026-12-26T16:18:04.475Z"
+    },
+    {
+      "key": "Q-016",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Shop catalogue (DF-028): administrators own the category attribute templates, which need a CMS page; vendors fill values only on their own products; deleting a category stays blocked while products, subcategories, templates or archived products exist, and a product added during deletion makes it fail with a clear message, as built; one regular photo is required and quality guidance is advisory. Services (DF-004, DF-005, which cite this question for the price basis, required fields and who may change prices): only the owning vendor sets package and add-on prices; prices are per delivery for breakfast and per pickup for dry cleaning (Q-009), and the price field should state that basis; edits apply to new requests only (Q-010).\nWhy: Administrator-owned templates match the server validation already built and keep catalogue data consistent. Source verified (build 16), runtime pending: the attribute write has no ownership check (DF-028-F004), templates have no CMS page (SYS-F004), and the dry-clean price field does not state that it is charged per pickup.\nBusiness impact: Catalogue data stays consistent across stores, existing orders are protected, and customers read vendor prices correctly.\nDecision owner: The authorized company decision-maker (catalogue policy: publication, review, rotation imagery, store-wide fee and tax). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: whether new products go live on creation with a vendor hide control, vendor rotation imagery, per-store fee and tax, and mandatory service fields. The service segment follows a correction proposed to the shared record.",
+      "updatedAt": "2026-12-26T16:18:08.574Z"
+    },
+    {
+      "key": "DF-028/DS-244/UI-229",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the variants state is the starting point: the vendor continues to images once the variants are complete. The source enforces at least one valid variant before creation, and the media section follows on the same page. The hand-over is clear and implementable. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E015.",
+      "updatedAt": "2026-12-26T16:18:05.974Z"
+    },
+    {
+      "key": "DF-028/DS-241/UI-181",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The under-review screen shows \"Your account is under review\" and \"You will be notified once it has been approved\", matching DR-200, and the source refreshes it on resume and on push. A verdict waits for Q-011: if rejected applicants are also notified and may resubmit, the screen needs a rejection variant and its copy should promise notice of the decision rather than of approval only. Implementation gap: the build adds a rejection state, but because the CMS sends no reason it always says that no reason was recorded (DF-028-F010). Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-028-E007, DF-028-E011.",
+      "updatedAt": "2026-12-26T16:18:04.758Z"
+    },
+    {
+      "key": "DF-028/DS-240/UI-209",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step page 1 must hand over to page 2 only when it is complete. The source enables \"Next\" only when every required page-1 field is filled, disables swiping between the pages, and keeps the entered values when the applicant goes back. The transition is clear and implementable as designed. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E002.",
+      "updatedAt": "2026-12-26T16:18:04.208Z"
+    },
+    {
+      "key": "DF-028/DS-239",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening \"Become a vendor\" and completing the shop profile and contact channels is a clear, implementable first registration step, and contact channels are needed under every Q-011 outcome. Who may start registration (open self-registration or invitation) is a separate Q-011 decision that would add a gate at the entry screen (UI-180) without changing this step. Implementation gap: the source stores the vendor view before checking the store and tests eligibility differently at start-up than at the switch (recorded in DF-031). Evidence: source verified (build 16); runtime pending. Ref: DF-028-E001, DF-028-E002.",
+      "updatedAt": "2026-12-26T16:18:03.658Z"
+    },
+    {
+      "key": "DF-028/DS-244",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After the variants, the design continues to product images with optional rotation imagery. Photo input is clear, and the source requires at least one photo in JPEG, PNG or WebP of up to 5 MB. Rotation imagery is the open point: the app deliberately reserves it to administrators although the backend accepts it from vendors, and whether vendors supply it is a pending Q-016 product decision that decides what this step offers (DF-028-F007). Implementation gap: the media section asks vendors to upload a promo video they cannot upload (DF-028-F008). Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-028-E016, DF-028-E017.",
+      "updatedAt": "2026-12-26T16:18:05.841Z"
+    },
+    {
+      "key": "DF-028/DS-243/UI-244",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the information section must show the fields that apply to the chosen category before the vendor moves on. The source loads the category's attribute template and renders its fields with their required flags, with a retry when loading fails. Which fields and required flags apply to each category, and whether delivery fee and tax are per store, are open under Q-016, so the field set cannot yet be approved. Implementation gap: a failed template load does not block creation, and the attribute write lacks an ownership check (DF-028-F004). Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-028-E014, DF-028-E019.",
+      "updatedAt": "2026-12-26T16:18:05.424Z"
+    },
+    {
+      "key": "DF-028/DS-239/UI-209",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Wizard page 1 collects the shop identity and contact channels (shop name, logo, store type, contact e-mail, phone and business registration number, with an optional tax number), which is what the design asks this screen to capture before registration continues. The fields are clear and needed under every Q-011 outcome. Implementation gap: the contact data captured here is later readable through provider endpoints that accept any caller (DF-028-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-028-E002.",
+      "updatedAt": "2026-12-26T16:18:03.941Z"
+    },
+    {
+      "key": "DF-028/DS-365/UI-190",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The product photo guidance panel is designed to ask for clear photos on a clean background and to warn against blurry or dark photos. The content is clear and implementable in both languages. Implementation gap: the panel is missing from every layer of the supplied source, confirmed by a completed search (DF-028-F006); it should be added to the media section or shown before the picker. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E016.",
+      "updatedAt": "2026-12-26T16:18:06.374Z"
+    },
+    {
+      "key": "DF-028/DS-246/UI-233",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Manage categories is the designed list from which a category is selected for editing. The source shows the store's active categories, each with \"Edit\" and \"Delete\" in a row menu; the activation toggle is disabled in code. The screen is clear and implementable. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E020.",
+      "updatedAt": "2026-12-26T16:18:07.041Z"
+    },
+    {
+      "key": "DF-028/DR-207",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule states only that a design note requests direct exposure of profile information during a navigation redesign. The note's text and its target screen (the vendor dashboard of DF-030) are not available, and its product decision, which roles receive the revised profile entry, is open under Q-018. The vendor settings profile header in the source is a possible match but cannot be confirmed as the intended change. A verdict needs the note content and the Q-018 decision. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-028-E021.",
+      "updatedAt": "2026-12-26T16:18:08.376Z"
+    },
+    {
+      "key": "DF-028/DS-244/UI-230",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the screen must accept product photos and the optional rotation imagery the design names. The source offers gallery and per-colour photo input with formats and size, filters out rotation, 360 and AR media, and creates the product with the 360 view switched off. Because vendor rotation imagery is an open Q-016 decision and the build diverges from the design on it, the screen cannot be approved yet (DF-028-F007). The promo-video hint on this screen should also be corrected (DF-028-F008). Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-028-E016, DF-028-E017.",
+      "updatedAt": "2026-12-26T16:18:06.108Z"
+    },
+    {
+      "key": "DF-028/DS-242/UI-232",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The My Shop add menu offers \"Add product\" and \"Add category\", the designed choice point for catalogue work. The source implements both entries: \"Add category\" opens Manage categories, and \"Add product\" requires an existing category. The menu is clear and needs no product decision. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E013.",
+      "updatedAt": "2026-12-26T16:18:05.025Z"
+    },
+    {
+      "key": "DF-028/DS-242",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"Add product\" from the My Shop menu to open the new-product form is clear and implementable, and Q-016 concerns the product fields, not access to this action. The source opens Create product from the \"+\" menu and, when the store has no category yet, shows \"Add a product category before creating a product.\" and keeps My Shop open, a sensible precondition that the design does not show. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E013.",
+      "updatedAt": "2026-12-26T16:18:04.892Z"
+    },
+    {
+      "key": "Q-011",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. Sign-in and recovery for every role (DF-024): keep the implemented verification (one code by e-mail and SMS; only verified, active accounts sign in); one attempt limit per issued code across the code check and the reset (proposed 5), voided at the limit; 3 recovery requests per number per hour and a 90-second resend wait; stable error codes with localized messages for each failure case; deactivated or locked accounts are never reactivated by phone verification. Whether the phone step may reveal registration is a product choice; engineering recommends it only with limits per number and per network address. Vendors (DF-028): open self-registration; an administrator reviews the CMS-published shop documents; a rejection carries a required reason shown in the app and by e-mail; correction and resubmission are allowed; the reviewer is recorded; first, the review endpoints are restricted to administrators and the documents made private. Captains (DF-011): invitation by a vendor only; step 1 verifies a code sent to the invited number (CF-013); the link expires (proposed 7 days); submission puts the captain in pending review until operations check the licences and the certificate date; documents are private; joining a second team needs the captain's acceptance.\nWhy: Captains and vendors handle customer data, parcels and money. Partially observed in build 19 offline (the phone step and the captain wizard entry); otherwise source verified (build 16): the code check has no attempt limit (DF-024-F001), and captains are activated on submission with nobody reviewing their documents (DF-011-F005). Runtime pending.\nBusiness impact: It closes account-takeover and lockout paths, gives customers and support clear messages, and keeps unvetted captains and stores away from customers.\nDecision owner: The authorized company decision-maker (product: registration disclosure, messages, deactivation; vendor eligibility and review time; captain reviewer, timing and consent). Mahmoud Hamam approves only the engineering reading (limits and error contract).\nStatus: Open. It blocks DF-028 and holds DF-011 and DF-024 items. Outstanding: eligibility criteria, target review times and the disclosure choice.",
+      "updatedAt": "2026-12-26T16:16:50.911Z"
+    },
+    {
+      "key": "DF-028/DR-201",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "A disabled \"Delete\" for a category that still contains products is a clear rule that protects existing products and orders. The source disables the button with the reason on the client, and the server locks the category row and refuses deletion with products, subcategories, templates or archived products, including a product added during deletion. The Q-016 sub-question on that concurrent case is already answered by this behaviour and does not change the depicted state. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E020.",
+      "updatedAt": "2026-12-26T16:18:08.109Z"
+    },
+    {
+      "key": "DF-028/DS-245/UI-230",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the screen hosts the final \"Create\" action. The control is clear, but what the vendor sees afterwards is undefined in the design, and the publication rule that decides it is open under Q-016. The source returns to My Shop with a snackbar and, after a failed photo or attribute save, keeps the form open for a retry that reuses the created product. Recommendation: define the success state, and whether a product is visible before its photos are saved, together with the Q-016 answer (DF-028-F009). Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-028-E018.",
+      "updatedAt": "2026-12-26T16:18:06.774Z"
+    },
+    {
+      "key": "DF-028/DS-246",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening category editing from Manage categories is clear and implementable. The source lists the store's active categories with a row menu whose \"Edit\" opens Edit category, and the server allows category updates only for an administrator or the store owner. No open decision changes this step. Evidence: source verified (build 16); runtime pending. Ref: DF-028-E020.",
+      "updatedAt": "2026-12-26T16:18:06.907Z"
+    },
+    {
+      "key": "DF-028/DR-200",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule's copy is implemented: the under-review screen says the applicant will be notified once approved, and the server sends a push and an e-mail on the decision. The rule cannot be approved yet because its product decision, who approves and how a rejection is communicated (Q-011), may change the wording: if rejections are also notified, the copy should promise notice of the decision rather than of approval only. Implementation gap: the CMS cannot record a rejection reason (DF-028-F010), and every decision is recorded with \"System\" as the reviewer. Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-028-E007, DF-028-E011, DF-028-E012.",
+      "updatedAt": "2026-12-26T16:18:07.975Z"
+    },
+    {
+      "key": "DF-028/DS-245",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Pressing \"Create\" should finish product setup, but the design leaves the resulting state off-screen. The source saves the product active on the first call, uploads photos and saves attributes in later calls, and on success returns to My Shop with a confirmation. Whether a new product goes live at once or after review, and who may hide it, is open under Q-016, and the success state should be defined with it (DF-028-R02). Implementation gaps: a product can be active without photos after a failed upload (DF-028-F009), and attribute writes lack an ownership check (DF-028-F004). Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-028-E018, DF-028-E019.",
+      "updatedAt": "2026-12-26T16:18:06.641Z"
+    }
+  ]
+}

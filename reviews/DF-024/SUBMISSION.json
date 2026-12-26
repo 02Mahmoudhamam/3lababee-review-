@@ -1,0 +1,131 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:59.389Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-024"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-024/DS-198/UI-160",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Password login is clear as designed: password, Remember me, biometric sign-in, Forgot Password? and Login are present in the source. The screen could not be reached offline in build 19, so its rendering is runtime pending. Implementation gap: Remember me stores the password and the session tokens in plain shared preferences (DF-024-F006), and the server login limit exempts a hard-coded administrator account (DF-024-F014). Neither changes the screen design. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-024-E022, DF-024-E033.",
+      "updatedAt": "2026-12-26T16:17:53.358Z"
+    },
+    {
+      "key": "DF-024/DR-193",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Name, email, password, confirmation and mobile number are each marked required, observed in build 19 in English and Arabic, and the validators enforce the requirement. The rule is met. Implementation gap: the name rule requires at least 10 characters, a product rule that has not been approved (DF-024-F015), and the client password rule differs from the server rule (DF-024-F003). Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-024-E007, DF-024-E017, DF-024-E030, DF-024-E031.",
+      "updatedAt": "2026-12-26T16:17:54.957Z"
+    },
+    {
+      "key": "DF-024/DR-192",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The reset screen requests a code, a new password and confirmation, as the rule states; the password fields appear after the code is accepted. The rule is clear and implemented in the build 16 source. Implementation gap: the server-side reset is not one guarded transaction: no attempt limit on code checks (DF-024-F001), a block until restart after three failures (DF-024-F002), the code consumed before the password rule (DF-024-F003) and a server error on wrong codes (DF-024-F004). Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-024-E026, DF-024-E027, DF-024-E028.",
+      "updatedAt": "2026-12-26T16:17:54.825Z"
+    },
+    {
+      "key": "DF-024/DS-198/UI-163",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Welcome and mobile sign-in is clear and implementable for its role: number entry, Continue, the sign-up link and Google sign-in were observed in build 19 in English, Arabic and at 130 percent font size. Implementation gap: in Arabic the dialling code is shown as 962+ (DF-024-F011); icon-only controls have no accessible names (DF-024-F010); sign-in accepts Jordanian numbers that sign-up and recovery reject (DF-024-F012). These are low-severity corrections and do not change the design. Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-024-E001, DF-024-E015, DF-024-E016, DF-024-E019.",
+      "updatedAt": "2026-12-26T16:17:53.225Z"
+    },
+    {
+      "key": "DF-024/DS-200",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The designed sequence is clear: enter the SMS code, then a new password and its confirmation, then return to sign-in. The build 16 source follows it, but retry, expiry, attempt limits and failure messages are not defined in the design and are the subject of Q-011, so the step stays notes only. The source also shows defects that must be corrected whatever Q-011 decides: the code can be checked without an attempt limit (DF-024-F001), three failed submissions block recovery until a server restart (DF-024-F002), the code is consumed before the password rule is checked (DF-024-F003), and wrong or expired codes return a server error (DF-024-F004). Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-024-E026, DF-024-E027, DF-024-E028, DF-024-E029.",
+      "updatedAt": "2026-12-26T16:17:53.893Z"
+    },
+    {
+      "key": "DF-024/DR-191",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Recovery asks for the account's registered phone number, as the rule states. The rule is clear and implemented in the build 16 source; the recovery screens were not reached offline in build 19. Implementation gap: recovery accepts only Jordanian numbers while sign-in accepts a generic format (DF-024-F012), and the reply does not tell the customer when no code is sent (DF-024-F008). Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-024-E022, DF-024-E024, DF-024-E025.",
+      "updatedAt": "2026-12-26T16:17:54.692Z"
+    },
+    {
+      "key": "DF-024/DS-199",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Selecting Forgot Password? on the password step opens recovery, which asks for the registered mobile number, as the step and DR-191 describe. The design is clear and implementable. The path exists in the build 16 source and was not reachable offline in build 19, because the password step needs a server reply. No implementation gap is specific to this transition; the recovery defects sit in the following step (DS-200). Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-024-E022, DF-024-E024.",
+      "updatedAt": "2026-12-26T16:17:53.492Z"
+    },
+    {
+      "key": "DF-024/DS-199/UI-160",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On the password login screen the Forgot Password? link is present and routes to recovery, which is the role the step gives this screen. The link is a source observation only, because the password screen was not reachable offline in build 19. No design change is needed. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-024-E022.",
+      "updatedAt": "2026-12-26T16:17:53.625Z"
+    },
+    {
+      "key": "DF-024/DS-199/UI-161",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Forgot password asks for the registered phone number and announces a six-digit SMS code, which matches the step and DR-191. The design is clear. The screen was not reached offline in build 19. Implementation gap: the server answers the same way whether or not a code was sent, and an SMS failure is only logged, so the customer is not told when no code will arrive; the messages belong to the error contract in DF-024-F008. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-024-E024, DF-024-E025.",
+      "updatedAt": "2026-12-26T16:17:53.757Z"
+    },
+    {
+      "key": "DF-024/DS-200/UI-161",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Send code on Forgot password leads to the reset screen, which is the transition the step requires. The design is clear and implementable. Implementation gap: the forgot-password endpoint returns success for every outcome, including rate limits and SMS failures, so the customer can reach the reset screen without a code on the way (DF-024-F008). Not reached offline in build 19. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-024-E024, DF-024-E025.",
+      "updatedAt": "2026-12-26T16:17:54.025Z"
+    },
+    {
+      "key": "DF-024/DS-201/UI-163",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On Welcome and mobile sign-in the Register here link is present in both languages and opens sign-up, which is the role the step gives this screen. Implementation gap: on a first run the language sheet can be closed with Back, so the customer can reach this screen in a language that was not chosen (DF-025-F001); that belongs to DF-025 and does not change this screen. Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-024-E001, DF-024-E013, DF-024-E015.",
+      "updatedAt": "2026-12-26T16:17:54.424Z"
+    },
+    {
+      "key": "DF-024/DS-200/UI-188",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Reset password requests the code, then the new password and confirmation once the code is accepted, matching DR-192. The design is clear. Implementation gap: the app accepts passwords that the server rejects, and because the code is consumed first, a rejected password forces a new code request (DF-024-F003); wrong or expired codes show a raw server error (DF-024-F004). Not reached offline in build 19. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-024-E026, DF-024-E027.",
+      "updatedAt": "2026-12-26T16:17:54.158Z"
+    },
+    {
+      "key": "DF-024/DS-201",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Register here opens the sign-up form, which was observed in build 19 in English and Arabic together with the leave confirmation. The step is clear and built as designed. Implementation gap: the Terms of use and Privacy policy pages linked from the form show placeholder text, observed at runtime, and the source shows that acceptance is not recorded and that Google sign-up bypasses the agreement (DF-024-F007). Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-024-E007, DF-024-E010, DF-024-E012, DF-024-E013, DF-024-E030.",
+      "updatedAt": "2026-12-26T16:17:54.291Z"
+    },
+    {
+      "key": "DF-024",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The phone-first sign-in step, the sign-up form and the leave confirmation are built and were observed offline in build 19 in English and Arabic. Password sign-in and SMS recovery could not be reached without a non-production backend and are assessed from the build 16 source. The design is coherent and implementable, but the verdict on the flow waits for the verification and error-handling decision.\n\nMain strengths: One phone-first entry for existing customers, a clear route to sign-up, all five registration fields marked required in both languages, a terms agreement that gates form submission, and a recovery path that asks for the registered number as designed.\n\nMaterial gaps: The reset code can be checked without an attempt limit (DF-024-F001, Critical unless a gateway limit is confirmed). Three failed reset submissions block recovery for a number until the server restarts (DF-024-F002). The app accepts passwords the server rejects, and at reset the code is already spent (DF-024-F003). Wrong or expired codes return a server error (DF-024-F004). The Terms of use and Privacy policy pages show placeholder text, observed at runtime, and the source shows that acceptance is not recorded (DF-024-F007).\n\nBlocking decisions: Q-011 decides verification, attempt limits, the error contract, registration disclosure and the handling of deactivated accounts. Q-015 governs policy versions and the acceptance record, although it is not linked to this flow.\n\nRemaining implementation risks: Account enumeration through the phone check (DF-024-F005), plain storage of tokens and the remembered password (DF-024-F006), reactivation of accounts deactivated by an administrator (DF-024-F009, SYS-F023) and the hard-coded administrator exemption from the login limit (DF-024-F014). Authentication success and error routing remain runtime pending.\n\nRecommendation: Decide Q-011, then correct recovery as one guarded server transaction with a per-code attempt limit, aligned password rules and a defined error contract. Publish company-approved legal documents and record acceptance. Retest sign-in, recovery and sign-up on a non-production backend with fictional accounts.\n\nEvidence: partially observed in build 19 (offline); source verified (build 16); runtime pending; business decision pending: Q-011.",
+      "updatedAt": "2026-12-26T16:17:55.091Z"
+    },
+    {
+      "key": "DF-024/DS-201/UI-187",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Sign up shows the five required fields with asterisks, the terms agreement and a Sign Up button that stays disabled until the form is valid, observed in build 19 in English and Arabic. The screen is clear and implementable. Implementation gap: full names shorter than 10 characters are refused (DF-024-F015); the client password rule is weaker than the server rule (DF-024-F003); icon-only controls lack accessible names (DF-024-F010); the linked legal pages are placeholders (DF-024-F007). Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-024-E007, DF-024-E008, DF-024-E009, DF-024-E017.",
+      "updatedAt": "2026-12-26T16:17:54.558Z"
+    },
+    {
+      "key": "Q-011",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. Sign-in and recovery for every role (DF-024): keep the implemented verification (one code by e-mail and SMS; only verified, active accounts sign in); one attempt limit per issued code across the code check and the reset (proposed 5), voided at the limit; 3 recovery requests per number per hour and a 90-second resend wait; stable error codes with localized messages for each failure case; deactivated or locked accounts are never reactivated by phone verification. Whether the phone step may reveal registration is a product choice; engineering recommends it only with limits per number and per network address. Vendors (DF-028): open self-registration; an administrator reviews the CMS-published shop documents; a rejection carries a required reason shown in the app and by e-mail; correction and resubmission are allowed; the reviewer is recorded; first, the review endpoints are restricted to administrators and the documents made private. Captains (DF-011): invitation by a vendor only; step 1 verifies a code sent to the invited number (CF-013); the link expires (proposed 7 days); submission puts the captain in pending review until operations check the licences and the certificate date; documents are private; joining a second team needs the captain's acceptance.\nWhy: Captains and vendors handle customer data, parcels and money. Partially observed in build 19 offline (the phone step and the captain wizard entry); otherwise source verified (build 16): the code check has no attempt limit (DF-024-F001), and captains are activated on submission with nobody reviewing their documents (DF-011-F005). Runtime pending.\nBusiness impact: It closes account-takeover and lockout paths, gives customers and support clear messages, and keeps unvetted captains and stores away from customers.\nDecision owner: The authorized company decision-maker (product: registration disclosure, messages, deactivation; vendor eligibility and review time; captain reviewer, timing and consent). Mahmoud Hamam approves only the engineering reading (limits and error contract).\nStatus: Open. It blocks DF-028 and holds DF-011 and DF-024 items. Outstanding: eligibility criteria, target review times and the disclosure choice.",
+      "updatedAt": "2026-12-26T16:16:50.911Z"
+    },
+    {
+      "key": "DF-024/DS-198",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The phone-first step is built as designed: the customer enters a mobile number and Continue checks it before the password step. Number entry and Continue were observed offline in build 19; the move to the password step depends on a server check that cannot run offline. The design does not define the outcome for unregistered, unverified, inactive or locked numbers, and the build shows one not-registered message for all of them (DF-024-F008). That routing and its messages are the subject of Q-011, which also governs the disclosure concern in DF-024-F005, so the step stays notes only until Q-011 is decided. Evidence: partially observed in build 19 (offline); source verified (build 16); business decision pending: Q-011. Ref: DF-024-E001, DF-024-E004, DF-024-E020, DF-024-E023.",
+      "updatedAt": "2026-12-26T16:17:53.076Z"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:45.589Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-013"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-013/DR-106",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule requires the profile to show phone, vendor and vehicle type and to offer \"Switch to user account\", \"Contact support\" and \"Logout\". The rule's own product decision, which account and destination the switch opens, is open under Q-018, together with the captain support owner. In the source, \"Contact support\" is missing (DF-013-F006) and Switch and Logout are hidden after a failed profile load (DF-013-F007). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-013-E011, DF-013-E012, DF-013-E013.",
+      "updatedAt": "2026-12-26T16:17:04.578Z"
+    },
+    {
+      "key": "DF-013/DR-095",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "In this flow the rule matters for the tab bar, which is built as designed. The rule also covers online status and today's earnings: how a captain changes online status is the rule's own open decision under Q-018, and today's earnings count deliveries by assignment date while the Earnings list dates them by delivery (DF-013-F003). The reviewer recommends one date basis for both figures. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-013-E001, DF-013-E010.",
+      "updatedAt": "2026-12-26T16:17:04.178Z"
+    },
+    {
+      "key": "DF-013/DS-131/UI-094",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the dashboard's tab bar must open Earnings, and the source does so from the Earnings tab. The entry is clear regardless of the open earnings model, which affects the list content rather than how it is reached. Evidence: source verified (build 16); runtime pending. Ref: DF-013-E001.",
+      "updatedAt": "2026-12-26T16:17:02.427Z"
+    },
+    {
+      "key": "DF-013/DS-131/UI-112",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the \"Earnings\" list must show one row per order, with shared orders tagged. The source lists rows with an amount but never shows the \"Shared order\" tag (DF-013-F005), and the per-row amount follows an earning rule that the design does not define. The list content should be confirmed once Q-018 sets the earnings model. Implementation gap: a failed reload re-filters and re-totals old rows (DF-013-F008). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-013-E005, DF-013-E008.",
+      "updatedAt": "2026-12-26T16:17:02.561Z"
+    },
+    {
+      "key": "DF-013/DR-104",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The rule requires order history to be filterable by All, Delivered and Failed, and the source provides exactly these filters. The rule is clear and complete for this flow. Implementation gap: a failed reload keeps the previous rows under the new filter without notice (DF-013-F008). Evidence: source verified (build 16); runtime pending. Ref: DF-013-E002, DF-013-E003.",
+      "updatedAt": "2026-12-26T16:17:04.310Z"
+    },
+    {
+      "key": "DF-013/DS-132/UI-112",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the list must let the captain tap a row to open its earnings detail, and the source opens the detail for the selected order. This navigation does not depend on the open earnings model; the row content is judged at DS-131. Evidence: source verified (build 16); runtime pending. Ref: DF-013-E005.",
+      "updatedAt": "2026-12-26T16:17:02.827Z"
+    },
+    {
+      "key": "DF-013/DS-135/UI-114",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the profile must provide the switch control that leaves the captain role. The control exists in the source when the profile has loaded, but disappears when it fails to load (DF-013-F007). Its destination and whether the choice should persist across sign-ins are open under Q-018, so the control's behaviour cannot be approved yet. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-013-E011, DF-013-E013.",
+      "updatedAt": "2026-12-26T16:17:04.044Z"
+    },
+    {
+      "key": "DF-013/DS-135",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design leaves the destination of \"Switch to user account\" unverified, and that destination is the ticket's open branch. The source opens the customer dashboard and remembers the choice for the next sign-in. Whether that is the intended account and destination is for the product owner to decide under Q-018; the reviewer sees the built behaviour as a reasonable candidate. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-013-E011, DF-013-E013.",
+      "updatedAt": "2026-12-26T16:17:03.911Z"
+    },
+    {
+      "key": "DF-013/DS-130/UI-111",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step \"Order History\" must list past orders with the All, Delivered and Failed filters, and the source builds all three. Implementation gap: a failed reload keeps the previous rows without notice (DF-013-F008), and the empty state reads \"No orders assigned today yet\", which does not fit history or a filter (DF-013-F009). Evidence: source verified (build 16); runtime pending. Ref: DF-013-E002.",
+      "updatedAt": "2026-12-26T16:17:02.160Z"
+    },
+    {
+      "key": "DF-013/DS-130",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening the Orders tab should show the captain's order history, and the step is clear. In the source, history is reached through the Orders tab and loads the captain's past jobs with the designed filters. Implementation gap: past jobs keep the customer's phone, address and call actions without time limit (DF-013-F004), and the empty text refers to today (DF-013-F009). Evidence: source verified (build 16); runtime pending. Ref: DF-013-E001, DF-013-E002, DF-013-E004.",
+      "updatedAt": "2026-12-26T16:17:01.862Z"
+    },
+    {
+      "key": "DF-013/DS-130/UI-094",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the captain dashboard must offer the Orders tab in its Dashboard, Orders, Earnings and Profile bar, and the source builds that tab bar with Orders opening the history view. The dashboard's other content is judged under DR-095. Evidence: source verified (build 16); runtime pending. Ref: DF-013-E001.",
+      "updatedAt": "2026-12-26T16:17:02.012Z"
+    },
+    {
+      "key": "Q-018",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. First run (DF-025): keep the built entry: the introduction shows once, and Skip and Done both open phone sign-in with a link to registration; the language choice is made explicit first; guest browsing is a separate product question. Support and account (DF-031): keep phone and WhatsApp, each with a named owner and one stated service level; locker reports carry the location and locker and are recorded for locker support, at minimum by prefilling WhatsApp; the vendor shell gets the same support entry; keep the built switch routing (Become a vendor, Under review or vendor home, by shop status) with one approved-and-active test at the switch and at start-up; add the Gift preferences entry. AI Reels (DF-029): a named administration team reviews from a CMS page; the vendor learns the outcome by push and in-app notice, and the card shows Declined with the note; only active, approved shops may apply; terms are shown and accepted before Apply if management sets a charge. Captain (DF-013): keep \"Switch to user account\" opening the customer home of the same account; add Contact support to the captain profile, routed to the DF-031 owner; correct the earnings labels and tag shared orders now, and decide the settlement model before captains rely on the figures.\nWhy: DF-025 runtime observed in build 19 offline: both exits open sign-in (DF-025-E010). The other contexts are source verified (build 16) and runtime pending: support contacts record nothing and lose the locker context (DF-031-F001), and the captain earnings detail shows the order total as earnings (DF-013-F001).\nBusiness impact: Customers, vendors and captains reach a named support owner, locker faults become countable, and captains are not misled about pay.\nDecision owner: The authorized company decision-maker (product; operations for support and role switching; commercial for AI Reels and captain earnings). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It holds DF-013, DF-025, DF-029 and DF-031. Outstanding: channel owners and hours, the shell reopened at next sign-in, any AI Reels charge, and the captain earnings model.",
+      "updatedAt": "2026-12-26T16:17:04.627Z"
+    },
+    {
+      "key": "DF-013/DS-134",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening the Profile tab should show the captain profile with its actions, and the step is clear. Implementation gap: the profile is read-only with no \"Contact support\" (DF-013-F006), Switch and Logout disappear when the profile fails to load (DF-013-F007), and the phone shown is the copy taken at invitation, which a verified phone change does not update (DF-013-F010). Evidence: source verified (build 16); runtime pending. Ref: DF-013-E011, DF-013-E012, DF-013-E014.",
+      "updatedAt": "2026-12-26T16:17:03.511Z"
+    },
+    {
+      "key": "DF-013",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: the captain can reach Order History, Earnings with a per-order detail, and Profile from the tab bar as designed, and the navigation is clear and built in the source. The flow as a whole stays at Notes only because the earnings model, who settles earnings and where \"Switch to user account\" leads remain open under Q-018, and the earnings screens present money figures that do not mean what their labels say. Nothing was observed in build 19.\n\nMain strengths: history offers the designed All, Delivered and Failed filters; Earnings adds date and order-number filters; Done returns from the detail to the unchanged list; the profile shows phone, vendor and vehicle type.\n\nMaterial gaps: the earnings detail shows the customer's order total as \"Order Earnings\" beside a smaller \"Total Earnings\" (DF-013-F001); the build's earning rule is undefined in the design (DF-013-F002); today's earnings use the assignment date while the list uses the delivery date (DF-013-F003); history keeps past customers' phones, addresses and call actions without limit (DF-013-F004); shared orders are untagged (DF-013-F005); \"Contact support\" is missing (DF-013-F006); Switch and Logout disappear when the profile fails to load (DF-013-F007).\n\nBlocking decisions: Q-018 (earnings model and settlement, captain support owner, switch destination, and how a captain changes online status).\n\nRemaining implementation risks: failed reloads keep old rows without notice and re-total them under a new filter (DF-013-F008); the empty history text refers to today (DF-013-F009); the profile phone can be stale after a verified change (DF-013-F010).\n\nRecommendation: the earnings detail labels and the retention of customer contact data should be corrected first; the product owner should decide Q-018, after which the earnings figures, support entry and switch destination should be aligned and retested with a test captain account in a non-production environment.\n\nEvidence: source verified (build 16); runtime pending; business decision pending: Q-018.",
+      "updatedAt": "2026-12-26T16:33:00.356Z"
+    },
+    {
+      "key": "DF-013/DS-134/UI-114",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the profile must show phone, vendor and vehicle type with \"Switch to user account\", \"Contact support\" and \"Logout\", and the designed content is clear. Implementation gap: \"Contact support\" is missing (DF-013-F006), the actions vanish when the profile fails to load (DF-013-F007), and the phone may be out of date (DF-013-F010). Where support and the switch lead is open under Q-018 and judged at DS-135. Evidence: source verified (build 16); runtime pending. Ref: DF-013-E011, DF-013-E012.",
+      "updatedAt": "2026-12-26T16:17:03.777Z"
+    },
+    {
+      "key": "DF-013/DR-105",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule lists earnings per order with shared orders tagged and a detail with total earnings, order earnings and order fees. The rule's own product decision, who settles the captain's earnings, is open under Q-018, and the three amounts are undefined. In the source, shared orders are untagged (DF-013-F005), \"Order Earnings\" is the customer's order total (DF-013-F001), and the earning is the fee or a fixed default (DF-013-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-013-E005, DF-013-E007, DF-013-E008.",
+      "updatedAt": "2026-12-26T16:17:04.443Z"
+    },
+    {
+      "key": "DF-013/DS-131",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The Earnings tab exists to show what the captain earned per order. The source lists completed deliveries with an amount per row and adds date and order-number filters, but the amount is the delivery fee or a fixed default under a rule the design does not define (DF-013-F002), and who settles earnings is open. Until the product owner decides the earnings model under Q-018, the content this step delivers cannot be approved. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-013-E005, DF-013-E006, DF-013-E009.",
+      "updatedAt": "2026-12-26T16:17:02.294Z"
+    },
+    {
+      "key": "DF-013/DS-132/UI-113",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the detail must show total earnings, order earnings and order fees. The source shows the fee as \"Total Earnings\", the customer's grand total as \"Order Earnings\" and the fee again as \"Order fees\", and labels the delivery date \"Order Date\"; the figures do not add up under any reading (DF-013-F001). The product owner should define the three amounts under Q-018, and the order total should never be shown as an earning. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-013-E007.",
+      "updatedAt": "2026-12-26T16:17:02.960Z"
+    },
+    {
+      "key": "DF-013/DS-133/UI-113",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the detail must offer a \"Done\" control that closes it, and the source provides it. The amounts on this screen are judged at DS-132 and do not affect the closing control. Evidence: source verified (build 16); runtime pending. Ref: DF-013-E007.",
+      "updatedAt": "2026-12-26T16:17:03.227Z"
+    },
+    {
+      "key": "DF-013/DS-132",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Opening an earning should show what the captain earned on that order. The row tap and the navigation are clear and approved at the list, but the detail this step delivers shows the customer's order total as \"Order Earnings\" and repeats the fee as \"Total Earnings\" (DF-013-F001), and the meaning of its three amounts is undefined until Q-018 sets the earnings model. The reviewer recommends showing only the fee, labelled as the delivery fee earned, until that decision. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-013-E006, DF-013-E007.",
+      "updatedAt": "2026-12-26T16:17:02.693Z"
+    },
+    {
+      "key": "DF-013/DS-134/UI-094",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the dashboard's tab bar must open Profile, and the source does so from the Profile tab. The entry is clear and independent of the open switch and support decisions. Evidence: source verified (build 16); runtime pending. Ref: DF-013-E001.",
+      "updatedAt": "2026-12-26T16:17:03.644Z"
+    },
+    {
+      "key": "DF-013/DS-133",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"Done\" on the earnings detail should return to the Earnings list, and the step is clear. The source closes the detail and returns to the list with its filter and rows unchanged, which meets the ticket's completion condition for this step. Evidence: source verified (build 16); runtime pending. Ref: DF-013-E001, DF-013-E007.",
+      "updatedAt": "2026-12-26T16:17:03.094Z"
+    },
+    {
+      "key": "DF-013/DS-133/UI-112",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the Earnings list is the destination of \"Done\" and must reappear as the captain left it, and the source returns to the unchanged list. Implementation gap: if a later reload fails, the old rows stay without notice (DF-013-F008). Evidence: source verified (build 16); runtime pending. Ref: DF-013-E005.",
+      "updatedAt": "2026-12-26T16:17:03.361Z"
+    }
+  ]
+}

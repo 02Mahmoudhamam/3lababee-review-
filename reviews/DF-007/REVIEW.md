@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. The path runs from the cart to a delivery sheet. Without a locker, a gate leads to the DF-027 purchase. With one, pickup scheduling asks for a location, a date and a two-hour window, and the server checks availability. Next come the payment method (CliQ / Bank Transfer only for lockers) and a summary priced by a server quote. Confirm creates the order idempotently, reserves a door with a six-digit access code and submits the order to the vendor. The vendor window is 15, 30 or 240 minutes. A rejection carries a reason. An acceptance of a transfer order opens payment instructions, a receipt upload and the vendor's review. Tracking follows. |
 | Main observations | Source-derived. The checkout core is defensive. It has server pricing with a quote that is re-checked, an Idempotency-Key header backed by a unique index, and a server-side locker size rule. A per-locker lock guards the occupancy, overlap and allowance checks. Cash on delivery is refused for lockers, and a vendor rejection releases the door. Defects: (1) Checkout, checkout preview and locker matching act for the user named in the query (DF-007-F001). (2) The access code reaches other parties through the user order list and the logs, and a non-cryptographic generator creates it (DF-007-F002). (3) Any token holder can cancel any order, including a paid one (DF-007-F003). (4) Expiry clean-up differs by job, and payment expiry keeps the door held (DF-007-F004). (5) The vendor window is 15, 30 or 240 minutes, not 24 hours, and the CMS field for it does nothing (DF-007-F005). (6) Checkout ignores the subscription end date (DF-007-F006). Receipts are publicly served (SYS-F014). Payout details are read live (SYS-F007, SYS-F008). |
 | Evidence limitations | Not observed in build 19. The flow needs sign-in, a backend, a fictional customer with a subscription, a test shop and no real payment. Runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). The source declares build 16 (D07). Configuration was not read: timeout flags, configured windows, upload base URL, device gateway. No hardware was contacted. Whether the courier-leg unlock in DF-007-F002 opens a door is unverified. |
-| Overall draft assessment | Implementation: *Confirmed Mismatch* for the flow, on exact source citations. DS-065 and DR-064 cover the vendor window and the expiry clean-up. Three authorization impacts are recorded against SYS-F013. All other items are *Unverified*, with source readings that are mostly consistent. Design: 29 items are proposed for approval. 64 items, including the whole flow, stay *Notes only* until Q-006, Q-002, CF-005 and CF-018 are decided; a new question on the vendor window is also proposed. Six findings: three Critical, one High, two Medium. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 29 Approve, 0 Reject, 63 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Confirmed Mismatch* for the flow, on exact source citations. DS-065 and DR-064 cover the vendor window and the expiry clean-up. Three authorization impacts are recorded against SYS-F013. All other items are *Unverified*, with source readings that are mostly consistent. Design: 29 items are proposed for approval. 64 items, including the whole flow, stay *Notes only* until Q-006, Q-002, CF-005 and CF-018 are decided; the vendor window is open under Q-007, which DR-064 names. Six findings: three Critical, one High, two Medium. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 15/15 · screen-at-step items 50/50 · rules 27/27 · acceptance criteria 3/3 · linked Q 2 · linked CF 2 · findings 6 |
 
@@ -293,7 +293,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Evidence confidence | Medium |
 | Evidence IDs | DF-007-E014, DF-007-E015 |
 | Findings | DF-007-F004, DF-007-F005 |
-| Outstanding questions | The designed 24 hours and the built 15, 30 or 240 minutes need a product decision. No linked Q covers it; a new question is proposed. Basis of the mismatch: source-derived; build 19 equivalence unproven. |
+| Outstanding questions | The designed 24 hours and the built 15, 30 or 240 minutes need a product decision. Q-007, which DR-064 names in the handoff (not linked to the DF-007 ticket), covers it. Basis of the mismatch: source-derived; build 19 equivalence unproven. |
 
 ### DS-066 · Vendor rejects
 
@@ -447,7 +447,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-059 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Approve | Unverified | Partially Collected | DF-007-E001 | Help paragraph four names both delivery options. |
 | DS-060 | UI-050 | Design 4500:313 | "Choose Delivery Method" — Deliver to My Locker / Deliver to an Address: State variant (sheet) | Notes only | Unverified | Partially Collected | DF-007-E003 | The locker option reads the dashboard; no available location leads to the gate. The fallback is Q-006 and CF-018. |
 | DS-060 | UI-051 | Design 4497:326 | "You don't have a locker yet" — Buy a Locker: Primary screen | Notes only | Unverified | Partially Collected | DF-007-E004 | Implemented: title, subtitle, three benefits, *Buy a Locker*, *Back*. The gate offers no address alternative (CF-018). |
-| DS-061 | UI-051 | Design 4497:326 | "You don't have a locker yet" — Buy a Locker: Primary screen | Notes only | Unverified | Partially Collected | DF-007-E004 | *Buy a Locker* opens the DF-027 purchase. Whether the gate should also offer address delivery is CF-018. |
+| DS-061 | UI-051 | Design 4497:326 | "You don't have a locker yet" — Buy a Locker: Primary screen | Approve | Unverified | Partially Collected | DF-007-E004 | *Buy a Locker* opens the DF-027 purchase. Whether the gate should also offer address delivery is CF-018. |
 | DS-062 | UI-050 | Design 4500:313 | "Choose Delivery Method" — Deliver to My Locker / Deliver to an Address: State variant (sheet) | Notes only | Unverified | Partially Collected | DF-007-E003 | With an available location the sheet opens pickup scheduling. The option set is Q-006. |
 | DS-062 | UI-052 | Design 4447:515 | "Choose pickup date": locker, calendar, time slot, "Check availability": Reference image (pasted screenshot) | Approve | Unverified | Partially Collected | DF-007-E005 | Implemented: a location row, a date panel, two-hour windows with unavailable ones marked, and *Check availability*. The customer picks a location, not a locker. |
 | DS-062 | UI-053 | Design 4461:465 | "Order Summary … Please review your order before confirming." — Confirm Order: Primary screen | Notes only | Unverified | Partially Collected | DF-007-E009 | Reached after the payment-method step, not straight from scheduling (CF-005). |
@@ -465,11 +465,11 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-067 | UI-054 | Design 4447:518 | "Order Confirmed": Order ID, "Pending Vendor Review", total, payment method, locker details, Access code — Done: Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-007-E013 | Initial status only. |
 | DS-067 | UI-058 | Design 4525:747 | "Order Approved": vendor payment details incl. CliQ Number and reference. upload receipt. Submit Payment Proof: Primary screen | Notes only | Unverified | Partially Collected | DF-007-E017 | Implemented: approved header, vendor, amount with an exact-amount warning, bank, account name, IBAN, CliQ and reference with copy buttons, countdown, upload box and *Submit Payment Proof*. Timing and method are Q-002. |
 | DS-067 | UI-059 | Design 4539:475 | "Tracking": status timeline and Delivery Partner card: Primary screen | Approve | Unverified | Partially Collected | DF-007-E019 | Waiting-for-payment step for transfer orders. |
-| DS-067 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Approve | Unverified | Partially Collected | DF-007-E001 | Help paragraph six describes *Complete Payment* and the receipt upload. |
+| DS-067 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Notes only | Unverified | Partially Collected | DF-007-E001 | Help paragraph six describes *Complete Payment* and the receipt upload. |
 | DS-068 | UI-058 | Design 4525:747 | "Order Approved": vendor payment details incl. CliQ Number and reference. upload receipt. Submit Payment Proof: Primary screen | Notes only | Unverified | Partially Collected | DF-007-E017, DF-007-E018 | The receipt goes through the generic upload to the public `docs` directory (SYS-F014) and is then registered as the proof. Q-002. |
 | DS-068 | UI-065 | Design 4552:574 | "Order Details" — Payment Under Review. "Payment Proof Uploaded … Review": State variant | Notes only | Unverified | Partially Collected | DF-007-E017 | Order details show a *Payment Under Review* chip while a proof is pending. Q-002. |
 | DS-069 | UI-059 | Design 4539:475 | "Tracking": status timeline and Delivery Partner card: Primary screen | Approve | Unverified | Partially Collected | DF-007-E019 | The steps match, with an added Confirmed step. The partner card has name, phone, vehicle and ETA, but no plate. |
-| DS-209 | UI-158 | Sites 30:6312 | Shopping cart: Screen | Notes only | Unverified | Partially Collected | DF-007-E002, DF-007-E024 | The same cart as UI-049. The cart shows no locker warning (CF-018). |
+| DS-209 | UI-158 | Sites 30:6312 | Shopping cart: Screen | Approve | Unverified | Partially Collected | DF-007-E002, DF-007-E024 | The same cart as UI-049. The cart shows no locker warning (CF-018). |
 | DS-209 | UI-159 | Sites 40:507 | Locker pickup scheduling: Screen | Approve | Unverified | Partially Collected | DF-007-E005, DF-007-E006 | The same pickup scheduling as UI-052. |
 | DS-210 | UI-158 | Sites 30:6312 | Shopping cart: Screen | Notes only | Unverified | Partially Collected | DF-007-E002, DF-007-E024 | The cart never blocks purchase or warns (DR-194, CF-018). |
 | DS-210 | UI-194 | Sites 1528:674 | Locker unavailable at checkout: Status or form state | Notes only | Unverified | Partially Collected | DF-007-E005, DF-007-E024 | Closest built state: the no-subscription state of pickup scheduling, with a buy-locker button (probable mapping). There is no *wait until available* text. |
@@ -621,7 +621,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Implemented: items, vendor, delivery method, locker label, location, date and window, payment method, price breakdown and return note (DF-007-E009). |
 | Exceptions | The locker label is provisional. |
 | Consistency | Consistent |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-007-E009, DF-007-E010 |
@@ -661,7 +661,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | Implementation assessment | Confirmed Mismatch |
 | Evidence status | Verified |
 | Evidence IDs | DF-007-E014 |
-| Rationale | The code contradicts the designed 24 hours on an exact citation; basis source-derived, build 19 equivalence unproven. Whether 24 hours or the class windows is the policy needs a product decision; a new question is proposed. |
+| Rationale | The code contradicts the designed 24 hours on an exact citation; basis source-derived, build 19 equivalence unproven. Whether 24 hours or the class windows is the policy is open under Q-007, which DR-064 names (not linked to the DF-007 ticket). |
 | Findings | DF-007-F005 |
 
 ### DR-065 · When the vendor rejects an order, the rejection reason is shown to the customer in a notification.
@@ -783,7 +783,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Vendor side; the dashboard card move is assessed in DF-009. |
 | Exceptions | Whether the server refuses preparation of an unpaid transfer order was not traced. |
 | Consistency | Partly consistent |
-| Design decision | Approve |
+| Design decision | Notes only |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-007-E026 |
@@ -801,7 +801,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Vendor side; the reminder text was not read (DF-009). |
 | Exceptions | — |
 | Consistency | Partly consistent |
-| Design decision | Approve |
+| Design decision | Notes only |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-007-E026 |
@@ -1165,7 +1165,7 @@ Roots: mobile `mobile-codex-release-feedback-20261025/`; backend `3lababee-new/s
 | DF-007-E012 | Source and migration citation | Backend, Flutter, DB | backend: `main/order/service/CheckoutService.kt:107-114, 208-215`. migrations: `V77__order_idempotency_key.sql:8-12`. mobile: `lib/data/repository/locker_dashboard_repository_imp.dart:127-163`; `lib/presentation/screens/checkout_flow/checkout_summary_screen.dart:232-290` | 2026-12-23 | Yes | DS-064, UI-053 |
 | DF-007-E013 | Source citation | Flutter | mobile: `lib/presentation/screens/order_confirmed/order_confirmed_screen.dart:17, 47-66, 100-192, 210-256, 270-280`; `lib/application/app_router.dart:472` | 2026-12-24 | Yes | DS-064 to DS-067, UI-054, DR-063 |
 | DF-007-E014 | Source citation and CMS search | Backend, CMS | backend: `main/order/service/OrderService.kt:320-378`; `main/order/approval/VendorApprovalWindowResolver.kt:35-36, 48-49`; `main/order/approval/VendorApprovalWindow.kt:36-38, 49-82`; `main/order/config/OrderProperties.kt:80-100`. cms: `src/app/dashboard/settings/app-configs/page.tsx:153, 372`. Search of cms `src` for `approvalMinutes`, `approval_minutes` and `paymentDeadline`: no hit | 2026-12-23 | Yes | DS-064, DS-065, DR-064, DF-007-F005 |
-| DF-007-E015 | Source citation and search | Backend | backend: `main/order/deliveryflow/jobs/DeliveryFlowScheduledJobs.kt:21-27, 41-60, 88-136`; `main/order/service/scheduled/OrderScheduler.kt:27-34, 78-110`; `main/order/service/scheduled/OrderScheduledJobs.kt:45-58`; `main/order/service/OrderService.kt:1502-1530`; `main/order/service/OrderLockerReservationReleaseService.kt:12-30`; `main/locker/service/LockerReservationExpiryJob.kt:43-65`; `main/locker/repo/LockerReservationRepository.kt:105-127`. Search: `releaseFor(` is called only from `OrderWorkflowService.kt:244` and `DeliveryAdminActionService.kt:153, 441` | 2026-12-23 | Yes | DS-065, DS-067, DS-068, UI-059, DF-007-F004 |
+| DF-007-E015 | Source citation and search | Backend | backend: `main/order/deliveryflow/jobs/DeliveryFlowScheduledJobs.kt:21-27, 41-60, 88-136`; `main/order/service/scheduled/OrderScheduler.kt:27-34, 78-110`; `main/order/service/scheduled/OrderScheduledJobs.kt:45-58`; `main/order/service/OrderService.kt:1502-1530`; `main/order/service/OrderLockerReservationReleaseService.kt:12-30`; `main/locker/service/LockerReservationExpiryJob.kt:43-65`; `main/locker/repo/LockerReservationRepository.kt:105-127`. Search: `releaseFor(` is called only from `OrderWorkflowService.kt:244`; the administrator release action (`DeliveryAdminActionService.kt:153, 441-453`) cancels the reservation directly | 2026-12-23 | Yes | DS-065, DS-067, DS-068, UI-059, DF-007-F004 |
 | DF-007-E016 | Source citation | Backend | backend: `main/order/service/OrderWorkflowService.kt:87-94, 99-192, 197-270` | 2026-12-23 | Yes | DS-066, DS-067, UI-059, DR-065, DR-067, AC-3 |
 | DF-007-E017 | Source and migration citation | Backend, Flutter, DB | backend: `main/order/deliveryflow/api/OrderDeliveryFlowControllers.kt:43-110`; `main/order/deliveryflow/service/OrderPaymentGateService.kt:57-89, 92-131, 134-141, 167-226, 235-268`; `main/order/deliveryflow/domain/DeliveryFlowEntities.kt:20-27, 147-181`. migrations: `V96__delivery_flow_enhancement.sql:20-23, 28, 45`. mobile: `lib/presentation/screens/checkout_flow/order_payment_screen.dart:31-53, 64, 123-139, 194-298, 512-616`; `lib/presentation/screens/order_details/order_details_screen.dart:43-50`; `lib/common/enums/order_status.dart:140-150`; `lib/presentation/screens/order_details/widgets/action_widget.dart:230-318`; `lib/data/api_services/alababee_api.dart:483-499`; `lib/application/app_router.dart:1302`; `assets/translations/en.json:612, 732, 749-754` | 2026-12-24 | Yes | DS-067, DS-068, UI-058, UI-065, UI-066, DR-066, DR-067, DR-074, DR-154, DR-155, DR-156, DR-160, DR-161, AC-3 |
 | DF-007-E018 | Source citation | Backend, Flutter | backend: `FileUploadController.kt:27-66, 81-88` (backend root); `main/shops/services/product/ImageStorageService.kt:251-288` (line 54 holds a default base URL with an http scheme and an IPv4 literal; the value is not reproduced); `main/config/WebMvcConfig.kt:15-21`; `main/config/SecurityConfig.kt:201-225`. mobile: `lib/presentation/screens/checkout_flow/order_payment_screen.dart:123-139` | 2026-12-24 | Yes: host not reproduced | DS-068, UI-058, SYS-F014 |
@@ -1296,7 +1296,7 @@ Session evidence is cited, not registered: RTB-E014 marks the sign-in access bou
 | Reproduction steps | Not reproducible here. Static path: 1. Let the vendor window pass. Which job reaches the order first decides the outcome. The one-minute job cancels the reservation, sends no push and releases no stock. The five-minute job releases stock and pushes ORDER_EXPIRED, but keeps the door. 2. Let a payment window pass with no proof. The order becomes CANCELLED and its stock is released; the door stays ACTIVE until slot end plus the grace period. |
 | Expected behaviour | Implemented (declared in the code): `OrderLockerReservationReleaseService` is described as the transactional clean-up for every locker hold owned by a terminal order. Proposed (platform practice): every terminal outcome releases the door and stock and tells the customer. |
 | Observed behaviour | Not observed |
-| Source-derived behaviour | Implemented: the release service is called only from vendor rejection and two admin actions (DF-007-E015). The job every minute sets TIMED_OUT and cancels the reservation, writes *Vendor did not respond within 24 hours*, and leaves its push commented out (DF-007-E015). The job every five minutes sets TIMED_OUT, releases stock and pushes ORDER_EXPIRED, but does not touch the reservation (DF-007-E015). The hourly job, when its flag is on, cancels the reservation (DF-007-E015). Payment expiry cancels and releases stock only (DF-007-E015). An ACTIVE hold blocks overlapping bookings and counts toward a member's allowance until the expiry job marks it EXPIRED after slot end plus grace (DF-007-E011, DF-007-E015). The address checkout review confirms the same three jobs for address orders, with the most frequent one sending no expiry notice (DF-008-E010). |
+| Source-derived behaviour | Implemented: the release service is called only from vendor rejection; the administrator's release-hold action cancels the reservation through its own code (DF-007-E015). The job every minute sets TIMED_OUT and cancels the reservation, writes *Vendor did not respond within 24 hours*, and leaves its push commented out (DF-007-E015). The job every five minutes sets TIMED_OUT, releases stock and pushes ORDER_EXPIRED, but does not touch the reservation (DF-007-E015). The hourly job, when its flag is on, cancels the reservation (DF-007-E015). Payment expiry cancels and releases stock only (DF-007-E015). An ACTIVE hold blocks overlapping bookings and counts toward a member's allowance until the expiry job marks it EXPIRED after slot end plus grace (DF-007-E011, DF-007-E015). The address checkout review confirms the same three jobs for address orders, with the most frequent one sending no expiry notice (DF-008-E010). |
 | Evidence IDs | DF-007-E011, DF-007-E015, DF-008-E010 |
 | Evidence status | Verified |
 | Implementation assessment | Confirmed Mismatch |
@@ -1331,16 +1331,16 @@ Session evidence is cited, not registered: RTB-E014 marks the sign-in access bou
 | Evidence IDs | DF-007-E014 |
 | Evidence status | Verified |
 | Implementation assessment | Confirmed Mismatch |
-| Root cause | The backend moved to class-based windows; the design and the CMS were not updated. Basis: source-derived; build 19 equivalence unproven; configured values not read. |
+| Root cause | The backend moved to class-based windows, which its administrator configuration interface accepts; the design and the CMS settings page were not updated. Basis: source-derived; build 19 equivalence unproven; configured values not read. |
 | Severity (proposed) | Medium |
 | Business priority (proposed) | P2 |
 | Evidence confidence | Medium |
 | Implementation effort (estimate) | Small |
-| Customer impact | Orders expire much sooner than designed. For an instant order, a transfer customer has 15 minutes to pay after acceptance. |
+| Customer impact | Orders expire much sooner than designed. With the default windows, a locker order, which always has a chosen slot, gives the vendor 30 minutes for a same-day slot or 240 minutes for a later date, and the transfer customer the same time to pay after acceptance; an instant order, such as an address order, gets 15 minutes. |
 | Business impact | Lost sales when vendors answer later than the window. The design and the CMS describe a rule the product does not apply. |
 | Operational impact | Operators see a CMS setting that changes nothing and cannot set the windows that apply. |
 | Recommendation type | Requires Product Decision |
-| Recommended correction | Decide the vendor and payment windows (proposed new question). Then expose the class windows, and a separate payment window, in the CMS, and remove or relabel the legacy field. |
+| Recommended correction | Decide the vendor and payment windows under Q-007, which DR-064 names (not linked to the DF-007 ticket). Then expose the class windows, and a separate payment window, in the CMS, and remove or relabel the legacy field. |
 | Alternatives | Restore a single 24-hour window. |
 | Acceptance criteria | The decided windows apply, and the CMS edits exactly those values. |
 | Retest requirements | Non-production backend: change each value in the CMS and check new orders' deadlines. |
@@ -1385,7 +1385,7 @@ Session evidence is cited, not registered: RTB-E014 marks the sign-in access bou
 | DF-007-R01 | D. Technical | Correct | Take the acting user from the principal on prepare, checkout, preview, best match, the order list and cancel; refuse guest principals. | DF-007-F001, DF-007-F002, DF-007-F003 (DF-007-E020, DF-007-E021, DF-007-E022); SYS-F013 | No |
 | DF-007-R02 | D. Technical | Correct | Protect the access code: owner-only response, no logging, cryptographic generator, courier open bound to the driver. | DF-007-F002 (DF-007-E011, DF-007-E021) | No |
 | DF-007-R03 | E. Operational | Correct | One clean-up for every terminal order: release the door and stock and notify the customer; one vendor-timeout job. | DF-007-F004 (DF-007-E015) | No |
-| DF-007-R04 | A. Business | Requires Product Decision | Decide the vendor and payment windows; make the CMS edit the windows that apply. | DF-007-F005 (DF-007-E014) | Yes: proposed new question |
+| DF-007-R04 | A. Business | Requires Product Decision | Decide the vendor and payment windows; make the CMS edit the windows that apply. | DF-007-F005 (DF-007-E014) | Yes: Q-007 |
 | DF-007-R05 | A. Business | Correct | Enforce the subscription end date in booking and expire subscriptions at term end. | DF-007-F006 (DF-007-E023) | Yes: grace rules after term end |
 | DF-007-R06 | F. Improvement | Requires Product Decision | When no locker is available, say why and offer the next step: address delivery from the gate and from scheduling refusals, and the purchase route when there is no subscription. | Q-006, CF-018 (DF-007-E003, DF-007-E004, DF-007-E005) | Yes: Q-006, CF-018 |
 
@@ -1426,7 +1426,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -1444,7 +1444,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-007/DS-060/UI-050` | Notes only | Unverified | Partially Collected | DF-007-E003 | The locker option checks the dashboard first. |
 | `DF-007/DS-060/UI-051` | Notes only | Unverified | Partially Collected | DF-007-E004 | Gate with Buy a Locker and Back; no address alternative. |
 | `DF-007/DS-061` | Approve | Unverified | Partially Collected | DF-007-E004 | Buy a Locker opens the locker purchase (DF-027); the cart is kept. |
-| `DF-007/DS-061/UI-051` | Notes only | Unverified | Partially Collected | DF-007-E004 | Whether the gate also offers address delivery waits for CF-018. |
+| `DF-007/DS-061/UI-051` | Approve | Unverified | Partially Collected | DF-007-E004 | Whether the gate also offers address delivery waits for CF-018. |
 | `DF-007/DS-062` | Approve | Unverified | Partially Collected | DF-007-E003, DF-007-E005, DF-007-E006 | Pickup scheduling by location, date and two-hour window is built. The customer picks a location, not a locker. |
 | `DF-007/DS-062/UI-050` | Notes only | Unverified | Partially Collected | DF-007-E003 | With a locker the sheet opens scheduling. Option set waits for Q-006. |
 | `DF-007/DS-062/UI-052` | Approve | Unverified | Partially Collected | DF-007-E005 | Location row, date panel, windows and Check availability. |
@@ -1468,14 +1468,14 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-007/DS-067/UI-054` | Notes only | Unverified | Partially Collected | DF-007-E013 | Initial status only. |
 | `DF-007/DS-067/UI-058` | Notes only | Unverified | Partially Collected | DF-007-E017 | Order Approved shows payment details with copy buttons and a countdown. |
 | `DF-007/DS-067/UI-059` | Approve | Unverified | Partially Collected | DF-007-E019 | Waiting-for-payment step shown. |
-| `DF-007/DS-067/UI-146` | Approve | Unverified | Partially Collected | DF-007-E001 | The help describes Complete Payment. |
+| `DF-007/DS-067/UI-146` | Notes only | Unverified | Partially Collected | DF-007-E001 | The help describes Complete Payment. |
 | `DF-007/DS-068` | Notes only | Unverified | Partially Collected | DF-007-E017, DF-007-E018, DF-007-E026 | Receipt upload, review and re-upload with reasons are built. Receipts are publicly served (SYS-F014). Waits for Q-002. |
 | `DF-007/DS-068/UI-058` | Notes only | Unverified | Partially Collected | DF-007-E017, DF-007-E018 | Upload, then registration as proof. |
 | `DF-007/DS-068/UI-065` | Notes only | Unverified | Partially Collected | DF-007-E017 | Payment Under Review chip while the proof is pending. |
 | `DF-007/DS-069` | Approve | Unverified | Partially Collected | DF-007-E019 | Tracking follows the designed stages, adds Confirmed, and shows no plate. |
 | `DF-007/DS-069/UI-059` | Approve | Unverified | Partially Collected | DF-007-E019 | Timeline and partner card; no plate. |
 | `DF-007/DS-209` | Approve | Unverified | Partially Collected | DF-007-E002, DF-007-E003, DF-007-E005, DF-007-E006 | Cart to scheduling, through the delivery sheet. |
-| `DF-007/DS-209/UI-158` | Notes only | Unverified | Partially Collected | DF-007-E002, DF-007-E024 | No locker warning in the cart (CF-018). |
+| `DF-007/DS-209/UI-158` | Approve | Unverified | Partially Collected | DF-007-E002, DF-007-E024 | No locker warning in the cart (CF-018). |
 | `DF-007/DS-209/UI-159` | Approve | Unverified | Partially Collected | DF-007-E005, DF-007-E006 | Same scheduling screen as UI-052. |
 | `DF-007/DS-210` | Notes only | Unverified | Partially Collected | DF-007-E002, DF-007-E004, DF-007-E005, DF-007-E024 | The cart never blocks or warns; unavailability is shown after Go To Checkout. Waits for CF-018 and Q-006. |
 | `DF-007/DS-210/UI-158` | Notes only | Unverified | Partially Collected | DF-007-E002, DF-007-E024 | No purchase block in the cart. |
@@ -1502,7 +1502,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-007/DR-058` | Approve | Unverified | Partially Collected | DF-007-E005, DF-007-E006, DF-007-E007 | Location, date, window and a server availability check before continuing. |
 | `DF-007/DR-059` | Notes only | Unverified | Partially Collected | DF-007-E003 | Address rule of DF-008; its role here waits for CF-018. |
 | `DF-007/DR-060` | Notes only | Unverified | Partially Collected | DF-007-E008 | Cash is refused for lockers; transfer is the only locker method. Waits for CF-005 and Q-002. |
-| `DF-007/DR-062` | Notes only | Unverified | Partially Collected | DF-007-E009, DF-007-E010 | Summary shows every designed row with server prices. Payment wording waits for CF-005. |
+| `DF-007/DR-062` | Approve | Unverified | Partially Collected | DF-007-E009, DF-007-E010 | Summary shows every designed row with server prices. Payment wording waits for CF-005. |
 | `DF-007/DR-063` | Notes only | Unverified | Partially Collected | DF-007-E011, DF-007-E013 | Confirmation shows locker, access code and window. Payment wording waits for CF-005. |
 | `DF-007/DR-064` | Notes only | Confirmed Mismatch | Verified | DF-007-E014 | Expiry after 15, 30 or 240 minutes, not 24 hours; the CMS field has no effect. |
 | `DF-007/DR-065` | Approve | Unverified | Partially Collected | DF-007-E016 | The rejection reason is sent in the push. |
@@ -1511,8 +1511,8 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-007/DR-068` | Approve | Unverified | Partially Collected | DF-007-E019 | Stages match, with Confirmed added; the partner card has no plate. |
 | `DF-007/DR-074` | Notes only | Unverified | Partially Collected | DF-007-E017 | After upload: Payment Under Review, order still awaiting payment (Q-002). |
 | `DF-007/DR-076` | Notes only | Unverified | Partially Collected | DF-007-E026 | Only the compact form with Submit exists; the rule's two variants are uncertain. |
-| `DF-007/DR-079` | Approve | Unverified | Partially Collected | DF-007-E026 | Start preparing is offered in Confirmed. |
-| `DF-007/DR-080` | Approve | Unverified | Partially Collected | DF-007-E026 | Ready For Delivery opens the package label with print and save. |
+| `DF-007/DR-079` | Notes only | Unverified | Partially Collected | DF-007-E026 | Start preparing is offered in Confirmed. |
+| `DF-007/DR-080` | Notes only | Unverified | Partially Collected | DF-007-E026 | Ready For Delivery opens the package label with print and save. |
 | `DF-007/DR-154` | Notes only | Unverified | Partially Collected | DF-007-E008, DF-007-E017 | Details are shown only after approval (Q-002). |
 | `DF-007/DR-155` | Notes only | Unverified | Partially Collected | DF-007-E017 | Exact-amount warning and receipt upload (Q-002). |
 | `DF-007/DR-156` | Notes only | Unverified | Partially Collected | DF-007-E017, DF-007-E026 | Vendor verification comes before preparation (Q-002). |
@@ -1546,6 +1546,52 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 93 of 93 flow items and 4 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-007 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:37.307Z) |
+| Native submission status | Submitted in the explorer and exported natively; 97 records in the flow export |
+| Expected scoped decision items | 93 |
+| Submitted scoped decision items | 93 |
+| Approved count | 29 |
+| Rejected count | 0 |
+| Notes-only count | 64 |
+| Linked questions answered | 2 (Q-002, Q-006) |
+| Linked conflicts answered | 2 (CF-005, CF-018) |
+| Missing review items | 0 |
+| Pending management decisions | CF-005, CF-018, Q-002, Q-006 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `d8981e5e4475550778bbd83aa3b0bf889060cc4cf78f6b83bd8afa20ae519e5e`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The locker checkout design is coherent from the cart to tracking, and most steps are clear enough to implement. The flow stays Notes only because the delivery options, the fallback without a locker, the locker payment step and wording, and the vendor response window depend on open decisions. Of 93 items, 29 are approved, none rejected and 64 carry notes.
+- **Main strengths.** In the build 16 source, checkout is built end to end with server pricing, a server availability check covering size, door, occupancy, overlap and allowance, one order per confirmation tap with safe retries, a door hold with an access code, and a tracking timeline with expiry and rejection banners.
+- **Main concerns.** Checkout, checkout preview and locker matching act for the user named in the request (DF-007-F001, SYS-F013), and any token holder can cancel any order, including a paid one, which releases the door hold (DF-007-F003). The access code reaches other parties through the order list and logs and comes from a non-cryptographic generator (DF-007-F002). Subscriptions are accepted after their end date (DF-007-F006). The vendor window is 15, 30 or 240 minutes instead of 24 hours and the CMS field has no effect (DF-007-F005); expiry clean-up is inconsistent on the hold, the stock and the notice (DF-007-F004).
+- **Remaining implementation risks.** Build 19 was not observed past sign-in, so equivalence with the build 16 source is unproven. The configured window values and the courier door path on deployed hardware are unknown. Figma was unavailable, so no visual equivalence is claimed.
+- **Remaining business decisions.** Q-006 (delivery options and the fallback without a locker), CF-018 (address alternative at the gate and the cart warning), CF-005 (payment step and labels on the locker path), Q-002 (transfer payment and proof policy) and Q-007 (vendor and payment windows; named on DR-064 but not linked to this ticket).
+- **Recommended improvements.** Correct DF-007-F001, F002 and F003 before locker orders are relied on, then F006. The company decision-maker should decide Q-006, CF-018, CF-005, Q-002 and Q-007, after which the flow should be retested in an isolated non-production environment with fictional accounts. These are engineering recommendations, not approved requirements.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 6 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-007/DS-061/UI-051` | Notes only | Approve | At DS-061 the screen's role is the "Buy a Locker" action, which CF-018 does not change; the address-alternative question stays recorded at DS-060 on the same screen. |
+| `DF-007/DS-067/UI-146` | Approve | Notes only | The help at this step explains transfer payment timing and receipts, which Q-002 governs, as it governs DS-067 and UI-058; approval should wait for that decision. |
+| `DF-007/DS-209/UI-158` | Notes only | Approve | At DS-209 the screen's role is to start locker checkout, which is clear; the missing locker warning belongs to DS-210, where CF-018 is recorded. |
+| `DF-007/DR-062` | Notes only | Approve | For the locker path the rule's rows are correct and complete; its open question concerns the address summary, and the payment wording is recorded under CF-005 on the summary screen. |
+| `DF-007/DR-079` | Approve | Notes only | The rule is flow-level context for DF-007 and is decided at the DF-009 vendor steps; Q-007, named on the rule, governs who may advance the status. |
+| `DF-007/DR-080` | Approve | Notes only | The rule is flow-level context for DF-007 and is decided at the DF-009 vendor steps; its open printing decision is named under Q-007 and Q-005. |

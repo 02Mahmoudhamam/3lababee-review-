@@ -1,0 +1,103 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:34:00.772Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-025"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-025/DS-204/UI-167",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On the gift slide the transition to the shopping slide is by swipe only, with the page indicator showing progress. The screen fits its role as the origin of this step. Implementation gap: no Next control leads to the shopping slide (DF-025-F002). Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-025-E006, DF-025-E017, DF-025-E024.",
+      "updatedAt": "2026-12-26T16:17:56.426Z"
+    },
+    {
+      "key": "DF-025/DS-203",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The step names Next and Previous for moving between the slides, a clear design statement. The build moves between slides by swiping only, and page indicators show the position. Implementation gap: no visible Next or Previous control on slides 1 and 2 (DF-025-F002, Low). The design owner may confirm that the swipe replaces Previous; Next is required by the step text. Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-025-E005, DF-025-E006, DF-025-E008, DF-025-E009, DF-025-E024.",
+      "updatedAt": "2026-12-26T16:17:55.892Z"
+    },
+    {
+      "key": "DF-025/DS-202/UI-168",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The locker introduction screen is clear for its role: illustration, title, Get Started and Skip, observed in build 19 in English, Arabic and at 130 percent font size. Implementation gap: the status-bar icons are white on the light background (DF-025-F003, usability recommendation). The Skip destination is a flow-level question under Q-018 and does not change the screen design. Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-025-E003, DF-025-E012, DF-025-E015, DF-025-E020.",
+      "updatedAt": "2026-12-26T16:17:55.625Z"
+    },
+    {
+      "key": "DF-025/DS-203/UI-191",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On the locker access slide the customer can only swipe forward to the gift slide; there is no Next control. The slide content is clear and matches its role in the step. Implementation gap: add the Next control that the step names (DF-025-F002). Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-025-E005, DF-025-E016, DF-025-E024.",
+      "updatedAt": "2026-12-26T16:17:56.026Z"
+    },
+    {
+      "key": "DF-025/DS-202",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Get Started opens the locker-access slide as designed, observed in build 19 in both languages. The step also names Next, and the handoff diagram gives the introduction a Skip whose destination is unverified. What the first run shows before this step, including whether a language choice must come first, and where Skip leads are open under Q-018, so the step stays notes only. The build sends Skip to phone sign-in, and the language sheet can be closed with system Back (DF-025-F001). Evidence: runtime observed in build 19 (offline); source verified (build 16); business decision pending: Q-018. Ref: DF-025-E003, DF-025-E005, DF-025-E013, DF-025-E022.",
+      "updatedAt": "2026-12-26T16:17:55.492Z"
+    },
+    {
+      "key": "DF-025/DS-204",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Reading the shopping introduction is clear: the customer moves from the gift slide to the shopping slide, as the step describes. The build reaches the shopping slide by swiping, observed in build 19 in both languages. Implementation gap: the Next control named by the step is missing (DF-025-F002). Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-025-E006, DF-025-E007, DF-025-E018, DF-025-E024.",
+      "updatedAt": "2026-12-26T16:17:56.292Z"
+    },
+    {
+      "key": "DF-025/DS-204/UI-170",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The shopping slide content is built as the step describes and was observed in build 19 in both languages. The design role of the screen is clear and implementable. Implementation gap: the illustration bundled in the build shows third-party retailer marks; the company should confirm its right to use them or replace the artwork before release. This is an asset and legal check, not a design ambiguity; the Figma frame cannot be compared because Figma is unavailable. Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-025-E007, DF-025-E018, DF-025-E021, DF-025-E028.",
+      "updatedAt": "2026-12-26T16:17:56.576Z"
+    },
+    {
+      "key": "DF-025/DS-203/UI-167",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The gift slide is reached by swiping from the locker access slide, and its content was observed in both languages. The screen is clear for its role. Implementation gap: it offers neither Previous nor Next, which the step names; the backward swipe is the only way back (DF-025-F002). Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-025-E006, DF-025-E008, DF-025-E017, DF-025-E024.",
+      "updatedAt": "2026-12-26T16:17:56.158Z"
+    },
+    {
+      "key": "Q-018",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. First run (DF-025): keep the built entry: the introduction shows once, and Skip and Done both open phone sign-in with a link to registration; the language choice is made explicit first; guest browsing is a separate product question. Support and account (DF-031): keep phone and WhatsApp, each with a named owner and one stated service level; locker reports carry the location and locker and are recorded for locker support, at minimum by prefilling WhatsApp; the vendor shell gets the same support entry; keep the built switch routing (Become a vendor, Under review or vendor home, by shop status) with one approved-and-active test at the switch and at start-up; add the Gift preferences entry. AI Reels (DF-029): a named administration team reviews from a CMS page; the vendor learns the outcome by push and in-app notice, and the card shows Declined with the note; only active, approved shops may apply; terms are shown and accepted before Apply if management sets a charge. Captain (DF-013): keep \"Switch to user account\" opening the customer home of the same account; add Contact support to the captain profile, routed to the DF-031 owner; correct the earnings labels and tag shared orders now, and decide the settlement model before captains rely on the figures.\nWhy: DF-025 runtime observed in build 19 offline: both exits open sign-in (DF-025-E010). The other contexts are source verified (build 16) and runtime pending: support contacts record nothing and lose the locker context (DF-031-F001), and the captain earnings detail shows the order total as earnings (DF-013-F001).\nBusiness impact: Customers, vendors and captains reach a named support owner, locker faults become countable, and captains are not misled about pay.\nDecision owner: The authorized company decision-maker (product; operations for support and role switching; commercial for AI Reels and captain earnings). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It holds DF-013, DF-025, DF-029 and DF-031. Outstanding: channel owners and hours, the shell reopened at next sign-in, any AI Reels charge, and the captain earnings model.",
+      "updatedAt": "2026-12-26T16:17:04.627Z"
+    },
+    {
+      "key": "DF-025",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The introduction, the three slides and the move to sign-in are built and were observed offline in build 19 in English and Arabic, including at 130 percent font size. The content of each slide is clear and implementable. The verdict on the flow waits for the first-run entry and exit decision under Q-018.\n\nMain strengths: Locker, gift and shopping slides are complete in both languages, with page indicators, swipe navigation in both directions and a final Done. Completion persists, so the introduction does not reappear after Done.\n\nMaterial gaps: The slides have no Next or Previous controls, although the step text names them (DF-025-F002, Low). The first-run language sheet can be bypassed with system Back or Skip while Get Started enforces it, an internal inconsistency in the build (DF-025-F001, Low). Whether a mandatory language choice is required at all is not an approved requirement; it belongs to the Q-018 decision.\n\nBlocking decisions: Q-018 decides the first-run entry, the destination after Skip on the introduction (DS-202) and the destination after Done (DS-205). The build sends both to phone sign-in, and guest entry is not offered.\n\nRemaining implementation risks: White status-bar icons on the light introduction and slides reduce legibility (DF-025-F003, usability recommendation). The notification permission is requested at start-up before any context (DF-025-F004, usability recommendation pending the product choice of permission moment). The shopping illustration shows third-party retailer marks whose right of use should be confirmed before release.\n\nRecommendation: Decide Q-018. Add Next on slides 1 and 2, and Previous unless the design owner confirms that the swipe replaces it. Apply one language rule to Back, Skip and Get Started. Confirm or replace the retailer marks before release.\n\nEvidence: runtime observed in build 19 (offline); source verified (build 16); business decision pending: Q-018.",
+      "updatedAt": "2026-12-26T16:17:56.974Z"
+    },
+    {
+      "key": "DF-025/DS-205/UI-170",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The shopping slide offers Done, the control the step requires, observed in build 19 in English and Arabic. The screen is clear for this step whatever destination Q-018 chooses, because the decision changes where Done leads, not the control on the screen. Implementation gap: the third-party retailer marks in the illustration need a right-of-use confirmation before release, as noted for this screen under DS-204. Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-025-E007, DF-025-E018, DF-025-E024.",
+      "updatedAt": "2026-12-26T16:17:56.842Z"
+    },
+    {
+      "key": "DF-025/DS-205",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Done ends onboarding, marks it complete and opens phone sign-in, observed in build 19; the completion persists on relaunch. The handoff leaves the destination after Done off-screen or unverified, and Q-018 decides it (sign-in as built, guest entry or registration), so the step stays notes only. Evidence: runtime observed in build 19 (offline); source verified (build 16); business decision pending: Q-018. Ref: DF-025-E007, DF-025-E010, DF-025-E014, DF-025-E025.",
+      "updatedAt": "2026-12-26T16:17:56.709Z"
+    },
+    {
+      "key": "DF-025/DS-202/UI-191",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The locker access slide is reached from Get Started as the step describes, and its content was observed in build 19 in both languages. The screen is clear and implementable. Implementation gap: it has no visible Next control, so the customer must swipe (DF-025-F002), and the status-bar icons are white on a light background (DF-025-F003). Evidence: runtime observed in build 19 (offline); source verified (build 16). Ref: DF-025-E005, DF-025-E016, DF-025-E022.",
+      "updatedAt": "2026-12-26T16:17:55.759Z"
+    }
+  ]
+}

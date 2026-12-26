@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. A status-aware *AI Reels* card on the vendor dashboard, and a note in the media section of the product form, open an information screen. *Apply for AI Reels* sends a request with no form data. The backend stores a PENDING application, refuses a second one while one is pending or approved, and pushes an alert to administrator accounts. The confirmation says the request is under review. An admin API approves or rejects the application and pushes the outcome to the vendor. |
 | Main observations | The designed step (DS-249), both screens and DR-202 are implemented in the source in English and Arabic. After submission, the reviewer has no CMS page (SYS-F004). The server does not check that the shop is active (DF-029-F001). The approved state tells the vendor to add a promo video, but the app has no video upload (DF-029-F002). Leaving the confirmation does not return the vendor to where they started, and from the product form *Got It* discards the unsaved product (DF-029-F003). Neither design nor code states any charge or commercial terms. |
 | Evidence limitations | Not observed in build 19: the entry needs sign-in, an active vendor account and a backend, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). Push configuration was not read. |
-| Overall draft assessment | Consistent with the design in the source but not verified at runtime, so every item is *Unverified* with *Partially Collected* evidence. Design: *Notes only* for the step, the apply screen and the whole flow until Q-018 settles the reviewer, how the outcome reaches the vendor, eligibility and any commercial terms. The confirmation screen and DR-202 are proposed for approval. Three findings (one Medium, two Low); SYS-F004 applies to the reviewer side. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 4 Approve, 0 Reject, 0 Notes only; whole flow Notes only. Draft before revalidation: Consistent with the design in the source but not verified at runtime, so every item is *Unverified* with *Partially Collected* evidence. Design: *Notes only* for the step, the apply screen and the whole flow until Q-018 settles the reviewer, how the outcome reaches the vendor, eligibility and any commercial terms. The confirmation screen and DR-202 are proposed for approval. Three findings (one Medium, two Low); SYS-F004 applies to the reviewer side. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 1/1 · screen-at-step items 2/2 · rules 1/1 · acceptance criteria 1/1 · linked Q 1 · linked CF 0 · findings 3 |
 
@@ -93,7 +93,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | No provider in the cached profile: *We couldn't find this store.* and no request. Duplicate (409): *You have already applied for AI Reels...* and back to the opener. Offline, timeout or server error: a message, Apply enabled again, no confirmation (DF-029-E003, DF-029-E008). The server accepts a shop that is not active (DF-029-F001). Leaving the confirmation is wrong (DF-029-F003). |
 | Screens | UI-212, UI-213 |
 | Rules | DR-202 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -107,7 +107,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 
 | DS | UI | Figma node | State or variant | Design decision | Implementation assessment | Evidence status | Evidence IDs | Assessment notes |
 |---|---|---|---|---|---|---|---|---|
-| DS-249 | UI-212 | Sites 584:1932 | Apply for AI Reels: Screen or state | Notes only | Unverified | Partially Collected | DF-029-E003, DF-029-E015 | Implemented as `AiReelsInfoScreen`: headline, sub-headline, a *Before* and *AI Generated* image pair, four benefits and one *Apply for AI Reels* button with a loading label. No form field, price or terms (DF-029-E015). The design verdict waits for Q-018: if AI Reels carries a charge or terms, they belong here before Apply. DF-030 DS-342 records the node's button binding (Sites 584:2006) without a usable destination. Visual equivalence with the node is not claimed. |
+| DS-249 | UI-212 | Sites 584:1932 | Apply for AI Reels: Screen or state | Approve | Unverified | Partially Collected | DF-029-E003, DF-029-E015 | Implemented as `AiReelsInfoScreen`: headline, sub-headline, a *Before* and *AI Generated* image pair, four benefits and one *Apply for AI Reels* button with a loading label. No form field, price or terms (DF-029-E015). The design verdict waits for Q-018: if AI Reels carries a charge or terms, they belong here before Apply. DF-030 DS-342 records the node's button binding (Sites 584:2006) without a usable destination. Visual equivalence with the node is not claimed. |
 | DS-249 | UI-213 | Sites 584:2194 | AI Reels application submitted: Screen or state | Approve | Unverified | Partially Collected | DF-029-E004 | Implemented as `AiReelsApplicationSubmittedScreen`: an image, *Application Submitted!*, *Your request is under review. We'll get in touch with you as soon as possible.* and *Got It* (Arabic strings present). The content fits the designed role; Q-018 does not change it. Its exits are wrong (DF-029-F003). Not observed in build 19. |
 
 ### Screen observations
@@ -337,7 +337,7 @@ Session evidence RTB-E014 (session 1, the sign-in screen) is registered in [RUNT
 | Alternatives | If product decides that vendors may upload videos, route the existing unused upload section instead of changing the copy. |
 | Acceptance criteria | No vendor-facing text asks the vendor to upload a video unless an upload control exists. |
 | Retest requirements | Approved application, English and Arabic: read the card; open the media section of the product create and edit forms. |
-| Shared reference | None. DF-028 cites this finding for the product form hint. |
+| Shared reference | None. The product form hint is also recorded in DF-028-F008, which counts it; this finding adds the approved AI Reels card copy. |
 | Status | Draft |
 
 ### DF-029-F003 · Leaving the confirmation does not return the vendor to where the application started
@@ -413,13 +413,13 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-029 (whole flow) | Notes only | Unverified | Partially Collected | DF-029-E001, DF-029-E003, DF-029-E004, DF-029-E007, DF-029-E014 | In the source, the apply screen, the request and the under-review confirmation are built in English and Arabic. Not yet observed in build 19 (no test vendor account or backend). After submission, reviewers have no CMS page; reviewer, outcome channel, eligibility and any terms remain open under Q-018. |
-| `DF-029/DS-249` | Notes only | Unverified | Partially Collected | DF-029-E001, DF-029-E003, DF-029-E004, DF-029-E005, DF-029-E007 | Apply sends the request and opens the under-review confirmation; duplicates are refused. Eligibility and any terms before Apply depend on Q-018. The exits from the confirmation need correction. |
-| `DF-029/DS-249/UI-212` | Notes only | Unverified | Partially Collected | DF-029-E003, DF-029-E015 | An information screen with benefits and one Apply button; no form fields, price or terms. If AI Reels carries a charge or terms (Q-018), they belong on this screen before Apply. |
+| `DF-029/DS-249` | Approve | Unverified | Partially Collected | DF-029-E001, DF-029-E003, DF-029-E004, DF-029-E005, DF-029-E007 | Apply sends the request and opens the under-review confirmation; duplicates are refused. Eligibility and any terms before Apply depend on Q-018. The exits from the confirmation need correction. |
+| `DF-029/DS-249/UI-212` | Approve | Unverified | Partially Collected | DF-029-E003, DF-029-E015 | An information screen with benefits and one Apply button; no form fields, price or terms. If AI Reels carries a charge or terms (Q-018), they belong on this screen before Apply. |
 | `DF-029/DS-249/UI-213` | Approve | Unverified | Partially Collected | DF-029-E004 | The confirmation says the request is under review, as designed. Not yet observed in build 19. |
 | `DF-029/DR-202` | Approve | Unverified | Partially Collected | DF-029-E001, DF-029-E004, DF-029-E007 | The confirmation text says the request is under review in both languages. Who reviews, and how the vendor is told, is open under Q-018 and does not change this rule. |
 
@@ -442,6 +442,48 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 5 of 5 flow items and 1 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-029 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:34:06.289Z) |
+| Native submission status | Submitted in the explorer and exported natively; 6 records in the flow export |
+| Expected scoped decision items | 5 |
+| Submitted scoped decision items | 5 |
+| Approved count | 4 |
+| Rejected count | 0 |
+| Notes-only count | 1 |
+| Linked questions answered | 1 (Q-018) |
+| Linked conflicts answered | 0 |
+| Missing review items | 0 |
+| Pending management decisions | Q-018 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `f012ed4fe178a3b9cb608a920870baaf2f6954483e2d134c45bcce8c40584810`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The application journey is designed clearly and the supplied source implements it end to end in English and Arabic; nothing was observed in build 19 because the flow sits behind sign-in and no isolated test backend exists. Four of the five items are approved; the whole flow stays Notes only because the process after submission is undefined.
+- **Main strengths.** one tap from the promotion to the application, duplicate applications refused by the server, a pending record with an administrator alert, and a confirmation that states the request is under review (DR-202).
+- **Main concerns.** reviewers have no CMS page, so applications can be decided only through the administrator API (SYS-F004); the server accepts applications from shops that are not active (DF-029-F001); the approved card asks vendors to add a promo video the app does not let them upload (DF-029-F002); leaving the confirmation does not return the vendor to the starting screen, and from the product form it discards unsaved data (DF-029-F003). After a rejection the card offers Apply Now again without the reviewer's note.
+- **Remaining implementation risks.** push delivery, the card refresh after a decision, the Arabic layout and accessibility are unverified; build 19 equivalence with the build 16 source is unproven.
+- **Remaining business decisions.** Q-018, which must name the reviewing team, how and when the vendor learns the outcome, which shops may apply, and whether any charge or terms apply.
+- **Recommended improvements.** decide Q-018, then give reviewers a CMS queue over the existing administrator API, enforce eligibility on the server, correct the approved-card copy and the confirmation exits, and retest on an isolated backend with fictional accounts. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 2 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-029/DS-249` | Notes only | Approve | The ticket says the application and acknowledgement can be assigned now and scopes Q-018 to the process after submission, so the designed path to the under-review confirmation can be decided; the post-submission questions are carried in the whole-flow note. |
+| `DF-029/DS-249/UI-212` | Notes only | Approve | The draft held the screen for possible commercial terms under Q-018, but no charge appears in the design or the code and the ticket says the application can be assigned now; terms decided later would be added before Apply without changing the designed screen. |

@@ -1,0 +1,369 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:33.173Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-004"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-004/DR-036",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Showing packages only to customers whose lockers lie in the selected service areas is a clear and appropriate rule. How locker locations are matched to an area (Q-010, Q-006) is a method question that does not change who sees the package. In the source the vendor draws coverage circles, page 1 warns when an area reaches no locker, and the summary states the number of lockers covered; package detail is still returned by identifier whatever the area. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E005, DF-004-E013.",
+      "updatedAt": "2026-12-26T16:15:46.581Z"
+    },
+    {
+      "key": "DF-004/DS-041",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Pressing \"Create Package\" on the summary creates the package and returns the vendor to the dashboard with a success banner and a success notification; the design is explicit and implementable. Implementation gap: the build shows a snackbar, closes to whichever screen opened the flow and sends no notification (DF-004-F004). The package is listed to customers at once and stays listed if the store is later deactivated or returned to review (DF-004-F001, SYS-F017). Evidence: source verified (build 16); runtime pending. Ref: DF-004-E003, DF-004-E013, DF-004-E018.",
+      "updatedAt": "2026-12-26T16:15:45.380Z"
+    },
+    {
+      "key": "DF-004/DR-039",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "rejected",
+      "notes": "The rule records that setup reads \"Capacity per Day\" with \"Per individual time slot\" beneath it, while the summary calls the value \"Capacity per Slot\". The design states two different units for one limit, so it cannot be built as drawn and neither vendors nor customers can know what is capped. The product owner should choose day, slot or both under Q-010 (CF-012, wording under Q-021), and the setup page, summary and server rule should then use that unit consistently. Implementation gap: the build repeats the mixed wording, while the server counts per bookable slot shared by all packages of the service, with no daily cap. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, CF-012. Ref: DF-004-E005, DF-004-E007, DF-004-E013.",
+      "updatedAt": "2026-12-26T16:15:46.980Z"
+    },
+    {
+      "key": "DF-004/DR-141",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Showing the price in JOD with breakfast contents and optional priced add-ons is clear in structure, but whether add-on prices apply per delivery or per subscription is open (Q-016), and the currency shown in each language is open under CF-014. Both affect what the customer pays, so the product owner must decide them. Implementation gap: the build prices add-ons per delivery, the price fields reject Arabic digits and an unreadable add-on price becomes 0 (DF-004-F002), and the server accepts any currency (DF-004-F003). Evidence: source verified (build 16); runtime pending; business decision pending: Q-016, CF-014. Ref: DF-004-E006, DF-004-E014.",
+      "updatedAt": "2026-12-26T16:15:47.915Z"
+    },
+    {
+      "key": "Q-009",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: plans are contract durations priced per delivery (breakfast) or per pickup (dry cleaning). Breakfast (DF-004, DF-001): One-Time covers the first week with one delivery on each selected day, followed by 2 Weeks and Full Month; several delivery days may be chosen; package and add-on prices are per delivery, and the review shows the total. Dry cleaning (DF-005, DF-002): One-Time Service is exactly one drop-off; a Weekly Subscription has one drop-off day a week for 2 weeks or 1, 2 or 3 months; the review shows the total and the price per drop-off. Pause and resume (DF-003): the balance counts deliveries or pickups left and does not change during a pause; a pause is allowed up to a cut-off before the next cycle and for a maximum length set by the decision-maker; resume offers the original schedule or another date, days and time among available slots, without vendor approval, and the vendor is notified. Vendor view (DF-006): vendors see deliveries remaining and pauses; a delivery the vendor marks failed is notified and made up by extending the end date, or refunded under the store policy where a make-up is impossible.\nWhy: It matches the server model, the quote and the cycle generator. Source verified (build 16), runtime pending: dry cleaning accepts several drop-off days a week, unlike the design (DF-002-F004); resume offers no schedule choice (DF-003-F003); failed cycles are neither notified nor made up (DF-006-F003).\nBusiness impact: Customers buy and see one consistent unit, vendors can plan around bounded pauses, and a failed delivery has a defined outcome.\nDecision owner: The authorized company decision-maker (product and commercial). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is the DF-001 branch decision and holds plan items in DF-002 to DF-006. Outstanding: the pause cut-off and maximum length; the vocabulary is settled with CF-001, CF-002 and Q-021.",
+      "updatedAt": "2026-12-26T16:15:09.665Z"
+    },
+    {
+      "key": "DF-004/DS-041/UI-034",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Returning to the dashboard with the banner \"Package Created Successfully!\" is a clear completion state and meets the ticket's completion condition as designed. Implementation gap: no banner exists on the dashboard; the build shows a transient snackbar and closes the wizard to its opener, which may be the chooser or Manage Services rather than the dashboard (DF-004-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-004-E003, DF-004-E018.",
+      "updatedAt": "2026-12-26T16:15:45.647Z"
+    },
+    {
+      "key": "DF-004/UI-036",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean service settings page is linked to this ticket but belongs to the dry-clean branch and is decided in DF-005, where it is approved at the introduction step and rejected at the settings step for the same capacity-unit conflict recorded here. No separate verdict is given in the breakfast flow. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E004, DF-004-E005.",
+      "updatedAt": "2026-12-26T16:15:45.781Z"
+    },
+    {
+      "key": "Q-010",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: capacity is the number of subscriptions a vendor can serve in one bookable slot, shared by all packages of the service and labelled \"Capacity per slot\"; a daily cap is added only if the business asks for it. Breakfast (DF-004): capacity is consumed when the vendor accepts; edits to price, add-ons, plans and windows apply to new requests only, and accepted subscriptions keep their price and schedule; before saving, the app shows the number of pending and active subscriptions, and the slot length cannot change while subscriptions are live. Dry cleaning (DF-005, DF-002): capacity is per drop-off slot, checked at booking and again at acceptance; the store sets drop-off and return windows and each package's turnaround, the customer picks a return window, and the server computes the return dates and shows the first one before submission; turnaround and working days are stored on the request, so the accepted schedule equals the submitted one, also after a pause; lockers are reserved at acceptance. No return capacity is proposed unless the business reports return overload.\nWhy: It matches the server's counting and protects commitments already made. Source verified (build 16), runtime pending: the server counts per slot with no daily cap (DF-004-E013), dry-clean acceptance does not re-check capacity (DF-005-E012), and acceptance and resume re-read the current turnaround, so accepted schedules can drift (DF-001-F002).\nBusiness impact: Vendors are not overbooked, customers can plan collection, and store edits cannot silently move existing commitments.\nDecision owner: The authorized company decision-maker (product: capacity basis and edit policy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is the DF-004 branch decision. Outstanding: a daily cap, the warning wording, and the linked CF-012 and CF-021 answers.",
+      "updatedAt": "2026-12-26T16:15:36.697Z"
+    },
+    {
+      "key": "DF-004/DR-151",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Included item quantity and additional-item pricing belong to the dry-clean package and are decided in DF-005, where the build has no such fields and the decision is open under Q-016. The breakfast package does not use them. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E006.",
+      "updatedAt": "2026-12-26T16:15:48.581Z"
+    },
+    {
+      "key": "DF-004/DR-144",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule that changes to an active service may apply only to new orders is marked as an uncertain interpretation, and the affected settings are unspecified. The product owner must decide under Q-010 which settings (price, add-ons, windows, slot length, capacity, areas) apply only to new requests. Implementation gap: quoted prices and accepted cycles are kept, but requests awaiting acceptance are planned against current settings, and the effect of a slot-length change on live subscriptions is unverified. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010. Ref: DF-004-E007, DF-004-E014.",
+      "updatedAt": "2026-12-26T16:15:48.314Z"
+    },
+    {
+      "key": "CF-001",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: one plan vocabulary keyed to the stored durations, used on every surface in both languages. Breakfast (DF-004, DF-001): One-Time, captioned as one week with one delivery on each selected day, then 2 Weeks and Full Month, on customer setup, help texts, the vendor introduction, package chips and request cards; the vendor introduction no longer offers daily, weekly or monthly plans. Dry cleaning (DF-005, DF-002): One-Time Service (one drop-off) and Weekly Subscription for 2 Weeks, Full Month, 2 Months or 3 Months, on vendor and customer screens; the dry-clean introduction drops the cadence chips. Vendor cards (DF-006): request, order and subscriber cards use the same names as setup and checkout.\nWhy: Plans are durations on the server, not cadences. Source verified (build 16), runtime pending: the server stores one time, 2 weeks, 1 month, 2 months and 3 months (DF-004-E013), and the customer caption reads \"Try the service once\" although One-Time covers each selected day in the first week (DF-001-E009).\nBusiness impact: Vendors stop advertising cadences customers cannot buy, and customers see the same plan on every screen.\nDecision owner: The authorized company decision-maker (product and copy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is settled together with Q-009 and Q-021.",
+      "updatedAt": "2026-12-26T16:15:09.831Z"
+    },
+    {
+      "key": "Q-023",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Delivery team (DF-010): \"Delivery Settings\" as the title everywhere; captain statuses Available, Busy, Waiting for shared order and Offline, in title case, in both lists (CF-016); a gender-neutral SMS note; the invitation, reminder and \"added\" SMS in Arabic and English, or in the recipient's language once the server knows it. Breakfast setup (DF-004): \"Capacity per slot\" everywhere (CF-012); plan names per CF-001; \"Service updated\" after an edit instead of the creation message; localized service status labels with a colour per status instead of the raw value; \"Deactivate\" in place of \"Delete\" for package deactivation. Any deliberate language-specific variant should be listed by the copy owner.\nWhy: The labels should describe what the system does. Source verified (build 16), runtime pending: the captain SMS texts are hard-coded in English on the server (DF-010-E011), and the edit flow reuses the creation message while the service badge shows the raw status value (DF-004-E021).\nBusiness impact: Vendors and captains are not led to read two words as two states, and captains who do not read English understand their invitation.\nDecision owner: The authorized company decision-maker (product and copy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the SMS language policy and the language signal the app sends to the server (DF-031-F007).",
+      "updatedAt": "2026-12-26T16:15:48.897Z"
+    },
+    {
+      "key": "DF-004/DS-040/UI-032",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The breakfast package form asks for image, name, description, price, included items, add-ons and plans. Three parts depend on open decisions: the plan names (\"Daily / 2 Weeks / 1 Month\" against other names elsewhere, CF-001 and Q-009), whether add-on prices are per delivery or per subscription, and which fields are required (Q-016). The design also shows a dry-clean sample name, \"Basic Wash Package\", which should be replaced with a breakfast example (CF-014). Implementation gap: Arabic digits and comma decimals are rejected and an unreadable add-on price is saved as 0 (DF-004-F002). Evidence: source verified (build 16); runtime pending; business decision pending: CF-001, Q-009, Q-016. Ref: DF-004-E006, DF-004-E020.",
+      "updatedAt": "2026-12-26T16:15:45.114Z"
+    },
+    {
+      "key": "DF-004/UI-037",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean \"Create Package\" form, with service type, estimated return time and return slot, shares the breakfast form in the build but is decided in DF-005, where its arrival after the settings page is approved and its content stays Notes only pending return-time bounds, return-slot ownership and required fields. It has no step in this flow, so no breakfast verdict is given. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E006.",
+      "updatedAt": "2026-12-26T16:15:45.914Z"
+    },
+    {
+      "key": "DF-004/DS-040/UI-033",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the summary must present the configuration for review: package contents and price (AC-2), areas, schedule, capacity and plans. Two of those elements depend on open decisions: the capacity label must follow the unit chosen under Q-010 (see DR-039), and the plan names follow CF-001. Implementation gap: the summary shows \"Capacity per Day\" with the value \"orders per slot\", and omits the included items and the plans (DF-004-F009). Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, CF-001. Ref: DF-004-E007, DF-004-E008.",
+      "updatedAt": "2026-12-26T16:15:45.247Z"
+    },
+    {
+      "key": "DF-004/DR-043",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean return-duration rule (24, 48 or 72 hours or custom, plus a return slot) belongs to the dry-clean branch and is decided in DF-005, where the bounds of a custom duration remain open under Q-010. In this flow the source only refuses a return duration on a breakfast package. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E011.",
+      "updatedAt": "2026-12-26T16:15:47.380Z"
+    },
+    {
+      "key": "DF-004/DS-037/UI-029",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the chooser must let the vendor select Daily Breakfast, and the card does so clearly. In the source the breakfast card is tappable unless the store already offers breakfast, in which case it is dimmed; the learn-more pill remains active even then, which should lead to managing the existing service instead (DF-004-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-004-E002.",
+      "updatedAt": "2026-12-26T16:15:43.648Z"
+    },
+    {
+      "key": "DF-004/UI-035",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean introduction, \"Offer Laundry & Dry Cleaning Services 3lababee\", is the counterpart of UI-030 and is decided in DF-005, where it is approved. It has no step in this flow, so the breakfast ticket gives no separate verdict. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E002.",
+      "updatedAt": "2026-12-26T16:15:46.181Z"
+    },
+    {
+      "key": "DF-004/DR-142",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean package fields (service type, estimated return time and return slot) are decided in DF-005. They appear in this ticket only because the build shares one package form between both services; the breakfast form shows none of them. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E006.",
+      "updatedAt": "2026-12-26T16:15:48.048Z"
+    },
+    {
+      "key": "DF-004/DS-038/UI-151",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Offering written \"How to Set Up\" help in English and Arabic as the vendor starts setup is appropriate, and its purpose is clear from the handoff even though the full text could not be read in Figma. Implementation gap: a completed search found no help screen, sheet or text; only an unused bank-transfer help line exists in the translations (DF-004-F008). The help should be reachable from the introduction and from page 1. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E019.",
+      "updatedAt": "2026-12-26T16:15:44.314Z"
+    },
+    {
+      "key": "DF-004",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The breakfast service setup is a clear, mostly implementable design: entry, chooser, introduction, settings, package form, summary and confirmation. Of the 44 component items, 23 are approved, 2 are rejected and 19 are Notes only; the flow as a whole stays Notes only because capacity, plans and edit rules depend on open decisions. Implementation statements are source verified (build 16); no step was observed in build 19.\n\nMain strengths: The sequence is coherent and the source builds it in English and Arabic, with an area map that warns when no locker is covered, server validation of areas, days, slots and windows, and quoted prices fixed at submission.\n\nMaterial gaps: The design states the capacity limit in two units (\"Capacity per Day\" with \"Per individual time slot\", and \"Capacity per Slot\" on the summary), which is rejected on the settings page and in DR-039. In the build, completion is a snackbar with no banner or notification (DF-004-F004), the summary omits the included items and plans (DF-004-F009), and the setup help is missing (DF-004-F008).\n\nBlocking decisions: Q-010 and CF-012 (capacity unit and which edits affect existing subscriptions); Q-009 and CF-001 (plan set and names); Q-016 (required fields, add-on price basis); CF-014 and Q-023 (currency and sample values per language); Q-021 and the vendor banking decisions for the help content.\n\nRemaining implementation risks: Packages stay listed and bookable after the store is deactivated or returned to review (DF-004-F001, SYS-F017). Price fields reject Arabic digits and an unreadable add-on price is saved as 0 (DF-004-F002). The server accepts a zero price, any currency and extra decimals (DF-004-F003). The service is saved as active before the summary, and wizard messages misstate what was saved (DF-004-F005).\n\nRecommendation: The product owner should decide the capacity unit first, then plans and field rules. Engineering should correct DF-004-F001 and DF-004-F002 regardless of those decisions, then align completion, summary and help with the design, and retest in both languages with a fictional vendor on an isolated environment. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, Q-009, Q-016, CF-001, CF-012, CF-014.",
+      "updatedAt": "2026-12-26T16:15:49.130Z"
+    },
+    {
+      "key": "DF-004/DS-039/UI-032",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Reaching \"Create Package\" (step 2) once the service settings are complete is the correct next state and is clear. At this step only the arrival is assessed; the form's fields are assessed at DS-040. In the source the package page opens after page 1 has been saved, and \"Previous\" returns to the settings. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E003, DF-004-E006.",
+      "updatedAt": "2026-12-26T16:15:44.714Z"
+    },
+    {
+      "key": "DF-004/DR-035",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The rule that a vendor may offer Daily Breakfast or Dry Cleaning, each with an introduction of benefits and a four-step \"How It Works\", is clear for the breakfast branch. Whether one vendor may offer both services is open under Q-018, but that affects the chooser's handling of a second type, not the breakfast introduction; the product owner should still decide it. In the source a store may hold one service of each type. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E002, DF-004-E011.",
+      "updatedAt": "2026-12-26T16:15:46.448Z"
+    },
+    {
+      "key": "DF-004/DR-143",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean summary statement that a locker is reserved from pickup through the return slot is decided in DF-005, where it remains open under Q-010 and the build's reservations are assessed (DF-005-F002). It does not apply to the breakfast summary. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E007.",
+      "updatedAt": "2026-12-26T16:15:48.181Z"
+    },
+    {
+      "key": "DF-004/DS-036/UI-029",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The chooser \"What service do you offer?\" with Daily Breakfast (marked \"Popular\") and Dry Cleaning is the correct destination when the vendor opens the services offer, and its purpose is clear. In the source the two cards are present and a type the store already offers is dimmed. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E002.",
+      "updatedAt": "2026-12-26T16:15:43.364Z"
+    },
+    {
+      "key": "DF-004/DS-040",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Configuring the breakfast package and moving on to the summary for review is a clear and appropriate step. The open plan and field questions govern the form content (UI-032), not the move to review. The review recommends labelling this button \"Continue\" or \"Review\", as built, because \"Create Package\" also names the final action on the summary. Implementation gap: the summary omits the included items and the plans (DF-004-F009), and the price fields reject Arabic digits (DF-004-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-004-E003, DF-004-E007.",
+      "updatedAt": "2026-12-26T16:15:44.981Z"
+    },
+    {
+      "key": "DF-004/DR-034",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dashboard content rule (four order counters, My Services, Orders Summary with Delivered, Cancelled, Returned and Delivery Failed, and two promotions) is decided in DF-009, where CF-011 and Q-018 govern the counters, tabs and entries. In this flow only the services entries matter, and they are present in the source. Evidence: source verified (build 16); runtime pending; business decision pending: CF-011, Q-018. Ref: DF-004-E001.",
+      "updatedAt": "2026-12-26T16:15:46.315Z"
+    },
+    {
+      "key": "DF-004/DR-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The setup help says the vendor provides bank transfer details, but the stage at which they are supplied and any link to the separate bank form are open under Q-010, Q-021 and the vendor banking decisions (Q-017, CF-025). Implementation gap: setup collects bank details inline on page 1 and requires them, the help itself does not exist (DF-004-F008), and the inline form is separate from the delivery bank screen (SYS-F008). Evidence: source verified (build 16); runtime pending; business decision pending: Q-021, Q-017, CF-025. Ref: DF-004-E005, DF-004-E019.",
+      "updatedAt": "2026-12-26T16:15:48.713Z"
+    },
+    {
+      "key": "DF-004/DS-039/UI-151",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the settings step the help should explain how to complete the page, and the handoff says it lists slot durations from 30 minutes to four hours (DR-053) and covers providing bank transfer details (DR-150). Which slot choices appear and at what stage transfer details are supplied are still open under Q-021, Q-010 and the vendor banking decisions (Q-017, CF-025), so this part of the help cannot be fixed yet. Implementation gap: no help exists (DF-004-F008). Evidence: source verified (build 16); runtime pending; business decision pending: Q-021, Q-017. Ref: DF-004-E019, DF-004-E005.",
+      "updatedAt": "2026-12-26T16:15:44.848Z"
+    },
+    {
+      "key": "DF-004/DS-039/UI-031",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "rejected",
+      "notes": "The settings page heads the capacity field \"Capacity per Day\" and places the helper \"Per individual time slot\" under it, so one field states two different units on the same page. A vendor cannot tell whether the number caps a whole day or each slot, and customer availability depends on that limit. The page should use one unit chosen by the product owner under Q-010 and CF-012, with heading, helper, summary and server rule matching; the review recommends \"Capacity per slot\", which is how the server already counts. The rest of the page (areas, slot length, windows, working days, bank details) is clear. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, CF-012. Ref: DF-004-E005, DF-004-E013.",
+      "updatedAt": "2026-12-26T16:15:44.581Z"
+    },
+    {
+      "key": "DF-004/DS-038/UI-031",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Arriving on \"Setup Breakfast Service\" (step 1, Service Info) is the correct next state after the introduction. At this step only the arrival matters; the capacity wording on the page is assessed at DS-039, where it is rejected. In the source page 1 of the wizard opens on arrival. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E003.",
+      "updatedAt": "2026-12-26T16:15:44.180Z"
+    },
+    {
+      "key": "DF-004/DS-037/UI-030",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The breakfast introduction, \"Offer Breakfast Subscriptions Through 3lababee\", with benefits and a four-step \"How It Works\", is an appropriate explanation before setup and is clear enough to implement. Implementation gap: the build shows \"What You Can Offer\" chips reading Daily, Weekly and Monthly Plans, which do not match the package plans; any plan wording on the introduction should follow the vocabulary decided under CF-001, whose evidence screens do not include UI-030. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E002.",
+      "updatedAt": "2026-12-26T16:15:43.781Z"
+    },
+    {
+      "key": "DF-004/DR-038",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Selecting working days is a clear rule. Q-010 governs the effect of later edits, not the selection. In the source the day chips require at least one day in the app and on the server. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E005, DF-004-E011.",
+      "updatedAt": "2026-12-26T16:15:46.848Z"
+    },
+    {
+      "key": "DF-004/DR-045",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Returning the vendor to the dashboard with a success banner and a success notification after \"Create Package\" is explicit, clear and appropriate; Q-018 does not change it. Implementation gap: the build shows a snackbar instead of the banner, closes to the screen that opened the flow, and no notification event exists (DF-004-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-004-E003, DF-004-E018.",
+      "updatedAt": "2026-12-26T16:15:47.647Z"
+    },
+    {
+      "key": "DF-004/DS-037",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing Daily Breakfast to reach the breakfast introduction is a clear branch and needs no product decision. Implementation gap: in the source the breakfast card opens the setup wizard directly and the introduction opens only from a separate learn-more pill, so the designed order is optional; the pill also stays active for a type already offered (DF-004-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-004-E002.",
+      "updatedAt": "2026-12-26T16:15:43.514Z"
+    },
+    {
+      "key": "DF-004/DS-036/UI-028",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the dashboard's role is to offer the services promotion and the My Services card that lead to the chooser, and both are clearly designed. The order counters, tabs and Orders Summary on the same screen are assessed in DF-009 under CF-011 and do not affect this entry. In the source the services promotion and My Services card are present, alongside cards the design does not show. Visual equivalence is not claimed. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E001.",
+      "updatedAt": "2026-12-26T16:15:43.215Z"
+    },
+    {
+      "key": "CF-014",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Captain invitations (DF-010) accept Jordanian mobile numbers only, on the client, the server and the SMS route, and design samples use the Jordanian prefix. Breakfast package (DF-004): the dry-clean sample in the breakfast design is replaced; the currency is one platform value (JOD) that vendors cannot change, displayed as \"JOD\" in English and as the localized currency name in Arabic, and the server accepts only JOD. The other leftovers named in the card (mixed currency codes in the cart and a mismatched sample shop and account name) should follow the same principle, but no flow record has drafted them yet.\nWhy: The build already restricts captain numbers to Jordan on both layers (DF-010-E010) and fixes JOD in the app, while the server accepts any currency code (DF-004-F003). Source verified (build 16); runtime pending.\nBusiness impact: Customers never see mixed currencies in one quote, and captain invitations reach numbers the SMS route supports.\nDecision owner: The authorized company decision-maker (market scope). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the cart and order-detail sample values, which remain undrafted.",
+      "updatedAt": "2026-12-26T16:15:48.980Z"
+    },
+    {
+      "key": "DF-004/DR-053",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The help lists delivery slot durations from 30 minutes to four hours, but which durations the setup form should offer is still open under Q-021 and Q-010, and the help text must match that choice. Implementation gap: page 1 offers 30, 60, 90, 120, 180 and 240 minutes while the server accepts up to 480, and no help text lists the choices (DF-004-F008). Evidence: source verified (build 16); runtime pending; business decision pending: Q-021, Q-010. Ref: DF-004-E005, DF-004-E011.",
+      "updatedAt": "2026-12-26T16:15:48.847Z"
+    },
+    {
+      "key": "DF-004/DS-039",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Completing the service settings and pressing \"Continue\" to reach the package form is clear and meets acceptance criterion AC-1. The capacity field on the settings page is rejected separately (UI-031 at this step and DR-039). Implementation gap: in the source this \"Continue\" already saves the service as active on the server, before the summary and the package exist, and the leave dialog then wrongly says nothing was saved (DF-004-F005); stale concurrent edits are not detected (DF-004-F007). Evidence: source verified (build 16); runtime pending. Ref: DF-004-E003, DF-004-E011.",
+      "updatedAt": "2026-12-26T16:15:44.447Z"
+    },
+    {
+      "key": "DF-004/DR-044",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Allowing the vendor to edit areas, time windows and plans is reasonable, but the handoff leaves open which edits may affect existing subscriptions (Q-010). The answer may restrict the rule itself, for example by protecting areas or windows that active subscribers use, so no verdict is possible yet. Implementation gap: the server applies edits at once without checking pending or active subscriptions, and stale concurrent edits overwrite each other (DF-004-F007). Evidence: source verified (build 16); runtime pending; business decision pending: Q-010. Ref: DF-004-E011, DF-004-E014.",
+      "updatedAt": "2026-12-26T16:15:47.513Z"
+    },
+    {
+      "key": "DF-004/DS-038/UI-030",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the introduction only needs a clear \"Continue\" that hands over to setup, and the design provides it. In the source \"Continue\" replaces the introduction with the setup wizard, and system Back returns to the chooser. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E002, DF-004-E003.",
+      "updatedAt": "2026-12-26T16:15:44.048Z"
+    },
+    {
+      "key": "DF-004/DR-042",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The package image guidance, JPG or PNG up to 5 MB, is explicit and fits the step. What happens to a file outside the guidance is a state question under Q-016 and Q-022 that does not change the guidance. Implementation gap: the app compresses the image but checks neither type nor size, and the generic upload accepts a wider set of file types and is publicly served (SYS-F014). Evidence: source verified (build 16); runtime pending. Ref: DF-004-E004, DF-004-E011.",
+      "updatedAt": "2026-12-26T16:15:47.247Z"
+    },
+    {
+      "key": "DF-004/DR-145",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Telling the vendor on the summary that customers will see the configured prices and add-ons is accurate and appropriate. Which price applies after an edit is a separate Q-010 matter assessed at DR-144 and does not change this statement. In the source the catalogue shows the stored price and active add-ons and the quote is fixed at submission. Implementation gap: price entry and server validation defects can make the stored price differ from what the vendor intended (DF-004-F002, DF-004-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-004-E007, DF-004-E013, DF-004-E014.",
+      "updatedAt": "2026-12-26T16:15:48.446Z"
+    },
+    {
+      "key": "DF-004/DS-041/UI-033",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the summary must let the vendor confirm with \"Create Package\" after reading the \"Important Service Rules\", and that confirmation is clearly designed. The rule that later changes may apply only to new orders needs its scope defined under Q-010, which is assessed at DR-144 and does not change the confirmation. In the source the button posts the package and the four rules are shown in both languages. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E003, DF-004-E007.",
+      "updatedAt": "2026-12-26T16:15:45.514Z"
+    },
+    {
+      "key": "DF-004/DR-037",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Letting the breakfast vendor define one or more delivery time slots is clear and suits the step. Where the slot length is chosen is a Q-010 detail that does not change the rule. In the source the vendor enters windows that are cut into bookable slots of the chosen length, and the server requires at least one. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E004, DF-004-E011.",
+      "updatedAt": "2026-12-26T16:15:46.714Z"
+    },
+    {
+      "key": "DF-004/DR-041",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor offers \"Daily, 2 Weeks, 1 Month\" plans, but the same design names plans differently on the customer set-up, the help text and the vendor request cards (CF-001). Which list is correct depends on the product owner's decision under Q-009 and CF-001, with names under Q-021. Implementation gap: the build offers \"One time\", \"2 weeks\" and \"1 month\", where one time means one delivery per selected day in the first week, and the summary does not show the plans (DF-004-F009). Evidence: source verified (build 16); runtime pending; business decision pending: CF-001, Q-009. Ref: DF-004-E006, DF-004-E012.",
+      "updatedAt": "2026-12-26T16:15:47.113Z"
+    },
+    {
+      "key": "DF-004/DS-038",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Pressing \"Continue\" on the introduction starts the breakfast setup, as designed, and the step is clear enough to implement; the \"swipe left and right\" canvas label is best read as the horizontally scrolling steps list. Implementation gap: the vendor setup help the design links from this point (UI-151) does not exist in either language (DF-004-F008). Evidence: source verified (build 16); runtime pending. Ref: DF-004-E002, DF-004-E019.",
+      "updatedAt": "2026-12-26T16:15:43.914Z"
+    },
+    {
+      "key": "DF-004/DR-140",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The package name and description counters show limits of 50 and 200, and the rule itself says requiredness is unclear. The product owner should decide under Q-016 which package fields are required and confirm the limits before this is approved. Implementation gap: the build requires the name and caps it at 100 rather than 50, and caps the description at 200 in the app only, with no server limit (DF-004-F003). Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-004-E006, DF-004-E011.",
+      "updatedAt": "2026-12-26T16:15:47.781Z"
+    },
+    {
+      "key": "DF-004/UI-038",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean service summary is decided in DF-005, where its locker statement and the return-slot reservation are assessed; it is not part of any breakfast step. The breakfast summary (UI-033) is assessed in this flow. Evidence: source verified (build 16); runtime pending. Ref: DF-004-E007.",
+      "updatedAt": "2026-12-26T16:15:46.047Z"
+    },
+    {
+      "key": "CF-012",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: capacity is per time slot, as the server counts it. The heading becomes \"Capacity per slot\", the helper \"Orders you can deliver in each time slot\", and the summary label \"Capacity per slot\", in both languages, for breakfast (DF-004) and for dry cleaning (DF-005, per drop-off slot). For dry cleaning, capacity is also checked again at acceptance (Q-010). A daily cap is added only if the business asks for it.\nWhy: The heading contradicts its own helper and the summary. Source verified (build 16), runtime pending: setup shows \"Capacity per Day\" over \"Per individual time slot\", the summary pairs a per-day label with a per-slot value, and the server counts per slot with no daily cap (DF-004-E008, DF-005-E012).\nBusiness impact: Vendors understand what they are capping and are not overbooked.\nDecision owner: The authorized company decision-maker (product), together with Q-010. Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-010.",
+      "updatedAt": "2026-12-26T16:15:48.947Z"
+    },
+    {
+      "key": "DF-004/DS-036",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening the services offer from the vendor dashboard leads to the service chooser, which is a clear and appropriate entry point. In the source the services promotion's \"Learn More\" and the My Services \"start offering\" button open the chooser, and the chooser marks the service types the store already offers. Implementation gap: if the services list fails to load, no type is marked as offered and a vendor can start a setup that fails after page 1 (DF-004-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-004-E001, DF-004-E002.",
+      "updatedAt": "2026-12-26T16:15:43.081Z"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. Four dashboard counters open flat order lists. Order details offer Accept and Reject for a pending order. Accept checks the vendor's bank details for a bank-transfer order (Vendor banking gate). A bank-transfer order then waits in VENDOR_ACCEPTED for a proof; a cash order goes straight to CONFIRMED. The vendor reviews the proof, verifies it or asks for a new one with a reason. Start Preparing, Ready For Delivery with a package QR label, and Assign Captain follow. Scheduled jobs time out unanswered orders and cancel unpaid ones (DF-007-F004). An admin delivery console exists in the API only. |
 | Main observations | The vendor side is mostly built. DF-009's own gaps: Reject sends the literal reason "Reject" and has no reason prompt (DF-009-F002). The buyer of a shop order can list the store's captains with phone numbers and assign one (DF-009-F001). Vendor and payment transitions are not serialised with the expiry jobs (DF-009-F003). App and CMS use two server paths with different side effects (DF-009-F004). Shared root causes recorded elsewhere also apply to the vendor: paid orders can be cancelled by anyone (DF-007-F003); a new-proof request does not reopen the payment window (DF-008-F001); the timeout jobs disagree (DF-007-F004) and the windows are not the designed ones (DF-007-F005). Dashboard counts and lists have no ownership check (SYS-F012, SYS-F013). The admin delivery console has no CMS page (SYS-F004). |
 | Evidence limitations | Not observed in build 19: the flow needs sign-in, a vendor account with orders and a backend; runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). Configuration was not read, so push settings, window lengths and the Feign fallback state are unverified. |
-| Overall draft assessment | Source-consistent for most steps but unverified at runtime. Design: *Notes only* for the payment, cash, captain and dashboard items until Q-002, Q-003, Q-007, Q-012 and CF-006, CF-007, CF-011, CF-016 are decided; *Approve* for the reject, preparation, label and assignment-confirmation items. Implementation: 16 items are *Confirmed Mismatch* or *Missing*; the rest *Unverified*. 10 findings: one High, three Medium, six Low. Shared: SYS-F003, SYS-F004, SYS-F007 to SYS-F014; cited: DF-007-F003, DF-007-F004, DF-007-F005, DF-008-F001, DF-008-F002, DF-026-F001. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 47 Approve, 1 Reject, 53 Notes only; whole flow Notes only. Draft before revalidation: Source-consistent for most steps but unverified at runtime. Design: *Notes only* for the payment, cash, captain and dashboard items until Q-002, Q-003, Q-007, Q-012 and CF-006, CF-007, CF-011, CF-016 are decided; *Approve* for the reject, preparation, label and assignment-confirmation items. Implementation: 16 items are *Confirmed Mismatch* or *Missing*; the rest *Unverified*. 10 findings: one High, three Medium, six Low. Shared: SYS-F003, SYS-F004, SYS-F007 to SYS-F014; cited: DF-007-F003, DF-007-F004, DF-007-F005, DF-008-F001, DF-008-F002, DF-026-F001. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 22/22 · screen-at-step items 57/57 · rules 22/22 · acceptance criteria 4/4 · linked Q 4 · linked CF 4 · findings 10 |
 
@@ -100,7 +100,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Empty list: one generic *No Ongoing Orders!* state for every list. Unanswered orders time out through jobs that disagree on clean-up (DF-007-F004); the window is 15, 30 or 240 minutes, not 24 hours (DF-007-F005). Load failure: unverified. |
 | Screens | UI-060, UI-061 |
 | Rules | DR-034, DR-070 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -215,7 +215,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Upload after the deadline: refused. Duplicate pending proof: no-op or conflict. Unpaid order expires and keeps its locker hold (DF-007-F004). |
 | Screens | UI-064, UI-065, UI-058 |
 | Rules | DR-073, DR-074, DR-158 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -330,7 +330,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | — |
 | Screens | UI-069, UI-061 |
 | Rules | DR-077 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Confirmed Mismatch |
 | Evidence status | Verified |
 | Evidence confidence | Medium |
@@ -560,7 +560,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Load failure: retry. |
 | Screens | UI-077, UI-078 |
 | Rules | DR-081 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -600,8 +600,8 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-078 | UI-060 | Design 4607:1715 | Dashboard "Hi Raghad Restaurant" with a fourth bottom tab "Deliveries": Primary screen | Notes only | Unverified | Partially Collected | DF-009-E001 | Source-derived: header, four counters, My Services, availability, a *Deliveries* card, Orders summary (Delivered, Cancelled, Delivery failed), two promos. Three bottom tabs; Deliveries is a card, not a tab (CF-011). |
 | DS-078 | UI-061 | Design 4570:623 | "Pending Orders": tabs New / Today / Overdue / All: Primary screen | Notes only | Unverified | Partially Collected | DF-009-E001, DF-009-E018 | Source-derived: a flat list, no tabs or badges (DF-009-F005). Overdue is undefined (Q-007). |
 | DS-079 | UI-061 | Design 4570:623 | "Pending Orders": tabs New / Today / Overdue / All: Primary screen | Notes only | Unverified | Partially Collected | DF-009-E001 | As above; cards open details. |
-| DS-079 | UI-062 | Design 4540:986 | "Order Details" — Pending. Reject Order / Accept Order: Primary screen | Notes only | Unverified | Partially Collected | DF-009-E003 | Source-derived: summary, customer, financial summary, status and Accept/Reject. The payment-method value depends on CF-006. |
-| DS-080 | UI-062 | Design 4540:986 | "Order Details" — Pending. Reject Order / Accept Order: Primary screen | Notes only | Unverified | Partially Collected | DF-009-E003 | Reject acts without a prompt (DF-009-F002). |
+| DS-079 | UI-062 | Design 4540:986 | "Order Details" — Pending. Reject Order / Accept Order: Primary screen | Approve | Unverified | Partially Collected | DF-009-E003 | Source-derived: summary, customer, financial summary, status and Accept/Reject. The payment-method value depends on CF-006. |
+| DS-080 | UI-062 | Design 4540:986 | "Order Details" — Pending. Reject Order / Accept Order: Primary screen | Approve | Unverified | Partially Collected | DF-009-E003 | Reject acts without a prompt (DF-009-F002). |
 | DS-080 | UI-063 | Design 4540:1088 | "Reject Order — Please provide a reason…" — Cancel / Reject Order: Modal | Approve | Missing | Verified | DF-009-E003, DF-009-E018 | No reject dialog exists (search recorded). |
 | DS-081 | UI-063 | Design 4540:1088 | "Reject Order — Please provide a reason…" — Cancel / Reject Order: Modal | Approve | Missing | Verified | DF-009-E003, DF-009-E018 | As above; the customer receives "Reject" as the reason. |
 | DS-082 | UI-062 | Design 4540:986 | "Order Details" — Pending. Reject Order / Accept Order: Primary screen | Notes only | Unverified | Partially Collected | DF-009-E003, DF-009-E006 | Accept opens the payment-details form when bank details are missing. |
@@ -618,9 +618,9 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-086 | UI-067 | Design 4607:2211 | "Reason for Re-upload": free text, four common reasons, Submit: Modal | Notes only | Unverified | Partially Collected | DF-009-E008 | Submit requests a new proof; one reason only; no remaining-time notice (DF-008-F001). |
 | DS-087 | UI-066 | Design 4552:706 | "Payment Proof Review" — Verify Payment / Request Re-upload: Primary screen | Notes only | Unverified | Partially Collected | DF-009-E008 | Verify guarded by a busy flag. |
 | DS-087 | UI-069 | Design 4565:559 | "Payment Verified!" — Start Preparing Order / Done: Primary screen | Notes only | Unverified | Partially Collected | DF-009-E008 | *Payment Verified!*, Start Preparing, Done. |
-| DS-088 | UI-069 | Design 4565:559 | "Payment Verified!" — Start Preparing Order / Done: Primary screen | Notes only | Unverified | Partially Collected | DF-009-E008 | Back returns to details (DF-009-F009). |
+| DS-088 | UI-069 | Design 4565:559 | "Payment Verified!" — Start Preparing Order / Done: Primary screen | Approve | Unverified | Partially Collected | DF-009-E008 | Back returns to details (DF-009-F009). |
 | DS-088 | UI-061 | Design 4570:623 | "Pending Orders": tabs New / Today / Overdue / All: Primary screen | Notes only | Unverified | Partially Collected | DF-009-E002 | The verified order is no longer in Pending (DF-009-F006). |
-| DS-089 | UI-069 | Design 4565:559 | "Payment Verified!" — Start Preparing Order / Done: Primary screen | Notes only | Unverified | Partially Collected | DF-009-E008 | Done pops to vendor home. |
+| DS-089 | UI-069 | Design 4565:559 | "Payment Verified!" — Start Preparing Order / Done: Primary screen | Approve | Unverified | Partially Collected | DF-009-E008 | Done pops to vendor home. |
 | DS-089 | UI-060 | Design 4607:1715 | Dashboard "Hi Raghad Restaurant" with a fourth bottom tab "Deliveries": Primary screen | Notes only | Unverified | Partially Collected | DF-009-E001 | As DS-078 (CF-011). |
 | DS-090 | UI-069 | Design 4565:559 | "Payment Verified!" — Start Preparing Order / Done: Primary screen | Notes only | Unverified | Partially Collected | DF-009-E008 | Start Preparing returns to the previous list (DF-009-F009). |
 | DS-090 | UI-073 | Design 4638:1791 | "Preparing Orders" list: Primary screen | Approve | Unverified | Partially Collected | DF-009-E001, DF-009-E002 | Preparing list, PREPARING bucket. |
@@ -751,7 +751,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified. |
 | Exceptions | — |
 | Consistency | — |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Missing |
 | Evidence status | Verified |
 | Evidence IDs | DF-009-E003, DF-009-E018 |
@@ -787,7 +787,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified. |
 | Exceptions | — |
 | Consistency | Inconsistent with DS-083 and DS-088. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Confirmed Mismatch |
 | Evidence status | Verified |
 | Evidence IDs | DF-009-E002, DF-009-E008 |
@@ -823,7 +823,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified. |
 | Exceptions | — |
 | Consistency | CF-007. |
-| Design decision | Notes only |
+| Design decision | Reject |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-009-E007, DF-009-E008 |
@@ -1003,7 +1003,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified. |
 | Exceptions | Text alone is accepted (code OTHER). |
 | Consistency | Inconsistent. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Confirmed Mismatch |
 | Evidence status | Verified |
 | Evidence IDs | DF-009-E007, DF-009-E008 |
@@ -1202,7 +1202,7 @@ No OBS entries: no build 19 screenshot of this flow exists.
 | DF-009-E007 | Source citation | Backend | backend: `main/order/deliveryflow/service/OrderPaymentGateService.kt:57-258`; `main/order/deliveryflow/domain/DeliveryFlowEntities.kt:15-28, 150-181`; `main/order/deliveryflow/dto/DeliveryFlowDtos.kt:76-80`; `main/order/deliveryflow/api/OrderDeliveryFlowControllers.kt:56-126` | 2026-12-23 | Yes | DS-083 to DS-087, DR-075, DR-154 to DR-161, DF-009-F003 |
 | DF-009-E008 | Source citation | Flutter | mobile: `lib/presentation/screens/order_details/widgets/payment_gate_widget.dart:18-237`; `lib/presentation/screens/vendor_flow/vendor_delivery/vendor_order_proof_review_screen.dart:27-255, 280, 322-330, 547, 640-735, 836-913, 916-1061`; `assets/translations/en.json:576-578, 695-734` | 2026-12-23 | Yes | DS-082 to DS-091, DR-073 to DR-077, DR-159 to DR-161, DR-189, AC-2 |
 | DF-009-E009 | Source citation | Backend | backend: `main/order/deliveryflow/jobs/DeliveryFlowScheduledJobs.kt:41-136`; `main/order/service/OrderService.kt:1590-1592`; `main/locker/service/LockerReservationExpiryJob.kt:43-60`; `main/order/service/OrderLockerReservationReleaseService.kt:25-31` | 2026-12-23 | Yes | DS-086, NS-4, NS-5, NS-7 (vendor-side context for DF-007-F004 and DF-008-F001) |
-| DF-009-E010 | Source citation | Backend, CMS | backend: `main/order/controller/OrderController.kt:77-109`; `main/order/service/OrderService.kt:737-850, 1611-1639`; `main/order/client/DeliveryServiceClient.kt:94-96`; `main/order/controller/OrderWorkflowController.kt:187-236`; `main/order/service/OrderWorkflowService.kt:435-534`; mobile: `order_details_bloc.dart:735-761, 802-835`; cms: `src/app/dashboard/admin/orders/page.tsx:241`; `src/infrastructure/services/orders.service.ts:178` | 2026-12-23 | Yes | DS-090, DS-093, DS-096, DR-079, DF-009-F004 |
+| DF-009-E010 | Source citation | Backend, CMS | backend: `main/order/controller/OrderController.kt:77-109`; `main/order/service/OrderService.kt:737-850, 1611-1639`; `main/order/client/DeliveryServiceClient.kt:94-96`; `main/order/controller/OrderWorkflowController.kt:187-236`; `main/order/service/OrderWorkflowService.kt:435-534`; mobile: `order_details_bloc.dart:735-761, 802-835`; cms: `src/app/dashboard/admin/orders/page.tsx:241`; `src/infrastructure/services/orders.service.ts:178, 219-228` | 2026-12-23 | Yes | DS-090, DS-093, DS-096, DR-079, DF-009-F004 |
 | DF-009-E011 | Source citation | Backend, Flutter | backend: `main/order/deliveryflow/service/OrderDeliveryFlowService.kt:87-107, 643-656`; mobile: `action_widget.dart:169-195`; `order_details/widgets/package_label_dialog.dart:27-37, 205-320, 356-360`; `assets/translations/en.json:742-745`; `assets/translations/ar.json:742-745` | 2026-12-23 | Yes | DS-095, DS-096, DR-080, AC-3 |
 | DF-009-E012 | Source citation | Backend, Flutter | backend: `OrderDeliveryFlowService.kt:61-64, 113-204, 540-578`; `OrderDeliveryFlowControllers.kt:164-182, 373-375`; mobile: `vendor_delivery/assign_captain_screen.dart:26-140, 390-406`; `vendor_delivery/vendor_delivery_common.dart:128-170`; `vendor_delivery/vendor_delivery_team_screen.dart:399`; `vendor_delivery/captain_assigned_screen.dart:54-92, 252-287`; `action_widget.dart:197-224` | 2026-12-23 | Yes | DS-098, DS-099, DR-081, DR-082, AC-4 |
 | DF-009-E013 | Source citation | Backend, Flutter | backend: `main/order/service/OrderService.kt:1303-1304`; `OrderDeliveryFlowService.kt:547-569`; `main/order/dispatch/courier/DispatchCourierService.kt:99-103`; mobile: `action_widget.dart:197-245` | 2026-12-23 | Yes | DS-098, DS-099, DR-081, DF-009-F001 |
@@ -1246,7 +1246,7 @@ Session evidence RTB-E014 (the sign-in screen) is registered in [RUNTIME.md](../
 | Evidence IDs | DF-009-E012, DF-009-E013 |
 | Evidence status | Verified |
 | Implementation assessment | Confirmed Mismatch |
-| Root cause | One authorization helper serves both relay orders (where the buyer manages delivery) and shop orders. Basis: source-derived; build 19 equivalence unproven. |
+| Root cause | The delivery-manager check deliberately admits the buyer of every order that is not a courier relay (dispatch orders and personal-locker gifts), which includes standard and store-gift shop orders, and the order details show the buyer the assign button on the same basis. Basis: source-derived; build 19 equivalence unproven. |
 | Severity (proposed) | High |
 | Business priority (proposed) | P1 |
 | Evidence confidence | Medium |
@@ -1304,7 +1304,7 @@ Session evidence RTB-E014 (the sign-in screen) is registered in [RUNTIME.md](../
 | Reproduction steps | Not reproducible at runtime. |
 | Expected behaviour | Proposed (platform practice): one committed outcome per order transition. |
 | Observed behaviour | Not observed |
-| Source-derived behaviour | Implemented: [`vendorAcceptOrder` OrderWorkflowService.kt:99-192](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/order/service/OrderWorkflowService.kt#L99-L192) and [`loadForReview` OrderPaymentGateService.kt:249-258](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/order/deliveryflow/service/OrderPaymentGateService.kt#L249-L258) read without a lock; the jobs lock ([`findByOrderIdForUpdate` OrdersRepo.kt:194-196](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/order/repository/OrdersRepo.kt#L194-L196)). No version column ([`statusVersion` OrdersEntity.kt:301-309](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/order/domain/OrdersEntity.kt#L301-L309)); `copy()` and save bypass the terminal guard. [`confirm` OrderPaymentGateService.kt:166-193](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/order/deliveryflow/service/OrderPaymentGateService.kt#L166-L193) does not re-check status; on a cancelled order the guard throws an unmapped error (DF-024-F004, DF-024-F008 pattern). Assignment does lock. |
+| Source-derived behaviour | Implemented: [`vendorAcceptOrder` OrderWorkflowService.kt:99-192](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/order/service/OrderWorkflowService.kt#L99-L192) and [`loadForReview` OrderPaymentGateService.kt:249-258](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/order/deliveryflow/service/OrderPaymentGateService.kt#L249-L258) read without a lock; the jobs lock ([`findByOrderIdForUpdate` OrdersRepo.kt:194-196](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/order/repository/OrdersRepo.kt#L194-L196)). No optimistic-locking version: the order's version column is a plain column, not a JPA version, and the status sequence is documented as not one ([`statusVersion` OrdersEntity.kt:301-309](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/order/domain/OrdersEntity.kt#L301-L309)); `copy()` and save bypass the terminal guard. [`confirm` OrderPaymentGateService.kt:166-193](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/order/deliveryflow/service/OrderPaymentGateService.kt#L166-L193) does not re-check status; on a cancelled order the guard throws an unmapped error (DF-024-F004, DF-024-F008 pattern). Assignment does lock. |
 | Evidence IDs | DF-009-E004, DF-009-E005, DF-009-E007, DF-009-E009 |
 | Evidence status | Verified |
 | Implementation assessment | Confirmed Mismatch |
@@ -1432,7 +1432,7 @@ Session evidence RTB-E014 (the sign-in screen) is registered in [RUNTIME.md](../
 | Evidence IDs | DF-009-E007, DF-009-E008 |
 | Evidence status | Verified |
 | Implementation assessment | Confirmed Mismatch |
-| Root cause | Limit copied from the reject dialog. Basis: source-derived. |
+| Root cause | Not established; the 200-character value matches the designed Reject Order allowance (DR-072), but the app has no reject dialog (DF-009-F002). Basis: inference. |
 | Severity (proposed) | Low |
 | Business priority (proposed) | P4 |
 | Evidence confidence | Medium |
@@ -1521,7 +1521,7 @@ Session evidence RTB-E014 (the sign-in screen) is registered in [RUNTIME.md](../
 | Reproduction steps | Not reproducible at runtime. |
 | Expected behaviour | No design statement on push copy. Proposed (platform practice): one push per event in the user's language. |
 | Observed behaviour | Not observed |
-| Source-derived behaviour | Implemented: the vendor's accept and reject send a delivery-flow push and a second ORDER_STATUS push ([`notifyOrderStatusChange` NotificationServiceImpl.kt:828-857](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/auth/service/NotificationServiceImpl.kt#L828-L857)); for a rejection it says "...updated to REJECTED". ORDER_STATUS forbids template override ([`allowTemplateOverride` AppPushNotificationService.kt:634-650](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/notifications/AppPushNotificationService.kt#L634-L650)), so it stays English even if DF-031-F007 is fixed. |
+| Source-derived behaviour | Implemented: the vendor's reject, and the accept of a bank-transfer order, send a delivery-flow push and a second ORDER_STATUS push (a cash accept sends only the status push, which reads "...updated to CONFIRMED") ([`notifyOrderStatusChange` NotificationServiceImpl.kt:828-857](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/auth/service/NotificationServiceImpl.kt#L828-L857)); for a rejection it says "...updated to REJECTED". ORDER_STATUS forbids template override ([`allowTemplateOverride` AppPushNotificationService.kt:634-650](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/notifications/AppPushNotificationService.kt#L634-L650)), so it stays English even if DF-031-F007 is fixed. |
 | Evidence IDs | DF-009-E015 |
 | Evidence status | Verified |
 | Implementation assessment | Confirmed Mismatch |
@@ -1588,26 +1588,26 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-009 (whole flow) | Notes only | Unverified | Partially Collected | DF-009-E002, DF-009-E004, DF-009-E007, DF-009-E009, DF-009-E012 | Built in the source; not observed in build 19. Payment, cash, dashboard and captain decisions wait for Q-002, Q-003, Q-007, Q-012. The reject reason, buyer captain access and transition locking need correction. |
-| `DF-009/DS-078` | Notes only | Unverified | Partially Collected | DF-009-E001, DF-009-E002, DF-009-E015, DF-009-E018 | Flat pending list; tabs and counters wait for CF-011 and Q-007. |
+| `DF-009/DS-078` | Approve | Unverified | Partially Collected | DF-009-E001, DF-009-E002, DF-009-E015, DF-009-E018 | Flat pending list; tabs and counters wait for CF-011 and Q-007. |
 | `DF-009/DS-078/UI-060` | Notes only | Unverified | Partially Collected | DF-009-E001 | Deliveries is a card, not a fourth tab (CF-011). |
 | `DF-009/DS-078/UI-061` | Notes only | Unverified | Partially Collected | DF-009-E001, DF-009-E018 | No tabs or badges; overdue undefined. |
 | `DF-009/DS-079` | Approve | Unverified | Partially Collected | DF-009-E001, DF-009-E003, DF-009-E004 | Card opens details with Accept and Reject. |
 | `DF-009/DS-079/UI-061` | Notes only | Unverified | Partially Collected | DF-009-E001 | As DS-078. |
-| `DF-009/DS-079/UI-062` | Notes only | Unverified | Partially Collected | DF-009-E003 | Payment method value depends on CF-006. |
+| `DF-009/DS-079/UI-062` | Approve | Unverified | Partially Collected | DF-009-E003 | Payment method value depends on CF-006. |
 | `DF-009/DS-080` | Approve | Confirmed Mismatch | Verified | DF-009-E003, DF-009-E004, DF-009-E018 | Reject acts at once without the reason prompt. |
-| `DF-009/DS-080/UI-062` | Notes only | Unverified | Partially Collected | DF-009-E003 | As above (CF-006). |
+| `DF-009/DS-080/UI-062` | Approve | Unverified | Partially Collected | DF-009-E003 | As above (CF-006). |
 | `DF-009/DS-080/UI-063` | Approve | Missing | Verified | DF-009-E003, DF-009-E018 | No reject dialog in the app. |
 | `DF-009/DS-081` | Approve | Confirmed Mismatch | Verified | DF-009-E003, DF-009-E004, DF-009-E015, DF-009-E019 | Customer is told the reason is "Reject". |
 | `DF-009/DS-081/UI-063` | Approve | Missing | Verified | DF-009-E003, DF-009-E018 | No reject dialog. |
 | `DF-009/DS-082` | Notes only | Unverified | Partially Collected | DF-009-E003, DF-009-E004, DF-009-E006, DF-009-E008, DF-009-E020 | Bank gate, then awaiting payment; cash confirms at once (Q-002, Q-003). |
 | `DF-009/DS-082/UI-062` | Notes only | Unverified | Partially Collected | DF-009-E003, DF-009-E006 | Accept opens the payment-details form when needed. |
 | `DF-009/DS-082/UI-064` | Notes only | Unverified | Partially Collected | DF-009-E008 | Copy says the customer confirms; the vendor does. |
-| `DF-009/DS-083` | Notes only | Unverified | Partially Collected | DF-009-E002, DF-009-E007, DF-009-E008 | Upload sets Payment Under Review; order sits under Confirmed. |
+| `DF-009/DS-083` | Approve | Unverified | Partially Collected | DF-009-E002, DF-009-E007, DF-009-E008 | Upload sets Payment Under Review; order sits under Confirmed. |
 | `DF-009/DS-083/UI-064` | Notes only | Unverified | Partially Collected | DF-009-E008 | As DS-082. |
 | `DF-009/DS-083/UI-065` | Notes only | Unverified | Partially Collected | DF-009-E008 | Proof card with Review. |
 | `DF-009/DS-083/UI-058` | Notes only | Unverified | Partially Collected | DF-009-E006, DF-009-E007 | Customer screen (DF-007, DF-008); vendor bank details (SYS-F007). |
@@ -1624,11 +1624,11 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-009/DS-087` | Notes only | Unverified | Partially Collected | DF-009-E007, DF-009-E008, DF-009-E017 | Vendor verifies; who verifies is Q-003. |
 | `DF-009/DS-087/UI-066` | Notes only | Unverified | Partially Collected | DF-009-E008 | Verify guarded against double taps. |
 | `DF-009/DS-087/UI-069` | Notes only | Unverified | Partially Collected | DF-009-E008 | Payment Verified screen. |
-| `DF-009/DS-088` | Notes only | Confirmed Mismatch | Verified | DF-009-E002, DF-009-E008 | Back returns to order details. |
-| `DF-009/DS-088/UI-069` | Notes only | Unverified | Partially Collected | DF-009-E008 | As above. |
+| `DF-009/DS-088` | Approve | Confirmed Mismatch | Verified | DF-009-E002, DF-009-E008 | Back returns to order details. |
+| `DF-009/DS-088/UI-069` | Approve | Unverified | Partially Collected | DF-009-E008 | As above. |
 | `DF-009/DS-088/UI-061` | Notes only | Unverified | Partially Collected | DF-009-E002 | Verified order is not in Pending. |
 | `DF-009/DS-089` | Approve | Unverified | Partially Collected | DF-009-E001, DF-009-E008 | Done returns to vendor home. |
-| `DF-009/DS-089/UI-069` | Notes only | Unverified | Partially Collected | DF-009-E008 | As above. |
+| `DF-009/DS-089/UI-069` | Approve | Unverified | Partially Collected | DF-009-E008 | As above. |
 | `DF-009/DS-089/UI-060` | Notes only | Unverified | Partially Collected | DF-009-E001 | CF-011. |
 | `DF-009/DS-090` | Notes only | Confirmed Mismatch | Verified | DF-009-E008, DF-009-E010 | Returns to the previous list, not Preparing Orders. |
 | `DF-009/DS-090/UI-069` | Notes only | Unverified | Partially Collected | DF-009-E008 | As above. |
@@ -1656,7 +1656,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-009/DS-097` | Approve | Unverified | Partially Collected | DF-009-E001, DF-009-E003 | Ready order shows Assign a Captain. |
 | `DF-009/DS-097/UI-076` | Approve | Confirmed Mismatch | Verified | DF-009-E001, DF-009-E002 | As above. |
 | `DF-009/DS-097/UI-077` | Approve | Unverified | Partially Collected | DF-009-E003, DF-009-E012 | Correct the design label "Captine". |
-| `DF-009/DS-098` | Notes only | Unverified | Partially Collected | DF-009-E003, DF-009-E012, DF-009-E013 | Vendor roster; buyer can also assign (Q-012). |
+| `DF-009/DS-098` | Approve | Unverified | Partially Collected | DF-009-E003, DF-009-E012, DF-009-E013 | Vendor roster; buyer can also assign (Q-012). |
 | `DF-009/DS-098/UI-077` | Approve | Unverified | Partially Collected | DF-009-E003 | As DS-097. |
 | `DF-009/DS-098/UI-078` | Notes only | Unverified | Partially Collected | DF-009-E012 | Availability words differ (CF-016). |
 | `DF-009/DS-099` | Notes only | Unverified | Partially Collected | DF-009-E012, DF-009-E013 | Locked assignment; shared window (Q-012). |
@@ -1676,11 +1676,11 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-009/DR-065` | Approve | Confirmed Mismatch | Verified | DF-009-E003, DF-009-E004, DF-009-E015 | Push carries "Reject" as the reason. |
 | `DF-009/DR-070` | Notes only | Missing | Verified | DF-009-E001, DF-009-E018 | No tabs or badges. |
 | `DF-009/DR-071` | Approve | Unverified | Partially Collected | DF-009-E003, DF-009-E004 | Accept and Reject from details. |
-| `DF-009/DR-072` | Notes only | Missing | Verified | DF-009-E003, DF-009-E018 | No reject dialog. |
+| `DF-009/DR-072` | Approve | Missing | Verified | DF-009-E003, DF-009-E018 | No reject dialog. |
 | `DF-009/DR-073` | Notes only | Unverified | Partially Collected | DF-009-E008 | Copy implies automatic confirmation. |
-| `DF-009/DR-074` | Notes only | Confirmed Mismatch | Verified | DF-009-E002, DF-009-E008 | Order moves to Confirmed on accept. |
+| `DF-009/DR-074` | Approve | Confirmed Mismatch | Verified | DF-009-E002, DF-009-E008 | Order moves to Confirmed on accept. |
 | `DF-009/DR-075` | Notes only | Unverified | Partially Collected | DF-009-E007, DF-009-E008 | Both actions built. |
-| `DF-009/DR-076` | Notes only | Unverified | Partially Collected | DF-009-E007, DF-009-E008 | Submit only (CF-007). |
+| `DF-009/DR-076` | Reject | Unverified | Partially Collected | DF-009-E007, DF-009-E008 | Submit only (CF-007). |
 | `DF-009/DR-077` | Notes only | Confirmed Mismatch | Verified | DF-009-E008 | Two exits differ. |
 | `DF-009/DR-078` | Notes only | Confirmed Mismatch | Verified | DF-009-E001, DF-009-E020 | Server correct; label shows PENDING. |
 | `DF-009/DR-079` | Approve | Unverified | Partially Collected | DF-009-E002, DF-009-E010 | Moves to Preparing. |
@@ -1690,7 +1690,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-009/DR-154` | Notes only | Unverified | Partially Collected | DF-009-E006, DF-009-E007 | Instructions only after approval (Q-002). |
 | `DF-009/DR-156` | Notes only | Unverified | Partially Collected | DF-009-E007, DF-009-E008, DF-009-E010 | Preparation requires confirmed payment. |
 | `DF-009/DR-158` | Notes only | Unverified | Partially Collected | DF-009-E007 | Verify moves to Confirmed. |
-| `DF-009/DR-159` | Notes only | Confirmed Mismatch | Verified | DF-009-E007, DF-009-E008 | 200 characters, not 300. |
+| `DF-009/DR-159` | Approve | Confirmed Mismatch | Verified | DF-009-E007, DF-009-E008 | 200 characters, not 300. |
 | `DF-009/DR-160` | Approve | Unverified | Partially Collected | DF-009-E007, DF-009-E008 | Blurry receipt listed. |
 | `DF-009/DR-161` | Approve | Unverified | Partially Collected | DF-009-E007, DF-009-E008 | Other reasons listed. |
 | `DF-009/DR-189` | Notes only | Unverified | Partially Collected | DF-009-E008 | No Reject Payment layout (CF-007). |
@@ -1715,6 +1715,58 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 102 of 102 flow items and 8 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-009 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:40.073Z) |
+| Native submission status | Submitted in the explorer and exported natively; 110 records in the flow export |
+| Expected scoped decision items | 102 |
+| Submitted scoped decision items | 102 |
+| Approved count | 47 |
+| Rejected count | 1 |
+| Notes-only count | 54 |
+| Linked questions answered | 4 (Q-002, Q-003, Q-007, Q-012) |
+| Linked conflicts answered | 4 (CF-006, CF-007, CF-011, CF-016) |
+| Missing review items | 0 |
+| Pending management decisions | CF-006, CF-007, CF-011, CF-016, Q-002, Q-003, Q-007, Q-012 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `bd8a4f3c46d3e75ddaa547f42d648a4b7119ef643dcad291cf94b8168895e127`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The designed vendor journey for a shop order, from Pending Orders through rejection, transfer-proof review, preparation, the package QR label and captain assignment, is coherent and mostly clear enough to build. It is implemented in the supplied source but was not observed in build 19, because runtime inspection stopped at sign-in. The flow stays Notes only because the payment-review, cash and captain-assignment branches depend on open decisions, and one rule (DR-076) must be redesigned.
+- **Main strengths.** Order details offer "Accept Order" and "Reject Order" as designed; the re-upload dialog lists the four designed reasons; the QR label reminder appears in English and Arabic before dispatch; "Captain Assigned!" shows captain, vehicle, estimated time and tracking number; and an unpaid bank transfer cannot enter preparation.
+- **Main concerns.** Reject Order has no reason prompt and the customer is told the reason is "Reject" (DF-009-F002). The buyer of a shop order can list the store's captains with phone numbers and assign one (DF-009-F001, High). Order and payment transitions are not serialised against the expiry jobs (DF-009-F003). Start Preparing and Ready For Delivery have two server paths with different effects (DF-009-F004). The re-upload reason allows 200 characters instead of 300 (DF-009-F007), and a cash order shows "PENDING" instead of "Not Paid" (DF-009-F008).
+- **Remaining implementation risks.** duplicated English status pushes (DF-009-F010), list buckets that differ from the design (DF-009-F006), three exits that land on other screens (DF-009-F009), and no runtime evidence for any vendor step.
+- **Remaining business decisions.** Q-003 (who verifies proof and which state follows each outcome), Q-002 (cash and payment timing), Q-007 (order state machine, overdue and rejection reasons) and Q-012 (assignment authority and shared delivery), with CF-006, CF-007, CF-011 and CF-016. DR-076 is rejected because it gives one step two contradictory actions; CF-007 should settle it.
+- **Recommended improvements.** Correct DF-009-F001 and DF-009-F002 first, serialise the order and payment transitions, and keep one server path for preparation and readiness. The product owner should decide Q-003 and CF-007 so the payment-review items can be finalised. Retest the flow on build 19 with test accounts in an isolated environment. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, Q-002, Q-007, Q-012.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 12 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-009/DS-078` | Notes only | Approve | The entry step itself is clear; CF-011 and Q-007 govern the list grouping and the dashboard tabs, which are judged on UI-060, UI-061 and DR-070 rather than on this step. |
+| `DF-009/DS-079/UI-062` | Notes only | Approve | CF-006 concerns the payment method shown in the transfer-proof branch; it does not change what the details screen must show when the vendor opens a pending order. |
+| `DF-009/DS-080/UI-062` | Notes only | Approve | The open payment-method conflict CF-006 does not affect the rejection path, and the screen's role at this step is clear. |
+| `DF-009/DS-083` | Notes only | Approve | The upload-to-review transition is explicit design text; the open parts of Q-003 concern the review outcomes, which are judged at DS-085 to DS-087. |
+| `DF-009/DS-088` | Notes only | Approve | The back exit is a navigation choice that Q-003 and CF-011 do not change; the designed destination is clear and the difference is an implementation gap. |
+| `DF-009/DS-088/UI-069` | Notes only | Approve | The destination of the back control is independent of the open payment-verification decision. |
+| `DF-009/DS-089/UI-069` | Notes only | Approve | The Done exit is approved at step level (DS-089), and the open payment decisions do not affect this control. |
+| `DF-009/DS-098` | Notes only | Approve | The designed vendor action is unambiguous; buyer access is an implementation defect (DF-009-F001), and the open parts of Q-012 are carried by DS-099 and DR-081. |
+| `DF-009/DR-072` | Notes only | Approve | The rule (a reason with a visible allowance) is clear and buildable; predefined reasons under Q-007 would extend the dialog without changing this rule. |
+| `DF-009/DR-074` | Notes only | Approve | The rule is explicit design text and consistent with the step design; the bucket difference is an implementation gap recorded in DF-009-F006. |
+| `DF-009/DR-076` | Notes only | Reject | The rule itself gives one step two contradictory actions, which is a material design problem; it should be rejected with a request to choose one action under CF-007. |
+| `DF-009/DR-159` | Notes only | Approve | The allowance is a clear, buildable value; the linked question on reason selection does not affect it, and the 200-character limit is an implementation gap. |

@@ -1,0 +1,208 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:52.489Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-018"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "CF-016",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: one vocabulary in the team list (DF-010), the assignment list (DF-009) and the replacement list (DF-018): Available, Busy, Waiting for shared order and Offline. Available and Waiting for shared order are assignable; Busy and Offline are not, enforced by the server (Q-012). The store's own trading availability, which reuses the same words today, takes different words such as Open, Busy and Closed. Prerequisite: availability is held per person, so a captain busy for one store is not shown as available to another.\nWhy: One word per state avoids assignment mistakes. Source verified (build 16), runtime pending: the same state reads \"online\" in the team list and \"Available\" in the assignment list (DF-009-E012), and availability is written per team row (DF-010-F007).\nBusiness impact: Vendors assign captains who can actually take the order, and no captain is double-booked across stores.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-012.",
+      "updatedAt": "2026-12-26T16:16:40.178Z"
+    },
+    {
+      "key": "DF-018/DS-177/UI-143",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the confirmation must close without any change when the vendor keeps the captain. The source closes the sheet with a negative result for \"Keep Current Captain\" and for every dismissal gesture, and the calling screen then returns without contacting the server. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E002.",
+      "updatedAt": "2026-12-26T16:17:39.241Z"
+    },
+    {
+      "key": "DF-018/DS-177",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"Keep Current Captain\" should leave the assignment unchanged and return to the order, and the step is clear. The source treats keep, the barrier, a drag-down and system back alike as keeping the captain, and sends no request, which is the safe default for this decision. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E002.",
+      "updatedAt": "2026-12-26T16:17:39.108Z"
+    },
+    {
+      "key": "DF-018/DS-178/UI-144",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the list must return the vendor's pick and trigger the assignment. In the source, \"Assign\" in reassign mode returns the chosen captain to Order Details, which sends the change; a captain who has become busy or offline meanwhile is refused with a clear message. Whether busy, offline or waiting captains may be chosen at all is open, so the selectable set cannot be approved until CF-016 and Q-012 are decided. Evidence: source verified (build 16); runtime pending; business decision pending: CF-016, Q-012. Ref: DF-018-E004, DF-018-E006.",
+      "updatedAt": "2026-12-26T16:17:39.777Z"
+    },
+    {
+      "key": "Q-012",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Assignment (DF-009): for shop orders, the vendor or an administrator assigns one of the vendor's captains who is Available or Waiting for shared order; Busy and Offline captains are not assignable; buyer choice remains only for relay orders the buyer ships. Shared delivery (DF-010): the store owner opts in and both stores must opt in; radius and window come from presets within one server limit for vendors and administrators (defaults 5 km and 5 minutes, values for product to confirm); the radius is measured between shop addresses using the smaller value; \"Save Settings\" keeps the vendor on the screen with a confirmation; captains accept before joining a team; removal is refused while the captain carries the store's orders; availability is held per person, not per team. Replacement (DF-018): the vendor or an administrator may replace or remove the captain until delivery, choosing only Available or waiting captains; after pickup the new captain collects the parcel from the previous one; every change records a reason; the vendor is told of an administrator's change, and the customer when a captain already shown to them changes; captains cannot decline in this release; pay for a partial leg is a separate commercial decision.\nWhy: Source verified (build 16), runtime pending: a buyer can list the store's captains with their phone numbers and assign one (DF-009-F001), vendor removal ignores live orders (DF-010-F003), and the buyer can also replace the captain (DF-018-F001).\nBusiness impact: Vendors keep control of their dispatch, captain phone numbers stay private, and customers are told when their captain changes.\nDecision owner: The authorized company decision-maker (product and operations). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. DF-018 is held by it. Outstanding: preset values, pay for a partial leg, and whether captains may decline or release a job.",
+      "updatedAt": "2026-12-26T16:16:40.044Z"
+    },
+    {
+      "key": "DF-018/DS-174/UI-153",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Order Details is the screen from which the vendor opens the captain actions, and at this step it must offer the change entry under the latest status row. The source places the actions there for a live assignment in the assigned or in-transit state, with the change enabled only when the server allows it. The handoff infers the vendor as the actor, consistent with the rule. Implementation gap: the same block is shown to the buyer (DF-018-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-018-E001.",
+      "updatedAt": "2026-12-26T16:17:37.908Z"
+    },
+    {
+      "key": "DF-018/DS-174/UI-142",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the status card must show the transition to \"Assigned to delivery\", the assigned captain and the \"change captain\" action that starts the flow, and the design is clear; the design gives the change actions to the vendor, and every option under Q-012 keeps them with the vendor, so whether other actors also receive them does not change this vendor-facing item. Implementation gap: the card names the acting party with a raw code, its status note is English only, and the change action also reaches the buyer (DF-018-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-018-E001, DF-018-E011.",
+      "updatedAt": "2026-12-26T16:17:37.642Z"
+    },
+    {
+      "key": "DF-018/DR-087",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule lets the vendor unassign the current captain and choose another after confirming, and the confirmation and swap exist in the source. The rule's own product decision, through which order state the vendor may replace the captain, is open under Q-012; the build allows it until delivery, with a handover after pickup. Implementation gap: the buyer can also replace the captain (DF-018-F001). The reviewer proposes replacement until delivery with the built handover, for the product owner to decide. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-018-E002, DF-018-E006, DF-018-E007.",
+      "updatedAt": "2026-12-26T16:17:40.459Z"
+    },
+    {
+      "key": "DF-018/DS-176/UI-143",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the confirmation's \"Unassign & Change Captain\" action must lead to the replacement list, and the source does so in reassign mode, excluding the current captain. Because no unassignment is sent at that point, the text should tell the vendor that the current captain stays assigned until a replacement is chosen. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E002.",
+      "updatedAt": "2026-12-26T16:17:38.709Z"
+    },
+    {
+      "key": "DF-018",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: the designed vendor journey, keep, change or contact the assigned captain from the order's status card, is clear and the confirmation, contact sheet and Captain Assigned screen are built in the source. The flow as a whole stays at Notes only because the replacement eligibility, the order state up to which a captain may be replaced, and the availability vocabulary remain open under Q-012 and CF-016. Nothing was observed in build 19.\n\nMain strengths: keeping the captain is the safe default on every dismissal path; the server swaps captains in one locked transaction, checks store membership and availability, notifies both captains, and after pickup requires the new captain to collect the parcel from the previous one before locker access or delivery.\n\nMaterial gaps: the buyer of a shop order sees \"Change captain\" and can replace or remove the store's captain once the captain is revealed (DF-018-F001); captain steps are not serialized with a change, so a step landing during a swap can overwrite it (DF-018-F002); a stale screen replaces whoever is currently assigned (DF-018-F003).\n\nBlocking decisions: Q-012 (who may replace, through which order state, which captains are eligible, whether a captain may decline) and CF-016 (availability words and the assignable set).\n\nRemaining implementation risks: the estimated time shown after a change is a fixed fifteen minutes; the status row shows a raw actor code and an English-only note; the Operations board was built for service cycles only and its 30-minute windows were not traced.\n\nRecommendation: the buyer's access to the change actions and the missing serialization should be corrected before release regardless of the open decisions; the product owner should then decide Q-012 and CF-016, and the team should retest replacement before and after pickup in a non-production environment.\n\nEvidence: source verified (build 16); runtime pending; business decision pending: Q-012, CF-016.",
+      "updatedAt": "2026-12-26T16:33:05.823Z"
+    },
+    {
+      "key": "DF-018/DS-176/UI-144",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the replacement list must offer the vendor's other captains with vehicle and availability. The source lists the store's active captains except the current one, greys out those that cannot be assigned, and keeps \"Assign\" disabled until a pick. The chip words (\"Available\", \"Busy\", \"Offline\", \"waiting for shared order\") differ from the team list, and which states may be chosen is open. The product owner should decide CF-016 and Q-012 before the list can be approved. Evidence: source verified (build 16); runtime pending; business decision pending: CF-016, Q-012. Ref: DF-018-E004.",
+      "updatedAt": "2026-12-26T16:17:38.975Z"
+    },
+    {
+      "key": "DF-018/UI-145",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The Operations board is linked to the flow without a step. The design shows a day schedule in 30-minute windows with captain actions, but the source builds it for subscription service cycles only, grouped by slot for today, not for store orders; other days and the 30-minute windows were not traced. Whether the board should cover store orders is unclear and falls under Q-012. The reviewer recommends that the product owner confirm its scope. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-018-E013.",
+      "updatedAt": "2026-12-26T16:17:40.059Z"
+    },
+    {
+      "key": "DF-018/DR-088",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The rule specifies the status card content: the step from \"Ready for delivery\" to \"Assigned to delivery\", who acted, the assigned captain, and \"Contact captain\" and \"change captain\". The design is clear and implementable. Implementation gap: the source shows the acting party as a raw code instead of \"Vendor\", shows an English-only status note, and offers the actions to the buyer (DF-018-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-018-E001, DF-018-E011.",
+      "updatedAt": "2026-12-26T16:17:40.592Z"
+    },
+    {
+      "key": "DF-018/DS-177/UI-153",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step Order Details must show the order exactly as before, with the same captain and actions. The source returns to the screen without a request, so no history row or notification is produced. Who may see the captain block is a separate access matter recorded in DF-018-F001. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E001.",
+      "updatedAt": "2026-12-26T16:17:39.376Z"
+    },
+    {
+      "key": "DF-018/DR-082",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "After a replacement the vendor must see the captain, vehicle, estimated time and a tracking number, and the rule is clear in this flow. The source shows all four on \"Captain Assigned!\" after the swap. Implementation gap: the estimated time is a fixed fifteen-minute value rather than a computed estimate, which should be labelled or replaced. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E005.",
+      "updatedAt": "2026-12-26T16:17:40.325Z"
+    },
+    {
+      "key": "DF-018/DS-178",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Choosing \"Assign Captain\" should replace the captain and show the assignment result. The source sends one locked server change that cancels the old assignment, opens a new one, updates both captains' availability, records history and notifies both captains; after pickup the new captain must collect the parcel from the previous one. Which captains may receive the order and whether a captain may decline are open under Q-012 and CF-016. Implementation gap: DF-018-F002 and DF-018-F003. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012, CF-016. Ref: DF-018-E005, DF-018-E006, DF-018-E009.",
+      "updatedAt": "2026-12-26T16:17:39.642Z"
+    },
+    {
+      "key": "DF-018/DS-175",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"Contact captain\" should open a contact sheet with Call and Cancel, and the step is clear. The source opens a sheet titled with the captain's name, offers Call when a phone is on file, adds Chat on the delivery channel, and opens the phone dialler for Call with an error message if that fails. Chat is an addition beyond the design that the product team may keep. Call placement itself was not exercised. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E003.",
+      "updatedAt": "2026-12-26T16:17:38.041Z"
+    },
+    {
+      "key": "DF-018/DS-178/UI-079",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step \"Captain Assigned!\" must confirm the replacement with captain, vehicle, estimated time and tracking number, and the design is clear. The source reuses the first-assignment screen in reassign mode, and \"Done\" returns to Order Details, where the timeline names the new captain. Implementation gap: the estimated time is a fixed fifteen minutes sent by the app, not an estimate. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E005.",
+      "updatedAt": "2026-12-26T16:17:39.925Z"
+    },
+    {
+      "key": "DF-018/DS-176/UI-153",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step Order Details is the context the vendor leaves for the replacement list and returns to afterwards, and the design is clear on that. The source returns to Order Details after a pick or a cancelled selection, with the current captain unchanged until the swap succeeds. Implementation gap: the buyer can enter the same path (DF-018-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-018-E001.",
+      "updatedAt": "2026-12-26T16:17:38.841Z"
+    },
+    {
+      "key": "DF-018/DR-089",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule describes a vendor Operations view with scheduled service deliveries per day in 30-minute windows and captain actions. The source has an Operations board for service cycles grouped by slot for today, with assign, change, unassign, call and chat; other days and the 30-minute windows were not traced, and the board does not cover store orders. The scope of the schedule and contact actions is open under Q-012 and Q-022. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012, Q-022. Ref: DF-018-E013.",
+      "updatedAt": "2026-12-26T16:17:40.726Z"
+    },
+    {
+      "key": "DF-018/DS-175/UI-142",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the status card must offer \"Contact captain\" beside the assigned captain, and the design is clear; the open replacement policy under Q-012 does not affect how the vendor contacts the current captain. The source shows the contact entry under the latest status row for a live assignment. Implementation gap: the acting party is shown as a raw code on the same row. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E001, DF-018-E003.",
+      "updatedAt": "2026-12-26T16:17:38.175Z"
+    },
+    {
+      "key": "DF-018/DS-176",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design labels the confirm action \"Unassign & Change Captain\" and leads to a replacement list, but it does not say whether the current captain is removed at confirmation or only when a replacement is picked. The source keeps the captain until a replacement is chosen and swaps in one transaction, which avoids an order without a captain. Which captains the list may offer is open under Q-012 and CF-016. The reviewer recommends keeping the swap at the pick and wording the action accordingly, for the product owner to confirm. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012, CF-016. Ref: DF-018-E002, DF-018-E004, DF-018-E006.",
+      "updatedAt": "2026-12-26T16:17:38.575Z"
+    },
+    {
+      "key": "DF-018/DS-175/UI-153",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step Order Details must let the vendor reach the captain through the contact action. The source opens the contact sheet from the captain block on Order Details, and the server admits only the store and the captain of the live assignment to the delivery chat, which keeps the conversation within the right parties. Who else may see the block is a separate access matter recorded in DF-018-F001. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E001, DF-018-E003.",
+      "updatedAt": "2026-12-26T16:17:38.308Z"
+    },
+    {
+      "key": "DF-018/DS-174",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"change captain\" on an order assigned to delivery should open the \"Change Delivery Captain?\" confirmation, and the step is clear enough to implement. The depicted state is before pickup, where every option under Q-012 allows the vendor to change the captain; the limit after pickup is decided at DR-087. Implementation gap: the action is offered to the buyer once the captain is revealed (DF-018-F001) and remains enabled through transit. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E001, DF-018-E002, DF-018-E007.",
+      "updatedAt": "2026-12-26T16:17:37.509Z"
+    },
+    {
+      "key": "DF-018/DS-177/UI-142",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the status card must still show \"Assigned to delivery\" with the same captain and the contact and change actions. The source leaves the latest status row untouched after a keep, since nothing is sent. Implementation gap: the row's acting party is a raw code and its note is English only. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E001, DF-018-E011.",
+      "updatedAt": "2026-12-26T16:17:39.509Z"
+    },
+    {
+      "key": "DF-018/DS-174/UI-143",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the confirmation must ask whether to unassign and change the captain or keep the current one. The source builds the \"Change Delivery Captain?\" sheet with both actions and adds a second explanatory text when the parcel has already been picked up, which supports an informed choice. The open after-pickup policy belongs to DR-087 and does not change the confirmation itself. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E002.",
+      "updatedAt": "2026-12-26T16:17:37.776Z"
+    },
+    {
+      "key": "DF-018/DR-081",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "In this flow the rule governs which captains the replacement list may offer. The source shows vehicle and availability and allows only available or waiting captains, enforced by the server. The rule's own product decision, whether a busy or offline captain can receive an assignment, is open under Q-012, and the availability words are in conflict under CF-016. The reviewer proposes that only available and waiting captains be assignable, for the product owner to decide. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012, CF-016. Ref: DF-018-E004, DF-018-E006.",
+      "updatedAt": "2026-12-26T16:17:40.193Z"
+    },
+    {
+      "key": "DF-018/DS-175/UI-263",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the action sheet must offer Call and Cancel after the vendor chooses to contact the captain. The source provides Call when a phone is on file and shows \"No phone on file\" otherwise, plus Chat and Cancel; Cancel closes the sheet without action. The design's own note that call placement is unverified remains true at runtime. Evidence: source verified (build 16); runtime pending. Ref: DF-018-E003.",
+      "updatedAt": "2026-12-26T16:17:38.442Z"
+    }
+  ]
+}

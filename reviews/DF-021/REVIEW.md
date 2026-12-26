@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Implemented in the build 16 source; not observed in build 19. *Manage My Lockers* lists each location's doors with a door panel decided by the server. The holder, Full members and managers can open idle doors; Limited members cannot. *Share Lockers* opens the members screen. The holder enters a phone number and chooses *Limited*, a number of doors at a time, or *Full*, any free door. The server needs a registered account and checks the plan's member limit and the cabinet's door budget. It stores a pending invitation for seven days and notifies the invitee, who accepts or declines. The holder can change a member's doors or remove them. Removal stops idle-door control and new bookings at once and keeps existing bookings. |
 | Main observations | **Blocked by Q-005.** Door-level and full-access grants, their enforcement and revocation are not authorized. Source-derived: the build grants a number of doors or the whole cabinet. The designed choice of particular doors does not exist (DF-021-F001, completed search). At the door, Manage My Lockers enforces the role and the door's contents. The older subscription open endpoint does not, so a Limited member can open an idle dedicated door (DF-021-F002). Any registered account can cancel the subscription or change its plan without payment (DF-021-F003; SYS-F013). A manager can write any membership status (DF-021-F004). A manager who is not the holder can grant elevated access (DF-021-F005). The dashboard returns e-mail addresses of invitees, including people who declined or were removed, and the holder's e-mail to members (DF-021-F006). A removed Full member cannot collect stored items, although the dialog says they can (DF-021-F007). Self-service openings leave no durable record (DF-021-F008). *Share Lockers* opens only the first owned locker (DF-021-F009). The CMS share form cannot add a member for an operator (DF-021-F010). |
 | Evidence limitations | The flow is behind sign-in, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). No backend, test account or locker simulator exists. Locker operations are excluded (D09). Figma is unavailable (D06). The source declares build 16, and equivalence with build 19 is not assumed (D07). Configuration, plan data and deployed cabinet data were not read. |
-| Overall draft assessment | Design: *Notes only* for every item, and for the whole flow, until Q-005 is decided; CF-010 also affects UI-147. Implementation: *Partial Match* for DR-183 and *Unverified* elsewhere; the source reading is partly consistent for both steps. Ten findings: one Critical (DF-021-F003, an SYS-F013 instance), five High (F002, F004, F005, F006, F007) and four Medium (F001, F008, F009, F010). |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 2 Approve, 0 Reject, 5 Notes only; whole flow Notes only. Draft before revalidation: Design: *Notes only* for every item, and for the whole flow, until Q-005 is decided; CF-010 also affects UI-147. Implementation: *Partial Match* for DR-183 and *Unverified* elsewhere; the source reading is partly consistent for both steps. Ten findings: one Critical (DF-021-F003, an SYS-F013 instance), five High (F002, F004, F005, F006, F007) and four Medium (F001, F008, F009, F010). |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 2/2 · screen-at-step items 3/3 · rules 2/2 · acceptance criteria 2/2 · linked Q 2 · linked CF 1 · findings 10 |
 
@@ -105,7 +105,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Implemented: a refused open shows the sentence for its blocker; a 403 shows "not permitted"; a dropped connection shows the API wording ([`personalLockerRefusalMessage` personal_locker_door_control.dart:106-119](../../local/source/mobile-codex-release-feedback-20261025/lib/presentation/screens/lockers_flow/manage_my_lockers/widgets/personal_locker_door_control.dart#L106-L119)). A repeated key within two minutes returns the stored result instead of a second unlock (DF-021-E004). Unverified: real board behaviour (D09). |
 | Screens | UI-147 |
 | Rules | DR-129 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -144,7 +144,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 |---|---|---|---|---|---|---|---|---|
 | DS-195 | UI-147 | Design 5334:1096, Design 5417:1096 | "My Orders & Lockers": My Orders, Receive, Dispatch, My Lockers (Arabic. two versions): Help content | Notes only | Unverified | Partially Collected | DF-021-E001, DF-021-E002 | Source-derived: the designed single help canvas with a section "04 — My Lockers" is built as two feature help sheets. The dashboard help covers orders and *Open locker*. The *Manage My Lockers* help covers doors, *Open*, *Close* and *Check door*. The text is consistent with DR-129. Q-005 decides which door actions each role gets, and CF-010 concerns other wording on the same canvas. The nodes were not viewed (D06). |
 | DS-196 | UI-147 | Design 5334:1096, Design 5417:1096 | "My Orders & Lockers": My Orders, Receive, Dispatch, My Lockers (Arabic. two versions): Help content | Notes only | Unverified | Partially Collected | DF-021-E001, DF-021-E003, DF-021-E007 | Source-derived: the help steps say "add a family member or neighbour by phone number, and choose how many doors they can use", which matches the build but not "particular doors" in DR-183 (DF-021-F001). The verdict waits for Q-005. |
-| — | UI-214 | Sites 407:1095 | My smart locker overview: Unframed state / label anchor | Notes only | Unverified | Partially Collected | DF-021-E002, DF-021-E004 | No step or rule, and the handoff marks the navigation endpoint unverified. Source-derived: the closest implementation is the *Manage My Lockers* overview: overview strip, location cards with door chips and shared cabinets. DF-031 reviews the same overview as UI-246. No visual claim (D06). |
+| — | UI-214 | Sites 407:1095 | My smart locker overview: Unframed state / label anchor | Approve | Unverified | Partially Collected | DF-021-E002, DF-021-E004 | No step or rule, and the handoff marks the navigation endpoint unverified. Source-derived: the closest implementation is the *Manage My Lockers* overview: overview strip, location cards with door chips and shared cabinets. DF-031 reviews the same overview as UI-246. No visual claim (D06). |
 
 ### Screen observations
 
@@ -647,7 +647,7 @@ RTB-E014 (session 1, the sign-in screen) is registered in [RUNTIME.md](../RUNTIM
 | Reproduction steps | Not reproducible: no CMS or backend environment. |
 | Expected behaviour | Implemented (declared in the code): operators may act wherever a holder can, because in a residential deployment nobody in the building holds the subscription in their own name (`LockerMembershipController.kt:24-33`). The share path notes that "the admin console posts to `/{id}/members`" (`EnhancedLockerSubscriptionServiceImpl.kt:267`). |
 | Observed behaviour | Not observed |
-| Source-derived behaviour | Implemented: the CMS requires an e-mail and has no phone field. It posts to `/{id}/share` and sets the level `FULL_ACCESS` for OWNER sharing ([`handleShareSubscription` LockerManagementDashboard.tsx:853-919](../../local/source/3lababee-cms-portal-only/src/presentation/components/lockers/LockerManagementDashboard.tsx#L853-L919)). The share path treats the caller as an ordinary user, so an operator who does not hold the subscription is refused. `FULL_ACCESS` is not a server level; the server's levels are BASIC_ACCESS, MANAGE_SHARING and FULL_OWNER ([`AccessLevel` locker-subscription.ts:39-41](../../local/source/3lababee-cms-portal-only/src/core/entities/locker-subscription.ts#L39-L41)). The CMS status type includes ACCEPTED and REJECTED, which the server does not use. The CMS has no member list, removal or door history (SYS-F004). |
+| Source-derived behaviour | Implemented: the CMS requires an e-mail and has no phone field. It posts to `/{id}/share` and sets the level `FULL_ACCESS` for OWNER sharing ([`handleShareSubscription` LockerManagementDashboard.tsx:853-919](../../local/source/3lababee-cms-portal-only/src/presentation/components/lockers/LockerManagementDashboard.tsx#L853-L919)). The share path treats the caller as an ordinary user, so an operator who does not hold the subscription is refused. `FULL_ACCESS` is not a server level; the server's levels are BASIC_ACCESS, MANAGE_SHARING and FULL_OWNER ([`AccessLevel` SharingLockerEnums.kt:40-44](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/locker/service/SharingLockerEnums.kt#L40-L44), DF-021-E007), while the CMS type declares only BASIC_ACCESS and FULL_ACCESS ([`AccessLevel` locker-subscription.ts:39-41](../../local/source/3lababee-cms-portal-only/src/core/entities/locker-subscription.ts#L39-L41)). The CMS status type includes ACCEPTED and REJECTED, which the server does not use. The CMS has no member list, removal or door history (SYS-F004). |
 | Evidence IDs | DF-021-E013 |
 | Evidence status | Verified |
 | Implementation assessment | Confirmed Mismatch |
@@ -724,16 +724,16 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-021 (whole flow) | Notes only | Unverified | Partially Collected | DF-021-E001, DF-021-E003, DF-021-E004, DF-021-E006, DF-021-E007 | Blocked by Q-005: authorize door-level and full-access grants, enforcement and revocation before assigning live access. In the source, an owner shares by phone with a number of doors (*Limited*) or the whole cabinet (*Full*); particular doors cannot be chosen. Build 19 was not observed past sign-in. |
-| `DF-021/DS-195` | Notes only | Unverified | Partially Collected | DF-021-E001, DF-021-E002, DF-021-E004, DF-021-E005, DF-021-E011 | In the source, Manage My Lockers shows each door with actions decided by the server. The holder and Full members can open idle doors; Limited members cannot. An older endpoint skips these checks, and openings are not recorded. Waits for Q-005. |
+| `DF-021/DS-195` | Approve | Unverified | Partially Collected | DF-021-E001, DF-021-E002, DF-021-E004, DF-021-E005, DF-021-E011 | In the source, Manage My Lockers shows each door with actions decided by the server. The holder and Full members can open idle doors; Limited members cannot. An older endpoint skips these checks, and openings are not recorded. Waits for Q-005. |
 | `DF-021/DS-195/UI-147` | Notes only | Unverified | Partially Collected | DF-021-E001, DF-021-E002 | The help is built as two help sheets, the dashboard and Manage My Lockers; the door text matches DR-129. Waits for Q-005 and CF-010. |
 | `DF-021/DS-196` | Notes only | Unverified | Partially Collected | DF-021-E001, DF-021-E003, DF-021-E006, DF-021-E007, DF-021-E008, DF-021-E009, DF-021-E010, DF-021-E012, DF-021-E013, DF-021-E014, DF-021-E015 | In the source, the owner enters a registered phone number and chooses *Limited* (N doors) or *Full*. The invitee must accept within seven days. Removal keeps existing bookings. Grants, revocation and credentials wait for Q-005 and Q-004. |
 | `DF-021/DS-196/UI-147` | Notes only | Unverified | Partially Collected | DF-021-E001, DF-021-E003, DF-021-E007 | The help says "choose how many doors they can use", which matches the build but not "particular doors". Waits for Q-005. |
-| `DF-021/UI-214` | Notes only | Unverified | Partially Collected | DF-021-E002, DF-021-E004 | Related overview with no step; its navigation endpoint is undefined in the design. The closest implementation is the Manage My Lockers overview. No visual comparison (Figma unavailable). |
+| `DF-021/UI-214` | Approve | Unverified | Partially Collected | DF-021-E002, DF-021-E004 | Related overview with no step; its navigation endpoint is undefined in the design. The closest implementation is the Manage My Lockers overview. No visual comparison (Figma unavailable). |
 | `DF-021/DR-183` | Notes only | Partial Match | Partially Collected | DF-021-E003, DF-021-E004, DF-021-E005, DF-021-E006, DF-021-E007 | Sharing by phone and Full Access exist in the source. "Specific doors" is replaced by a number of doors. The rule's approval waits for Q-005. |
 | `DF-021/DR-129` | Notes only | Unverified | Partially Collected | DF-021-E001, DF-021-E002, DF-021-E004 | The Manage My Lockers help describes *Open*, *Close* and *Check door*. Who may open which doors is open under Q-005. |
 
@@ -755,6 +755,48 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 8 of 8 flow items and 3 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-021 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:56.622Z) |
+| Native submission status | Submitted in the explorer and exported natively; 11 records in the flow export |
+| Expected scoped decision items | 8 |
+| Submitted scoped decision items | 8 |
+| Approved count | 2 |
+| Rejected count | 0 |
+| Notes-only count | 6 |
+| Linked questions answered | 2 (Q-004, Q-005) |
+| Linked conflicts answered | 1 (CF-010) |
+| Missing review items | 0 |
+| Pending management decisions | CF-010, Q-004, Q-005 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `fcff38d4d1a94db3a4b3c3128a6b48e58c3262a676e31b19628aa39b09274f12`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** DF-021 lets a locker owner view status, orders and door actions, and share access with another person by phone, either for particular doors or with Full Access. The build 16 source presents locker status in Manage My Lockers and shares by phone with a number of doors ("Limited") or the whole cabinet ("Full"), with acceptance required within seven days. Viewing status and the locker overview are approved as designed; every sharing and door-authority item waits for Q-005.
+- **Main strengths.** door actions are decided by the server for each role, the member limit and door budget are enforced on invitation, and Limited members cannot open idle doors from Manage My Lockers.
+- **Main concerns.** particular doors cannot be chosen (DF-021-F001); an older door-open endpoint skips the role and contents checks (DF-021-F002); subscription cancel and upgrade accept any registered account (DF-021-F003, Critical); a manager can write any membership status (DF-021-F004), and a manager who is not the holder can invite at elevated access (DF-021-F005); the dashboard returns e-mail addresses across the membership (DF-021-F006); a removed Full member cannot collect stored items (DF-021-F007); self-service openings leave no durable record (DF-021-F008); "Share Lockers" opens only the first owned locker (DF-021-F009); and the CMS share form cannot add a member for an operator (DF-021-F010).
+- **Remaining implementation risks.** nothing past sign-in was observed in build 19, build 19 equivalence is unproven, and the deployment of dedicated compartments was not verified.
+- **Remaining business decisions.** Q-005 governs the whole flow: grant types, who may grant, enforcement at the door, revocation, expiry and audit. Q-004 covers shared members' credentials, and CF-010 the wording on the shared help canvas.
+- **Recommended improvements.** keep the flow at Notes only until Q-005 is decided. Correct DF-021-F003 immediately, and DF-021-F002, DF-021-F004, DF-021-F005 and DF-021-F006 before any live sharing, whatever Q-005 decides; then retest with fictional holder and member accounts on a non-production backend.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 2 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-021/DS-195` | Notes only | Approve | Presenting status, orders and the server-decided actions does not depend on Q-005, which sets the action set per role; the door-control defects are implementation gaps. |
+| `DF-021/UI-214` | Notes only | Approve | Presenting locker status is within the ticket scope and does not depend on Q-005, and the same overview is approved in DF-031 as UI-246, so a verdict on the screen role is possible. |

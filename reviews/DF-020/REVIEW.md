@@ -11,8 +11,8 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Implemented in the build 16 source. A My Gifts hub with *Sent* and *Received* tabs. Two origins. Store gift: cart, recipient lookup, gift checkout (time, occasion, message, recipient locker, size), store review, bank transfer, recipient notified on receipt confirmation, captain delivers to the recipient's locker. Locker gift: lookup, form (type, size, lockers, time, duration, note), availability check, creation with a hold in each locker, open own locker, confirm deposit, invite a courier. The recipient's gift is revealed after payment or deposit and is collected by opening the door and confirming. Gift screens call the API directly. Admin gift APIs exist, with no CMS page. |
 | Main observations | Both origins are locker-only and follow the help text. The recipient lookup returns any account's user ID and name to any token holder (F001). The availability responses carry the recipient's locker addresses (F002). Creating a locker gift ignores the recipient's gift settings (F007). The store-gift message reaches only the store (F003). The recipient is told the gift has arrived before it is in the locker, and a store gift's arrival is not announced (F005). A locker gift is confirmed as deposited with no photo or courier (F008). |
 | Evidence limitations | The flow is behind sign-in, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). A read-only inspection of the build 19 package found the same gift API paths and strings as the source (DF-020-E019). Code equivalence is still not proven (D07). |
-| Overall draft assessment | Implementation: *Unverified* for every item, because there is no runtime evidence. The source reading is consistent for the main sequence of both origins and partly consistent for DR-184, DR-186, DR-197 and DR-198. Design: *Approve* for 29 items, *Notes only* for 26 where Q-006, Q-002 or CF-020 blocks a verdict. Ten findings: three High, four Medium, three Low. |
-| Draft status | Review Draft Complete |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 34 Approve, 0 Reject, 20 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Unverified* for every item, because there is no runtime evidence. The source reading is consistent for the main sequence of both origins and partly consistent for DR-184, DR-186, DR-197 and DR-198. Design: *Approve* for 29 items, *Notes only* for 26 where Q-006, Q-002 or CF-020 blocks a verdict. Ten findings: three High, four Medium, three Low. |
+| Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 15/15 · screen-at-step items 33/33 · rules 6/6 · acceptance criteria 4/4 · linked Q 2 · linked CF 1 · findings 10 |
 
 ## 1. Flow identity and assignment
@@ -157,7 +157,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Empty cart: notice and the shop. No sender subscription: a buy-a-locker dialog at availability. |
 | Screens | UI-239, UI-202 |
 | Rules | DR-130 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -203,7 +203,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Miss: DS-217. Network or server error: a mapped message inside the sheet. |
 | Screens | UI-202, UI-203 |
 | Rules | DR-198 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -249,7 +249,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | No recipient locker or availability failure: a message. Service unavailable: a blocked state. |
 | Screens | UI-149 |
 | Rules | — |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -295,7 +295,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | None specific to this step. |
 | Screens | UI-237, UI-238, UI-169, UI-179, UI-236 |
 | Rules | — |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -410,7 +410,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Open fails: a message, and the page stays. Confirm before open: refused. Creation fails: a message. |
 | Screens | UI-149 |
 | Rules | DR-186 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -840,8 +840,8 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | Business priority (proposed) | P1 |
 | Evidence confidence | Medium |
 | Implementation effort (estimate) | Small |
-| Customer impact | A recipient's locker addresses, possibly their home, are available to any registered user who knows their number. |
-| Business impact | Personal-data exposure that undermines the privacy of locker delivery. The legal assessment is outside this review. |
+| Customer impact | A recipient's locker addresses, possibly their home, are available to any registered user who knows their number or user ID; because user IDs are sequential, every subscriber who has not turned off gifts from strangers can be listed. |
+| Business impact | Rating basis: High under decision D02, which keeps personal-data defects at High or above. The Phase 7 revalidation recommends Critical under README 29.2 (c), the basis on which DF-015-F001 is rated Critical (SYS-F016): locker addresses, possibly homes, are exposed to another account at scale, with no preventive control other than a recipient setting that is on by default. The rating is Mahmoud's decision (reports/MANAGEMENT_DECISIONS.md, section 1.2). Personal-data exposure that undermines the privacy of locker delivery. The legal assessment is outside this review. |
 | Operational impact | None specific. |
 | Recommendation type | Correct |
 | Recommended correction | Remove the address from every recipient-side location in the responses; keep the identifier and the public name. Apply the eligibility check on the no-subscription path. |
@@ -893,8 +893,8 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | Reproduction steps | Not reproducible at runtime: no backend. |
 | Expected behaviour | Implemented (declared in the code): "A sender's custom gift message must win over any active template" (`AppPushNotificationService.kt:110-111`), so only a sender's own message should bypass templates. Proposed: system text uses the managed templates and the recipient's language. |
 | Observed behaviour | Not observed |
-| Source-derived behaviour | Implemented: the recipient's gift row is created with the fixed English title "You have a new gift!" and a fixed English body, at store checkout and at locker-gift creation, unless the sender gave a message ([`stagePersonalGiftInbox` GiftInboxService.kt:636-652](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/gifts/service/GiftInboxService.kt#L636-L652)). The reveal passes that title and body to the push as if they were a sender's message, so the template override is always off ([`notifyGiftRecipientAfterVendorApproval` AppPushNotificationService.kt:98-125](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/notifications/AppPushNotificationService.kt#L98-L125)). The same English text is the gift's title and body in the recipient's gift view. The store-gift body says "you'll be notified when the store confirms it", but it is shown only after the store has confirmed payment. |
-| Evidence IDs | DF-020-E011 |
+| Source-derived behaviour | Implemented: the recipient's gift row is created with the fixed English title "You have a new gift!" and a fixed English body, at store checkout ([`linkOrderAfterGiftCheckout` GiftInboxService.kt:604-629](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/gifts/service/GiftInboxService.kt#L604-L629)) and at locker-gift creation, unless the sender gave a message ([`stagePersonalGiftInbox` GiftInboxService.kt:636-652](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/gifts/service/GiftInboxService.kt#L636-L652)). The reveal passes that title and body to the push as if they were a sender's message, so the template override is always off ([`notifyGiftRecipientAfterVendorApproval` AppPushNotificationService.kt:98-125](../../local/source/3lababee-new/src/main/kotlin/org/cyber/alababee/main/notifications/AppPushNotificationService.kt#L98-L125)). The same English text is the gift's title and body in the recipient's gift view. The store-gift body says "you'll be notified when the store confirms it", but it is shown only after the store has confirmed payment. |
+| Evidence IDs | DF-020-E010, DF-020-E011 |
 | Evidence status | Verified |
 | Implementation assessment | Confirmed Mismatch |
 | Root cause | Default text is stored as gift content, and the push cannot tell stored defaults from a sender's message. Basis: Source-derived; build 19 equivalence unproven. |
@@ -1146,7 +1146,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -1158,25 +1158,25 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-020/DS-214` | Approve | Unverified | Partially Collected | DF-020-E001, DF-020-E002 | The send action asks for the gift source first, as designed. |
 | `DF-020/DS-214/UI-175` | Approve | Unverified | Partially Collected | DF-020-E001 | *Sent* tab with the send action. |
 | `DF-020/DS-214/UI-239` | Approve | Unverified | Partially Collected | DF-020-E002 | Two source cards: from your locker and from a store. |
-| `DF-020/DS-215` | Notes only | Unverified | Partially Collected | DF-020-E002, DF-020-E006 | Both origins are implemented and locker-only. Which recipients each origin may serve is open under Q-006. |
+| `DF-020/DS-215` | Approve | Unverified | Partially Collected | DF-020-E002, DF-020-E006 | Both origins are implemented and locker-only. Which recipients each origin may serve is open under Q-006. |
 | `DF-020/DS-215/UI-239` | Approve | Unverified | Partially Collected | DF-020-E002 | The choice routes to the locker form or the store checkout. |
 | `DF-020/DS-215/UI-202` | Approve | Unverified | Partially Collected | DF-020-E002, DF-020-E004 | The intro offers a style scan or a phone lookup. |
 | `DF-020/DS-190` | Approve | Unverified | Partially Collected | DF-020-E002, DF-020-E003 | *Send As Gift* needs sign-in and a non-empty cart, then a style or phone lookup. |
 | `DF-020/DS-190/UI-049` | Approve | Unverified | Partially Collected | DF-020-E002 | *Send As Gift* sits next to *Go To Checkout*. |
 | `DF-020/DS-190/UI-149` | Notes only | Unverified | Partially Collected | DF-020-E003 | The help is implemented as FAQ entries 18 and 19. Whether gifts are locker-only for both origins is open under CF-020. |
-| `DF-020/DS-216` | Notes only | Unverified | Partially Collected | DF-020-E004, DF-020-E005, DF-020-E006 | Phone lookup works in the source; the locker rule is applied at availability, not at lookup. CF-020 and Q-006 are open. The lookup over-discloses (F001). |
+| `DF-020/DS-216` | Approve | Unverified | Partially Collected | DF-020-E004, DF-020-E005, DF-020-E006 | Phone lookup works in the source; the locker rule is applied at availability, not at lookup. CF-020 and Q-006 are open. The lookup over-discloses (F001). |
 | `DF-020/DS-216/UI-202` | Approve | Unverified | Partially Collected | DF-020-E004 | The phone lookup is a peer of the style scan. |
 | `DF-020/DS-216/UI-203` | Notes only | Unverified | Partially Collected | DF-020-E004, DF-020-E005 | Phone sheet with a user-ID field. The locker requirement is open under CF-020. |
 | `DF-020/DS-217` | Notes only | Unverified | Partially Collected | DF-020-E004, DF-020-E005 | A miss shows a localized not-found message in the sheet. Handling of unregistered recipients is open under Q-006. |
 | `DF-020/DS-217/UI-203` | Notes only | Unverified | Partially Collected | DF-020-E004 | The miss text appears inside the sheet. Q-006 is open. |
 | `DF-020/DS-217/UI-218` | Notes only | Unverified | Partially Collected | DF-020-E004 | Implemented as a message in the sheet, not as a separate state. Q-006 is open. |
-| `DF-020/DS-191` | Notes only | Unverified | Partially Collected | DF-020-E003, DF-020-E007 | The store-gift form has time, occasion, message, locker and size. The message reaches only the store (F003). CF-020 is open. |
+| `DF-020/DS-191` | Approve | Unverified | Partially Collected | DF-020-E003, DF-020-E007 | The store-gift form has time, occasion, message, locker and size. The message reaches only the store (F003). CF-020 is open. |
 | `DF-020/DS-191/UI-149` | Notes only | Unverified | Partially Collected | DF-020-E003 | FAQ 18 matches the store path. CF-020 is open. |
 | `DF-020/DS-218` | Approve | Unverified | Partially Collected | DF-020-E007, DF-020-E012 | The locker origin offers type, size, time and duration; the store origin fixes 120 minutes. |
 | `DF-020/DS-218/UI-203` | Notes only | Unverified | Partially Collected | DF-020-E004 | After a match the flow continues to the origin's form. CF-020 is open. |
 | `DF-020/DS-218/UI-241` | Approve | Unverified | Partially Collected | DF-020-E012 | Date, time and duration; the minutes label is not translated. |
 | `DF-020/DS-218/UI-240` | Approve | Unverified | Partially Collected | DF-020-E012 | Gift type and size; the type labels are English in both languages. |
-| `DF-020/DS-220` | Notes only | Unverified | Partially Collected | DF-020-E007, DF-020-E008 | The confirm sheet lists the order, payment by CliQ or transfer after store approval, and Cancel or Place Gift Order. Payment rules are open under Q-002. The settings note describes the sender (F006). |
+| `DF-020/DS-220` | Approve | Unverified | Partially Collected | DF-020-E007, DF-020-E008 | The confirm sheet lists the order, payment by CliQ or transfer after store approval, and Cancel or Place Gift Order. Payment rules are open under Q-002. The settings note describes the sender (F006). |
 | `DF-020/DS-220/UI-237` | Approve | Unverified | Partially Collected | DF-020-E007 | Time, occasion and gift message; the message should reach the recipient (F003). |
 | `DF-020/DS-220/UI-238` | Notes only | Unverified | Partially Collected | DF-020-E007 | The payment row depends on Q-002; the settings note uses the sender's settings (F006). |
 | `DF-020/DS-220/UI-169` | Notes only | Unverified | Partially Collected | DF-020-E007 | Summary with items, delivery fee and total. Who pays which fee is open under Q-002. |
@@ -1191,7 +1191,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-020/DS-219` | Notes only | Unverified | Partially Collected | DF-020-E006, DF-020-E012 | Availability checks both lockers. The no-locker outcome and fallback are open under Q-006. The response carries recipient addresses (F002). |
 | `DF-020/DS-219/UI-241` | Approve | Unverified | Partially Collected | DF-020-E012 | The time and duration feed the availability check. |
 | `DF-020/DS-219/UI-242` | Notes only | Unverified | Partially Collected | DF-020-E006, DF-020-E012 | A tick or cross per leg; server reasons appear in English. Q-006 is open. |
-| `DF-020/DS-194` | Notes only | Unverified | Partially Collected | DF-020-E003, DF-020-E013, DF-020-E014 | Deposit, then the carrier's phone, as described. The server confirms without a photo or courier and tells the recipient at once (F008). CF-020 is open. |
+| `DF-020/DS-194` | Approve | Unverified | Partially Collected | DF-020-E003, DF-020-E013, DF-020-E014 | Deposit, then the carrier's phone, as described. The server confirms without a photo or courier and tells the recipient at once (F008). CF-020 is open. |
 | `DF-020/DS-194/UI-149` | Notes only | Unverified | Partially Collected | DF-020-E003 | FAQ 19 matches. CF-020 is open. |
 | `DF-020/DS-222` | Approve | Unverified | Partially Collected | DF-020-E013, DF-020-E014 | The app opens the sender's compartment, then asks for confirmation; door closure is not read. |
 | `DF-020/DS-222/UI-206` | Approve | Unverified | Partially Collected | DF-020-E014 | Open-locker page, then a confirm page. |
@@ -1223,6 +1223,51 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 55 of 55 flow items and 3 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-020 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:55.240Z) |
+| Native submission status | Submitted in the explorer and exported natively; 58 records in the flow export |
+| Expected scoped decision items | 55 |
+| Submitted scoped decision items | 55 |
+| Approved count | 34 |
+| Rejected count | 0 |
+| Notes-only count | 21 |
+| Linked questions answered | 2 (Q-002, Q-006) |
+| Linked conflicts answered | 1 (CF-020) |
+| Missing review items | 0 |
+| Pending management decisions | CF-020, Q-002, Q-006 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `71004a9bc03403e1dbf97998d88c68cc932727b3ade775c7a184da1123b208b1`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The gift flow is well defined for both origins. The sender opens My Gifts or chooses "Send As Gift" in the cart, identifies the recipient by style or phone, then either completes a store checkout that the store approves before payment, or deposits an item from their own locker and names a carrier; the recipient sees new gifts first. The build 16 source implements both origins and delivers only to the recipient's locker. The entry, lookup, form, review, placement and deposit steps are approved as designed; the items that depend on recipient eligibility, payment and the gift destination remain open.
+- **Main strengths.** a clear origin choice, a peer lookup by style or phone, server refusal of cash and home delivery for gifts, an idempotency key on locker-gift creation and a received-first hub with a surprise reveal.
+- **Main concerns.** the lookup returns any account's user ID and name, including deactivated accounts (DF-020-F001); the availability responses give any registered sender the recipient's locker addresses, which the review proposes to rate Critical (DF-020-F002); the store-gift message never reaches the recipient (DF-020-F003); recipient notices are fixed English text (DF-020-F004) and announce arrival before the gift is in the locker (DF-020-F005); the confirm sheet shows the sender's own gift settings (DF-020-F006); locker-gift creation skips the recipient's gift settings (DF-020-F007); a locker gift is confirmed without proof or courier (DF-020-F008); store gifts skip the store's availability check (DF-020-F009); and any user can send gift notices to any user ID (DF-020-F010).
+- **Remaining implementation risks.** no gift screen was observed in build 19 beyond the sign-in boundary, build 19 equivalence is unproven, compartment occupancy after a confirmed deposit was not traced and stored notification templates were not read.
+- **Remaining business decisions.** Q-006 (which recipients each origin may serve, unregistered recipients and the no-locker fallback), Q-002 (payment method, when money is due and who pays the delivery fee or the courier) and CF-020 (whether a recipient locker is mandatory for both origins).
+- **Recommended improvements.** keep the flow at Notes only until Q-006, Q-002 and CF-020 are decided. Correct DF-020-F001, DF-020-F002 and DF-020-F007 before release, because they expose personal data or bypass the recipient's consent, and retest both origins with fictional accounts on a non-production backend.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 5 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-020/DS-215` | Notes only | Approve | The origin choice and its routing are clear and do not depend on Q-006, which governs recipient eligibility at the later lookup and availability steps. |
+| `DF-020/DS-216` | Notes only | Approve | The phone lookup is clear and independent of the open eligibility questions, which act after the match; the over-disclosure is an implementation defect (DF-020-F001). |
+| `DF-020/DS-191` | Notes only | Approve | The step is clearly designed and CF-020 governs only the related help content; the undelivered message is an implementation defect (DF-020-F003). |
+| `DF-020/DS-220` | Notes only | Approve | A review before placing the order is needed under every Q-002 option; Q-002 governs the payment content on UI-238, UI-169 and UI-179, which stay Notes only. |
+| `DF-020/DS-194` | Notes only | Approve | The deposit and carrier step is clear and already approved as DR-186; CF-020 governs the destination and the help text rather than this step, and the missing proof is an implementation defect (DF-020-F008). |

@@ -1,0 +1,691 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:37.307Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-007"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-007/DS-210/UI-158",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-210 the Sites cart should show the designed purchase block when locker delivery is unavailable; the source has no such block. Whether the block is required, and whether the customer may switch to address delivery instead, is open under CF-018. Evidence: source verified (build 16); runtime pending; business decision pending: CF-018. Ref: DF-007-E002, DF-007-E024.",
+      "updatedAt": "2026-12-26T16:16:08.079Z"
+    },
+    {
+      "key": "Q-002",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. Shop order to a locker (DF-007): CliQ or bank transfer only. Shop order to an address (DF-008): cash on delivery, or CliQ or bank transfer paid to the vendor. A transfer is due after the vendor accepts, within a payment window set by product and separate from the vendor response window; a request for a new receipt reopens that window; the order is paid when the vendor confirms the receipt against the amount and the order reference. Vendor side (DF-009): only transfer orders enter the receipt gate, and cash orders are confirmed at acceptance. Cash at delivery (DF-012): the captain sees the amount due and confirms collection before completing; the amount, the captain and the time are stored, the vendor sees the cash each captain holds, and cash orders stay out of shared deliveries until settlement between vendors is decided. Store gift (DF-020): paid by the sender like a locker shop order, goods and delivery fee included; the recipient never pays or sees the price. Locker gift: nothing is charged in the app; the courier fee is agreed with the courier, stated before the deposit, and the order is not labelled cash on delivery. Locker purchase (DF-027): CliQ or bank transfer to the platform after approval, within a time limit set by product; paid when operations confirm the receipt; activation waits for it; no card until a gateway is approved, and no cash.\nWhy: It reuses the built transfer gate and server rules. Source verified (build 16), runtime pending: a rejected receipt does not reopen the payment window (DF-008-F001); delivery confirmation marks cash paid with no collection record (DF-012-F007); the locker purchase app offers no payment step (DF-027-F001).\nBusiness impact: Customers know when and how to pay, vendors and operations can reconcile transfers and the cash captains hold, and no money is taken for locker purchases that may still be rejected.\nDecision owner: The authorized company decision-maker (commercial) decides methods, due times, windows and settlement. Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the window lengths, cash settlement between vendors, and refunds after payment (Q-008).",
+      "updatedAt": "2026-12-26T16:16:14.079Z"
+    },
+    {
+      "key": "DF-007/DR-066",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After approval the payment layout should show the vendor's bank and CliQ details and a reference, and the source shows these with copy buttons. Which credentials and instructions belong on the transfer screen is open under Q-002, named on the rule. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-007-E017.",
+      "updatedAt": "2026-12-26T16:16:11.863Z"
+    },
+    {
+      "key": "DF-007/DS-059/UI-050",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The delivery-method sheet is designed with locker and address options. In the source both are shown with the locker preselected and no filtering by eligibility or service area. Whether every customer should see both options is open under Q-006; the reviewer recommends confirming the option set and any filtering before approval. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-007-E003.",
+      "updatedAt": "2026-12-26T16:16:02.646Z"
+    },
+    {
+      "key": "DF-007/DS-064/UI-054",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The confirmation should confirm the order and give the locker details. In the source it shows order, status, total, method, locker, size, access code and window. The design is inconsistent on payment: the summary says \"Online Payment\" while this confirmation picture says \"Cash on delivery\"; CF-005 should decide the label. Implementation gap: the body is the server's English message, including replay text (DF-008-F005). Evidence: source verified (build 16); runtime pending; business decision pending: CF-005. Ref: DF-007-E013.",
+      "updatedAt": "2026-12-26T16:16:04.930Z"
+    },
+    {
+      "key": "DF-007/DS-059/UI-146",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At the delivery-choice step the help names both options and explains how to choose one. The guidance is descriptive and remains valid under any Q-006 answer, so it is clear enough to implement; if an option is later withdrawn, the help text should follow. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E001.",
+      "updatedAt": "2026-12-26T16:16:02.780Z"
+    },
+    {
+      "key": "DF-007/DS-064/UI-053",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "On the summary at the confirm step, \"Confirm Order\" should submit the order once. In the source a price change since the summary returns a new quote and requires a second tap, which protects the customer from an unseen price; the design should show that state. The summary labels remain open under CF-005. Evidence: source verified (build 16); runtime pending; business decision pending: CF-005. Ref: DF-007-E009, DF-007-E012.",
+      "updatedAt": "2026-12-26T16:16:04.796Z"
+    },
+    {
+      "key": "DF-007/DS-209/UI-159",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The scheduling screen on the Sites path is the same as UI-052, with location, date, two-hour windows and an availability check, and it is clear enough to implement at this step. Implementation gap: the server does not refuse slots after the subscription end date (DF-007-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E005, DF-007-E006.",
+      "updatedAt": "2026-12-26T16:16:07.796Z"
+    },
+    {
+      "key": "DF-007/UI-198",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This reel-details variant advertises \"Fast Delivery\" to customers without a locker. The source has no such label; it was removed on purpose, and whether Fast Delivery is offered at all is open under CF-018 and Q-006 (DR-195). Evidence: source verified (build 16); runtime pending; business decision pending: CF-018, Q-006. Ref: DF-007-E024.",
+      "updatedAt": "2026-12-26T16:16:10.396Z"
+    },
+    {
+      "key": "DF-007/UI-078",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Assign Captain\" screen, where the vendor picks a courier, belongs to the vendor flow and is decided in DF-009. Courier assignment does not change the customer's locker checkout design. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:09.712Z"
+    },
+    {
+      "key": "DF-007/DS-068/UI-065",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After upload the customer should see that the payment is under review. In the source a \"Payment Under Review\" chip appears while the proof is pending. UI-065 is the vendor's review state, decided with the vendor flow DF-009, and which state owns the proof during review is open under Q-003. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-007-E017.",
+      "updatedAt": "2026-12-26T16:16:07.130Z"
+    },
+    {
+      "key": "DF-007/DR-057",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule sends a customer without a locker to a prompt to buy one; the source does that and offers no address alternative. Whether buying is the only fallback, or the customer may switch to address delivery, is open under Q-006 and CF-018. Implementation gap: the locker check ignores the subscription end date (DF-007-F006). Evidence: source verified (build 16); runtime pending; business decision pending: Q-006, CF-018. Ref: DF-007-E003, DF-007-E004, DF-007-E023.",
+      "updatedAt": "2026-12-26T16:16:10.797Z"
+    },
+    {
+      "key": "DF-007/DR-060",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule offers cash on delivery and CliQ or bank transfer, paid to the vendor. In the source cash is refused for locker orders and transfer is the only locker method, which the design does not state. Which methods apply per destination is open under Q-002, and the locker wording under CF-005. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, CF-005. Ref: DF-007-E008.",
+      "updatedAt": "2026-12-26T16:16:11.197Z"
+    },
+    {
+      "key": "DF-007/DR-065",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Showing the vendor's rejection reason to the customer in a notification is clear and implementable. Q-007, named on the rule, governs the state machine and the actor for rejection, not whether the reason is shown. In the source the server adds the reason to the push. Implementation gap: the vendor app sends the fixed text \"Reject\" as the reason (DF-008-E011). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E016.",
+      "updatedAt": "2026-12-26T16:16:11.729Z"
+    },
+    {
+      "key": "DF-007/DS-059",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "\"Go To Checkout\" should open a choice between locker and address delivery. In the source the sheet opens with both options for every signed-in customer, with the locker preselected. Which options a given customer may use is open under Q-006, so the step cannot be approved yet; the reviewer recommends deciding Q-006 first. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-007-E002, DF-007-E003.",
+      "updatedAt": "2026-12-26T16:16:02.379Z"
+    },
+    {
+      "key": "DF-007/DS-062",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Scheduling pickup by locker location, date and two-hour window is clear and implementable. In the source the customer picks a location rather than a specific locker and the server assigns the door, which meets the designed intent. Implementation gap: the app caps the date at the subscription end, but the server accepts slots after it (DF-007-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E003, DF-007-E005, DF-007-E006.",
+      "updatedAt": "2026-12-26T16:16:03.581Z"
+    },
+    {
+      "key": "CF-018",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Shop orders (DF-026, DF-007, DF-008): the delivery-method sheet is the single design. A customer without an available locker may choose address delivery when the shop serves the address, or buy a locker; the no-locker screen and the scheduling step offer both; the cart never blocks purchase; Fast Delivery is not offered in this release; gifts stay locker-only. Breakfast (DF-001): no switch, because breakfast is a locker-only service (DR-030); Locker Required offers Buy a Locker and Not Now.\nWhy: One consistent behaviour is already built, with no unsupported delivery-speed promise. Source verified (build 16), runtime pending: the cart never blocks and the sheet always offers address delivery, the no-locker gate offers only the purchase (DF-007-E004), and Fast Delivery was removed in code (DF-007-E024).\nBusiness impact: Customers without a locker can still buy instead of reaching a dead end, and no delivery time is promised that operations cannot meet.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-006; the current copy of the no-locker gate still needs confirming in DF-027.",
+      "updatedAt": "2026-12-26T16:15:09.932Z"
+    },
+    {
+      "key": "DF-007/DS-067/UI-058",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Order Approved\" payment screen should give the bank and CliQ details, the reference, the exact amount and the time left. In the source it shows these with copy buttons and a countdown. The details, the window and the receipt rules depend on Q-002, so the screen is not approved yet. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-007-E017.",
+      "updatedAt": "2026-12-26T16:16:06.446Z"
+    },
+    {
+      "key": "DF-007/DS-068/UI-058",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the proof step the payment screen should let the customer upload the receipt and see that it was received. In the source the image is uploaded and then registered as the order's proof. Upload rules are open under Q-002. Implementation gaps: the proof record accepts any link rather than an uploaded file (DF-008-F002), and uploaded receipts are publicly served (SYS-F014). Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-007-E017, DF-007-E018.",
+      "updatedAt": "2026-12-26T16:16:06.996Z"
+    },
+    {
+      "key": "DF-007/DR-058",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Picking the locker, date and slot and checking availability before continuing is clear and implementable. The rule's open question, handling a slot that becomes unavailable after selection, should be decided under Q-006 but does not change the designed check. In the source a server availability check runs before the customer continues. Implementation gap: slots after the subscription end date are accepted (DF-007-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E005, DF-007-E006, DF-007-E007.",
+      "updatedAt": "2026-12-26T16:16:10.930Z"
+    },
+    {
+      "key": "DF-007/DR-059",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This is the address-entry rule of DF-008. In locker checkout it applies only if address delivery becomes the fallback for a customer without a locker, which is open under CF-018; the rule is assessed in DF-008. Evidence: source verified (build 16); runtime pending; business decision pending: CF-018. Ref: DF-007-E003.",
+      "updatedAt": "2026-12-26T16:16:11.063Z"
+    },
+    {
+      "key": "DF-007/UI-174",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The Smart Shops browsing screen is reached before the cart and has no step in locker checkout. It is assessed with catalogue browsing in DF-026, so no verdict is given here. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E027.",
+      "updatedAt": "2026-12-26T16:16:10.115Z"
+    },
+    {
+      "key": "DF-007/DS-181",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Adding an item to the cart from a reel or product page is the clear entry to locker checkout and is implementable as designed. In the source \"Add to Cart\" adds the selected item, and items with options open the product page first so the customer chooses a variant. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E001.",
+      "updatedAt": "2026-12-26T16:16:01.697Z"
+    },
+    {
+      "key": "DF-007/DS-065",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design expires an order the vendor does not answer within 24 hours. In the source the window is 15, 30 or 240 minutes by order class; a locker order, which always has a slot, gets 30 or 240 minutes by default, and the CMS field for the 24 hours has no effect (DF-007-F005). Three timeout jobs differ on notice, stock and door release (DF-007-F004). Whether 24 hours or the class windows apply is open under Q-007, named on DR-064. Evidence: source verified (build 16); runtime pending; business decision pending: Q-007. Ref: DF-007-E014, DF-007-E015.",
+      "updatedAt": "2026-12-26T16:16:05.329Z"
+    },
+    {
+      "key": "DF-007/DS-064/UI-059",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "After confirmation the customer should be able to follow the order on tracking. In the source tracking opens from the order record, which meets the designed intent at this step and is clear enough to implement under any open decision. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E019.",
+      "updatedAt": "2026-12-26T16:16:05.063Z"
+    },
+    {
+      "key": "DF-007/DR-064",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule expires a shop order after 24 hours without a vendor response. In the source the window is 15, 30 or 240 minutes by order class, configurable through the backend's administrator configuration but not through the CMS, whose 24-hour field has no effect (DF-007-F005). Whether 24 hours applies to every shop order is open under Q-007, named on the rule. Evidence: source verified (build 16); runtime pending; business decision pending: Q-007. Ref: DF-007-E014.",
+      "updatedAt": "2026-12-26T16:16:11.596Z"
+    },
+    {
+      "key": "DF-007/DR-195",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This variant advertises Fast Delivery to customers without a locker. The source has no Fast Delivery option; the label was removed on purpose. When a customer without a locker may choose Fast Delivery is open under Q-006 and CF-018. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006, CF-018. Ref: DF-007-E024.",
+      "updatedAt": "2026-12-26T16:16:13.762Z"
+    },
+    {
+      "key": "DF-007/UI-197",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The product options page, where the customer picks a variant before \"Add to Cart\", is assessed in DF-026. In this flow it matters only as the route by which items with options reach the cart, which the source provides. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E001, DF-007-E027.",
+      "updatedAt": "2026-12-26T16:16:10.263Z"
+    },
+    {
+      "key": "DF-007/UI-069",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Payment Verified\" vendor screen offers \"Start Preparing Order\". It belongs to the vendor flow DF-009, and which state follows an accepted proof is open under Q-002 and Q-003 (DR-156). Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, Q-003. Ref: DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:08.896Z"
+    },
+    {
+      "key": "DF-007/DS-064",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Confirming should create one order, reserve a door and send the order to the vendor. In the source one order is created per tap with safe retries, a door is reserved with an access code, and the order goes to vendor review. The payment wording on confirmation is open under CF-005. Implementation gaps: checkout acts for the user named in the request (DF-007-F001), and the access code is exposed through the order list and logs and comes from a non-cryptographic generator (DF-007-F002). Evidence: source verified (build 16); runtime pending; business decision pending: CF-005. Ref: DF-007-E010, DF-007-E011, DF-007-E012.",
+      "updatedAt": "2026-12-26T16:16:04.663Z"
+    },
+    {
+      "key": "DF-007/DS-060/UI-050",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the locker option on the sheet should check for a usable locker before scheduling. In the source it checks the locker dashboard first and routes to the gate when none is live. The routing depends on the option set (Q-006) and the fallback (CF-018). Implementation gap: the liveness check ignores the subscription end date (DF-007-F006). Evidence: source verified (build 16); runtime pending; business decision pending: Q-006, CF-018. Ref: DF-007-E003, DF-007-E023.",
+      "updatedAt": "2026-12-26T16:16:03.047Z"
+    },
+    {
+      "key": "DF-007/DS-210/UI-194",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "UI-194 is the designed locker-unavailable state. The closest state in the source is the no-subscription state on scheduling with a buy-locker button; there is no state for a locker that exists but is unavailable. The intended content depends on CF-018. Evidence: source verified (build 16); runtime pending; business decision pending: CF-018. Ref: DF-007-E005, DF-007-E024.",
+      "updatedAt": "2026-12-26T16:16:08.213Z"
+    },
+    {
+      "key": "DF-007/UI-055",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The address entry screen belongs to address checkout and is assessed in DF-008. In locker checkout it would act only as a fallback for a customer without an available locker, which is open under CF-018, so no verdict is given here. Evidence: source verified (build 16); runtime pending; business decision pending: CF-018. Ref: DF-007-E003.",
+      "updatedAt": "2026-12-26T16:16:08.347Z"
+    },
+    {
+      "key": "DF-007/DS-063/UI-053",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The summary at this step should show the items, vendor, locker, pickup window, payment method and price breakdown. In the source it shows the designed rows with server prices, but the design labels the payment \"Online Payment\" while the built path names the transfer method, and that wording is open under CF-005. The reviewer recommends approving the summary once CF-005 settles its labels. Evidence: source verified (build 16); runtime pending; business decision pending: CF-005. Ref: DF-007-E009.",
+      "updatedAt": "2026-12-26T16:16:04.396Z"
+    },
+    {
+      "key": "DF-007/DS-066",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Vendor rejection with a reason that reaches the customer is clear and implementable. In the source rejection sends the reason in the push and releases the door hold and stock. Implementation gap: the vendor app sends the fixed text \"Reject\" instead of a reason the vendor chooses, so the customer does not learn why (DF-008-E011). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E016, DF-007-E019.",
+      "updatedAt": "2026-12-26T16:16:05.763Z"
+    },
+    {
+      "key": "DF-007/UI-056",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "On the locker path the payment-method screen shows cash disabled with the reason and transfer as the only method. Whether this step belongs on the locker path at all, and its wording, is open under CF-005, with the method set under Q-002. Evidence: source verified (build 16); runtime pending; business decision pending: CF-005, Q-002. Ref: DF-007-E008.",
+      "updatedAt": "2026-12-26T16:16:08.479Z"
+    },
+    {
+      "key": "DF-007/DS-182",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Reviewing the cart with its lines, quantities, totals and \"Go To Checkout\" is a clear and implementable step before choosing locker delivery. In the source the cart shows lines, quantities and server totals. Implementation gap: line prices are fixed when items are added and can differ from the server totals; this is assessed in DF-026. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E001, DF-007-E002.",
+      "updatedAt": "2026-12-26T16:16:01.964Z"
+    },
+    {
+      "key": "DF-007/DS-059/UI-049",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On the cart screen at this step, \"Go To Checkout\" opens the delivery-method sheet, as designed. The action does not depend on which options Q-006 allows, so it is clear enough to implement. In the source the button opens the sheet. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E002.",
+      "updatedAt": "2026-12-26T16:16:02.513Z"
+    },
+    {
+      "key": "DF-007/DS-062/UI-050",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "With a live locker, the delivery sheet at this step should send the customer to pickup scheduling, and in the source the locker option opens scheduling once the dashboard confirms a live locker. The sheet's option set is open under Q-006, so the screen is not approved at this step; it should be settled together with DS-059. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-007-E003.",
+      "updatedAt": "2026-12-26T16:16:03.714Z"
+    },
+    {
+      "key": "DF-007/DS-182/UI-049",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The cart screen carries what this step needs: item lines, quantity controls, the totals block and \"Go To Checkout\". In the source all designed cart elements are present. The fee basis behind the totals is a computation question for DF-026, not a defect of this screen. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E002.",
+      "updatedAt": "2026-12-26T16:16:02.097Z"
+    },
+    {
+      "key": "DF-007/DR-056",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule offers locker and address delivery at checkout, and the source offers both to every signed-in customer. Which routes apply by product, registration status and locker state is open under Q-006, so the rule cannot be approved yet. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-007-E003.",
+      "updatedAt": "2026-12-26T16:16:10.664Z"
+    },
+    {
+      "key": "DF-007/DR-157",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "For locker delivery the customer is told to scan the code on the locker screen to open the order door. In the source collection is bound to the customer and the reservation; scanning at the locker belongs to the collection flows. What confirms that the correct door opened is open under Q-002 and Q-019, named on the rule. Implementation gap: the access code issued here also reaches other parties (DF-007-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, Q-019. Ref: DF-007-E025.",
+      "updatedAt": "2026-12-26T16:16:14.029Z"
+    },
+    {
+      "key": "DF-007/DS-069/UI-059",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The tracking screen at this step carries the timeline and the delivery partner card, as designed, and both are present in the source. Implementation gap: the partner card omits the plate number shown in the design; it should be added, or the design owner should confirm it is not needed. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E019.",
+      "updatedAt": "2026-12-26T16:16:07.396Z"
+    },
+    {
+      "key": "DF-007/DR-068",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The tracking status sequence and the partner's name, vehicle and plate are clear and implementable. Q-007, named on the rule, decides which actor or event advances each status, not the sequence the customer sees. In the source the timeline follows the sequence and adds a \"Confirmed\" stage. Implementation gaps: the partner card shows no plate, and any token holder can cancel the order mid-sequence (DF-007-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E019, DF-007-E022.",
+      "updatedAt": "2026-12-26T16:16:12.129Z"
+    },
+    {
+      "key": "DF-007/DS-068",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The customer uploads a transfer receipt and the vendor reviews it, with re-upload on stated reasons. In the source upload, review and re-upload are built. Receipts are served publicly (SYS-F014), and a rejected proof does not reopen the payment window (DF-008-F001). Formats, amount checks and re-upload rules are open under Q-002, and the proof review outcomes under Q-003. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, Q-003. Ref: DF-007-E017, DF-007-E018, DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:06.863Z"
+    },
+    {
+      "key": "DF-007/DR-062",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "For the locker path the summary rule's rows, items, vendor, delivery method, locker and time, payment method, subtotal, delivery fee and total, are correct and complete, and the step is clear enough to implement. The rule's open question concerns the labels of an address order, and the wording inside the payment row is recorded under CF-005 on the summary screen. In the source every row is shown with server prices. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E009, DF-007-E010.",
+      "updatedAt": "2026-12-26T16:16:11.330Z"
+    },
+    {
+      "key": "DF-007/UI-057",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Payment Process\" card explains the CliQ and bank transfer stages and appears in the source when the transfer is selected. Its content depends on the transfer policy (Q-002), and its place on the locker path on CF-005. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, CF-005. Ref: DF-007-E008.",
+      "updatedAt": "2026-12-26T16:16:08.613Z"
+    },
+    {
+      "key": "DF-007/UI-072",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Start preparing\" action on a confirmed order is a vendor step decided in DF-009, and the actor who may advance the status is open under Q-007 (DR-079). In the source the action is offered in the Confirmed state. Evidence: source verified (build 16); runtime pending; business decision pending: Q-007. Ref: DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:09.447Z"
+    },
+    {
+      "key": "DF-007/DS-063",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Checking availability and then showing a priced summary is the intended step. In the source the server checks size, door, occupancy, overlap and allowance, the summary is priced by the server, and a payment-method step is inserted first. That step and the summary wording are open under CF-005 and Q-002. Implementation gaps: preparation acts for the user named in the request and returns that user's e-mail, location and cart (DF-007-F001); expired subscriptions are accepted (DF-007-F006). Evidence: source verified (build 16); runtime pending; business decision pending: CF-005, Q-002. Ref: DF-007-E006, DF-007-E009, DF-007-E010.",
+      "updatedAt": "2026-12-26T16:16:04.129Z"
+    },
+    {
+      "key": "DF-007/DR-154",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The transfer instructions say the vendor's payment details appear after approval. In the source the details are released only after acceptance, and the server enforces this. Which checkout branches show transfer details is open under Q-002, named on the rule. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-007-E008, DF-007-E017.",
+      "updatedAt": "2026-12-26T16:16:12.797Z"
+    },
+    {
+      "key": "DF-007/DR-076",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule describes a compact re-upload form with \"Submit\" and a full-page version with \"Reject Payment\"; the source has only the compact form. Whether the action requests a new receipt or rejects the payment is open under Q-003 and Q-019, and the vendor form is decided in DF-009. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, Q-019. Ref: DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:12.395Z"
+    },
+    {
+      "key": "DF-007",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The locker checkout design is coherent from the cart to tracking, and most steps are clear enough to implement. The flow stays Notes only because the delivery options, the fallback without a locker, the locker payment step and wording, and the vendor response window depend on open decisions. Of 93 items, 29 are approved, none rejected and 64 carry notes.\n\nMain strengths: In the build 16 source, checkout is built end to end with server pricing, a server availability check covering size, door, occupancy, overlap and allowance, one order per confirmation tap with safe retries, a door hold with an access code, and a tracking timeline with expiry and rejection banners.\n\nMaterial gaps: Checkout, checkout preview and locker matching act for the user named in the request (DF-007-F001, SYS-F013), and any token holder can cancel any order, including a paid one, which releases the door hold (DF-007-F003). The access code reaches other parties through the order list and logs and comes from a non-cryptographic generator (DF-007-F002). Subscriptions are accepted after their end date (DF-007-F006). The vendor window is 15, 30 or 240 minutes instead of 24 hours and the CMS field has no effect (DF-007-F005); expiry clean-up is inconsistent on the hold, the stock and the notice (DF-007-F004).\n\nBlocking decisions: Q-006 (delivery options and the fallback without a locker), CF-018 (address alternative at the gate and the cart warning), CF-005 (payment step and labels on the locker path), Q-002 (transfer payment and proof policy) and Q-007 (vendor and payment windows; named on DR-064 but not linked to this ticket).\n\nRemaining implementation risks: Build 19 was not observed past sign-in, so equivalence with the build 16 source is unproven. The configured window values and the courier door path on deployed hardware are unknown. Figma was unavailable, so no visual equivalence is claimed.\n\nRecommendation: Correct DF-007-F001, F002 and F003 before locker orders are relied on, then F006. The company decision-maker should decide Q-006, CF-018, CF-005, Q-002 and Q-007, after which the flow should be retested in an isolated non-production environment with fictional accounts. These are engineering recommendations, not approved requirements.\n\nEvidence: source verified (build 16); runtime pending; business decision pending: Q-006, CF-018, CF-005, Q-002, Q-007.",
+      "updatedAt": "2026-12-26T16:32:56.923Z"
+    },
+    {
+      "key": "DF-007/DR-187",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "\"Add to Cart\" adding the selected item is clear and implementable, and the navigation question named on the rule does not change it. In the source items with options require a choice first, then the selected variant is added. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E001.",
+      "updatedAt": "2026-12-26T16:16:13.497Z"
+    },
+    {
+      "key": "DF-007/DR-161",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Missing transfer reference, incorrect amount and wrong or incomplete proof are listed re-upload reasons, and the source lists all three. Whether the vendor can send more than one reason is open under Q-003 and Q-019; the form belongs to DF-009. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, Q-019. Ref: DF-007-E017, DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:13.363Z"
+    },
+    {
+      "key": "DF-007/DS-067/UI-146",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the acceptance step the help describes \"Complete Payment\", the CliQ or bank transfer and the receipt upload. That text states payment timing and proof rules that Q-002 still governs, as it governs the step itself and the payment screen. The reviewer recommends finalizing the help text after Q-002 is decided. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-007-E001.",
+      "updatedAt": "2026-12-26T16:16:06.730Z"
+    },
+    {
+      "key": "DF-007/DS-062/UI-052",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The scheduling screen carries the designed location row, date panel, two-hour windows and \"Check availability\", which is what this step needs and is clear enough to implement. In the source these elements are present. Implementation gap: the server does not refuse slots after the subscription end date (DF-007-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E005.",
+      "updatedAt": "2026-12-26T16:16:03.863Z"
+    },
+    {
+      "key": "DF-007/DR-079",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule moves an order to Preparing when the vendor taps \"Start Preparing\". This vendor step appears in this flow only as context and is decided in DF-009; the actor for each status change is open under Q-007, named on the rule. In the source the action is offered in the Confirmed state. Evidence: source verified (build 16); runtime pending; business decision pending: Q-007. Ref: DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:12.529Z"
+    },
+    {
+      "key": "DF-007/DS-061/UI-051",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the gate's role is the \"Buy a Locker\" action, which leads to the locker purchase and keeps the cart. That role is clear and does not change under any CF-018 answer; the open question of an address alternative is recorded at DS-060 on the same screen. In the source the button opens the purchase journey. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E004.",
+      "updatedAt": "2026-12-26T16:16:03.447Z"
+    },
+    {
+      "key": "DF-007/UI-066",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor proof review offers \"Verify Payment\" and \"Request Re-upload\". This is the vendor side of the payment branch, decided in DF-009, and who verifies and what follows each outcome is open under Q-003. Implementation gap: a re-upload request does not extend the payment window (DF-008-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-007-E017, DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:08.747Z"
+    },
+    {
+      "key": "DF-007/DR-196",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The reel annotation asks for white captions on dark backgrounds and the dark brand blue on light backgrounds. The source uses both colours on fixed backings rather than switching with the video. Which colour applies when the background changes is open under Q-018, and reels are assessed in the catalogue flows. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-007-E024.",
+      "updatedAt": "2026-12-26T16:16:13.896Z"
+    },
+    {
+      "key": "DF-007/DS-066/UI-059",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Tracking should show that the vendor rejected the order, and in the source a rejection banner appears, which is clear enough to implement. Implementation gap: the reason the customer sees depends on the vendor app, which sends the fixed text \"Reject\" (DF-008-E011). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E016, DF-007-E019.",
+      "updatedAt": "2026-12-26T16:16:06.047Z"
+    },
+    {
+      "key": "DF-007/UI-079",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Captain Assigned\" confirmation is the vendor's view after assigning a courier and is decided in DF-009. Its relevance here is the partner details that later appear on customer tracking (DR-068). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:09.846Z"
+    },
+    {
+      "key": "DF-007/UI-164",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This search screen precedes the cart and has no step in locker checkout; browsing is assessed in DF-026, so no verdict is given in this flow. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E027.",
+      "updatedAt": "2026-12-26T16:16:09.980Z"
+    },
+    {
+      "key": "DF-007/DS-209",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "From the Sites cart, continuing to locker checkout through the delivery sheet and scheduling is clear and implementable. In the source the cart leads to the sheet and then to scheduling, the same path as the app cart. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E002, DF-007-E003, DF-007-E005.",
+      "updatedAt": "2026-12-26T16:16:07.529Z"
+    },
+    {
+      "key": "DF-007/DS-063/UI-052",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step \"Check availability\" asks the server for the best matching door and either proceeds or explains that none is free, which is clear and implementable. In the source the button calls the server's best-match check. Implementation gap: the best-match check acts for the user named in the request rather than the signed-in customer (DF-007-F001, SYS-F013). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E005, DF-007-E006.",
+      "updatedAt": "2026-12-26T16:16:04.262Z"
+    },
+    {
+      "key": "DF-007/DS-065/UI-054",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The confirmation screen is attached to the expiry step, but in the source it shows only the initial pending status and does not change when the order expires; expiry reaches the customer through tracking and, from one timeout job only, a push (DF-007-F004). The design should state where expiry is shown, because this screen's role at the step is ambiguous. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E013, DF-007-E015.",
+      "updatedAt": "2026-12-26T16:16:05.463Z"
+    },
+    {
+      "key": "DF-007/DR-156",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule places vendor verification before preparation, and in the source preparation is offered only after the vendor confirms the proof. Which state follows an accepted proof and who may start preparation are open under Q-002 and Q-003; the vendor side is decided in DF-009. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, Q-003. Ref: DF-007-E017, DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:13.096Z"
+    },
+    {
+      "key": "DF-007/DS-182/UI-146",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At the cart step the help tells the customer how to review items and continue to checkout. The guidance does not depend on the open delivery or payment decisions and is clear enough to implement. Implementation gap: the help is six paragraphs instead of the designed ten steps. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E001.",
+      "updatedAt": "2026-12-26T16:16:02.246Z"
+    },
+    {
+      "key": "DF-007/DR-055",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The cart rule lists items with quantity, subtotal, VAT, shipping fee and total, with \"Go To Checkout\" and \"Send As Gift\". These displayed elements are clear and implementable; the currency and fee calculation question named on the rule concerns how the totals are computed, not what the cart shows. In the source the totals and both buttons are present. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E002.",
+      "updatedAt": "2026-12-26T16:16:10.529Z"
+    },
+    {
+      "key": "DF-007/DS-060/UI-051",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The no-locker gate at this step tells the customer a locker is needed and offers \"Buy a Locker\" and \"Back\"; the source matches and offers no address alternative. Whether the gate should also offer address delivery, so the customer is not forced to buy a locker or abandon the order, is open under CF-018, and the reviewer recommends deciding it before approval. Evidence: source verified (build 16); runtime pending; business decision pending: CF-018. Ref: DF-007-E004.",
+      "updatedAt": "2026-12-26T16:16:03.180Z"
+    },
+    {
+      "key": "Q-006",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. Shop checkout (DF-026, DF-007, DF-008): the cart stays route-neutral and the route is chosen at checkout. Locker delivery needs a live owned or shared subscription, within its term, at a location the shop serves; address delivery is open to any signed-in customer whose pin lies in the shop's delivery area, and a shop with no zone or radius should not offer it (product to confirm). Required fields: pin, address line, and building or landmark. Without an available locker the app says why and offers address delivery and the locker purchase; no blocked cart, and no Fast Delivery until a service level is defined. Dispatch (DF-015, DF-017): a registered recipient with a locker receives at a locker or an address, one without a locker at an address; an unregistered recipient sees the stop message with Back; a failed recipient check asks the sender to retry. Who fulfils the dispatch address branch is not yet proposed; as built, it is the delivery person the sender invites. Gifts (DF-020): locker-only for both origins (CF-020); the lookup stays neutral, and a recipient without an active locker cannot receive a gift yet; a per-gift decline and the end state of an uncollected gift are proposed for decision. Breakfast (DF-001): locker-only, with an active locker subscription at a served location enforced on the server; Locker Required offers Buy a Locker, or Not Now back to the package.\nWhy: Source verified (build 16), runtime pending: the no-locker gate offers only the purchase (DF-007-E004), unregistered dispatch recipients are not stopped (DF-017-F001), and the breakfast locker rule exists only in the app (DF-001-F005).\nBusiness impact: Customers without a locker can still buy, recipients' privacy is protected, and no delivery speed is promised that operations cannot meet.\nDecision owner: The authorized company decision-maker (product and commercial: routes, fallback, Fast Delivery). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. DF-017 is blocked by it. Outstanding: dispatch address fulfilment, sends to non-users, shops without zones, gift decline. The DF-017 and DF-020 segments follow a correction proposed to the shared record.",
+      "updatedAt": "2026-12-26T16:15:09.798Z"
+    },
+    {
+      "key": "DF-007/DS-069",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Following the order on tracking through the designed stages is clear and implementable. In the source the timeline follows those stages, adds a \"Confirmed\" stage and shows no vehicle plate. Implementation gaps: the plate should be added or dropped from the design, and any token holder can cancel the order by its number, even after payment, which releases the door hold (DF-007-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E019, DF-007-E022.",
+      "updatedAt": "2026-12-26T16:16:07.263Z"
+    },
+    {
+      "key": "DF-007/DR-063",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule's confirmation content for a locker order, ID, \"Pending Vendor Review\", total, payment method, locker, access code and pickup window, fits the flow, and the source shows those details. Which payment and pickup details appear per destination is open under Q-002, named on the rule, and the payment label under CF-005. Implementation gap: the access code also reaches other parties (DF-007-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, CF-005. Ref: DF-007-E011, DF-007-E013.",
+      "updatedAt": "2026-12-26T16:16:11.462Z"
+    },
+    {
+      "key": "CF-005",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: keep the payment-method step on both checkout paths, with cash shown disabled and explained on the locker path (or skip the step for lockers if product prefers fewer taps). Summaries and confirmations name the delivery method (\"Home Delivery\" or \"Locker Delivery\") and the payment method (\"Cash on Delivery\" for address orders only, or \"CliQ / Bank Transfer\") in the same words as the payment step. The address confirmation shows the address; the locker confirmation shows the locker details. Update UI-053, UI-054 and the DR-067 legend, and retire \"Online Payment\" and the cash confirmation picture for lockers.\nWhy: The method name tells the customer what to do next and matches the server rule that refuses cash for lockers. Source verified (build 16), runtime pending: both paths use the payment step, the labels follow the path, and \"Online Payment\" never appears (DF-007-E008, DF-008-E006).\nBusiness impact: Customers are not shown a payment method that does not exist, and support stops meeting the cash-on-locker contradiction.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is linked to Q-002 and CF-019.",
+      "updatedAt": "2026-12-26T16:16:14.129Z"
+    },
+    {
+      "key": "DF-007/DR-080",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "On \"Ready For Delivery\" the vendor is told to print or download the package code and place it on the package. This dispatch step is decided in DF-009; whether the vendor may continue before printing is open under Q-007 and Q-005, named on the rule. In the source the action opens the package label with print and save. Evidence: source verified (build 16); runtime pending; business decision pending: Q-007, Q-005. Ref: DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:12.663Z"
+    },
+    {
+      "key": "DF-007/UI-074",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Ready For Delivery\" action in the vendor's Preparing card belongs to the vendor dispatch flow and is decided in DF-009. In the source the action exists and leads to the package label. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:09.313Z"
+    },
+    {
+      "key": "DF-007/DS-067/UI-059",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Tracking should show that the order is waiting for payment after acceptance. In the source the waiting-for-payment stage is shown on the timeline, which is clear enough to implement under any Q-002 answer. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E019.",
+      "updatedAt": "2026-12-26T16:16:06.596Z"
+    },
+    {
+      "key": "DF-007/DS-065/UI-059",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Tracking should show that the order expired. In the source tracking shows an expired banner, which is clear and implementable whatever window length Q-007 settles. Implementation gap: the customer notice and the door release differ between the timeout jobs (DF-007-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-007-E015, DF-007-E019.",
+      "updatedAt": "2026-12-26T16:16:05.614Z"
+    },
+    {
+      "key": "DF-007/DR-074",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After upload the rule shows \"Payment Under Review\" while the order stays pending. In the source the chip appears while the order remains awaiting payment. Which state owns the proof during vendor review is open under Q-003, named on the rule. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-007-E017.",
+      "updatedAt": "2026-12-26T16:16:12.263Z"
+    },
+    {
+      "key": "DF-007/DS-063/UI-050",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design attaches the delivery sheet to the availability step, implying the sheet could lead straight to the summary. In the source the sheet always leads to scheduling first. A direct path would skip the location, date and window choice that DR-058 requires, so the design is ambiguous here; the product owner should confirm that the sheet never bypasses scheduling, and Q-006 governs the sheet's options. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006. Ref: DF-007-E003.",
+      "updatedAt": "2026-12-26T16:16:04.529Z"
+    },
+    {
+      "key": "DF-007/UI-067",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The re-upload reasons dialog with \"Submit\" is the vendor's request for a new receipt and is decided in DF-009. Whether the action requests a new receipt or rejects the payment, and the reasons offered, are open under Q-003 and Q-019 (DR-076). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, Q-019. Ref: DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:09.164Z"
+    },
+    {
+      "key": "DF-007/DR-155",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The instructions ask for the exact amount and an uploaded receipt, and the source shows an exact-amount warning and a receipt upload. Accepted proof formats and amount checks are open under Q-002, named on the rule. Implementation gap: the proof record accepts any link (DF-008-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-007-E017.",
+      "updatedAt": "2026-12-26T16:16:12.946Z"
+    },
+    {
+      "key": "DF-007/DS-061",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"Buy a Locker\" on the gate opens the locker purchase journey and keeps the cart, which is a clear and implementable exit from the gate. In the source the action opens the purchase screens and the cart is preserved; the purchase itself is assessed in DF-027. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E004.",
+      "updatedAt": "2026-12-26T16:16:03.313Z"
+    },
+    {
+      "key": "DF-007/DR-067",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The legend sends cash orders to \"Order Confirmed and approved\" and online payment to \"Upload Payment Proof\". In the source transfer orders go to proof upload and cash orders confirm on acceptance, but cash cannot reach a locker order and the app says \"CliQ / Bank Transfer\" rather than \"Online Payment\". The method set and wording are open under Q-002 and Q-019. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, Q-019. Ref: DF-007-E016, DF-007-E017.",
+      "updatedAt": "2026-12-26T16:16:11.996Z"
+    },
+    {
+      "key": "DF-007/DS-209/UI-158",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At DS-209 the Sites cart's role is to start locker checkout, which it does through \"Go To Checkout\" and the delivery sheet. That role is clear and implementable; the unavailable-locker warning designed for this cart belongs to DS-210 and is open there under CF-018. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E002.",
+      "updatedAt": "2026-12-26T16:16:07.663Z"
+    },
+    {
+      "key": "DF-007/UI-077",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Assign a Captain\" action is a vendor step decided in DF-009. The design label reads \"Assign a Captine\" and should be corrected to \"Assign a Captain\", the label the app uses. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:09.580Z"
+    },
+    {
+      "key": "DF-007/DS-066/UI-054",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the rejection step the confirmation screen still shows the initial pending status; the rejection arrives as a push and on tracking. The screen's role at this step is therefore unclear, and the design should state where the rejection reason is displayed to a locker customer. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E013, DF-007-E016.",
+      "updatedAt": "2026-12-26T16:16:05.897Z"
+    },
+    {
+      "key": "DF-007/DS-067",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "On acceptance the design shows the transfer details so the customer can pay the vendor. In the source acceptance opens a payment window equal to the vendor window, with bank, CliQ and reference details. The payment and proof policy is open under Q-002 and the window length under Q-007. Implementation gap: expiry of the payment window cancels the order but keeps the door hold (DF-007-F004). Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, Q-007. Ref: DF-007-E016, DF-007-E017.",
+      "updatedAt": "2026-12-26T16:16:06.180Z"
+    },
+    {
+      "key": "DF-007/DS-062/UI-053",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design attaches the order summary to the scheduling step. In the source a payment-method step sits between scheduling and the summary, and whether that step belongs on the locker path, where transfer is the only method, is open under CF-005. A path straight from the sheet to the summary would also skip scheduling, contrary to DR-058; the product owner should confirm the screen order. Evidence: source verified (build 16); runtime pending; business decision pending: CF-005. Ref: DF-007-E009.",
+      "updatedAt": "2026-12-26T16:16:03.996Z"
+    },
+    {
+      "key": "DF-007/DS-067/UI-054",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the acceptance step the confirmation screen still shows the initial status, while acceptance is presented on the payment screen and on tracking. The design should state whether this screen updates on acceptance; until then its role here is ambiguous, and its payment label is open under CF-005. Evidence: source verified (build 16); runtime pending; business decision pending: CF-005. Ref: DF-007-E013.",
+      "updatedAt": "2026-12-26T16:16:06.313Z"
+    },
+    {
+      "key": "DF-007/DR-160",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A blurry receipt is a listed re-upload reason, and the source lists it. Which reasons need an additional explanation is open under Q-003 and Q-019, and the vendor form is decided in DF-009. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, Q-019. Ref: DF-007-E017, DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:13.230Z"
+    },
+    {
+      "key": "DF-007/UI-075",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The vendor package label with print and save options is part of the vendor dispatch flow and is decided in DF-009. In the source the label is reached from \"Ready For Delivery\"; it does not change the customer's locker checkout. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E026.",
+      "updatedAt": "2026-12-26T16:16:09.030Z"
+    },
+    {
+      "key": "DF-007/DS-181/UI-146",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At the add-to-cart step the Smart Shop help explains how to add an item and reach the cart; this is generic guidance that no open decision changes, and it is clear enough to implement. Implementation gap: the help exists in English and Arabic as six paragraphs rather than the designed ten steps, and the step layout cannot be compared because Figma is unavailable. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E001.",
+      "updatedAt": "2026-12-26T16:16:01.830Z"
+    },
+    {
+      "key": "DF-007/DR-194",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule warns in the cart to wait until the smart locker becomes available. The source shows no warning in the cart; unavailability appears after \"Go To Checkout\". When purchase is blocked by locker unavailability is open under Q-006, named on the rule, and CF-018. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006, CF-018. Ref: DF-007-E002, DF-007-E024.",
+      "updatedAt": "2026-12-26T16:16:13.629Z"
+    },
+    {
+      "key": "DF-007/DS-210",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design blocks or warns in the cart when locker delivery is unavailable. In the source the cart never blocks or warns; unavailability appears only after \"Go To Checkout\", at the sheet or the no-locker gate. Whether the cart should block, warn or only inform is open under CF-018 and Q-006. Evidence: source verified (build 16); runtime pending; business decision pending: CF-018, Q-006. Ref: DF-007-E002, DF-007-E004, DF-007-E024.",
+      "updatedAt": "2026-12-26T16:16:07.930Z"
+    },
+    {
+      "key": "DF-007/DS-060",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Without a live locker subscription the design leads the customer to a gate that offers to buy a locker. In the source the gate offers \"Buy a Locker\" and \"Back\" and no switch to address delivery. Whether the gate should also offer address delivery is open under Q-006 and CF-018. Implementation gap: liveness is judged on status alone, so a subscription past its end date still passes (DF-007-F006). Evidence: source verified (build 16); runtime pending; business decision pending: Q-006, CF-018. Ref: DF-007-E003, DF-007-E004, DF-007-E023.",
+      "updatedAt": "2026-12-26T16:16:02.914Z"
+    },
+    {
+      "key": "DF-007/DS-064/UI-146",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At the confirm step the help explains reviewing the summary and confirming the order. This guidance states no payment terms, so the open payment decisions do not change it, and it is clear enough to implement. Evidence: source verified (build 16); runtime pending. Ref: DF-007-E001.",
+      "updatedAt": "2026-12-26T16:16:05.196Z"
+    }
+  ]
+}

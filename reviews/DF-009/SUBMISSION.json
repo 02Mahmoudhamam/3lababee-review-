@@ -1,0 +1,782 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:40.073Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-009"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-009/DR-075",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Offering \"Verify Payment\" and \"Request Re-upload\" on the review screen is built, but whether the vendor is the reviewer, and whether a third outcome that rejects the payment exists, are open under Q-003 and CF-007. The rule should be approved together with those answers. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E007, DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:38.028Z"
+    },
+    {
+      "key": "DF-009/DS-083",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The customer's upload moving the order to \"Payment Under Review\", with the order staying under Pending until the vendor confirms, is explicit design and clear enough to build. Q-003 governs who verifies and what follows each review outcome, not this entry into review. Implementation gaps: the order under review sits in the Confirmed bucket instead of Pending (DF-009-F006), the proof record accepts a receipt link to any host (DF-008-F002), and receipts are publicly served (SYS-F014). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E002, DF-009-E007, DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:28.095Z"
+    },
+    {
+      "key": "DF-009/DS-081/UI-063",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At the confirmation step the dialog must capture the vendor's reason and send it with the rejection, within the designed 200-character allowance (DR-072). That behaviour is clear and appropriate. Implementation gap: the dialog is not built, so no reason is captured and the customer receives \"Reject\" as the reason (DF-009-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003, DF-009-E018, DF-009-F002.",
+      "updatedAt": "2026-12-26T16:16:27.530Z"
+    },
+    {
+      "key": "DF-009/DS-085/UI-066",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the review screen's role is to open the re-upload dialog from \"Request Re-upload\", which the build does. The screen's overall verdict stays with the reviewer outcomes that remain open under Q-003 and CF-007, as recorded at DS-084. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:29.363Z"
+    },
+    {
+      "key": "Q-002",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. Shop order to a locker (DF-007): CliQ or bank transfer only. Shop order to an address (DF-008): cash on delivery, or CliQ or bank transfer paid to the vendor. A transfer is due after the vendor accepts, within a payment window set by product and separate from the vendor response window; a request for a new receipt reopens that window; the order is paid when the vendor confirms the receipt against the amount and the order reference. Vendor side (DF-009): only transfer orders enter the receipt gate, and cash orders are confirmed at acceptance. Cash at delivery (DF-012): the captain sees the amount due and confirms collection before completing; the amount, the captain and the time are stored, the vendor sees the cash each captain holds, and cash orders stay out of shared deliveries until settlement between vendors is decided. Store gift (DF-020): paid by the sender like a locker shop order, goods and delivery fee included; the recipient never pays or sees the price. Locker gift: nothing is charged in the app; the courier fee is agreed with the courier, stated before the deposit, and the order is not labelled cash on delivery. Locker purchase (DF-027): CliQ or bank transfer to the platform after approval, within a time limit set by product; paid when operations confirm the receipt; activation waits for it; no card until a gateway is approved, and no cash.\nWhy: It reuses the built transfer gate and server rules. Source verified (build 16), runtime pending: a rejected receipt does not reopen the payment window (DF-008-F001); delivery confirmation marks cash paid with no collection record (DF-012-F007); the locker purchase app offers no payment step (DF-027-F001).\nBusiness impact: Customers know when and how to pay, vendors and operations can reconcile transfers and the cash captains hold, and no money is taken for locker purchases that may still be rejected.\nDecision owner: The authorized company decision-maker (commercial) decides methods, due times, windows and settlement. Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the window lengths, cash settlement between vendors, and refunds after payment (Q-008).",
+      "updatedAt": "2026-12-26T16:16:14.079Z"
+    },
+    {
+      "key": "CF-016",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: one vocabulary in the team list (DF-010), the assignment list (DF-009) and the replacement list (DF-018): Available, Busy, Waiting for shared order and Offline. Available and Waiting for shared order are assignable; Busy and Offline are not, enforced by the server (Q-012). The store's own trading availability, which reuses the same words today, takes different words such as Open, Busy and Closed. Prerequisite: availability is held per person, so a captain busy for one store is not shown as available to another.\nWhy: One word per state avoids assignment mistakes. Source verified (build 16), runtime pending: the same state reads \"online\" in the team list and \"Available\" in the assignment list (DF-009-E012), and availability is written per team row (DF-010-F007).\nBusiness impact: Vendors assign captains who can actually take the order, and no captain is double-booked across stores.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-012.",
+      "updatedAt": "2026-12-26T16:16:40.178Z"
+    },
+    {
+      "key": "DF-009/DR-073",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The accepted-order state should say \"Awaiting Customer Payment\" and explain what happens next. The designed and built footer says the order updates once payment is confirmed by the customer, although the vendor confirms it in this flow. Which payment event moves the order into review is open under Q-003, and the copy should follow that decision. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:37.745Z"
+    },
+    {
+      "key": "DF-009/DR-159",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "A 300-character allowance for the free-text re-upload reason is clear and sufficient to implement. The open question whether free text can be sent without a selected reason does not change the allowance. Implementation gap: the build limits the field to 200 characters and the server sets no limit (DF-009-F007). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E007, DF-009-E008, DF-009-F007.",
+      "updatedAt": "2026-12-26T16:16:39.545Z"
+    },
+    {
+      "key": "DF-009/DS-082",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Accepting a bank-transfer order should move it to \"Awaiting Customer Payment\"; the build does this after checking that the vendor has payable bank details, and confirms a cash order at once. Which orders must be paid before preparation and which payment event starts review are open under Q-002 and Q-003. Implementation gaps to carry: the payment deadline equals the vendor response window (DF-007-F005), and acceptance can race the response timeout (DF-009-F003). Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, Q-003. Ref: DF-009-E004, DF-009-E006, DF-009-E020.",
+      "updatedAt": "2026-12-26T16:16:27.662Z"
+    },
+    {
+      "key": "DF-009/DS-092",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening a confirmed order from Confirmed Orders is clear and built: a confirmed or cash-accepted order shows \"Start Preparing\", while an unpaid transfer order shows no action. Implementation gaps: unpaid accepted orders also appear in this list (DF-009-F006), the vendor has no cancel action after acceptance, and a paid order can be cancelled by any token holder (DF-007-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E002, DF-009-E003, DF-009-E014.",
+      "updatedAt": "2026-12-26T16:16:32.095Z"
+    },
+    {
+      "key": "DF-009/DS-096/UI-075",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step \"Continue\" on the label modal confirms that the label has been handled. The build keeps it always enabled; whether the vendor may continue before printing is the open part of DR-080 and does not change the designed flow. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E011.",
+      "updatedAt": "2026-12-26T16:16:34.179Z"
+    },
+    {
+      "key": "DF-009/DS-080",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "A deliberate rejection that first asks for a reason is the right design, because the customer must be told why the order was refused (DR-065). Implementation gap: \"Reject\" acts at once with no prompt or confirmation, so an accidental tap rejects the order and the stored reason is the fixed word \"Reject\" (DF-009-F002). The button should open the designed reason dialog before anything is sent. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003, DF-009-E018, DF-009-F002.",
+      "updatedAt": "2026-12-26T16:16:26.978Z"
+    },
+    {
+      "key": "DF-009/DS-095/UI-075",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The package QR label modal shows the order, amount, package code, QR, the print-or-download reminder, \"Print Label\", \"Download QR\", \"Continue\" and a close control, matching the design in both languages. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E011.",
+      "updatedAt": "2026-12-26T16:16:33.879Z"
+    },
+    {
+      "key": "DF-009/DS-080/UI-063",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"Reject Order\" dialog, with a reason field, \"Cancel\" and \"Reject Order\", is the right safeguard against accidental rejection and gives the customer an explanation. Implementation gap: no reject dialog exists in the app; the recorded search found none (DF-009-F002). The sample values drawn in the dialog belong to CF-014 and do not affect its behaviour. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003, DF-009-E018, DF-009-F002.",
+      "updatedAt": "2026-12-26T16:16:27.245Z"
+    },
+    {
+      "key": "Q-012",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Assignment (DF-009): for shop orders, the vendor or an administrator assigns one of the vendor's captains who is Available or Waiting for shared order; Busy and Offline captains are not assignable; buyer choice remains only for relay orders the buyer ships. Shared delivery (DF-010): the store owner opts in and both stores must opt in; radius and window come from presets within one server limit for vendors and administrators (defaults 5 km and 5 minutes, values for product to confirm); the radius is measured between shop addresses using the smaller value; \"Save Settings\" keeps the vendor on the screen with a confirmation; captains accept before joining a team; removal is refused while the captain carries the store's orders; availability is held per person, not per team. Replacement (DF-018): the vendor or an administrator may replace or remove the captain until delivery, choosing only Available or waiting captains; after pickup the new captain collects the parcel from the previous one; every change records a reason; the vendor is told of an administrator's change, and the customer when a captain already shown to them changes; captains cannot decline in this release; pay for a partial leg is a separate commercial decision.\nWhy: Source verified (build 16), runtime pending: a buyer can list the store's captains with their phone numbers and assign one (DF-009-F001), vendor removal ignores live orders (DF-010-F003), and the buyer can also replace the captain (DF-018-F001).\nBusiness impact: Vendors keep control of their dispatch, captain phone numbers stay private, and customers are told when their captain changes.\nDecision owner: The authorized company decision-maker (product and operations). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. DF-018 is held by it. Outstanding: preset values, pay for a partial leg, and whether captains may decline or release a job.",
+      "updatedAt": "2026-12-26T16:16:40.044Z"
+    },
+    {
+      "key": "DF-009/DR-156",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Vendor verification before preparation is enforced in the build for bank transfers. Which state follows an accepted proof and who may begin preparation are open under Q-002 and Q-003, and cash orders skip verification entirely, so the rule's scope is not yet settled. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, Q-003. Ref: DF-009-E007, DF-009-E008, DF-009-E010.",
+      "updatedAt": "2026-12-26T16:16:39.262Z"
+    },
+    {
+      "key": "CF-007",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision (DF-009): both variants request a replacement receipt with a reason, and the full-length button reads \"Submit\" instead of \"Reject Payment\". There is no terminal payment rejection; a paid order that must end goes through cancellation with a recorded refund (Q-003, Q-007).\nWhy: One action should carry one meaning, consistent with the built gate. Source verified (build 16), runtime pending: the compact dialog's \"Submit\" requests a new proof, and no terminal payment rejection exists (DF-009-E007, DF-009-E008).\nBusiness impact: Vendors cannot end an order they only meant to query, and customers receive a clear request for a new receipt.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is linked to Q-003 and Q-019.",
+      "updatedAt": "2026-12-26T16:16:40.110Z"
+    },
+    {
+      "key": "DF-009/UI-223",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "An empty cancelled-orders list in the build would also read \"No Ongoing Orders!\", which misdescribes a history of cancelled orders. The reviewer recommends a specific empty message; which summary lists ship, and their copy, are open under Q-022. Evidence: source verified (build 16); runtime pending; business decision pending: Q-022. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:36.528Z"
+    },
+    {
+      "key": "DF-009/DS-095/UI-074",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the preparing details screen must start label generation from \"Ready For Delivery\"; the build generates the package code first and shows a clear message if the label is not ready yet. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003, DF-009-E011.",
+      "updatedAt": "2026-12-26T16:16:33.745Z"
+    },
+    {
+      "key": "DF-009/DR-076",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "rejected",
+      "notes": "The rule gives the same re-upload step two different outcomes: the compact form ends in \"Submit\", which requests a replacement receipt, and the full-page version ends in \"Reject Payment\", which implies rejecting the payment. The handoff marks this interpretation as uncertain and records the contradiction as CF-007; as drawn, both layouts cannot be built without changing what happens to the order and what the customer is told. The product owner should choose one action under CF-007 and Q-003, and the design must use it in both layouts. Evidence: source verified (build 16); runtime pending; business decision pending: CF-007, Q-003. Ref: DF-009-E007, DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:38.162Z"
+    },
+    {
+      "key": "DF-009/DS-085/UI-067",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Reason for Re-upload\" modal shows the four designed reasons, a free-text field and \"Submit\". The text field accepts 200 characters, while the design allows 300 (DF-009-F007). Whether free text alone is enough without a selected reason is open under Q-003 and Q-019, so the modal's content is not yet final. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E008, DF-009-F007.",
+      "updatedAt": "2026-12-26T16:16:29.496Z"
+    },
+    {
+      "key": "DF-009/DS-093/UI-073",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Once preparation starts the order should appear on Preparing Orders, and the build's Preparing list shows orders in that state. The designed alternate landing on the preparing order details is also consistent with the build, which stays on the details. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:32.779Z"
+    },
+    {
+      "key": "DF-009/DR-065",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Telling the customer the vendor's rejection reason in a notification is an appropriate requirement and clear enough to implement. Implementation gap: the notification carries \"Reject\" as the reason because no reason is captured (DF-009-F002), and a second English-only status push follows (DF-009-F010). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E004, DF-009-E015, DF-009-F002.",
+      "updatedAt": "2026-12-26T16:16:37.212Z"
+    },
+    {
+      "key": "DF-009/DS-092/UI-071",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Confirmed Orders is a clear list of orders ready to prepare and is built from the confirmed bucket. Implementation gap: the build also lists accepted orders still awaiting payment, so the vendor sees orders that cannot yet be prepared (DF-009-F006). The list should hold only confirmed orders, as designed, or show the payment state on each card. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E001, DF-009-E002, DF-009-F006.",
+      "updatedAt": "2026-12-26T16:16:32.228Z"
+    },
+    {
+      "key": "DF-009/DS-085/UI-068",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "When the vendor asks for a replacement, the full-length variant offers \"Reject Payment\" instead of a request for a new receipt. Until CF-007 decides whether this action rejects the payment or requests a replacement, the variant's role at this step cannot be judged; the build has no such variant. Evidence: source verified (build 16); runtime pending; business decision pending: CF-007. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:29.629Z"
+    },
+    {
+      "key": "DF-009/DS-084/UI-066",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The compact \"Payment Proof Review\" layout shows the receipt, order summary, \"Verify Payment\" and \"Request Re-upload\", and it is clear as drawn. Who may verify, and whether the reviewer may reject outright rather than request a replacement, are open under Q-003 and CF-007. Implementation risk: the receipt image comes from a customer-registered link to any host (DF-008-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, CF-007. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:28.947Z"
+    },
+    {
+      "key": "DF-009/DR-081",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Assigning a ready order to one of the vendor's own captains from a list with vehicle and availability is built for the vendor. Whether a busy or offline captain can receive an assignment, and who besides the vendor may assign, are open under Q-012 and CF-016. Implementation gap: the buyer of a non-relay order can list the store's captains with phone numbers and assign one (DF-009-F001, High). Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-009-E012, DF-009-E013, DF-009-F001.",
+      "updatedAt": "2026-12-26T16:16:38.861Z"
+    },
+    {
+      "key": "DF-009/DS-094/UI-072",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The confirmed order details appear here as the alternate evidence path into a preparing order. After Start Preparing the build refreshes this screen into the preparing state, so the alternate path is consistent with the design. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003.",
+      "updatedAt": "2026-12-26T16:16:33.478Z"
+    },
+    {
+      "key": "DF-009/DR-078",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Keeping a cash order \"Not Paid\" until the captain confirms delivery is a sound rule, and the server follows it. The display shows \"PENDING\" outside the proof screen (DF-009-F008). Who reconciles cash when delivery fails is open under Q-002, which completes this rule. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-009-E001, DF-009-E020, DF-009-F008.",
+      "updatedAt": "2026-12-26T16:16:38.462Z"
+    },
+    {
+      "key": "DF-009/DS-088/UI-069",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the confirmation screen only needs a back control that returns to Pending Orders, which is a clear and appropriate exit. Implementation gap: the app-bar back lands on the order details instead (DF-009-F009). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E008, DF-009-F009.",
+      "updatedAt": "2026-12-26T16:16:30.628Z"
+    },
+    {
+      "key": "DF-009/DS-083/UI-065",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "After the upload the vendor should see \"Payment Proof Uploaded\" with \"Review\" and the \"Payment Under Review\" chip, which the build shows. The design pairs this state with a \"Cash\" payment method, which contradicts a transfer-proof review and is the open conflict CF-006. Approval should follow the product owner's decision under Q-002. Evidence: source verified (build 16); runtime pending; business decision pending: CF-006. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:28.363Z"
+    },
+    {
+      "key": "DF-009/DS-089/UI-060",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "\"Done\" lands on the vendor delivery dashboard, which is the right destination. The dashboard's design, with a fourth \"Deliveries\" tab that the build replaces with a card, is the open conflict CF-011, so the screen keeps no verdict here, as at DS-078. Evidence: source verified (build 16); runtime pending; business decision pending: CF-011. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:31.162Z"
+    },
+    {
+      "key": "DF-009/DS-094",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening a preparing order from Preparing Orders shows its details with \"Ready For Delivery\", which is clear and built as designed. No open decision affects this step. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E001, DF-009-E003.",
+      "updatedAt": "2026-12-26T16:16:33.079Z"
+    },
+    {
+      "key": "DF-009/DR-070",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Grouping pending orders under New, Today, Overdue and All with counts and badges would help the vendor prioritise, but \"Overdue\" has no definition and the vendor response window is itself inconsistent (DF-007-F005). The build has none of the grouping (DF-009-F005). The product owner should define overdue under Q-007 before the rule is approved. Evidence: source verified (build 16); runtime pending; business decision pending: Q-007. Ref: DF-009-E001, DF-009-E018, DF-009-F005.",
+      "updatedAt": "2026-12-26T16:16:37.345Z"
+    },
+    {
+      "key": "DF-009/DR-082",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Showing the captain, vehicle, estimated time and a tracking number after assignment is clear and built, and Q-012 does not change what the confirmation must show. The tracking number is the package code generated at Ready For Delivery. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E012.",
+      "updatedAt": "2026-12-26T16:16:38.994Z"
+    },
+    {
+      "key": "DF-009/DS-090/UI-069",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the confirmation screen offers \"Start Preparing Order\", whose outcome depends on the preparation transition still open under Q-003. If the product owner confirms that verification leads straight to preparation, the control can be approved; the build's control moves the order but returns to the previous list (DF-009-F009). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:31.428Z"
+    },
+    {
+      "key": "DF-009/DS-091/UI-070",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The order summary fragment with \"Payment Status\" reading \"Not Paid\" is the right message for an unpaid cash order. The build shows \"Not Paid\" only on the proof review screen; cards and details show \"PENDING\" (DF-009-F008). Approval waits for Q-002 on who confirms cash and what follows a failed delivery. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-009-E001, DF-009-E008, DF-009-F008.",
+      "updatedAt": "2026-12-26T16:16:31.962Z"
+    },
+    {
+      "key": "DF-009/DS-078/UI-061",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Pending Orders is designed with New, Today, Overdue and All tabs, counts and \"New\" or \"Overdue\" badges. The build shows one flat list with no tabs or badges (DF-009-F005), and no rule defines when a pending order becomes overdue. The screen should be approved once the product owner defines overdue under Q-007 and confirms the tab set under CF-011. Evidence: source verified (build 16); runtime pending; business decision pending: Q-007, CF-011. Ref: DF-009-E001, DF-009-E018, DF-009-F005.",
+      "updatedAt": "2026-12-26T16:16:26.413Z"
+    },
+    {
+      "key": "DF-009/UI-059",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The customer \"Tracking\" screen with the status timeline and \"Delivery Partner\" card belongs to DF-007 and DF-008, where its verdict is recorded. From this flow, a rejected order shows a banner without the vendor's reason, so the reason required by DR-065 never reaches the tracking view (DF-009-F002). The reviewer recommends showing the reason there once the reject dialog exists. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E019, DF-009-F002.",
+      "updatedAt": "2026-12-26T16:16:35.712Z"
+    },
+    {
+      "key": "DF-009/DS-096",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Continue should mark the order ready and take the vendor to the Ready For Delivery list. The build marks the order ready, generates locker credentials where a locker is set and requests auto-assignment. Implementation gaps: the vendor stays on the order details, no Ready For Delivery list exists because ready orders sit under Out for Delivery, and the administrator path skips credentials and auto-assignment (DF-009-F004, DF-009-F006, DF-009-F009). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E002, DF-009-E010, DF-009-E011.",
+      "updatedAt": "2026-12-26T16:16:34.029Z"
+    },
+    {
+      "key": "DF-009/DS-079/UI-062",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The pending order details show the order summary, customer, financial summary, status and the two designed actions, which is what the vendor needs to decide on the order. The payment-method value disputed under CF-006 matters for the payment branch at DS-082, not for opening the order, so it does not prevent approval here. The source builds the screen and both actions. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003.",
+      "updatedAt": "2026-12-26T16:16:26.845Z"
+    },
+    {
+      "key": "DF-009/DR-189",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "One review layout includes \"Reject Payment\"; the build has only the layout without it. Which layout should support rejection, and whether rejection differs from requesting a replacement, is open under CF-007 and Q-003, so its absence in the build is not recorded as a defect. Evidence: source verified (build 16); runtime pending; business decision pending: CF-007. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:39.961Z"
+    },
+    {
+      "key": "DF-009/DS-090/UI-073",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Preparing Orders is the right landing list once preparation starts, and the build has a Preparing list fed by the preparing bucket. Implementation gap: Start Preparing from the confirmation screen does not navigate to it (DF-009-F009). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E001, DF-009-E002, DF-009-F009.",
+      "updatedAt": "2026-12-26T16:16:31.561Z"
+    },
+    {
+      "key": "DF-009/DS-097",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening a ready order should show its details with the captain-assignment action. The build shows \"Assign a Captain\" for a ready order, reached from Out for Delivery instead of a Ready list (DF-009-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E001, DF-009-E003, DF-009-F006.",
+      "updatedAt": "2026-12-26T16:16:34.463Z"
+    },
+    {
+      "key": "DF-009/DS-099",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Assign Captain should hand the order to the selected captain and show \"Captain Assigned!\". The build locks the order and checks the store, the ready state and the captain's membership and availability; with shared delivery on, it holds the captain for a matching window. Whether waiting captains may take another order and how shared delivery works are open under Q-012. Implementation gap: the buyer can also assign (DF-009-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-009-E012, DF-009-E013, DF-009-F001.",
+      "updatedAt": "2026-12-26T16:16:35.312Z"
+    },
+    {
+      "key": "DF-009/DS-087",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Verify Payment should confirm the payment and move the order to the Confirmed card, and the build does so with the reviewer and time recorded. Who verifies a transfer proof is open under Q-003; the build lets the store owner confirm receipt into an account the vendor controls (SYS-F007). The confirmation neither locks nor re-checks the order status, so it can race cancellation or expiry (DF-009-F003). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E007, DF-009-E017.",
+      "updatedAt": "2026-12-26T16:16:30.079Z"
+    },
+    {
+      "key": "Q-003",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, with one rule for orders and subscriptions. The vendor, as the account holder, verifies the transfer receipt within a review time set by product, and either confirms the payment or asks for a new receipt with a reason (invalid proof, amount mismatch, unclear). What the DF-001 and DF-002 contexts call a rejection is this reason-coded request; no outcome is terminal. Each request for a new receipt gives the customer a fresh upload window. While a receipt awaits review the customer's deadline is paused, and overdue reviews move to an operations queue in the CMS. Orders (DF-009): confirmation moves the order to confirmed so preparation can start. Subscriptions (DF-001, DF-002, DF-006): confirmation activates the subscription and notifies the customer; unlike orders, the build does not pause expiry during review, so that pause must be added. A paid order or subscription ends only through cancellation with a recorded refund (Q-007, Q-008).\nWhy: Only the account holder can confirm that the money arrived, and the build already supports vendor verification; the gap is ownership of stalled reviews. Source verified (build 16), runtime pending: subscription requests expire while a receipt awaits review and late confirmations are refused (DF-001-F001); a new-proof request on an order does not reopen the window (DF-008-F001); no CMS page exists for the overdue-review queue (SYS-F004).\nBusiness impact: Customers who paid on time are no longer expired or stranded, vendors keep control of verification, and operations gain a safety net for reviews that stall.\nDecision owner: The authorized company decision-maker (product and commercial). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the vendor review time, the upload window, staffing of the operations queue, and the screen wording (Q-019, CF-007).",
+      "updatedAt": "2026-12-26T16:15:09.699Z"
+    },
+    {
+      "key": "DF-009/DR-077",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The three exits after verification (Start Preparing to the Preparing list, Done to the dashboard, back to Pending Orders) are clear individually, and Done matches the build. Start Preparing and back land on other screens in the build (DF-009-F009). The rule is tagged as financial policy tied to Q-003, which decides the transition after verification, so the reviewer keeps it open. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E008, DF-009-F009.",
+      "updatedAt": "2026-12-26T16:16:38.312Z"
+    },
+    {
+      "key": "DF-009/DS-089/UI-069",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the confirmation screen's \"Done\" must take the vendor to the dashboard, and the build returns to the vendor home. The exit is clear and independent of who verifies payment. Implementation gap: which home tab appears after \"Done\" needs a runtime check. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:31.028Z"
+    },
+    {
+      "key": "DF-009/DS-083/UI-064",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Until the customer uploads, the vendor sees \"Awaiting Customer Payment\"; this is the waiting state that the upload at this step ends. Its footer, which credits the customer with confirming payment, and the cash value in the design remain open under Q-003 and CF-006, as recorded for the same screen at DS-082. The reviewer recommends approving it together with the wording decision. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, CF-006. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:28.229Z"
+    },
+    {
+      "key": "DF-009/DS-090",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Start Preparing Order from the confirmation should move the order to Preparing and open Preparing Orders. The build moves the order but returns to the list the vendor came from (DF-009-F009), and the app path sends the customer no push, unlike the administrator path (DF-009-F004). Which preparation transition follows verification is part of Q-003, so the step stays open. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E008, DF-009-E010.",
+      "updatedAt": "2026-12-26T16:16:31.295Z"
+    },
+    {
+      "key": "DF-009/DS-098",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Assign a captain from the ready order should open the vendor's captain list. The ticket names the vendor as the actor, so the step is clear enough to build; the open parts of Q-012 (shared delivery, replacement and status meanings) are judged at DS-099 and DR-081. Implementation gap: the buyer of a non-relay order sees the same button and an order-scoped list with captain phone numbers (DF-009-F001, High). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E012, DF-009-E013, DF-009-F001.",
+      "updatedAt": "2026-12-26T16:16:34.911Z"
+    },
+    {
+      "key": "DF-009/DS-079",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Selecting a pending order card opens its details with \"Accept Order\" and \"Reject Order\", which is the designed path and clear enough to build. The source loads the details only for parties to the order, and a busy overlay blocks repeated taps while an action runs. Implementation gap: the order total is the cart price stored when the item was added (DF-026-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E001, DF-009-E003, DF-009-E004.",
+      "updatedAt": "2026-12-26T16:16:26.563Z"
+    },
+    {
+      "key": "DF-009/DS-082/UI-064",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "\"Awaiting Customer Payment\" is the right landing state after accepting a transfer order, but its footer says the order updates once the payment \"is confirmed by the customer\", while in this flow the vendor confirms it (DR-073). The design also shows a cash payment method on this state (CF-006). Both points should be settled under Q-003 and Q-002 before approval. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, CF-006. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:27.963Z"
+    },
+    {
+      "key": "Q-007",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: the app's stricter rules become the server's contract, with one guarded server path per transition. An order is overdue once its vendor response deadline has passed. Rejection requires a reason from a short list, plus optional text. The customer cancels freely before payment; after payment, cancellation records the refund owed (Q-008). After acceptance the vendor may cancel with a reason, which records any refund owed and informs the customer. Captain removal (DF-010): removal and suspension are refused while the captain carries the store's assigned or picked-up orders, with a message giving the count and the way to reassign; the store owner and operations may reassign, and the captain is told when removed. Cash collection, failed hand-over and returns follow the Q-002, Q-013 and CF-017 answers.\nWhy: Source verified (build 16), runtime pending: the server lets the customer cancel up to in-transit with no ownership check and no refund record (DF-007-F003); order transitions are not serialised (DF-009-F003); vendor removal hides live orders from the captain while the order still shows that captain (DF-010-F003).\nBusiness impact: Paying customers are protected, vendors gain a legitimate way to cancel an order they cannot fulfil, and every change is attributable for support.\nDecision owner: The authorized company decision-maker (product and commercial). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the rejection and cancellation reason lists, the timeout windows, and the refund rules under Q-008.",
+      "updatedAt": "2026-12-26T16:16:40.011Z"
+    },
+    {
+      "key": "DF-009/DS-081",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Entering a reason and confirming should reject the order and notify the customer with that reason; the design is clear and matches DR-065. Implementation gap: the server stores and pushes the fixed note, so the customer reads \"The vendor rejected your order. Reason: Reject\", followed by a second English status push, and the tracking screen shows a rejected banner without any reason (DF-009-F002, DF-009-F010). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E004, DF-009-E015, DF-009-E019.",
+      "updatedAt": "2026-12-26T16:16:27.381Z"
+    },
+    {
+      "key": "DF-009/DS-091/UI-069",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design places the cash note next to \"Payment Verified!\", but in the build a cash order never passes through proof verification: it is confirmed on acceptance. Whether a cash order should ever reach this screen is the open conflict CF-006 under Q-002, so this pairing cannot be approved as drawn. Evidence: source verified (build 16); runtime pending; business decision pending: CF-006. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:31.829Z"
+    },
+    {
+      "key": "CF-011",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: one vendor shell for every vendor role, as built: three bottom tabs (Dashboard, My Products, My Shop) with the Delivery card on the dashboard; the counter reads \"Preparing Orders\", and the shorter \"Preparing\" is acceptable if used consistently; task screens such as Assign Captain have no bottom bar. A fourth Deliveries tab only if product prefers it, decided with the Q-018 navigation entries.\nWhy: It matches the build and the state names vendors see elsewhere. Source verified (build 16), runtime pending: counters Pending, Preparing, Confirmed and Out for Delivery, three tabs, and no tab bar on Assign Captain (DF-009-E001, DF-010-E001).\nBusiness impact: Vendors meet one navigation model, and design and build stop diverging.\nDecision owner: The authorized company decision-maker (product, with Q-018). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is linked to Q-018.",
+      "updatedAt": "2026-12-26T16:16:40.144Z"
+    },
+    {
+      "key": "DF-009/DS-082/UI-062",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At acceptance the details screen decides which payment branch follows, so the payment method it shows matters here. The design shows \"Cash\" on an order that then waits for a transfer proof, which is the open conflict CF-006. The build opens the vendor payment-details form when bank details are missing and then retries. The product owner should decide under Q-002 whether a cash order can ever enter transfer-proof review. Evidence: source verified (build 16); runtime pending; business decision pending: CF-006. Ref: DF-009-E003, DF-009-E006.",
+      "updatedAt": "2026-12-26T16:16:27.813Z"
+    },
+    {
+      "key": "DF-009/UI-208",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This Sites board shows pending orders grouped by category; the handoff marks its navigation endpoint as unverified, and no category grouping exists in the build. No step in this flow establishes whether category grouping is in scope. The product owner should confirm the screen's purpose and entry point under Q-022 before a verdict. Evidence: source verified (build 16); runtime pending; business decision pending: Q-022. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:35.845Z"
+    },
+    {
+      "key": "DF-009/DR-158",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The hand-drawn note moves the order to Confirmed after vendor verification, and the build does this. Which payment decision moves the order to Confirmed is open under Q-003, and the confirmation is not serialised against expiry or cancellation (DF-009-F003). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E007, DF-009-F003.",
+      "updatedAt": "2026-12-26T16:16:39.396Z"
+    },
+    {
+      "key": "DF-009/DS-088/UI-061",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Back is designed to land on Pending Orders, which is reasonable, but in the build the verified order is no longer in that list: it sits under Confirmed (DF-009-F006). The list itself carries the open tab and overdue decisions recorded at DS-078 under Q-007 and CF-011, so this use of the screen keeps no verdict. Evidence: source verified (build 16); runtime pending; business decision pending: Q-007. Ref: DF-009-E002, DF-009-F006.",
+      "updatedAt": "2026-12-26T16:16:30.762Z"
+    },
+    {
+      "key": "DF-009/DS-083/UI-058",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "\"Order Approved\", with the vendor's transfer details and \"Submit Payment Proof\", is a customer screen assessed in DF-007 and DF-008, where its verdict belongs. From the vendor side, the instructions come from the vendor's current bank details, which the vendor controls (SYS-F007), and which checkout branches show them is open under Q-002. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-009-E006, DF-009-E007.",
+      "updatedAt": "2026-12-26T16:16:28.512Z"
+    },
+    {
+      "key": "DF-009/DS-085",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Request Re-upload opens \"Reason for Re-upload\" with four quick reasons and free text, matching the designed reasons. Whether a replacement request reopens the payment window, how many retries are allowed and which notification follows are open under Q-003; the dialog also does not tell the vendor how much payment time remains. Implementation gap: the free text is limited to 200 characters instead of the designed 300 (DF-009-F007). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E008, DF-009-F007.",
+      "updatedAt": "2026-12-26T16:16:29.229Z"
+    },
+    {
+      "key": "DF-009/DS-094/UI-074",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "When opened from the Preparing list, the preparing order details show \"Ready For Delivery\" as the single next action, which is what the vendor needs before printing the package label. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003.",
+      "updatedAt": "2026-12-26T16:16:33.345Z"
+    },
+    {
+      "key": "DF-009/DS-092/UI-072",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The confirmed order details with \"Start Preparing\" give the vendor the one action this step needs. The build shows the button for confirmed orders and accepted cash orders and withholds it while a transfer is unpaid, which is the right safeguard. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003.",
+      "updatedAt": "2026-12-26T16:16:32.362Z"
+    },
+    {
+      "key": "DF-009/DS-098/UI-078",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Assign Captain labels captains \"Available\", \"Busy\" and \"Offline\", while the team list calls the same state \"online\" and adds \"waiting for shared order\"; the design also shows a different tab bar here (CF-011). How each status affects assignment is open under CF-016 and Q-012, so the list cannot be approved yet. The build dims busy and offline captains and keeps the list live. Evidence: source verified (build 16); runtime pending; business decision pending: CF-016. Ref: DF-009-E012.",
+      "updatedAt": "2026-12-26T16:16:35.178Z"
+    },
+    {
+      "key": "DF-009/DS-097/UI-077",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The ready order details with the captain-assignment button are clear. The design label reads \"Assign a Captine\" and should be corrected to \"Assign a Captain\", the wording the build already uses. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003, DF-009-E012.",
+      "updatedAt": "2026-12-26T16:16:34.762Z"
+    },
+    {
+      "key": "DF-009/DS-078",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening Pending Orders from the vendor dashboard is a clear and appropriate entry to this flow, and the step does not depend on the open tab and counter decisions, which govern the list screen (UI-061) and DR-070. Implementation gap: the list is one flat bucket with no New, Today, Overdue or All grouping (DF-009-F005), and the dashboard order endpoints take the store from the request without checking the caller (SYS-F013). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E001, DF-009-E002, DF-009-F005.",
+      "updatedAt": "2026-12-26T16:16:26.129Z"
+    },
+    {
+      "key": "DF-009/DS-097/UI-076",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the Ready For Delivery list must open a ready order. The design is clear; the build serves the step from Out for Delivery, so the vendor has to pick ready orders out of a mixed list (DF-009-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E001, DF-009-E002.",
+      "updatedAt": "2026-12-26T16:16:34.612Z"
+    },
+    {
+      "key": "DF-009/DS-099/UI-079",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "\"Captain Assigned!\" shows captain, vehicle, estimated time and tracking number, meeting acceptance criterion AC-4 and DR-082; the tracking number is the package code. The screen is clear, and DF-012 and DF-018 take over from it. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E012.",
+      "updatedAt": "2026-12-26T16:16:35.578Z"
+    },
+    {
+      "key": "DF-009/DR-072",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The Reject Order dialog asking for a reason, with a visible 200-character allowance, is clear and gives the customer the explanation DR-065 requires. Q-007 may add predefined reasons, which would extend the dialog without changing this rule. Implementation gap: the dialog is not built (DF-009-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003, DF-009-E018, DF-009-F002.",
+      "updatedAt": "2026-12-26T16:16:37.611Z"
+    },
+    {
+      "key": "DF-009/DS-091",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A cash order should show \"Not Paid\" until the captain confirms delivery; the server keeps the payment pending and records it as paid on captain delivery. Order cards and details show the raw value \"PENDING\" instead of \"Not Paid\" (DF-009-F008), and who reconciles cash when delivery fails is open under Q-002. The design also leaves this state unconnected in the diagram. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-009-E001, DF-009-E020, DF-009-F008.",
+      "updatedAt": "2026-12-26T16:16:31.695Z"
+    },
+    {
+      "key": "DF-009/DR-034",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule describes a vendor dashboard with four counters, \"Manage Services\", an Orders Summary and two promos. The build has the counters, the card and the promos, but its summary lists Delivered, Cancelled and Delivery failed with no \"Returned\" entry. Which tab set and counter names ship is open under Q-018 and CF-011, and returns belong to Q-007. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:37.078Z"
+    },
+    {
+      "key": "DF-009/DR-079",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "\"Start Preparing\" changing the status to Preparing and moving the order to the Preparing card is clear and built. Implementation gap: the app path does not notify the customer, while the administrator path does and bypasses other effects (DF-009-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E002, DF-009-E010, DF-009-F004.",
+      "updatedAt": "2026-12-26T16:16:38.595Z"
+    },
+    {
+      "key": "DF-009/UI-219",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The empty state for \"Packaging\" orders uses a counter name that conflicts with \"Preparing Orders\" elsewhere (CF-011). The build shows one generic \"No Ongoing Orders!\" message for every list, so no list-specific empty state exists. The product owner should settle the counter name under CF-011 and the empty-state wording under Q-022. Evidence: source verified (build 16); runtime pending; business decision pending: CF-011. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:35.979Z"
+    },
+    {
+      "key": "DF-009/DS-084/UI-068",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The full-length review variant ends in \"Reject Payment\", while the compact layout requests a replacement receipt. The build has only the compact layout, which is not recorded as missing because the conflict is unresolved. The product owner should decide under CF-007 and Q-003 whether this variant exists and what its action does to the order and to the customer. Evidence: source verified (build 16); runtime pending; business decision pending: CF-007. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:29.096Z"
+    },
+    {
+      "key": "DF-009/DR-154",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The transfer instructions say the vendor's payment details appear after vendor approval, which the build follows by showing them only once the order is accepted. Which checkout branches show transfer details is open under Q-002, and the details come from bank data the vendor controls (SYS-F007). Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-009-E006, DF-009-E007.",
+      "updatedAt": "2026-12-26T16:16:39.128Z"
+    },
+    {
+      "key": "DF-009/UI-220",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "An empty Confirmed Orders list should say that no orders are waiting to be prepared. The build reuses the generic \"No Ongoing Orders!\" message, which is acceptable but not specific, and the board's control destinations are unresolved in the handoff. The reviewer recommends confirming the empty-state copy per list under Q-022. Evidence: source verified (build 16); runtime pending; business decision pending: Q-022. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:36.128Z"
+    },
+    {
+      "key": "DF-009/DS-088",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Back from \"Payment Verified!\" returning the vendor to Pending Orders, the list they started from, is a clear exit that does not depend on who verifies payment. Implementation gap: the build returns to the order details, now confirmed, instead of the list (DF-009-F009). The product owner may still prefer the details screen, but the design as drawn can be built. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E002, DF-009-E008, DF-009-F009.",
+      "updatedAt": "2026-12-26T16:16:30.479Z"
+    },
+    {
+      "key": "DF-009/DS-093",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Start Preparing changes the status to Preparing and moves the order to the Preparing card, as designed and as DR-079 states; the build refuses an unpaid bank transfer. Implementation gap: the app path sends the customer no push, while the administrator path does and skips other effects (DF-009-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003, DF-009-E010, DF-009-F004.",
+      "updatedAt": "2026-12-26T16:16:32.496Z"
+    },
+    {
+      "key": "DF-009/UI-221",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The handoff lists this \"Out for delivery\" empty state under the customer actor, while this flow would use it from the vendor's Out for Delivery list, and its navigation endpoint is unverified. The build shows the generic \"No Ongoing Orders!\" message. The product owner should confirm which role and list this state belongs to under Q-022. Evidence: source verified (build 16); runtime pending; business decision pending: Q-022. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:36.261Z"
+    },
+    {
+      "key": "DF-009/DS-099/UI-078",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the assignment step the list must let the vendor pick an eligible captain; the build allows available captains and those waiting for a shared order. Whether a captain waiting for a shared order may be assigned is open under Q-012 and CF-016, so the selection rule on this screen is not final. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-009-E012.",
+      "updatedAt": "2026-12-26T16:16:35.445Z"
+    },
+    {
+      "key": "DF-009/DS-084",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Tapping \"Review\" should open \"Payment Proof Review\" with the receipt, an order summary and the review actions; the build provides one such layout. Which outcomes the reviewer may choose, and whether the full-length variant with \"Reject Payment\" exists, are open under Q-003 and CF-007. Implementation risk: the receipt is rendered from the link the customer registered, which can point to any host (DF-008-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, CF-007. Ref: DF-009-E007, DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:28.662Z"
+    },
+    {
+      "key": "DF-009/UI-234",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This item is a vendor order overview embedded as an image on the Sites board. The image could not be inspected from the handoff, so its content cannot be compared with the build's order screens, and no verdict is possible until it is supplied in a viewable form or replaced by a framed design. Evidence: source verified (build 16) for the order screens only; runtime pending. Ref: DF-009-E001, DF-009-E003.",
+      "updatedAt": "2026-12-26T16:16:36.930Z"
+    },
+    {
+      "key": "DF-009/DR-071",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Accepting or rejecting a pending order from its details is clear and built, and the order state machine under Q-007 does not change this basic vendor choice. Implementation gap: the reject branch skips the reason dialog (DF-009-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003, DF-009-E004.",
+      "updatedAt": "2026-12-26T16:16:37.478Z"
+    },
+    {
+      "key": "DF-009/DS-078/UI-060",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the vendor delivery dashboard must lead to Pending Orders, and the build's Pending Orders counter does. The design shows a fourth bottom tab \"Deliveries\", while the build reaches deliveries through a card and keeps three tabs. The product owner should settle the tab set and counter names under CF-011 (Q-007) before this screen is approved. Evidence: source verified (build 16); runtime pending; business decision pending: CF-011. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:26.263Z"
+    },
+    {
+      "key": "DF-009/DS-080/UI-062",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the pending order details only need to offer \"Reject Order\" and open the reason dialog, which is clear and consistent with the design. The cash payment-method value under CF-006 does not affect rejection. Implementation gap: the build rejects immediately instead of opening the dialog (DF-009-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003, DF-009-F002.",
+      "updatedAt": "2026-12-26T16:16:27.112Z"
+    },
+    {
+      "key": "DF-009/DS-079/UI-061",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step Pending Orders only needs each card to open the order details, which the build does. The screen's verdict stays tied to the undefined tab grouping and overdue badge recorded for the same screen at DS-078 (DF-009-F005). The reviewer recommends deciding the tab set and the overdue threshold under CF-011 and Q-007, after which this use of the screen can be approved. Evidence: source verified (build 16); runtime pending; business decision pending: Q-007. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:26.713Z"
+    },
+    {
+      "key": "DF-009/DS-084/UI-065",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the \"Payment Under Review\" state only needs its \"Review\" control to open the proof review, which the build does. The screen still carries the cash payment-method conflict recorded at DS-083 (CF-006), so the reviewer keeps it open rather than approving one use of a disputed state. Evidence: source verified (build 16); runtime pending; business decision pending: CF-006. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:28.812Z"
+    },
+    {
+      "key": "DF-009/DS-086",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Submitting a reason should ask the customer for a new receipt; the build records the request and pushes the reason to the customer. The payment deadline is not reopened, so a late request can lead to the cancellation of an order the customer has paid (DF-008-F001); retry limits and the window after a replacement request are open under Q-003. A concurrent verification from another device is not serialised (DF-009-F003). Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E007, DF-009-E009, DF-009-E015.",
+      "updatedAt": "2026-12-26T16:16:29.780Z"
+    },
+    {
+      "key": "DF-009/DS-096/UI-076",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "A Ready For Delivery list is a clear and useful landing point that separates orders waiting for a captain from those already out. Implementation gap: the build has no such list; ready orders are listed under Out for Delivery with assigned and in-transit orders (DF-009-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E001, DF-009-E002, DF-009-F006.",
+      "updatedAt": "2026-12-26T16:16:34.312Z"
+    },
+    {
+      "key": "DF-009/DS-093/UI-072",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the confirmed details screen must send the preparation request and refresh to Preparing with \"Ready For Delivery\", which the build does. Implementation gap: the customer is not notified on this path (DF-009-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003, DF-009-E010.",
+      "updatedAt": "2026-12-26T16:16:32.630Z"
+    },
+    {
+      "key": "DF-009/DS-098/UI-077",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the ready details screen must open Assign Captain for the vendor, and the build's button does so. Implementation gap: the same button is shown to the buyer on non-relay orders (DF-009-F001), and the design label typo noted at DS-097 applies here too. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003, DF-009-F001.",
+      "updatedAt": "2026-12-26T16:16:35.045Z"
+    },
+    {
+      "key": "DF-009/DS-089",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Done returning the vendor to the delivery dashboard is a clear exit after verification and does not depend on the open payment decisions. The build returns to the vendor home shell; which tab then shows is not established from the source. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E001, DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:30.895Z"
+    },
+    {
+      "key": "DF-009/DS-095",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Ready For Delivery should generate the package label and remind the vendor to print or download the QR code, which must go on the package. The build generates the label and opens a dialog with the reminder, \"Print Label\", \"Download QR\" and \"Continue\" in English and Arabic, meeting acceptance criterion AC-3. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E011.",
+      "updatedAt": "2026-12-26T16:16:33.611Z"
+    },
+    {
+      "key": "DF-009/DR-074",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The rule is explicit design text: after upload the order shows \"Payment Under Review\" and remains under Pending until the vendor verifies, which is clear and consistent with DS-083 and DS-087. Implementation gap: the build files accepted orders, including those under review, under Confirmed (DF-009-F006). Adopting the build's grouping instead would be a product decision under Q-003; the design as written can be built. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E002, DF-009-E008, DF-009-F006.",
+      "updatedAt": "2026-12-26T16:16:37.880Z"
+    },
+    {
+      "key": "DF-009/DR-161",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Missing transfer reference, incorrect amount and wrong or incomplete proof are appropriate reasons and are listed in the build. The open question whether more than one reason can be sent affects selection, not the list itself. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E007, DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:39.829Z"
+    },
+    {
+      "key": "CF-006",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision (DF-009): a cash order never enters transfer-proof review. The vendor order detail shows the order's actual method: \"CliQ / Bank Transfer\" on Awaiting Customer Payment and Payment Under Review (UI-064, UI-065), and, on the pending order detail (UI-062), whichever method the customer chose. Mixed cash and transfer payments are not introduced.\nWhy: Only transfer orders enter the receipt gate, and a cash order is confirmed in the acceptance transaction, so the design label is a copy error rather than a mixed payment model. Source verified (build 16), runtime pending (DF-009-E004, DF-009-E020).\nBusiness impact: A vendor reviewing a receipt sees the correct method and is not led to expect cash from the customer.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It needs a design correction only and is linked to Q-002.",
+      "updatedAt": "2026-12-26T16:16:40.077Z"
+    },
+    {
+      "key": "DF-009",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The designed vendor journey for a shop order, from Pending Orders through rejection, transfer-proof review, preparation, the package QR label and captain assignment, is coherent and mostly clear enough to build. It is implemented in the supplied source but was not observed in build 19, because runtime inspection stopped at sign-in. The flow stays Notes only because the payment-review, cash and captain-assignment branches depend on open decisions, and one rule (DR-076) must be redesigned.\n\nMain strengths: Order details offer \"Accept Order\" and \"Reject Order\" as designed; the re-upload dialog lists the four designed reasons; the QR label reminder appears in English and Arabic before dispatch; \"Captain Assigned!\" shows captain, vehicle, estimated time and tracking number; and an unpaid bank transfer cannot enter preparation.\n\nMaterial gaps: Reject Order has no reason prompt and the customer is told the reason is \"Reject\" (DF-009-F002). The buyer of a shop order can list the store's captains with phone numbers and assign one (DF-009-F001, High). Order and payment transitions are not serialised against the expiry jobs (DF-009-F003). Start Preparing and Ready For Delivery have two server paths with different effects (DF-009-F004). The re-upload reason allows 200 characters instead of 300 (DF-009-F007), and a cash order shows \"PENDING\" instead of \"Not Paid\" (DF-009-F008).\n\nBlocking decisions: Q-003 (who verifies proof and which state follows each outcome), Q-002 (cash and payment timing), Q-007 (order state machine, overdue and rejection reasons) and Q-012 (assignment authority and shared delivery), with CF-006, CF-007, CF-011 and CF-016. DR-076 is rejected because it gives one step two contradictory actions; CF-007 should settle it.\n\nRemaining implementation risks: duplicated English status pushes (DF-009-F010), list buckets that differ from the design (DF-009-F006), three exits that land on other screens (DF-009-F009), and no runtime evidence for any vendor step.\n\nRecommendation: Correct DF-009-F001 and DF-009-F002 first, serialise the order and payment transitions, and keep one server path for preparation and readiness. The product owner should decide Q-003 and CF-007 so the payment-review items can be finalised. Retest the flow on build 19 with test accounts in an isolated environment. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003, Q-002, Q-007, Q-012.",
+      "updatedAt": "2026-12-26T16:16:40.328Z"
+    },
+    {
+      "key": "DF-009/DS-087/UI-069",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Payment Verified!\" confirmation with \"Start Preparing Order\" and \"Done\" is clear and built. It stays open at this step because it presents the outcome of a verification whose owner and follow-on state are undecided under Q-003; if an administrator or external evidence must confirm payment, its wording and actions change. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:30.345Z"
+    },
+    {
+      "key": "DF-009/DS-087/UI-066",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At verification the review screen's \"Verify Payment\" is protected against double taps, which suits a money action. Whether the vendor is the right party to press it is the open part of Q-003, so the screen keeps no verdict at this step. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:30.212Z"
+    },
+    {
+      "key": "DF-009/DS-086/UI-067",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At submission the modal sends one reason with an optional note, and text without a selected reason is filed as an \"other\" reason. Whether the vendor may send more than one reason (DR-161) and whether the modal should show the remaining payment time are open under Q-003. The reviewer recommends deciding both before approval. Evidence: source verified (build 16); runtime pending; business decision pending: Q-003. Ref: DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:29.931Z"
+    },
+    {
+      "key": "DF-009/DR-080",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Telling the vendor to print or download the package QR code and place it on the package is clear and built in both languages. Whether \"Continue\" should be blocked until the label is printed is the open product question under Q-007 and Q-005; the build does not enforce printing. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E011.",
+      "updatedAt": "2026-12-26T16:16:38.728Z"
+    },
+    {
+      "key": "DF-009/UI-222",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "For delivered orders the generic message \"No Ongoing Orders!\" is inaccurate, because delivered orders are not ongoing. A list-specific empty state should be defined; the board's destinations are unresolved under Q-022. Evidence: source verified (build 16); runtime pending; business decision pending: Q-022. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:36.395Z"
+    },
+    {
+      "key": "DF-009/UI-224",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The handoff lists this Returns empty state under the customer actor, and the vendor dashboard summary in the build has no Returns entry, although DR-034 includes \"Returned\". Returns are part of the open order state machine under Q-007, so the state cannot be judged until returns are in scope. Evidence: source verified (build 16); runtime pending; business decision pending: Q-007. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:36.661Z"
+    },
+    {
+      "key": "DF-009/DS-094/UI-073",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step Preparing Orders must list orders in preparation and open each one, and the build's list does both. The screen is consistent with its use at DS-090 and DS-093. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:33.211Z"
+    },
+    {
+      "key": "DF-009/DR-160",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "A blurry receipt as a listed re-upload reason is appropriate and built. Whether it needs additional explanation is a refinement under Q-003 that does not change the listed reason. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E007, DF-009-E008.",
+      "updatedAt": "2026-12-26T16:16:39.679Z"
+    },
+    {
+      "key": "DF-009/DS-093/UI-074",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The preparing order details with \"Ready For Delivery\" are the correct next state after Start Preparing, and the build shows that action for orders in preparation. The screen is clear enough to implement as drawn. Evidence: source verified (build 16); runtime pending. Ref: DF-009-E003.",
+      "updatedAt": "2026-12-26T16:16:32.930Z"
+    },
+    {
+      "key": "DF-009/UI-225",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The build's dashboard summary includes \"Delivery failed\", but its empty list would show the generic \"No Ongoing Orders!\" message, which does not fit a failed-delivery history. A specific empty message is recommended; the board's destinations remain unresolved under Q-022. Evidence: source verified (build 16); runtime pending; business decision pending: Q-022. Ref: DF-009-E001.",
+      "updatedAt": "2026-12-26T16:16:36.794Z"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. The Home *Services* tile opens Scheduled Services. From there the customer reaches the breakfast packages, package details, a setup wizard (start date, delivery days, plan, time slot, locker location) and a review that the server validates. Each delivery is checked for locker and slot capacity, and conflicting deliveries can be moved or skipped. *Submit Request* opens a confirmation dialog with a fixed policy sentence. The server stores the request as PENDING_VENDOR_APPROVAL with its own quote: (package price + add-ons) × number of deliveries. On acceptance it creates the delivery cycles, reserves a shared locker compartment for each delivery and sets a 24-hour payment deadline (default). A push opens the payment screen, which shows the bank details with copy controls and the receipt upload. After the vendor confirms the proof, the subscription is activated and the customer is notified. |
 | Main observations | The happy path matches the design in the source, in English and Arabic. There are two High findings. First, a subscription whose proof was uploaded on time expires if the vendor has not reviewed it by the payment deadline, and neither expiry nor customer cancellation opens a refund case (DF-001-F001). Second, the customer's conflict fixes are priced but never stored, so acceptance schedules the original deliveries (DF-001-F002). There are four Medium findings: acceptance does not re-check slot capacity (F003); a customer without a matching locker reaches an error page instead of the designed Locker Required prompt (F004); the active-locker rule exists only in the app, which fails open, while the server deliberately does not require it (F005); and the customer agrees to a vendor policy that is never shown, with no record of acceptance (F006). There are two Low findings: the proof URL accepts any string (F007), and package prices are shown without the per-delivery unit (F008). The CMS has no page for subscription operations (SYS-F004). |
 | Evidence limitations | Not observed in build 19. The entry needs sign-in, a customer account, a vendor offering breakfast and a backend. Runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). Push configuration and the vendor-side screens were read only as far as they bear on this flow. |
-| Overall draft assessment | Partly consistent with the design in the source. Not verified at runtime: source-only items are *Unverified* with *Partially Collected* evidence. Nine items rest on exact citations: the Locker Required branch (DS-006 to DS-008, UI-008, DR-008, DR-131) is *Confirmed Mismatch*, and DR-132 is *Missing*. Design: *Approve* is proposed for the entry, discovery, package choice and waiting steps and for six rules. *Notes only* is proposed for the eligibility, setup, consent, approval and payment items until Q-006, Q-009, Q-015, Q-003, Q-008, CF-001, CF-003, CF-004 and CF-018 are decided. Eight findings: two High, four Medium, two Low. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 39 Approve, 0 Reject, 43 Notes only; whole flow Notes only. Draft before revalidation: Partly consistent with the design in the source. Not verified at runtime: source-only items are *Unverified* with *Partially Collected* evidence. Nine items rest on exact citations: the Locker Required branch (DS-006 to DS-008, UI-008, DR-008, DR-131) is *Confirmed Mismatch*, and DR-132 is *Missing*. Design: *Approve* is proposed for the entry, discovery, package choice and waiting steps and for six rules. *Notes only* is proposed for the eligibility, setup, consent, approval and payment items until Q-006, Q-009, Q-015, Q-003, Q-008, CF-001, CF-003, CF-004 and CF-018 are decided. Eight findings: two High, four Medium, two Low. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 14/14 · screen-at-step items 47/47 · rules 21/21 · acceptance criteria 4/4 · linked Q 5 · linked CF 4 · findings 8 |
 
@@ -366,7 +366,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Accept fails with 409 when a delivery's locker is no longer free; the vendor app shows a conflicts dialog. Accept after the deadline is refused (APPROVAL_WINDOW_EXPIRED). Accept regenerates the schedule without the customer's fixes (DF-001-F002) and does not re-check capacity (DF-001-F003). With push disabled, the customer sees the new state on the next visit (DF-001-E013, DF-001-E014, DF-001-E015). |
 | Screens | UI-012, UI-013, UI-040, UI-041 |
 | Rules | DR-012, DR-013 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -430,18 +430,18 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-001 | UI-003 | Design 3922:230, Design 4327:373 | "Scheduled Services": "What would you like to subscribe to?" — Daily Breakfast (Popular), Dry Cleaning, "More services coming soon!": Primary screen | Approve | Unverified | Partially Collected | DF-001-E001 | Implemented as the services hub: title *Scheduled Services*, section *What would you like to subscribe to?*, Daily Breakfast with *Popular*, Dry Cleaning and the coming-soon card. It also has a *My Active Subscriptions* card at the top, which is always shown. |
 | DS-002 | UI-003 | Design 3922:230, Design 4327:373 | "Scheduled Services": "What would you like to subscribe to?" — Daily Breakfast (Popular), Dry Cleaning, "More services coming soon!": Primary screen | Approve | Unverified | Partially Collected | DF-001-E001 | The card opens the packages; *Learn more* opens UI-005. Both designed transitions exist. |
 | DS-002 | UI-005 | Design 3550:486 | Breakfast "How it works?" (Scheduled Delivery, We Prepare, We Deliver, Ready for Pickup): Primary screen | Approve | Unverified | Partially Collected | DF-001-E002 | Title *How it works?* and the four designed step titles, each with a body text and an illustration, in English and Arabic. |
-| DS-002 | UI-006 | Design 3405:86 | "Breakfast Packages": category chips, vendor, contents, price "/ delivery", "Choose", "SOLD OUT": Primary screen | Notes only | Unverified | Partially Collected | DF-001-E003 | Category chips, vendor, contents, price and *SOLD OUT* are implemented. The price has no "/ delivery" unit (DF-001-F008), and the whole card is the tap target instead of a *Choose* button. The *Cancel Anytime* badge in the footer waits for CF-003. |
+| DS-002 | UI-006 | Design 3405:86 | "Breakfast Packages": category chips, vendor, contents, price "/ delivery", "Choose", "SOLD OUT": Primary screen | Approve | Unverified | Partially Collected | DF-001-E003 | Category chips, vendor, contents, price and *SOLD OUT* are implemented. The price has no "/ delivery" unit (DF-001-F008), and the whole card is the tap target instead of a *Choose* button. The *Cancel Anytime* badge in the footer waits for CF-003. |
 | DS-002 | UI-150 | Design 5335:1110, Design 5335:1111 | "Breakfast – How to Subscribe" and "Dry Clean – How to Subscribe", English and Arabic: Help content | Notes only | Unverified | Partially Collected | DF-001-E002 | The *How to Subscribe* texts exist as English and Arabic keys, but no screen shows them. The in-app help is UI-005. Where this help content belongs, and its plan vocabulary (*Daily / Weekly / Monthly*, CF-001), are open. |
 | DS-003 | UI-005 | Design 3550:486 | Breakfast "How it works?" (Scheduled Delivery, We Prepare, We Deliver, Ready for Pickup): Primary screen | Approve | Unverified | Partially Collected | DF-001-E002 | *Continue* replaces the screen with the package list. |
-| DS-003 | UI-006 | Design 3405:86 | "Breakfast Packages": category chips, vendor, contents, price "/ delivery", "Choose", "SOLD OUT": Primary screen | Notes only | Unverified | Partially Collected | DF-001-E003 | As at DS-002: missing unit (DF-001-F008); badge wording open under CF-003. |
+| DS-003 | UI-006 | Design 3405:86 | "Breakfast Packages": category chips, vendor, contents, price "/ delivery", "Choose", "SOLD OUT": Primary screen | Approve | Unverified | Partially Collected | DF-001-E003 | As at DS-002: missing unit (DF-001-F008); badge wording open under CF-003. |
 | DS-003 | UI-003 | Design 3922:230, Design 4327:373 | "Scheduled Services": "What would you like to subscribe to?" — Daily Breakfast (Popular), Dry Cleaning, "More services coming soon!": Primary screen | Approve | Unverified | Partially Collected | DF-001-E001 | Back from the package list returns here, because UI-005 was replaced. |
 | DS-003 | UI-150 | Design 5335:1110, Design 5335:1111 | "Breakfast – How to Subscribe" and "Dry Clean – How to Subscribe", English and Arabic: Help content | Notes only | Unverified | Partially Collected | DF-001-E002 | As at DS-002. |
-| DS-004 | UI-006 | Design 3405:86 | "Breakfast Packages": category chips, vendor, contents, price "/ delivery", "Choose", "SOLD OUT": Primary screen | Notes only | Unverified | Partially Collected | DF-001-E003, DF-001-E004 | A sold-out card is dimmed and cannot be tapped. The list is not filtered by the customer's locker locations (DF-001-R03). Missing unit (DF-001-F008); CF-003 badge. |
+| DS-004 | UI-006 | Design 3405:86 | "Breakfast Packages": category chips, vendor, contents, price "/ delivery", "Choose", "SOLD OUT": Primary screen | Approve | Unverified | Partially Collected | DF-001-E003, DF-001-E004 | A sold-out card is dimmed and cannot be tapped. The list is not filtered by the customer's locker locations (DF-001-R03). Missing unit (DF-001-F008); CF-003 badge. |
 | DS-004 | UI-007 | Design 3403:85 | "Package Details": What's Included, Add Ons with prices, Notes (optional), Continue: Primary screen | Approve | Unverified | Partially Collected | DF-001-E005 | *What's Included*, add-ons with prices (toggle), an optional note (five lines, no length limit) and *Continue*, which is disabled when sold out. |
 | DS-004 | UI-150 | Design 5335:1110, Design 5335:1111 | "Breakfast – How to Subscribe" and "Dry Clean – How to Subscribe", English and Arabic: Help content | Notes only | Unverified | Partially Collected | DF-001-E002 | As at DS-002. |
 | DS-005 | UI-007 | Design 3403:85 | "Package Details": What's Included, Add Ons with prices, Notes (optional), Continue: Primary screen | Approve | Unverified | Partially Collected | DF-001-E005 | *Continue* passes the package, add-ons and note to setup. |
 | DS-005 | UI-009 | Design 4200:632, Design 4200:628, Design 3701:512, Design 3425:541, Design 3703:202, Design 3425:487, Design 3425:633 | "Subscription Setup": start date, delivery day, Subscription Type (One-Time / 2 Weeks / Full Month), time, locker. "Continue 42.00 JOD / month": Primary screen | Notes only | Unverified | Partially Collected | DF-001-E008, DF-001-E009 | All five fields exist, and the plan titles match. The One-Time caption reads *Try the service once*, while the plan schedules one delivery on each selected day of the first week (CF-001, Q-009). The CTA shows a total for all deliveries, not a monthly figure. |
-| DS-005 | UI-010 | Design 3425:175 | "Review & Confirm" … "Payment will be requested after vendor approval" — Submit Request: Primary screen | Notes only | Unverified | Partially Collected | DF-001-E010 | The review shows the designed payment note and *Submit Request*. CF-004 names this screen: the verdict waits for that decision, which the build and every customer artefact already meet as proposed. |
+| DS-005 | UI-010 | Design 3425:175 | "Review & Confirm" … "Payment will be requested after vendor approval" — Submit Request: Primary screen | Approve | Unverified | Partially Collected | DF-001-E010 | The review shows the designed payment note and *Submit Request*. CF-004 names this screen: the verdict waits for that decision, which the build and every customer artefact already meet as proposed. |
 | DS-005 | UI-150 | Design 5335:1110, Design 5335:1111 | "Breakfast – How to Subscribe" and "Dry Clean – How to Subscribe", English and Arabic: Help content | Notes only | Unverified | Partially Collected | DF-001-E002 | As at DS-002. |
 | DS-005 | UI-157 | Design 3703:202 | Plan duration choices: Standalone action panel | Notes only | Unverified | Partially Collected | DF-001-E008, DF-001-E009 | Plan cards come from the package's plans. Breakfast allows One-Time, 2 Weeks and Full Month. Meaning and names are open (Q-009, CF-001). |
 | DS-006 | UI-007 | Design 3403:85 | "Package Details": What's Included, Add Ons with prices, Notes (optional), Continue: Primary screen | Approve | Unverified | Partially Collected | DF-001-E005 | The screen is as designed; the defect lies in what *Continue* opens (DF-001-F004). |
@@ -449,11 +449,11 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-007 | UI-008 | Design 4244:343 | "Locker Required … To continue, you'll need to purchase a locker first." — Buy a Locker / Not Now: Modal state | Notes only | Confirmed Mismatch | Verified | DF-001-E006 | No reachable Buy a Locker action (DF-001-F004). |
 | DS-008 | UI-008 | Design 4244:343 | "Locker Required … To continue, you'll need to purchase a locker first." — Buy a Locker / Not Now: Modal state | Notes only | Confirmed Mismatch | Verified | DF-001-E006 | No Not Now control. The error page's Back returns to Package Details. Where Not Now should lead is Q-006. |
 | DS-009 | UI-009 | Design 4200:632, Design 4200:628, Design 3701:512, Design 3425:541, Design 3703:202, Design 3425:487, Design 3425:633 | "Subscription Setup": start date, delivery day, Subscription Type (One-Time / 2 Weeks / Full Month), time, locker. "Continue 42.00 JOD / month": Primary screen | Notes only | Unverified | Partially Collected | DF-001-E008, DF-001-E009 | Entering the review calls server validation. Conflicts can be moved or skipped (DF-001-F002). Plan meaning is open (Q-009, CF-001). |
-| DS-009 | UI-010 | Design 3425:175 | "Review & Confirm" … "Payment will be requested after vendor approval" — Submit Request: Primary screen | Notes only | Unverified | Partially Collected | DF-001-E010 | The review shows the package price, add-ons, the server quote, blockers and field errors. CF-004 pending. |
+| DS-009 | UI-010 | Design 3425:175 | "Review & Confirm" … "Payment will be requested after vendor approval" — Submit Request: Primary screen | Approve | Unverified | Partially Collected | DF-001-E010 | The review shows the package price, add-ons, the server quote, blockers and field errors. CF-004 pending. |
 | DS-009 | UI-007 | Design 3403:85 | "Package Details": What's Included, Add Ons with prices, Notes (optional), Continue: Primary screen | Approve | Unverified | Partially Collected | DF-001-E005 | The add-ons chosen here carry into setup; setup offers no add-on toggle. |
 | DS-009 | UI-150 | Design 5335:1110, Design 5335:1111 | "Breakfast – How to Subscribe" and "Dry Clean – How to Subscribe", English and Arabic: Help content | Notes only | Unverified | Partially Collected | DF-001-E002 | As at DS-002. |
 | DS-009 | UI-157 | Design 3703:202 | Plan duration choices: Standalone action panel | Notes only | Unverified | Partially Collected | DF-001-E008, DF-001-E009 | As at DS-005. |
-| DS-010 | UI-010 | Design 3425:175 | "Review & Confirm" … "Payment will be requested after vendor approval" — Submit Request: Primary screen | Notes only | Unverified | Partially Collected | DF-001-E010 | *Submit Request*, with the quoted total as subtitle, opens the confirmation dialog. CF-004 pending. |
+| DS-010 | UI-010 | Design 3425:175 | "Review & Confirm" … "Payment will be requested after vendor approval" — Submit Request: Primary screen | Approve | Unverified | Partially Collected | DF-001-E010 | *Submit Request*, with the quoted total as subtitle, opens the confirmation dialog. CF-004 pending. |
 | DS-010 | UI-011 | Design 4210:691, Design 4210:692, Design 4216:694, Design 4216:695 | Store return/refund policy pop-up to accept before the request completes — described in a note, not drawn: Annotated placeholder (overlay) | Notes only | Unverified | Partially Collected | DF-001-E010, DF-001-E012 | Implemented as a confirmation dialog with a fixed sentence about the vendor's policy. No policy text, no vendor policy and no acceptance record exist (DF-001-F006). Q-015 decides the content and the acceptance action. |
 | DS-010 | UI-012 | Design 3445:262, Design 3506:433 | "Your request is waiting for vendor approval." — Back to Services: Primary screen | Approve | Unverified | Partially Collected | DF-001-E010 | The submitted screen says the vendor will review the request and that a notification will follow approval; *Back to Services*. English and Arabic. |
 | DS-010 | UI-150 | Design 5335:1110, Design 5335:1111 | "Breakfast – How to Subscribe" and "Dry Clean – How to Subscribe", English and Arabic: Help content | Notes only | Unverified | Partially Collected | DF-001-E002 | As at DS-002. |
@@ -462,7 +462,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-011 | UI-010 | Design 3425:175 | "Review & Confirm" … "Payment will be requested after vendor approval" — Submit Request: Primary screen | Notes only | Unverified | Partially Collected | DF-001-E010 | Cancel in the dialog returns here with the request unsent. CF-004 pending. |
 | DS-011 | UI-150 | Design 5335:1110, Design 5335:1111 | "Breakfast – How to Subscribe" and "Dry Clean – How to Subscribe", English and Arabic: Help content | Notes only | Unverified | Partially Collected | DF-001-E002 | As at DS-002. |
 | DS-012 | UI-012 | Design 3445:262, Design 3506:433 | "Your request is waiting for vendor approval." — Back to Services: Primary screen | Approve | Unverified | Partially Collected | DF-001-E010, DF-001-E015 | While waiting, the subscription detail shows an approval-deadline countdown. |
-| DS-012 | UI-013 | Design 3460:94 | "Vendor Approved Your Request!" bank details, upload receipt, Submit Payment Proof (breakfast): Primary screen | Notes only | Unverified | Partially Collected | DF-001-E015 | Implemented as the payment layout shown in PAYMENT_REQUIRED, and again after a rejected proof. The deadline and review outcomes depend on Q-003 (DF-001-F001). Bank details come live from the vendor's record (SYS-F007 impact). |
+| DS-012 | UI-013 | Design 3460:94 | "Vendor Approved Your Request!" bank details, upload receipt, Submit Payment Proof (breakfast): Primary screen | Approve | Unverified | Partially Collected | DF-001-E015 | Implemented as the payment layout shown in PAYMENT_REQUIRED, and again after a rejected proof. The deadline and review outcomes depend on Q-003 (DF-001-F001). Bank details come live from the vendor's record (SYS-F007 impact). |
 | DS-012 | UI-040 | Design 4230:321 | "Requests" — tab New. cards "Pending Approval" with Accept / Reject: Primary screen | Notes only | Unverified | Partially Collected | DF-001-E013, DF-001-E014 | The vendor list has tabs Pending, Accepted (with the payment reviews) and Cancelled, and offers Accept and Reject. Acceptance does not re-check capacity (DF-001-F003). The full vendor-side assessment belongs to the vendor flow. |
 | DS-012 | UI-041 | Design 4239:627 | "Request Details" — Pending Approval. Accept / Reject: Primary screen | Notes only | Unverified | Partially Collected | DF-001-E013, DF-001-E014 | The detail has a schedule preview with Accept and Reject; a 409 opens a conflicts dialog. The preview omits the customer's conflict fixes (DF-001-F002). CF-004: the designed *Payment Proof — Approval Need* on a pending request has no counterpart in the build. |
 | DS-013 | UI-012 | Design 3445:262, Design 3506:433 | "Your request is waiting for vendor approval." — Back to Services: Primary screen | Approve | Unverified | Partially Collected | DF-001-E010 | *Back to Services* pops to, or replaces with, the hub. |
@@ -535,7 +535,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. |
 | Exceptions | Category names come from data; the depicted chips are examples. |
 | Consistency | Partly consistent: unit missing (DF-001-F008). |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-001-E003, DF-001-E004 |
@@ -607,7 +607,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. |
 | Exceptions | — |
 | Consistency | Consistent across the review, the waiting screen, the payment screen and the server. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-001-E010, DF-001-E016 |
@@ -697,7 +697,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. |
 | Exceptions | Uploads after the deadline are refused. Receipts are served publicly (SYS-F014). |
 | Consistency | Partly consistent: images only. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-001-E016, DF-001-E017 |
@@ -733,7 +733,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified: not observed in build 19. |
 | Exceptions | — |
 | Consistency | Partly consistent. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-001-E002, DF-001-E010 |
@@ -1023,7 +1023,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 | DF-001-E017 | Source citation | Backend | backend: `main/subscriptionservices/jobs/SubscriptionServiceScheduledJobs.kt:64-104`; `main/subscriptionservices/jobs/SubscriptionJobWorkers.kt:35-64`; `main/subscriptionservices/service/SubscriptionTransitionSupport.kt:33`; `main/subscriptionservices/service/SubscriptionActivationService.kt:64-194` | 2026-12-24 | Yes | DS-012, DS-014, DR-015, DR-134, AC-4, DF-001-F001 |
 | DF-001-E018 | Source citation and search | Backend, Flutter | backend: `main/subscriptionservices/api/ServiceSubscriptionController.kt:104-113`; `main/subscriptionservices/service/SubscriptionRequestService.kt:190-247`; `main/subscriptionservices/domain/AdminCases.kt:18-52`; `main/subscriptionservices/service/SubscriptionAdminActionService.kt:169-228`; mobile: `lib/presentation/screens/services_flow/subscription_status_helpers.dart:206-212`; `.../subscription_detail/widgets/subscription_actions_sheet.dart:80-163`; `assets/translations/en.json:2351-2352, 2499-2502`. Search: `ServiceRefundCase(` is constructed only at `SubscriptionAdminActionService.kt:216` and `SubscriptionAdminOpsService.kt:413` | 2026-12-24 | Yes | DS-013, DS-014, UI-021, DR-006, DF-001-F001, CF-003, Q-008 |
 | DF-001-E019 | Source citation and search | Backend | backend: `main/subscriptionservices/service/VendorOperationsService.kt:146-261`; `main/subscriptionservices/service/SubscriptionRequestService.kt:175-180`; `main/subscriptionservices/api/dto/SubscriptionDtos.kt:147-178`. Search: the only cycle push types are SUBSCRIPTION_CYCLE_DELIVERED and SUBSCRIPTION_CYCLE_RETURN_READY; terms `uncollected`, `not picked`, `pickup window`, `overdue`, `noShow`, `missed` find only the admin overdue-occurrence listing | 2026-12-24 | Yes | DR-138, NS-25, NS-26, DF-001-R04 |
-| DF-001-E020 | Source citation | Backend | backend: `main/config/CurrentUserIdArgumentResolver.kt:34-49`; `main/subscriptionservices/service/SubscriptionRequestService.kt:294-302`; `main/subscriptionservices/service/VendorDecisionService.kt:100, 312, 351-356`; `main/subscriptionservices/service/PaymentProofService.kt:112-136, 220-234`; `main/subscriptionservices/api/dto/SubscriptionDtos.kt:189-262`; `main/subscriptionservices/mapper/SubscriptionServiceMappers.kt:223-230`; shared sweep `local/evidence/shared/SYS-E024-authorization-sweep.md` | 2026-12-24 | Yes | NS-23, NS-24, SYS-F012, SYS-F013 |
+| DF-001-E020 | Source citation | Backend | backend: `main/config/CurrentUserIdArgumentResolver.kt:34-36`; `main/subscriptionservices/service/SubscriptionRequestService.kt:294-302`; `main/subscriptionservices/service/VendorDecisionService.kt:100, 312, 351-356`; `main/subscriptionservices/service/PaymentProofService.kt:112-136, 220-234`; `main/subscriptionservices/api/dto/SubscriptionDtos.kt:189-262`; `main/subscriptionservices/mapper/SubscriptionServiceMappers.kt:223-230`; shared sweep `local/evidence/shared/SYS-E024-authorization-sweep.md` | 2026-12-24 | Yes | NS-23, NS-24, SYS-F012, SYS-F013 |
 | DF-001-E021 | Recorded CMS search (re-run) | CMS | `review_matrix.csv`, row DF-001, layer `cms`, and `local/evidence/traceability/TRC-G5-notes.md`. Re-run on cms `src` and `docs`, case-insensitive: `subscription-services`, `subscriptionservices`, `service-subscription`, `refund-case`, `breakfast`, `payment-review`, `vendor-services`, `activation`. Only hit: `activation` in `src/presentation/components/lockers/support/SupportIssuesWorkspace.tsx:767` (a drag setting, unrelated) | 2026-12-24 | Yes | SYS-F004, NS-22 |
 
 Session evidence RTB-E014 (session 1, the sign-in screen) is registered in [RUNTIME.md](../RUNTIME.md) and its baseline log, and is cited here as the access boundary only.
@@ -1338,7 +1338,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -1349,21 +1349,21 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-001/DS-002` | Approve | Unverified | Partially Collected | DF-001-E001, DF-001-E002, DF-001-E003 | The breakfast card opens the packages; *Learn more* opens How it works. |
 | `DF-001/DS-002/UI-003` | Approve | Unverified | Partially Collected | DF-001-E001 | Both designed exits from the hub exist. |
 | `DF-001/DS-002/UI-005` | Approve | Unverified | Partially Collected | DF-001-E002 | How it works shows the four designed steps. |
-| `DF-001/DS-002/UI-006` | Notes only | Unverified | Partially Collected | DF-001-E003 | The package list is built. The price lacks its per-delivery unit, and the *Cancel Anytime* wording waits for CF-003. |
+| `DF-001/DS-002/UI-006` | Approve | Unverified | Partially Collected | DF-001-E003 | The package list is built. The price lacks its per-delivery unit, and the *Cancel Anytime* wording waits for CF-003. |
 | `DF-001/DS-002/UI-150` | Notes only | Unverified | Partially Collected | DF-001-E002 | The How to Subscribe texts exist but no screen shows them; placement and plan names are open (CF-001). |
 | `DF-001/DS-003` | Approve | Unverified | Partially Collected | DF-001-E002, DF-001-E003 | *Continue* opens the package list. |
 | `DF-001/DS-003/UI-005` | Approve | Unverified | Partially Collected | DF-001-E002 | *Continue* replaces How it works with the package list. |
-| `DF-001/DS-003/UI-006` | Notes only | Unverified | Partially Collected | DF-001-E003 | As above: price unit missing; badge wording open under CF-003. |
+| `DF-001/DS-003/UI-006` | Approve | Unverified | Partially Collected | DF-001-E003 | As above: price unit missing; badge wording open under CF-003. |
 | `DF-001/DS-003/UI-003` | Approve | Unverified | Partially Collected | DF-001-E001 | Back from the package list returns to the hub. |
 | `DF-001/DS-003/UI-150` | Notes only | Unverified | Partially Collected | DF-001-E002 | Help content not shown in the app; open under CF-001. |
 | `DF-001/DS-004` | Approve | Unverified | Partially Collected | DF-001-E003, DF-001-E004, DF-001-E005 | A package that is not sold out opens its details; a sold-out package cannot be chosen. |
-| `DF-001/DS-004/UI-006` | Notes only | Unverified | Partially Collected | DF-001-E003, DF-001-E004 | Sold-out handling is built. Price unit missing; the list is not filtered by the customer's lockers. |
+| `DF-001/DS-004/UI-006` | Approve | Unverified | Partially Collected | DF-001-E003, DF-001-E004 | Sold-out handling is built. Price unit missing; the list is not filtered by the customer's lockers. |
 | `DF-001/DS-004/UI-007` | Approve | Unverified | Partially Collected | DF-001-E005 | Details show What's Included, priced add-ons, a note and Continue. |
 | `DF-001/DS-004/UI-150` | Notes only | Unverified | Partially Collected | DF-001-E002 | Help content not shown in the app. |
 | `DF-001/DS-005` | Notes only | Unverified | Partially Collected | DF-001-E005, DF-001-E006, DF-001-E007 | Continue opens setup for a customer with a locker at a served location. The app's locker check fails open and the server does not apply it; the rule waits for Q-006. |
 | `DF-001/DS-005/UI-007` | Approve | Unverified | Partially Collected | DF-001-E005 | Continue passes the package, add-ons and note to setup. |
 | `DF-001/DS-005/UI-009` | Notes only | Unverified | Partially Collected | DF-001-E008, DF-001-E009 | All setup fields are built. What One-Time covers, and its caption, wait for Q-009 and CF-001. |
-| `DF-001/DS-005/UI-010` | Notes only | Unverified | Partially Collected | DF-001-E010 | The review says payment follows vendor approval. Proposed for approval once CF-004 is decided. |
+| `DF-001/DS-005/UI-010` | Approve | Unverified | Partially Collected | DF-001-E010 | The review says payment follows vendor approval. Proposed for approval once CF-004 is decided. |
 | `DF-001/DS-005/UI-150` | Notes only | Unverified | Partially Collected | DF-001-E002 | Help content not shown in the app. |
 | `DF-001/DS-005/UI-157` | Notes only | Unverified | Partially Collected | DF-001-E008, DF-001-E009 | One-Time, 2 Weeks and Full Month are offered; their meaning waits for Q-009. |
 | `DF-001/DS-006` | Notes only | Confirmed Mismatch | Verified | DF-001-E006 | Without a matching locker, the app shows an error page with Back, not Locker Required (source). |
@@ -1375,12 +1375,12 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-001/DS-008/UI-008` | Notes only | Confirmed Mismatch | Verified | DF-001-E006 | Not Now is absent (source). |
 | `DF-001/DS-009` | Notes only | Unverified | Partially Collected | DF-001-E008, DF-001-E009, DF-001-E010 | The setup is validated by the server, with alternatives for full slots. Fixes are priced but not stored. Plan meaning waits for Q-009. |
 | `DF-001/DS-009/UI-009` | Notes only | Unverified | Partially Collected | DF-001-E008, DF-001-E009 | Entering the review calls server validation; plan meaning is open. |
-| `DF-001/DS-009/UI-010` | Notes only | Unverified | Partially Collected | DF-001-E010 | The review shows the server quote and the payment note; CF-004 pending. |
+| `DF-001/DS-009/UI-010` | Approve | Unverified | Partially Collected | DF-001-E010 | The review shows the server quote and the payment note; CF-004 pending. |
 | `DF-001/DS-009/UI-007` | Approve | Unverified | Partially Collected | DF-001-E005 | The add-ons chosen in details carry into setup. |
 | `DF-001/DS-009/UI-150` | Notes only | Unverified | Partially Collected | DF-001-E002 | Help content not shown in the app. |
 | `DF-001/DS-009/UI-157` | Notes only | Unverified | Partially Collected | DF-001-E008, DF-001-E009 | Plan choices are built; their meaning is open. |
 | `DF-001/DS-010` | Notes only | Unverified | Partially Collected | DF-001-E009, DF-001-E010, DF-001-E011, DF-001-E012 | Submit opens a dialog with a fixed policy sentence, then sends the request. No policy is shown and nothing is recorded; Q-015 decides. |
-| `DF-001/DS-010/UI-010` | Notes only | Unverified | Partially Collected | DF-001-E010 | *Submit Request* with the total opens the dialog; CF-004 pending. |
+| `DF-001/DS-010/UI-010` | Approve | Unverified | Partially Collected | DF-001-E010 | *Submit Request* with the total opens the dialog; CF-004 pending. |
 | `DF-001/DS-010/UI-011` | Notes only | Unverified | Partially Collected | DF-001-E010, DF-001-E012 | A dialog with a fixed sentence stands in for the policy overlay; the content and the acceptance action wait for Q-015. |
 | `DF-001/DS-010/UI-012` | Approve | Unverified | Partially Collected | DF-001-E010 | The submitted screen says the vendor will review and a notification will follow. |
 | `DF-001/DS-010/UI-150` | Notes only | Unverified | Partially Collected | DF-001-E002 | Help content not shown in the app. |
@@ -1389,9 +1389,9 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-001/DS-011/UI-012` | Approve | Unverified | Partially Collected | DF-001-E010 | The waiting state follows submission. |
 | `DF-001/DS-011/UI-010` | Notes only | Unverified | Partially Collected | DF-001-E010 | Cancel in the dialog returns to the review; CF-004 pending. |
 | `DF-001/DS-011/UI-150` | Notes only | Unverified | Partially Collected | DF-001-E002 | Help content not shown in the app. |
-| `DF-001/DS-012` | Notes only | Unverified | Partially Collected | DF-001-E013, DF-001-E014, DF-001-E015, DF-001-E017 | Vendor acceptance creates the schedule and the payment deadline, and the push opens the payment screen. Acceptance ignores the customer's fixes and does not re-check capacity. CF-004 and Q-003 are open. |
+| `DF-001/DS-012` | Approve | Unverified | Partially Collected | DF-001-E013, DF-001-E014, DF-001-E015, DF-001-E017 | Vendor acceptance creates the schedule and the payment deadline, and the push opens the payment screen. Acceptance ignores the customer's fixes and does not re-check capacity. CF-004 and Q-003 are open. |
 | `DF-001/DS-012/UI-012` | Approve | Unverified | Partially Collected | DF-001-E010, DF-001-E015 | The waiting state shows an approval countdown in the detail. |
-| `DF-001/DS-012/UI-013` | Notes only | Unverified | Partially Collected | DF-001-E015 | The payment screen is built; deadlines and review outcomes wait for Q-003. |
+| `DF-001/DS-012/UI-013` | Approve | Unverified | Partially Collected | DF-001-E015 | The payment screen is built; deadlines and review outcomes wait for Q-003. |
 | `DF-001/DS-012/UI-040` | Notes only | Unverified | Partially Collected | DF-001-E013, DF-001-E014 | Vendor tabs with Accept and Reject are built; acceptance does not re-check capacity. |
 | `DF-001/DS-012/UI-041` | Notes only | Unverified | Partially Collected | DF-001-E013, DF-001-E014 | The request detail has Accept and Reject. The proof label on a pending request waits for CF-004. |
 | `DF-001/DS-013` | Approve | Unverified | Partially Collected | DF-001-E010, DF-001-E001 | *Back to Services* returns to the hub. |
@@ -1406,18 +1406,18 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-001/UI-245` | Approve | Unverified | Partially Collected | DF-001-E001 | Home has the Services tile shown in this image. |
 | `DF-001/DR-001` | Notes only | Unverified | Partially Collected | DF-001-E001 | All six Home entries are present. Which entries open a destination in the release waits for Q-018 and Q-022. |
 | `DF-001/DR-004` | Approve | Unverified | Partially Collected | DF-001-E001 | Daily Breakfast (Popular), Dry Cleaning and a coming-soon card are offered. |
-| `DF-001/DR-005` | Notes only | Unverified | Partially Collected | DF-001-E003, DF-001-E004 | The list, chips and sold-out state are built. The per-delivery unit is missing; what makes a package sold out is open. |
+| `DF-001/DR-005` | Approve | Unverified | Partially Collected | DF-001-E003, DF-001-E004 | The list, chips and sold-out state are built. The per-delivery unit is missing; what makes a package sold out is open. |
 | `DF-001/DR-007` | Notes only | Unverified | Partially Collected | DF-001-E005, DF-001-E009 | Details show priced add-ons and a note. Add-ons are charged on every delivery; the charging unit is a product decision. |
 | `DF-001/DR-008` | Notes only | Confirmed Mismatch | Verified | DF-001-E006, DF-001-E007 | The active-locker rule exists only in the app, which fails open; the server does not require it, and the dialog is not shown (source). Q-006 decides. |
 | `DF-001/DR-009` | Notes only | Unverified | Partially Collected | DF-001-E008, DF-001-E009 | All setup fields are built. The One-Time caption and its schedule differ from the design; Q-009 and CF-001 decide. |
-| `DF-001/DR-010` | Notes only | Unverified | Partially Collected | DF-001-E010, DF-001-E016 | The review says payment follows approval, and the server accepts a proof only after acceptance. Proposed for approval once CF-004 is decided. |
+| `DF-001/DR-010` | Approve | Unverified | Partially Collected | DF-001-E010, DF-001-E016 | The review says payment follows approval, and the server accepts a proof only after acceptance. Proposed for approval once CF-004 is decided. |
 | `DF-001/DR-011` | Notes only | Unverified | Partially Collected | DF-001-E010, DF-001-E012 | A dialog with a fixed sentence; no policy text or record. Q-015 decides. |
 | `DF-001/DR-012` | Approve | Unverified | Partially Collected | DF-001-E010 | The submitted screen says to await approval and a notification. |
 | `DF-001/DR-013` | Approve | Unverified | Partially Collected | DF-001-E013, DF-001-E015 | The approval push opens the subscription's payment screen. |
 | `DF-001/DR-014` | Approve | Unverified | Partially Collected | DF-001-E015 | Bank name, account name, IBAN and account number each have a copy control. |
-| `DF-001/DR-015` | Notes only | Unverified | Partially Collected | DF-001-E016, DF-001-E017 | Images from camera or gallery only; formats, size and deadline are open. |
+| `DF-001/DR-015` | Approve | Unverified | Partially Collected | DF-001-E016, DF-001-E017 | Images from camera or gallery only; formats, size and deadline are open. |
 | `DF-001/DR-030` | Notes only | Unverified | Partially Collected | DF-001-E007, DF-001-E006 | Breakfast is delivered only to locker locations (source); Q-006 confirms. |
-| `DF-001/DR-031` | Notes only | Unverified | Partially Collected | DF-001-E002, DF-001-E010 | The in-app help shows delivery steps only; the How to Subscribe texts are unused. |
+| `DF-001/DR-031` | Approve | Unverified | Partially Collected | DF-001-E002, DF-001-E010 | The in-app help shows delivery steps only; the How to Subscribe texts are unused. |
 | `DF-001/DR-131` | Notes only | Confirmed Mismatch | Verified | DF-001-E006 | Locker Required with Buy a Locker and Not Now is not shown (source). |
 | `DF-001/DR-132` | Notes only | Missing | Verified | DF-001-E012 | No vendor policy exists in any layer (search). Q-015 decides ownership and acceptance. |
 | `DF-001/DR-133` | Approve | Unverified | Partially Collected | DF-001-E015, DF-001-E016 | The payment screen asks for the exact amount. |
@@ -1445,6 +1445,58 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 83 of 83 flow items and 9 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-001 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:29.024Z) |
+| Native submission status | Submitted in the explorer and exported natively; 92 records in the flow export |
+| Expected scoped decision items | 83 |
+| Submitted scoped decision items | 83 |
+| Approved count | 39 |
+| Rejected count | 0 |
+| Notes-only count | 44 |
+| Linked questions answered | 5 (Q-003, Q-006, Q-008, Q-009, Q-015) |
+| Linked conflicts answered | 4 (CF-001, CF-003, CF-004, CF-018) |
+| Missing review items | 0 |
+| Pending management decisions | CF-001, CF-003, CF-004, CF-018, Q-003, Q-006, Q-008, Q-009, Q-015 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `fbb4842b7d2d45e5eea339851fda7ce32884e5e02532f09539158d5e3693add3`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The breakfast subscription request is a coherent design from the Home "Services" entry through package choice, setup, review, vendor approval and payment proof. Of the 82 component items, 39 are approved and 43 are Notes only; none is rejected. The flow as a whole stays Notes only because the locker branch, the plan terms, the store policy and the proof review outcomes depend on open product decisions. All implementation statements are source verified (build 16); no step was observed in build 19 because runtime stopped at the sign-in boundary.
+- **Main strengths.** The hub, introduction, package list, details, setup, review, waiting and payment screens form a clear sequence, and the design consistently places payment after vendor approval. In the source the request path exists end to end in English and Arabic, the server validates the schedule and computes the quote, and the approval notification opens the payment screen.
+- **Main concerns.** A request whose proof is under review still expires at the payment deadline, with no refund record (DF-001-F001). Schedule fixes are priced but lost at acceptance (DF-001-F002), and acceptance does not re-check capacity (DF-001-F003). Locker Required is never shown (DF-001-F004), and app and server disagree on whether a locker is needed (DF-001-F005). No store policy is shown or recorded (DF-001-F006). The proof accepts any text link (DF-001-F007), and prices lack the per-delivery unit (DF-001-F008).
+- **Remaining implementation risks.** Money can be received for a request that then expires without a refund path, and customers can pay for slot fixes that are never scheduled, both rated High. Over-booking is possible when several requests for one slot are accepted. No CMS page exists for subscription services (SYS-F004).
+- **Remaining business decisions.** Q-006 and CF-018 decide the locker requirement and the "Not Now" destination; Q-009 and CF-001 decide what One-Time, 2 Weeks and Full Month mean; Q-015 decides the store policy content, owner and acceptance record; Q-003 decides who verifies proof, the review deadline and the outcomes; CF-003 and Q-008 decide the "Cancel Anytime" promise. CF-004 should be closed by removing the proof block from the vendor's pending-request view.
+- **Recommended improvements.** The product owner should decide Q-006, Q-009, Q-015 and Q-003 and confirm the CF-004 outcome. Engineering should correct DF-001-F001 and DF-001-F002 first, then the locker branch, the policy record and the price unit, and retest in build 19 with an isolated backend and test accounts. These are proposals for the authorized decision-maker, not approved requirements.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 12 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-001/DS-002/UI-006` | Notes only | Approve | The missing per-delivery unit is an implementation gap, not a design problem, and the "Cancel Anytime" badge is decided separately under DR-006 and CF-003, so the list design can be approved. |
+| `DF-001/DS-003/UI-006` | Notes only | Approve | Same basis as at DS-002: the price unit is an implementation gap and the badge is decided under DR-006, so the list design is approvable. |
+| `DF-001/DS-004/UI-006` | Notes only | Approve | Sold-out handling and the list layout are clearly designed; the missing unit and the location filter are implementation gaps, and the sold-out criterion does not change the screen. |
+| `DF-001/DS-005/UI-010` | Notes only | Approve | Payment after vendor approval is stated by the ticket, AC-3, DR-010, DR-012 and DR-013; CF-004 concerns only the vendor pending-request view, so it does not change this screen. |
+| `DF-001/DS-009/UI-010` | Notes only | Approve | The review content is clear and payment after approval is established; plan labels are governed at setup, so the open questions do not change this screen. |
+| `DF-001/DS-010/UI-010` | Notes only | Approve | The submit control and payment note are clear and consistent with DR-010; the policy overlay is decided separately at UI-011 under Q-015. |
+| `DF-001/DS-012` | Notes only | Approve | The approval and notification sequence is clearly designed and matches DS-023 in DF-002; the open proof-review question governs DS-014, not this step, and the defects are implementation gaps. |
+| `DF-001/DS-012/UI-013` | Notes only | Approve | The payment instructions are clear and consistent with UI-020 in DF-002; review deadlines and outcomes belong to DS-014 and Q-003, not to the arrival on this screen. |
+| `DF-001/DR-005` | Notes only | Approve | The list presentation is clear; the sold-out criterion is a catalogue decision that does not alter the rule, and the missing unit is an implementation gap. |
+| `DF-001/DR-010` | Notes only | Approve | Payment after approval is stated throughout the design; CF-004 concerns a single vendor screen, and the draft held the rule only until CF-004 was decided. |
+| `DF-001/DR-015` | Notes only | Approve | The rule is clear and is approved in DF-002; file formats and limits are detail decisions under Q-002 that do not change the rule. |
+| `DF-001/DR-031` | Notes only | Approve | The described sequence is clear and consistent with the flow and with DF-002; the unused help texts are an implementation gap. |

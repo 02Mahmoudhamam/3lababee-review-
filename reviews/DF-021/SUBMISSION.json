@@ -1,0 +1,89 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:56.622Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-021"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-021/DS-195",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Viewing locker status, orders and the door actions available to the current user is clear, within the ticket's scope and consistent with AC-1. The set of actions each role receives follows Q-005, but the view itself does not depend on that decision. In the source, Manage My Lockers shows each door with actions decided by the server, and the holder and Full members can open idle doors. Implementation gap: an older endpoint lets any accepted member open an idle dedicated door without these checks (DF-021-F002), and self-service openings are not durably recorded (DF-021-F008). Evidence: source verified (build 16); runtime pending. Ref: DF-021-E001, DF-021-E004, DF-021-E005.",
+      "updatedAt": "2026-12-26T16:17:50.392Z"
+    },
+    {
+      "key": "DF-021",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: DF-021 lets a locker owner view status, orders and door actions, and share access with another person by phone, either for particular doors or with Full Access. The build 16 source presents locker status in Manage My Lockers and shares by phone with a number of doors (\"Limited\") or the whole cabinet (\"Full\"), with acceptance required within seven days. Viewing status and the locker overview are approved as designed; every sharing and door-authority item waits for Q-005.\n\nMain strengths: door actions are decided by the server for each role, the member limit and door budget are enforced on invitation, and Limited members cannot open idle doors from Manage My Lockers.\n\nMaterial gaps: particular doors cannot be chosen (DF-021-F001); an older door-open endpoint skips the role and contents checks (DF-021-F002); subscription cancel and upgrade accept any registered account (DF-021-F003, Critical); a manager can write any membership status (DF-021-F004), and a manager who is not the holder can invite at elevated access (DF-021-F005); the dashboard returns e-mail addresses across the membership (DF-021-F006); a removed Full member cannot collect stored items (DF-021-F007); self-service openings leave no durable record (DF-021-F008); \"Share Lockers\" opens only the first owned locker (DF-021-F009); and the CMS share form cannot add a member for an operator (DF-021-F010).\n\nBlocking decisions: Q-005 governs the whole flow: grant types, who may grant, enforcement at the door, revocation, expiry and audit. Q-004 covers shared members' credentials, and CF-010 the wording on the shared help canvas.\n\nRemaining implementation risks: nothing past sign-in was observed in build 19, build 19 equivalence is unproven, and the deployment of dedicated compartments was not verified.\n\nRecommendation: keep the flow at Notes only until Q-005 is decided. Correct DF-021-F003 immediately, and DF-021-F002, DF-021-F004, DF-021-F005 and DF-021-F006 before any live sharing, whatever Q-005 decides; then retest with fictional holder and member accounts on a non-production backend.\n\nEvidence: source verified (build 16); runtime pending; business decision pending: Q-005, Q-004, CF-010.",
+      "updatedAt": "2026-12-26T16:33:08.789Z"
+    },
+    {
+      "key": "Q-005",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: every door opening is bound on the server to a named party and recorded. Receive booking (DF-014): the holder and active managers book doors only at their subscribed location; the external courier opens the booked door once inside the window; deposit proof is the board's closed-door and contents reading, with a photo only if dispute evidence is wanted; collection is the owner's session-bound opening; only the owner or an operator cancels, never after the door has opened. Dispatch (DF-015): only the sender (deposit), the invited courier (pickup and drop-off) and the recipient (collection) may open its doors, with no auto-assigned platform captain; the courier credential is the link plus a one-time code, and no QR is issued. Relay (DF-016): a leg completes only after a successful opening of its door, plus a door-closed statement where the board cannot report; the recipient is told after the deposit. Shared lockers (DF-021): \"Limited\" means a number of doors at a time chosen at booking and \"Full\" means any idle door without member management; only the holder or an operator grants Full or management, and every invitee must accept; one door policy applies on every endpoint; removal or expiry ends idle-door control and new bookings at once, leaving collection-only access to parcels and stored items for a grace period; every opening is visible to the holder and operations.\nWhy: Physical access is a high-impact area under review decision D02, so it must be enforced on the server, not in the app. Source verified (build 16), runtime pending: booked doors are not bound to the subscription (DF-014-F001), relay custody taps are not tied to door openings (DF-016-F001), and an older endpoint lets any accepted member open an idle door (DF-021-F002).\nBusiness impact: Owners, senders and recipients can rely on a recorded opening when a parcel is disputed, and nobody outside the named parties can open a door.\nDecision owner: The authorized company decision-maker (roles and proof). Mahmoud Hamam approves only the engineering reading and the enforcement design.\nStatus: Open. DF-021 is blocked as a whole until it is answered. Outstanding: the grace period, the deposit photo, and recipient consent before a dispatch reserves their door.",
+      "updatedAt": "2026-12-26T16:17:17.376Z"
+    },
+    {
+      "key": "DF-021/DS-195/UI-147",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"My Orders & Lockers\" help canvas, in its \"04 — My Lockers\" section, describes inspecting status, orders and door actions. The source builds it as two help sheets: the dashboard help for orders and \"Open locker\", and the Manage My Lockers help for \"Open\", \"Close\" and \"Check door\", consistent with DR-129. Which door actions each role is told about depends on Q-005, and other wording on the same canvas is CF-010, so the help cannot be approved yet. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005, CF-010. Ref: DF-021-E001, DF-021-E002.",
+      "updatedAt": "2026-12-26T16:17:50.525Z"
+    },
+    {
+      "key": "DF-021/UI-214",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The \"My smart locker\" overview presents the owner's locker status, which is within this flow's scope. The handoff links it to no step and marks its navigation endpoint unverified; the closest implementation is the Manage My Lockers overview, with an overview strip, location cards with door chips and shared cabinets, which DF-031 approves as UI-246. The approval covers the screen's role as the status overview; no visual claim is made (Figma unavailable). Implementation gap: the dashboard data behind the overview includes e-mail addresses across the membership (DF-021-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-021-E002, DF-021-E004.",
+      "updatedAt": "2026-12-26T16:17:50.926Z"
+    },
+    {
+      "key": "DF-021/DS-196",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The owner enters the other person's phone and chooses particular doors or Full Access. The source shares with a registered phone number and offers \"Limited\", a number of doors at a time, or \"Full\", the whole cabinet; particular doors cannot be selected (DF-021-F001), and the invitee must accept within seven days. Grant types, who may grant, enforcement, revocation and audit are Q-005, and members' credentials are Q-004, so the step cannot be approved yet. Implementation gap: a manager can activate a membership without acceptance (DF-021-F004), and a manager who is not the holder can invite at elevated access (DF-021-F005). Evidence: source verified (build 16); runtime pending; business decision pending: Q-005, Q-004. Ref: DF-021-E003, DF-021-E006, DF-021-E007.",
+      "updatedAt": "2026-12-26T16:17:50.659Z"
+    },
+    {
+      "key": "DF-021/DS-196/UI-147",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At DS-196 the help should explain sharing with particular doors or Full Access. The source help says to add a family member or neighbour by phone and choose how many doors they can use, which matches the build but not the designed choice of particular doors. Once Q-005 decides the grant model, the help and DR-183 should describe the same choice. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-021-E001, DF-021-E003, DF-021-E007.",
+      "updatedAt": "2026-12-26T16:17:50.792Z"
+    },
+    {
+      "key": "DF-021/DR-129",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule says the My Lockers help describes opening doors from the app. The source's Manage My Lockers help tells the user to tap \"Open\" next to one of their own doors, push it firmly closed, and use \"Close\" and then \"Check door\" if the app does not notice. The wording is consistent with the step, but who may open which doors from the app is Q-005, so the help text cannot be approved before that answer. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-021-E001, DF-021-E002, DF-021-E004.",
+      "updatedAt": "2026-12-26T16:17:51.208Z"
+    },
+    {
+      "key": "DF-021/DR-183",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule lets the owner share by phone, selecting specific doors or Full Access. Sharing by phone and full access exist in the source, but specific doors are replaced by a number of doors, and the app's own help describes the build rather than the rule (DF-021-F001). Whether door-level grants are required is the Q-005 decision on the grant model, together with who may grant, revocation and audit. Evidence: source verified (build 16); runtime pending; business decision pending: Q-005. Ref: DF-021-E003, DF-021-E006, DF-021-E007.",
+      "updatedAt": "2026-12-26T16:17:51.076Z"
+    },
+    {
+      "key": "Q-004",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: each code proves one thing, and locker access codes stay on the server. Captain delivery (DF-012): pickup is proven by a random per-label code that the server verifies and never sends to the captain's app, renewed when the label is reprinted; the four-digit delivery PIN is shown only to the buyer (the recipient for gifts) while the order is in transit, returned by no other endpoint, invalidated at delivery or return, and limited to a number of attempts per assignment set by product, followed by lock-out and support; home delivery has no customer QR; older courier endpoints are retired. Receive booking (DF-014): the SMS code sent to the owner-named phone is the only courier credential, valid inside the booked window for one opening; an owner \"replace courier\" action rotates the link and voids pending codes; the unchecked security number is removed unless the decision-maker keeps it as a second check. Relay (DF-016): the link only identifies the job; every custody action and door opening needs a live verification by a six-digit code sent to the invited phone, with limited attempts and a resend timer; the link ends with the job, a replacement courier gets a new link, and release is allowed only before pickup or with a recorded hand-over. Shared lockers (DF-021): on removal or expiry, bookings without a parcel are cancelled and their codes invalidated; a booking with a parcel stays collectable until collection or the end of the grace period.\nWhy: Source verified (build 16): the package code is known to the captain and accepted with no attempt limit (DF-012-F001), the security code is never checked (DF-014-F003), and the relay link alone can record custody (DF-016-F002). Partially observed: only the DF-016 courier entry was reached in build 19; the rest is runtime pending.\nBusiness impact: Parcels and lockers can be handled only by the person entrusted with them, owners can revoke a courier, and a removed household member keeps no working code.\nDecision owner: The authorized company decision-maker (verification methods, attempt numbers, customer experience). Mahmoud Hamam approves only the engineering reading and the security controls.\nStatus: Open. Outstanding: attempt limits, verification windows, whether the access code is still needed at the locker screen, and whether registered couriers also need a door code.",
+      "updatedAt": "2026-12-26T16:17:01.211Z"
+    },
+    {
+      "key": "CF-010",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: the system, not the owner, issues courier credentials. Receive booking (DF-014): the owner enters the courier's phone; the courier gets a link and a one-time code by SMS; the owner's screen shows one shareable item (QR or link) under one label; the auto-assign wording is removed until assignment exists, and the security code follows Q-004. Relay (DF-016): the sender names the courier by phone; the SMS link shows the job and both locker locations; a one-time code sent to the same phone authorizes every custody action and door opening; the order QR (UI-117) and the separate entry code are removed, and UI-119 becomes the one-time code entry; the pending link expires, and the link ends with the job. Shared lockers (DF-021): the help canvas uses one term, and a member who books follows the holder's rules for that booking, with removal per Q-004.\nWhy: It matches how the build issues credentials and the revised help text. Source verified (build 16): no order code or QR exists in the relay (DF-016-E013), and the owner sees two different code labels (DF-014-E003). Partially observed: only the DF-016 courier entry was reached in build 19; the rest is runtime pending.\nBusiness impact: Owners and couriers handle one credential instead of three, and a forwarded link alone no longer allows custody actions.\nDecision owner: The authorized company decision-maker (product and copy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-004.",
+      "updatedAt": "2026-12-26T16:17:17.459Z"
+    }
+  ]
+}

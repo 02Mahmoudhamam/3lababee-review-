@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | There is no separate DF-017 wizard. The locker dashboard opens the DF-015 wizard, which the code declares as a four-step wizard: Receiver, Package, Lockers and Review. The user flow adds an optional Delivery person step before Review. The server decides two things: whether the input belongs to an active account, and which live locker locations that account has. The app then picks the route. A registered recipient with a locker gets locker delivery by default, with an address option. A registered recipient without a locker gets address delivery only. An unregistered recipient continues with no recipient locker. The destination choice and the address sit in the Lockers step, after parcel details. At Create, the server re-checks the lockers and the address route. |
 | Main observations | Source-derived only; nothing was observed in build 19. The build follows the four-step DF-015 board and the UI-141 field order (parcel before address). It does not follow the UI-262 order, or the six-stage order that puts the destination choice first. An unregistered recipient does not stop the flow. The sender sees "Not on 3lababee yet — you can still send.", and the dispatch is created without a recipient locker. Later, the courier is told to hand the parcel over in person (AC-1 not met in source; DF-017-F001). The lookup endpoint resolves accounts by numeric user ID, e-mail or exact name as well as by phone. It returns the account's stored phone, name and locker locations with coordinates to any signed-in account (DF-015-F001). The locker route trusts the recipient account ID that the client sends (DF-015-F003). A recipient change after the locker check keeps the old check and the accepted terms (DF-017-F002). The incoming-package push promises locker delivery on the address route (DF-017-F003). |
 | Evidence limitations | The flow is behind sign-in, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). No build 19 screenshot of the flow exists. Figma is unavailable (D06); node IDs are kept. The source declares build 16; equivalence with build 19 is not assumed (D07). Push settings and stored notification templates live in configuration and the database, which were not read. |
-| Overall draft assessment | Blocked: whole flow · Q-006. Design: *Notes only* for the whole flow and 22 items until Q-006 selects the dispatch board and field order. UI-129 at DS-170 (phone entry, common to both boards) is proposed for approval. Implementation: *Confirmed Mismatch* on exact source citations for the whole flow, DS-171, UI-141 and UI-129 at DS-171, and DR-181 (no stop for an unregistered recipient). All other items are *Unverified*; their source readings are consistent or partly consistent. Five findings: one High, two Medium, two Low. The lookup exposure and the recipient account trusted on the locker route are DF-015 findings (DF-015-F001, DF-015-F003); this flow uses the same endpoints and cites them. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 6 Approve, 0 Reject, 17 Notes only; whole flow Notes only. Draft before revalidation: Blocked: whole flow · Q-006. Design: *Notes only* for the whole flow and 22 items until Q-006 selects the dispatch board and field order. UI-129 at DS-170 (phone entry, common to both boards) is proposed for approval. Implementation: *Confirmed Mismatch* on exact source citations for the whole flow, DS-171, UI-141 and UI-129 at DS-171, and DR-181 (no stop for an unregistered recipient). All other items are *Unverified*; their source readings are consistent or partly consistent. Five findings: one High, two Medium, two Low. The lookup exposure and the recipient account trusted on the locker route are DF-015 findings (DF-015-F001, DF-015-F003); this flow uses the same endpoints and cites them. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 5/5 · screen-at-step items 13/13 · rules 5/5 · acceptance criteria 3/3 · linked Q 1 · linked CF 2 · findings 5 |
 
@@ -103,7 +103,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Implemented: input that fails the national-format check shows a "too short" banner. Any lookup exception (offline, timeout, server error) clears the result and shows "We could not find this number. Check the country code and number, then try again." (DF-017-F005). If the server fails to load the recipient's locations, it returns an empty list, so a recipient with a locker is routed to address delivery (NS-6). Changing the number or dial code clears the lookup but not an earlier locker check (DF-017-F002). |
 | Screens | UI-141, UI-129, UI-130, UI-262 |
 | Rules | DR-127, DR-128, DR-179, DR-180, DR-181 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -195,7 +195,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Implemented: create errors appear in a snackbar (DF-017-E006). A second tap after a timeout can create a second order (NS-13). |
 | Screens | UI-141 |
 | Rules | DR-127 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -211,13 +211,13 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 |---|---|---|---|---|---|---|---|---|
 | DS-170 | UI-141 | Design 5324:1106 | "رحلة إرسال الطلب - Dispatch" (English translation: "Order dispatch journey - Dispatch"): six-step journey with three recipient branches (Arabic): Reference diagram | Notes only | Unverified | Partially Collected | DF-017-E001 | Source-derived: the six-step board is not built. The entry opens the DF-015 wizard, declared as four steps. Which board applies is Q-006. The node could not be viewed (D06). |
 | DS-170 | UI-129 | Design 4768:880 | Step 1 Recipient: phone number — Look up: Primary screen | Approve | Unverified | Partially Collected | DF-017-E002 | Source-derived: a phone field with a country picker (Jordan default), *Search*, and a hint that a lookup is required before Continue. The approval covers phone entry and lookup, which both boards share. Q-006, CF-009 and CF-024 concern what follows the lookup, not this panel. |
-| DS-170 | UI-130 | Design 4770:880 | Step 1 with "Verified recipient … Smart lockers · secure handoff" — Continue: State variant | Notes only | Unverified | Partially Collected | DF-017-E002 | Source-derived: the card shows *Verified receiver*, the name and "Smart lockers · secure handoff". It shows them for every registered recipient, with or without a locker (DF-017-F004). What the lookup shows for each status is open under Q-006. |
+| DS-170 | UI-130 | Design 4770:880 | Step 1 with "Verified recipient … Smart lockers · secure handoff" — Continue: State variant | Approve | Unverified | Partially Collected | DF-017-E002 | Source-derived: the card shows *Verified receiver*, the name and "Smart lockers · secure handoff". It shows them for every registered recipient, with or without a locker (DF-017-F004). What the lookup shows for each status is open under Q-006. |
 | DS-170 | UI-262 | Design 5187:1142 | Dispatch board showing a registered recipient without a locker, address selection, then parcel details: Reference diagram | Notes only | Unverified | Partially Collected | DF-017-E004, DF-017-E005 | Reference board for the no-locker branch. Its field order (address, then parcel) conflicts with UI-141 (CF-024). The build follows UI-141. |
 | DS-171 | UI-141 | Design 5324:1106 | "رحلة إرسال الطلب - Dispatch" (English translation: "Order dispatch journey - Dispatch"): six-step journey with three recipient branches (Arabic): Reference diagram | Notes only | Confirmed Mismatch | Verified | DF-017-E002, DF-017-E007, DF-017-E012 | Source-derived: the unregistered branch of the board (stop message and Back) is not built. The sender continues, and the dispatch is created without a recipient locker (DF-017-F001). Basis: source-derived; build 19 equivalence unproven. |
 | DS-171 | UI-129 | Design 4768:880 | Step 1 Recipient: phone number — Look up: Primary screen | Notes only | Confirmed Mismatch | Verified | DF-017-E002, DF-017-E012 | Source-derived: after an unregistered lookup, the phone step shows the information banner "Not on 3lababee yet — you can still send." and enables Continue. There is no stop message and no Back. Basis: source-derived; build 19 equivalence unproven. |
 | DS-171 | UI-262 | Design 5187:1142 | Dispatch board showing a registered recipient without a locker, address selection, then parcel details: Reference diagram | Notes only | Unverified | Partially Collected | DF-017-E002, DF-017-E012 | The node's title shows the registered no-locker branch. What it shows for the unregistered case is unknown (Figma unavailable), so no mismatch is recorded against it. |
 | DS-172 | UI-141 | Design 5324:1106 | "رحلة إرسال الطلب - Dispatch" (English translation: "Order dispatch journey - Dispatch"): six-step journey with three recipient branches (Arabic): Reference diagram | Notes only | Unverified | Partially Collected | DF-017-E004, DF-017-E006 | Source-derived: both destinations are offered. The choice sits in the Lockers step after parcel details, together with the time and sender locker, rather than first. CF-009. |
-| DS-172 | UI-130 | Design 4770:880 | Step 1 with "Verified recipient … Smart lockers · secure handoff" — Continue: State variant | Notes only | Unverified | Partially Collected | DF-017-E002, DF-017-E004 | Source-derived: Continue on the verified card leads to Package, and the destination choice comes two steps later. |
+| DS-172 | UI-130 | Design 4770:880 | Step 1 with "Verified recipient … Smart lockers · secure handoff" — Continue: State variant | Approve | Unverified | Partially Collected | DF-017-E002, DF-017-E004 | Source-derived: Continue on the verified card leads to Package, and the destination choice comes two steps later. |
 | DS-173 | UI-141 | Design 5324:1106 | "رحلة إرسال الطلب - Dispatch" (English translation: "Order dispatch journey - Dispatch"): six-step journey with three recipient branches (Arabic): Reference diagram | Notes only | Unverified | Partially Collected | DF-017-E004, DF-017-E005 | Source-derived: the build follows this board's order (parcel, then address). The address is typed, and the map pin is optional. |
 | DS-173 | UI-129 | Design 4768:880 | Step 1 Recipient: phone number — Look up: Primary screen | Notes only | Unverified | Partially Collected | DF-017-E002, DF-017-E004 | Source-derived: the lookup shows the same verified card as for a recipient with a locker. The no-locker status appears only as a disabled option in the Lockers step (DF-017-F004). Q-006. |
 | DS-173 | UI-262 | Design 5187:1142 | Dispatch board showing a registered recipient without a locker, address selection, then parcel details: Reference diagram | Notes only | Unverified | Partially Collected | DF-017-E004, DF-017-E005 | Source-derived: this order (address, then parcel) is not built. CF-024. |
@@ -248,7 +248,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified at runtime. Implemented: both registered outcomes get the same verified card, and the unregistered outcome gets a banner. The no-locker status appears only in the Lockers step. |
 | Exceptions | A server error while loading locations yields an empty list, which reads as registered without a locker (NS-6). The lookup also accepts identifiers other than a phone (DF-015-F001). |
 | Consistency | The vendor dispatch lookup uses the same resolver and response (DF-017-E003). The location list checks the subscription end date, so DF-007-F006 (checkout resolver) does not apply to it. Source-derived reading: partly consistent. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-017-E002, DF-017-E003, DF-017-E007 |
@@ -696,15 +696,15 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-017 (whole flow) | Notes only | Confirmed Mismatch | Verified | DF-017-E001, DF-017-E002, DF-017-E007, DF-017-E012 | Q-006: select the applicable dispatch board and field order before assigning the revised wizard for implementation. The source builds the DF-015 four-step wizard (Receiver, Package, Lockers, Review, plus an optional Delivery person step), with parcel details before the address and the destination choice in the Lockers step. An unregistered recipient does not stop; the send continues without a recipient locker. Not observed in build 19 (sign-in boundary). |
-| `DF-017/DS-170` | Notes only | Unverified | Partially Collected | DF-017-E001, DF-017-E002, DF-017-E003, DF-017-E004 | Lookup by phone and three outcomes exist in the source. What each status shows is open under Q-006. The server also resolves accounts by ID, e-mail or name and returns the account's phone and locker locations; this needs correcting. |
+| `DF-017/DS-170` | Approve | Unverified | Partially Collected | DF-017-E001, DF-017-E002, DF-017-E003, DF-017-E004 | Lookup by phone and three outcomes exist in the source. What each status shows is open under Q-006. The server also resolves accounts by ID, e-mail or name and returns the account's phone and locker locations; this needs correcting. |
 | `DF-017/DS-170/UI-141` | Notes only | Unverified | Partially Collected | DF-017-E001 | Reference board for the six-stage journey. The source builds the four-step DF-015 wizard instead. Board selection is Q-006. |
 | `DF-017/DS-170/UI-129` | Approve | Unverified | Partially Collected | DF-017-E002 | Phone entry with a country code and Look up is clear, and both boards share it. Not observed in build 19. |
-| `DF-017/DS-170/UI-130` | Notes only | Unverified | Partially Collected | DF-017-E002 | In the source, the verified card appears for every registered recipient, with the smart-locker subtitle even without a locker. What the lookup shows is open under Q-006. |
+| `DF-017/DS-170/UI-130` | Approve | Unverified | Partially Collected | DF-017-E002 | In the source, the verified card appears for every registered recipient, with the smart-locker subtitle even without a locker. What the lookup shows is open under Q-006. |
 | `DF-017/DS-170/UI-262` | Notes only | Unverified | Partially Collected | DF-017-E004, DF-017-E005 | Board for the no-locker branch. Its field order conflicts with UI-141 (CF-024). |
 | `DF-017/DS-171` | Notes only | Confirmed Mismatch | Verified | DF-017-E002, DF-017-E004, DF-017-E007, DF-017-E008, DF-017-E012 | In the source, an unregistered recipient does not stop: a banner says the sender can still send, and the dispatch is created without a recipient locker. Whether the stop applies is Q-006. |
 | `DF-017/DS-171/UI-141` | Notes only | Confirmed Mismatch | Verified | DF-017-E002, DF-017-E007, DF-017-E012 | The board's unregistered branch (stop message and Back) is not built. |
@@ -712,14 +712,14 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-017/DS-171/UI-262` | Notes only | Unverified | Partially Collected | DF-017-E002, DF-017-E012 | The node's title shows the no-locker branch. Its content for the unregistered case is unknown (Figma unavailable). |
 | `DF-017/DS-172` | Notes only | Unverified | Partially Collected | DF-017-E002, DF-017-E004, DF-017-E005, DF-017-E006, DF-017-E007 | For a registered recipient with a locker, the source offers locker or address delivery inside the Lockers step, after parcel details. Placement is CF-009; who fulfils the address branch is Q-006. |
 | `DF-017/DS-172/UI-141` | Notes only | Unverified | Partially Collected | DF-017-E004, DF-017-E006 | Both destinations are built, but the choice is not the first step. CF-009. |
-| `DF-017/DS-172/UI-130` | Notes only | Unverified | Partially Collected | DF-017-E002, DF-017-E004 | In the source, Continue from the verified card leads to Package; the destination choice comes in the Lockers step. |
+| `DF-017/DS-172/UI-130` | Approve | Unverified | Partially Collected | DF-017-E002, DF-017-E004 | In the source, Continue from the verified card leads to Package; the destination choice comes in the Lockers step. |
 | `DF-017/DS-173` | Notes only | Unverified | Partially Collected | DF-017-E002, DF-017-E004, DF-017-E005, DF-017-E006, DF-017-E007 | In the source, a registered recipient without a locker gets the address route, after parcel details (the UI-141 order). Field order is CF-024. |
 | `DF-017/DS-173/UI-141` | Notes only | Unverified | Partially Collected | DF-017-E004, DF-017-E005 | The source follows this board's order: parcel, then address. The map pin is optional. |
 | `DF-017/DS-173/UI-129` | Notes only | Unverified | Partially Collected | DF-017-E002, DF-017-E004 | The lookup shows the same verified card as for a recipient with a locker. The no-locker status appears only in the Lockers step. |
 | `DF-017/DS-173/UI-262` | Notes only | Unverified | Partially Collected | DF-017-E004, DF-017-E005 | The source does not follow this order (address, then parcel). CF-024. |
-| `DF-017/DS-186` | Notes only | Unverified | Partially Collected | DF-017-E006, DF-017-E007, DF-017-E009, DF-017-E010, DF-017-E011 | Confirm and send exist. The review shows the terms (and the address), not a summary of parcel, recipient and timing. An optional Delivery person step precedes it. CF-009. |
+| `DF-017/DS-186` | Approve | Unverified | Partially Collected | DF-017-E006, DF-017-E007, DF-017-E009, DF-017-E010, DF-017-E011 | Confirm and send exist. The review shows the terms (and the address), not a summary of parcel, recipient and timing. An optional Delivery person step precedes it. CF-009. |
 | `DF-017/DS-186/UI-141` | Notes only | Unverified | Partially Collected | DF-017-E006, DF-017-E009 | The board's review of parcel, recipient and timing is not built as a summary. The source shows the terms and a checkbox. |
-| `DF-017/DR-127` | Notes only | Unverified | Partially Collected | DF-017-E002, DF-017-E003, DF-017-E007 | The lookup branches on registration and locker locations in the source. What each branch leads to is Q-006. |
+| `DF-017/DR-127` | Approve | Unverified | Partially Collected | DF-017-E002, DF-017-E003, DF-017-E007 | The lookup branches on registration and locker locations in the source. What each branch leads to is Q-006. |
 | `DF-017/DR-128` | Notes only | Unverified | Partially Collected | DF-017-E007, DF-017-E009 | The help says the app checks free doors. It does not mention reservation, the unregistered case or skipped recipient checks. The rule's decision (Q-005) is not linked to this flow. |
 | `DF-017/DR-179` | Notes only | Unverified | Partially Collected | DF-017-E004, DF-017-E007, DF-017-E009 | Locker or address for a recipient with a locker is built, and the address path asks for an address. Who fulfils the address branch is Q-006. |
 | `DF-017/DR-180` | Notes only | Unverified | Partially Collected | DF-017-E002, DF-017-E004, DF-017-E007 | A recipient without a locker gets the address path in the source. Field order is CF-024. |
@@ -743,6 +743,51 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 24 of 24 flow items and 3 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-017 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:51.124Z) |
+| Native submission status | Submitted in the explorer and exported natively; 27 records in the flow export |
+| Expected scoped decision items | 24 |
+| Submitted scoped decision items | 24 |
+| Approved count | 6 |
+| Rejected count | 0 |
+| Notes-only count | 18 |
+| Linked questions answered | 1 (Q-006) |
+| Linked conflicts answered | 2 (CF-009, CF-024) |
+| Missing review items | 0 |
+| Pending management decisions | CF-009, CF-024, Q-006 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `2d6d29b873dfd4474f9cab525deacd499c7b338710c27b33b43f0a7bceba8984`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** DF-017 redraws the locker-to-locker send as a six-stage board that branches on the recipient's status: an unregistered recipient stops with a message, a registered recipient with a locker chooses a locker or an address, and one without a locker follows an address path, all ending in a review and send. The build 16 source implements the DF-015 wizard instead (Receiver, Package, Lockers, an optional Delivery person step and Review), with the destination choice inside the Lockers step and no stop for an unregistered recipient. The components that do not depend on the open decisions are approved: phone entry and lookup, the lookup's branching rule, the verified-recipient card and the final review and send step.
+- **Main strengths.** the phone lookup, the three lookup outcomes and both destination routes exist in the source, and the address route follows the parcel-first order of the main board.
+- **Main concerns.** an unregistered recipient does not stop, and the dispatch is created with no recipient destination (DF-017-F001); changing the recipient keeps the old locker check, sender door and accepted terms (DF-017-F002); the incoming notice promises locker delivery on the address route (DF-017-F003); the verified card shows the smart-locker subtitle to every registered recipient (DF-017-F004); every lookup failure reads as an unknown number (DF-017-F005). The shared lookup also exposes account data (DF-015-F001, SYS-F016).
+- **Remaining implementation risks.** no DF-017 screen was observed in build 19 (sign-in boundary), build 19 equivalence is unproven, and the review step shows only the terms rather than a summary.
+- **Remaining business decisions.** Q-006 governs the whole flow: whether an unregistered recipient stops, continues or is invited, who fulfils the address branch and the fallback when a locker is unavailable. CF-009 decides four or six steps, where the destination choice sits and what the review summarizes; CF-024 decides whether the address comes before or after the parcel details.
+- **Recommended improvements.** keep the flow at Notes only until Q-006, CF-009 and CF-024 are decided. Correct DF-015-F001 and DF-017-F002 whatever the outcome, then assign the selected board for implementation and retest with fictional accounts on a non-production backend.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 5 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-017/DS-170` | Notes only | Approve | Phone entry and lookup are shared by both boards and do not depend on Q-006, which governs the outcomes after the lookup; the over-disclosure is an implementation defect, not a design problem. |
+| `DF-017/DS-170/UI-130` | Notes only | Approve | The card is the designed confirmation for the with-locker branch and is approved in DF-015; showing it to recipients without a locker is an implementation defect (DF-017-F004). |
+| `DF-017/DS-172/UI-130` | Notes only | Approve | The card and its Continue action are clear on both boards; the placement of the next step is a CF-009 sequencing question that does not change the card. |
+| `DF-017/DS-186` | Notes only | Approve | A review and explicit confirmation before sending are part of every option under CF-009; the missing summary is an implementation gap rather than a reason to withhold a verdict. |
+| `DF-017/DR-127` | Notes only | Approve | The rule defines only the branching, which is clear and implemented; the outcome of each branch is carried by DR-179 to DR-181 under Q-006. |

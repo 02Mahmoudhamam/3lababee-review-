@@ -1,0 +1,103 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:34:07.672Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-031"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-031/DS-362",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening Status & issues from the lockers overview to reach the status and issues sheet is a clear navigation step. The source offers a Status & issues control beside the locations list for a subscriber, and the help icon on a locker row opens the same sheet with the location and locker code shown. What the sheet should show as status, and whether an issue report is recorded, are Q-018 questions judged on the sheet at this step, not on the navigation. Implementation gap: opened from a notification without a cached user, the screen shows an untranslated error with no retry. Evidence: source verified (build 16); runtime pending. Ref: DF-031-E001, DF-031-E002.",
+      "updatedAt": "2026-12-26T16:18:10.024Z"
+    },
+    {
+      "key": "DF-031/DS-363/UI-196",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The Contact support screen offers an availability line, phone and copyable e-mail cards, and Compose email, Call support and WhatsApp support actions, consistent with the phone and WhatsApp requirement of DR-203. The screen also states service levels, and the business has not decided support hours or response times; that decision is part of Q-018 and sets what this screen may promise. The copy states both Available 24/7 and a reply within one business day, which reads as conflicting unless each applies to a different channel (DF-031-F003). Evidence: source verified (build 16; strings matched in the build 19 package); runtime pending; business decision pending: Q-018. Ref: DF-031-E003, DF-031-E007.",
+      "updatedAt": "2026-12-26T16:18:10.691Z"
+    },
+    {
+      "key": "DF-031/DS-364",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Opening account settings to reach gift preferences or a role switch is the designed step, but its destinations are off-screen in the design. The source's Account offers Switch to vendor account, routing to Become a vendor, Under review or vendor home by shop status, and has no Gift preferences row. Which roles may switch, where each switch leads and whether the next sign-in reopens the vendor shell are open under Q-018. Implementation gaps: Gift preferences cannot be opened (DF-031-F004), sign-out leaves the server session active (DF-031-F005), and there is no account deletion (DF-031-F008). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-031-E010, DF-031-E011, DF-031-E014.",
+      "updatedAt": "2026-12-26T16:18:10.824Z"
+    },
+    {
+      "key": "DF-031/DS-362/UI-246",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Manage my lockers is the designed overview from which the subscriber opens the status and issues sheet. The source shows an overview strip, location cards with door status chips and the Status & issues control, refreshes while visible, and offers Retry on a failed load. The screen's role as the entry to the sheet is clear and implementable; the node is an embedded screenshot that could not be viewed, so no visual equivalence is claimed. Evidence: source verified (build 16); runtime pending. Ref: DF-031-E001.",
+      "updatedAt": "2026-12-26T16:18:10.157Z"
+    },
+    {
+      "key": "DF-031",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The support and account journeys are partly designed. The support hand-over and the account entries are clear, while what the locker sheet shows as status, the support hours and the account-switch destinations remain open. The source implements most of the journey for customers; nothing was observed in build 19 beyond sign-in, although the build 19 package carries the same support strings and contact constants as the source. Four of the twelve items are approved and eight wait for Q-018.\n\nMain strengths: phone and WhatsApp support on both the locker sheet and the Contact support screen (AC-1, DR-203); a role switch that routes by shop status; expired sessions handled centrally.\n\nMaterial gaps: sign-out does not end the server session (DF-031-F005, High); Gift preferences cannot be opened from Account although its screen exists, so AC-2 is not met in source (DF-031-F004); locker issue reports create no record and drop the locker context (DF-031-F001); the vendor shell has no route to support (DF-031-F006); there is no account deletion (DF-031-F008); the contacts are compiled into the app (DF-031-F002); the screen states two service levels (DF-031-F003); the language choice stays on the device (DF-031-F007).\n\nBlocking decisions: Q-018, which must settle who owns each support channel, the support hours, whether issue reports are recorded, which roles may switch and where each switch leads.\n\nRemaining implementation risks: runtime behaviour, the hand-offs to the dialler and WhatsApp, the Arabic layout and accessibility are unverified; code equivalence between build 19 and the build 16 source is unproven beyond the strings and constants compared.\n\nRecommendation: call the server sign-out and add the Gift preferences entry before release, add support to the vendor shell, decide Q-018 and the deletion scope, then retest on an isolated backend with fictional accounts. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018.",
+      "updatedAt": "2026-12-26T16:18:11.491Z"
+    },
+    {
+      "key": "DF-031/UI-235",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Vendor settings is linked to the flow without a step, and the handoff marks its navigation endpoint unverified. The source's vendor Settings tab offers a shop profile header, Switch to user, FAQs, Logout and legal links, but no Contact support and no language control, and its Logout asks no confirmation, unlike Account. Whether vendors need a support entry here and where the reverse switch leads are open under Q-018. Recommendation: add Contact support to this screen, pointing to a vendor channel if Q-018 decides on one (DF-031-F006). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-031-E011, DF-031-E016.",
+      "updatedAt": "2026-12-26T16:18:11.091Z"
+    },
+    {
+      "key": "DF-031/DR-203",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Offering phone and WhatsApp support on the contact page is a clear presentation rule, and AC-1 requires it. The product decision attached to the rule, who owns the requests sent through each channel, sits under Q-018 and does not change which channels are shown. The source offers both channels on the locker sheet and on Contact support, with e-mail as an extra channel the rule does not name. Implementation gaps: the contacts are compiled into the app and cannot change without a release (DF-031-F002), and the vendor shell has no entry (DF-031-F006). Evidence: source verified (build 16; constants matched in the build 19 package); runtime pending. Ref: DF-031-E003, DF-031-E004, DF-031-E006.",
+      "updatedAt": "2026-12-26T16:18:11.224Z"
+    },
+    {
+      "key": "DF-031/DR-204",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule requires the account reference to include Gift preferences and Switch to vendor account. Its product decision, which roles may use account switching and where each switch leads, is open under Q-018 and can change who sees the switch and its destinations. The source meets the switch half and misses the Gift preferences half (DF-031-F004). Implementation gap: start-up requires an active shop while Account also accepts an approved one, so an approved but inactive shop opens vendor home from Account but the shopper shell at the next start. Evidence: source verified (build 16; the missing menu label confirmed in the build 19 package); runtime pending; business decision pending: Q-018. Ref: DF-031-E010, DF-031-E011, DF-031-E012.",
+      "updatedAt": "2026-12-26T16:18:11.358Z"
+    },
+    {
+      "key": "DF-031/DS-364/UI-252",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Account settings should list Gift preferences and Switch to vendor account. The source's Account lists Switch to vendor account with Contact support, Change Language and Logout, but no Gift preferences row and no account deletion. Which roles see the switch and where it leads is open under Q-018, so the screen's content cannot yet be approved. Recommendation: add the Gift preferences row now, because DR-204 requires it whatever Q-018 decides (DF-031-F004), and decide the deletion entry and its scope (DF-031-F008). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-031-E010, DF-031-E012, DF-031-E015.",
+      "updatedAt": "2026-12-26T16:18:10.957Z"
+    },
+    {
+      "key": "DF-031/DS-363/UI-247",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the sheet's role is to hand the user over to support, and offering Call support and WhatsApp support directly is a clear, implementable design that satisfies AC-1 whoever owns the requests under Q-018. The source launches the dialler and a WhatsApp chat with the configured contact and shows a message when no app can open the link. Implementation gaps: the hand-off skips the Contact support screen that the inferred transition names, and the location and locker context shown in the sheet is not passed on (DF-031-F001). Evidence: source verified (build 16; constants matched in the build 19 package); runtime pending. Ref: DF-031-E002, DF-031-E004, DF-031-E006.",
+      "updatedAt": "2026-12-26T16:18:10.558Z"
+    },
+    {
+      "key": "Q-018",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. First run (DF-025): keep the built entry: the introduction shows once, and Skip and Done both open phone sign-in with a link to registration; the language choice is made explicit first; guest browsing is a separate product question. Support and account (DF-031): keep phone and WhatsApp, each with a named owner and one stated service level; locker reports carry the location and locker and are recorded for locker support, at minimum by prefilling WhatsApp; the vendor shell gets the same support entry; keep the built switch routing (Become a vendor, Under review or vendor home, by shop status) with one approved-and-active test at the switch and at start-up; add the Gift preferences entry. AI Reels (DF-029): a named administration team reviews from a CMS page; the vendor learns the outcome by push and in-app notice, and the card shows Declined with the note; only active, approved shops may apply; terms are shown and accepted before Apply if management sets a charge. Captain (DF-013): keep \"Switch to user account\" opening the customer home of the same account; add Contact support to the captain profile, routed to the DF-031 owner; correct the earnings labels and tag shared orders now, and decide the settlement model before captains rely on the figures.\nWhy: DF-025 runtime observed in build 19 offline: both exits open sign-in (DF-025-E010). The other contexts are source verified (build 16) and runtime pending: support contacts record nothing and lose the locker context (DF-031-F001), and the captain earnings detail shows the order total as earnings (DF-013-F001).\nBusiness impact: Customers, vendors and captains reach a named support owner, locker faults become countable, and captains are not misled about pay.\nDecision owner: The authorized company decision-maker (product; operations for support and role switching; commercial for AI Reels and captain earnings). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It holds DF-013, DF-025, DF-029 and DF-031. Outstanding: channel owners and hours, the shell reopened at next sign-in, any AI Reels charge, and the captain earnings model.",
+      "updatedAt": "2026-12-26T16:17:04.627Z"
+    },
+    {
+      "key": "DF-031/DS-363",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Choosing contact support from the sheet should reach the support channels, and the design infers a transition to the Contact support screen. The source hands off directly from the sheet to the dialler or WhatsApp, and the full Contact support screen is reached from Account. Who owns the requests on each channel, the support hours and whether vendors get their own entry are open under Q-018, and those answers decide where this step must lead. Implementation gaps: the contacts are compiled into the app (DF-031-F002), issue context is dropped (DF-031-F001) and the vendor shell has no support route (DF-031-F006). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-031-E002, DF-031-E003, DF-031-E016.",
+      "updatedAt": "2026-12-26T16:18:10.425Z"
+    },
+    {
+      "key": "DF-031/DS-362/UI-247",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the sheet must present locker status and issues. The source's sheet holds only an optional location and locker line with Call support and WhatsApp support; door status appears on the location cards, not in the sheet. What the designed sheet shows as status could not be confirmed because the node is an unviewable embedded screenshot, and whether an issue report is recorded, and who handles it, is open under Q-018. Implementation gap: the location and locker context shown is not passed to support (DF-031-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-031-E002, DF-031-E009.",
+      "updatedAt": "2026-12-26T16:18:10.291Z"
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:34.556Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-005"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-005/DS-046/UI-038",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the summary must let the vendor confirm with \"Create Package\" after the \"Important Service Rules\", and the confirmation is clearly designed. The scope of the rule that changes apply only to new orders is open under Q-010 and assessed at DR-144; it does not change the confirmation. In the source the button posts the package under the same completeness rule as the package page. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E002, DF-005-E005.",
+      "updatedAt": "2026-12-26T16:15:51.531Z"
+    },
+    {
+      "key": "CF-021",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: the shared model, as built. The store sets its return windows and each package's turnaround; the customer chooses a drop-off slot and a return window; the return day is computed from the turnaround and the store's working days. Vendor setup (DF-005): correct the design's Arabic text that says the vendor sets the return time, and show the expected return day before submission. Customer help (DF-002): both languages add one sentence: \"The store sets the cleaning time and the return windows; you choose the window.\"\nWhy: The build implements this model end to end, and both app languages already describe the customer's choice; only the design's Arabic text disagrees. Source verified (build 16), runtime pending: the server requires a customer-chosen return window and computes the day (DF-005-E013, DF-002-E001).\nBusiness impact: Customers can plan collection and are told plainly that the store sets the cleaning time, which avoids disputes about late returns.\nDecision owner: The authorized company decision-maker (product: who selects the return time; copy in both languages). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is tied to Q-010.",
+      "updatedAt": "2026-12-26T16:15:36.730Z"
+    },
+    {
+      "key": "DF-005/DS-044",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Completing the dry-clean service settings and pressing \"Continue\" to reach the package form is clear and meets acceptance criterion AC-1. The capacity field on the settings page is rejected separately (UI-036 at this step and DR-039). Implementation gap: in the source this \"Continue\" already creates the service as active on the server before the summary, plans are set per package rather than on this page, and the store's active and approved status is not checked (DF-005-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-005-E002, DF-005-E008.",
+      "updatedAt": "2026-12-26T16:15:50.464Z"
+    },
+    {
+      "key": "Q-009",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: plans are contract durations priced per delivery (breakfast) or per pickup (dry cleaning). Breakfast (DF-004, DF-001): One-Time covers the first week with one delivery on each selected day, followed by 2 Weeks and Full Month; several delivery days may be chosen; package and add-on prices are per delivery, and the review shows the total. Dry cleaning (DF-005, DF-002): One-Time Service is exactly one drop-off; a Weekly Subscription has one drop-off day a week for 2 weeks or 1, 2 or 3 months; the review shows the total and the price per drop-off. Pause and resume (DF-003): the balance counts deliveries or pickups left and does not change during a pause; a pause is allowed up to a cut-off before the next cycle and for a maximum length set by the decision-maker; resume offers the original schedule or another date, days and time among available slots, without vendor approval, and the vendor is notified. Vendor view (DF-006): vendors see deliveries remaining and pauses; a delivery the vendor marks failed is notified and made up by extending the end date, or refunded under the store policy where a make-up is impossible.\nWhy: It matches the server model, the quote and the cycle generator. Source verified (build 16), runtime pending: dry cleaning accepts several drop-off days a week, unlike the design (DF-002-F004); resume offers no schedule choice (DF-003-F003); failed cycles are neither notified nor made up (DF-006-F003).\nBusiness impact: Customers buy and see one consistent unit, vendors can plan around bounded pauses, and a failed delivery has a defined outcome.\nDecision owner: The authorized company decision-maker (product and commercial). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is the DF-001 branch decision and holds plan items in DF-002 to DF-006. Outstanding: the pause cut-off and maximum length; the vocabulary is settled with CF-001, CF-002 and Q-021.",
+      "updatedAt": "2026-12-26T16:15:09.665Z"
+    },
+    {
+      "key": "Q-010",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: capacity is the number of subscriptions a vendor can serve in one bookable slot, shared by all packages of the service and labelled \"Capacity per slot\"; a daily cap is added only if the business asks for it. Breakfast (DF-004): capacity is consumed when the vendor accepts; edits to price, add-ons, plans and windows apply to new requests only, and accepted subscriptions keep their price and schedule; before saving, the app shows the number of pending and active subscriptions, and the slot length cannot change while subscriptions are live. Dry cleaning (DF-005, DF-002): capacity is per drop-off slot, checked at booking and again at acceptance; the store sets drop-off and return windows and each package's turnaround, the customer picks a return window, and the server computes the return dates and shows the first one before submission; turnaround and working days are stored on the request, so the accepted schedule equals the submitted one, also after a pause; lockers are reserved at acceptance. No return capacity is proposed unless the business reports return overload.\nWhy: It matches the server's counting and protects commitments already made. Source verified (build 16), runtime pending: the server counts per slot with no daily cap (DF-004-E013), dry-clean acceptance does not re-check capacity (DF-005-E012), and acceptance and resume re-read the current turnaround, so accepted schedules can drift (DF-001-F002).\nBusiness impact: Vendors are not overbooked, customers can plan collection, and store edits cannot silently move existing commitments.\nDecision owner: The authorized company decision-maker (product: capacity basis and edit policy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is the DF-004 branch decision. Outstanding: a daily cap, the warning wording, and the linked CF-012 and CF-021 answers.",
+      "updatedAt": "2026-12-26T16:15:36.697Z"
+    },
+    {
+      "key": "CF-001",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: one plan vocabulary keyed to the stored durations, used on every surface in both languages. Breakfast (DF-004, DF-001): One-Time, captioned as one week with one delivery on each selected day, then 2 Weeks and Full Month, on customer setup, help texts, the vendor introduction, package chips and request cards; the vendor introduction no longer offers daily, weekly or monthly plans. Dry cleaning (DF-005, DF-002): One-Time Service (one drop-off) and Weekly Subscription for 2 Weeks, Full Month, 2 Months or 3 Months, on vendor and customer screens; the dry-clean introduction drops the cadence chips. Vendor cards (DF-006): request, order and subscriber cards use the same names as setup and checkout.\nWhy: Plans are durations on the server, not cadences. Source verified (build 16), runtime pending: the server stores one time, 2 weeks, 1 month, 2 months and 3 months (DF-004-E013), and the customer caption reads \"Try the service once\" although One-Time covers each selected day in the first week (DF-001-E009).\nBusiness impact: Vendors stop advertising cadences customers cannot buy, and customers see the same plan on every screen.\nDecision owner: The authorized company decision-maker (product and copy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is settled together with Q-009 and Q-021.",
+      "updatedAt": "2026-12-26T16:15:09.831Z"
+    },
+    {
+      "key": "DF-005/DR-141",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "For dry cleaning the price is shown in JOD and the package can carry contents and priced add-ons, but whether add-on prices apply per occurrence or per subscription is open under Q-016, and the currency per language under CF-014. These change what the customer pays, so the product owner must decide them. Implementation gap: the build charges the package price per pickup and add-ons per occurrence without saying so on the form, and the server does not validate the currency. Evidence: source verified (build 16); runtime pending; business decision pending: Q-016, CF-014. Ref: DF-005-E004, DF-005-E009.",
+      "updatedAt": "2026-12-26T16:15:53.796Z"
+    },
+    {
+      "key": "DF-005/DS-043/UI-036",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Arriving on \"Setup your Dry Clean Service\" (step 1) is the correct next state after the introduction. Only the arrival is assessed here; the content of the settings page, including its capacity field, is assessed at DS-044, where it is rejected. In the source the page opens with the designed title. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E002, DF-005-E003.",
+      "updatedAt": "2026-12-26T16:15:50.198Z"
+    },
+    {
+      "key": "DF-005/DS-044/UI-151",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At the settings step the dry-clean help should explain how to complete the page: service areas and locker matching (DR-036), slot durations (DR-053), bank transfer details (DR-150) and included quantities and extra-item pricing (DR-151). Several of these are open under Q-010, Q-021, Q-016 and the vendor banking decisions, so this part of the help cannot be fixed yet. Implementation gap: no help exists. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, Q-021, Q-016. Ref: DF-005-E015.",
+      "updatedAt": "2026-12-26T16:15:50.863Z"
+    },
+    {
+      "key": "DF-005/DR-035",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The rule that a vendor may offer Daily Breakfast or Dry Cleaning, each with an introduction and a four-step \"How It Works\", is clear for the dry-clean branch. Whether one vendor may offer both is open under Q-018 and affects the chooser, not the dry-clean introduction; the product owner should still decide it. In the source a store may hold one service of each type. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E001, DF-005-E008.",
+      "updatedAt": "2026-12-26T16:15:52.331Z"
+    },
+    {
+      "key": "DF-005/DR-040",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Asking the vendor for a pickup and delivery window and limiting the customer's choice to slots inside it is explicit, clear and implementable. Capacity and return-slot questions under Q-010 do not change this window rule. In the source the window is cut into bookable slots of the chosen length, a remainder under 30 minutes is folded into the previous slot, and customers book one of those slots. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E003, DF-005-E008, DF-005-E012.",
+      "updatedAt": "2026-12-26T16:15:52.864Z"
+    },
+    {
+      "key": "DF-005/DR-036",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Showing dry-clean packages only to customers whose lockers lie in the selected service areas is a clear and appropriate rule; how locker locations are matched to an area (Q-010, Q-006) is a method question that does not change who should see the offer. Implementation gap: the catalogue narrows to covering services only when the customer's location is sent; otherwise every active package is listed, although a request outside the area is refused at validation. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E003, DF-005-E011.",
+      "updatedAt": "2026-12-26T16:15:52.463Z"
+    },
+    {
+      "key": "DF-005/DR-041",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The listed plans, \"Daily, 2 Weeks, 1 Month\", are the breakfast example; the design describes dry cleaning elsewhere as \"One-Time Service / Weekly Subscription\" with durations of 2 weeks to 3 months (CF-001). The product owner must decide the dry-clean plan set and names under Q-009 and CF-001, with wording under Q-021. Implementation gap: the build offers One time, 2 weeks, 1, 2 and 3 months per package, with no daily plan. Evidence: source verified (build 16); runtime pending; business decision pending: CF-001, Q-009. Ref: DF-005-E004, DF-005-E013.",
+      "updatedAt": "2026-12-26T16:15:52.997Z"
+    },
+    {
+      "key": "DF-005/DR-043",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Offering 24, 48 or 72 hours or a custom return duration, plus a return slot, is a reasonable structure, but the bounds of a custom duration and who chooses the return time are open under Q-010 and CF-021. The product owner should set those bounds and the ownership of the return time before this rule is approved. Implementation gap: the build adds a 96-hour preset and accepts 1 to 720 hours, and the server derives each return day from the drop-off slot, the turnaround and the vendor's working days. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, CF-021. Ref: DF-005-E004, DF-005-E013.",
+      "updatedAt": "2026-12-26T16:15:53.263Z"
+    },
+    {
+      "key": "DF-005/DS-046/UI-034",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The dashboard banner \"Package Created Successfully!\" is a clear completion state for the dry-clean branch and needs no product decision. Implementation gap: the build shows the same message as a transient snackbar over the screen that opened the chooser; there is no dashboard banner state and no notification (DF-004-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-005-E005, DF-005-E016.",
+      "updatedAt": "2026-12-26T16:15:51.664Z"
+    },
+    {
+      "key": "DF-005/UI-030",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The breakfast introduction is linked to this ticket only because the build shares one introduction screen; no dry-clean step uses it. It is decided in DF-004, where it is approved. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E001.",
+      "updatedAt": "2026-12-26T16:15:51.798Z"
+    },
+    {
+      "key": "DF-005/DS-042",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing Dry Cleaning in the service chooser to reach the dry-clean introduction is a clear branch that needs no product decision. Implementation gap: in the source the dry-clean card opens the setup wizard directly, and the introduction opens only from its \"Learn more\" pill, so the designed order is optional. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E001.",
+      "updatedAt": "2026-12-26T16:15:49.514Z"
+    },
+    {
+      "key": "DF-005/DS-043/UI-151",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Offering written \"Dry Clean, How to Set Up\" help in English and Arabic as the vendor starts setup is appropriate, and its purpose is clear from the handoff although the full text could not be read in Figma. Implementation gap: a completed search found no vendor setup help, help topic or entry point in either language (consistent with DF-004-F008). The help should be reachable from the introduction and the settings page. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E015.",
+      "updatedAt": "2026-12-26T16:15:50.330Z"
+    },
+    {
+      "key": "DF-005/DR-151",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The help text says dry-clean package setup specifies an included item quantity and additional-item pricing, but no package screen in the handoff shows where these are entered, so the design is incomplete. Because extra-item pricing changes what customers pay, the product owner should decide under Q-016, Q-010 and Q-021 whether and where these fields belong (DF-005-R03). Implementation gap: a completed search found no such fields in the app, the server or the database. Evidence: source verified (build 16); runtime pending; business decision pending: Q-016, Q-010. Ref: DF-005-E004, DF-005-E017.",
+      "updatedAt": "2026-12-26T16:15:54.462Z"
+    },
+    {
+      "key": "DF-005/DS-046",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Pressing \"Create Package\" on the dry-clean summary creates the package and shows the creation confirmation, which is clear and meets acceptance criterion AC-3 as designed. Later edits (Q-010), price changes (Q-016) and the scope of notifications (Q-018) do not change creation. Implementation gap: the build shows a snackbar and closes the wizard with no notification (DF-004-F004), and a store that is not active or approved can still publish (DF-005-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-005-E005, DF-005-E016.",
+      "updatedAt": "2026-12-26T16:15:51.397Z"
+    },
+    {
+      "key": "DF-005/UI-032",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The breakfast package form is decided in DF-004, where its plans and field rules remain open. The dry-clean branch uses UI-037, which the build implements with the same editor plus care level and turnaround. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E004.",
+      "updatedAt": "2026-12-26T16:15:52.196Z"
+    },
+    {
+      "key": "DF-005/UI-033",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The breakfast summary is decided in DF-004; the dry-clean summary (UI-038) is assessed in this flow and adds a service details card to the same four rules. No dry-clean step uses UI-033. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E005.",
+      "updatedAt": "2026-12-26T16:15:52.063Z"
+    },
+    {
+      "key": "DF-005/DR-044",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Allowing the vendor to edit areas, time windows and plans is reasonable, but which edits may affect existing dry-clean subscriptions is open under Q-010, and the answer may restrict what can be edited, for example return windows used by active subscribers. Implementation gap: edits apply at once; turnaround and working days are read again at acceptance and at resume, so an edit can change return days for requests awaiting acceptance and for resumed subscriptions. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010. Ref: DF-005-E003, DF-005-E009, DF-005-E013.",
+      "updatedAt": "2026-12-26T16:15:53.396Z"
+    },
+    {
+      "key": "DF-005/DR-039",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "rejected",
+      "notes": "The rule records that setup reads \"Capacity per Day\" with \"Per individual time slot\" beneath it and that the summary calls it \"Capacity per Slot\". For dry cleaning, too, one limit is stated in two units, so vendors cannot know what they cap and customers' drop-off availability is unpredictable. The product owner should choose day, slot or both under Q-010 (CF-012, helper text under Q-021), and setup, summary and server should then match. Implementation gap: the server counts per drop-off slot from accepted subscriptions only, and acceptance in DF-006 does not re-check capacity, so accepted orders can exceed the limit. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, CF-012. Ref: DF-005-E003, DF-005-E005, DF-005-E012.",
+      "updatedAt": "2026-12-26T16:15:52.730Z"
+    },
+    {
+      "key": "DF-005/DR-038",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Selecting working days is a clear rule for the dry-clean service. Q-010 covers capacity, return times and edits, not the selection. In the source the server refuses an empty or invalid set, and working days also move each return day to the vendor's next working day. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E003, DF-005-E013.",
+      "updatedAt": "2026-12-26T16:15:52.598Z"
+    },
+    {
+      "key": "DF-005/DR-042",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The package image guidance, JPG or PNG up to 5 MB, is explicit and fits the dry-clean package step. What happens to a file outside the guidance is a state question under Q-016 and Q-022 that does not change the guidance itself. Implementation gap: the picker checks neither type nor size, and the generic upload accepts office and PDF files with the content-type check disabled (SYS-F014). Evidence: source verified (build 16); runtime pending. Ref: DF-005-E004, DF-005-E006.",
+      "updatedAt": "2026-12-26T16:15:53.129Z"
+    },
+    {
+      "key": "DF-005/DR-144",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule that changes to an active service may apply only to new orders is an uncertain interpretation with unspecified settings. For dry cleaning the product owner must decide under Q-010 which settings are frozen at submission; the review proposes freezing schedule terms (turnaround, working days, return windows) as well as prices (DF-005-R01). Implementation gap: prices are fixed at submission, but turnaround and working days are read again at acceptance and at resume. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010. Ref: DF-005-E011, DF-005-E013.",
+      "updatedAt": "2026-12-26T16:15:54.196Z"
+    },
+    {
+      "key": "DF-005/DR-140",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The shared package editor shows name and description counters of 50 and 200, and the rule itself says requiredness is unclear. The product owner should decide under Q-016 which fields are required and confirm the limits; the decision is primarily recorded in DF-004. Implementation gap: the name is required and capped at 100, and the description is capped at 200 in the app only. Evidence: source verified (build 16); runtime pending; business decision pending: Q-016. Ref: DF-005-E004, DF-005-E009.",
+      "updatedAt": "2026-12-26T16:15:53.663Z"
+    },
+    {
+      "key": "DF-005/UI-031",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The breakfast settings page is decided in DF-004, where it is approved on arrival and rejected at the settings step for the capacity-unit conflict that also affects the dry-clean page (CF-012). No dry-clean step uses it. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E003.",
+      "updatedAt": "2026-12-26T16:15:51.931Z"
+    },
+    {
+      "key": "DF-005/DS-044/UI-036",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "rejected",
+      "notes": "The dry-clean settings page repeats the breakfast capacity field: \"Capacity per Day\" with the helper \"Per individual time slot\", so one field states two units, and vendors cannot know whether they cap a day or each drop-off slot (CF-012). The page should use one unit chosen by the product owner under Q-010, matching the summary and the server; the review recommends per slot, as the server counts. The plans the design places on this page also depend on CF-001 and Q-009. The areas, pickup and delivery window, return windows, working days and bank details are otherwise clear. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, CF-012. Ref: DF-005-E003, DF-005-E012.",
+      "updatedAt": "2026-12-26T16:15:50.597Z"
+    },
+    {
+      "key": "DF-005/DS-045",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Configuring the dry-clean package and moving to the summary for review is clear and matches acceptance criterion AC-2, which asks for service and return details to be presented for review. The open questions govern the form content (UI-037), not the move to review. The review recommends labelling this button \"Continue\" or \"Review\", as built, because \"Create Package\" also names the final action. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E002, DF-005-E005.",
+      "updatedAt": "2026-12-26T16:15:50.997Z"
+    },
+    {
+      "key": "DF-005/DR-142",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean setup lists service type, estimated return time and a return slot. Whether the return slot is set by the vendor on the package or chosen by the customer from vendor windows is open under Q-010 and CF-021, and which of these fields are mandatory under Q-016. Implementation gap: the build makes the care level optional, the turnaround required, and puts return windows on the settings page for the customer to choose from. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, CF-021, Q-016. Ref: DF-005-E003, DF-005-E004.",
+      "updatedAt": "2026-12-26T16:15:53.929Z"
+    },
+    {
+      "key": "DF-005/DS-042/UI-029",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the chooser must let the vendor pick Dry Cleaning, and the design does so clearly. In the source an enrolled type is greyed, marked \"Enrolled\" and cannot be tapped, so a store that already offers dry cleaning cannot start a second setup from the card. Visual equivalence is not claimed. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E001.",
+      "updatedAt": "2026-12-26T16:15:49.647Z"
+    },
+    {
+      "key": "DF-005/DR-150",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The setup help says the vendor provides bank transfer details, but the stage at which they are supplied and any link to the separate bank form are open under Q-010, Q-021 and the vendor banking decisions (Q-017, CF-025). Implementation gap: page 1 embeds its own bank form and the server overwrites the stored payout account on every page-1 pass and service edit, so the account shown to dry-clean customers changes at once (SYS-F007, SYS-F008). Evidence: source verified (build 16); runtime pending; business decision pending: Q-021, Q-017, CF-025. Ref: DF-005-E003, DF-005-E008.",
+      "updatedAt": "2026-12-26T16:15:54.596Z"
+    },
+    {
+      "key": "DF-005/DR-053",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The help lists drop-off slot durations from 30 minutes to four hours, but which durations the setup form should offer is open under Q-021 and Q-010, and the help must match that choice. Implementation gap: the form offers 30 minutes to 4 hours as chips while the server accepts up to 480 minutes, and no help lists the choices. Evidence: source verified (build 16); runtime pending; business decision pending: Q-021, Q-010. Ref: DF-005-E003, DF-005-E008.",
+      "updatedAt": "2026-12-26T16:15:54.730Z"
+    },
+    {
+      "key": "DF-005/DS-043/UI-035",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the introduction only needs a \"Continue\" that hands over to the dry-clean setup, and the design provides it. In the source \"Continue\" replaces the introduction with the setup wizard titled \"Setup your Dry Clean Service\". Evidence: source verified (build 16); runtime pending. Ref: DF-005-E001, DF-005-E002.",
+      "updatedAt": "2026-12-26T16:15:50.064Z"
+    },
+    {
+      "key": "DF-005/DR-143",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean summary is designed to say that a locker is reserved from pickup through the selected return slot. A continuous hold would block a compartment for the whole turnaround of every cycle, and how a long return slot affects availability is open under Q-010, so the product owner must choose the reservation model before the statement is fixed. Implementation gap: the summary has no locker statement and the server holds one compartment for the drop-off window and another for the return window (DF-005-F002). Evidence: source verified (build 16); runtime pending; business decision pending: Q-010. Ref: DF-005-E005, DF-005-E013.",
+      "updatedAt": "2026-12-26T16:15:54.063Z"
+    },
+    {
+      "key": "DF-005/DR-145",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Telling the vendor that customers will see the configured prices and add-ons is accurate and appropriate for the dry-clean summary. Which price applies after an edit is a separate Q-010 and Q-016 matter assessed at DR-144 and does not change the statement. In the source the catalogue and quote use the stored package price and active add-ons, and existing requests keep their stored quote. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E005, DF-005-E011.",
+      "updatedAt": "2026-12-26T16:15:54.330Z"
+    },
+    {
+      "key": "DF-005",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The dry-clean service setup reuses the breakfast sequence and is clear and implementable at the level of steps: chooser, introduction, settings, package, summary and confirmation. Of the 40 component items, 20 are approved, 2 are rejected and 18 are Notes only; four of those Notes only items are breakfast screens decided in DF-004. The flow as a whole stays Notes only because capacity, return times, locker reservation, plans and edit rules depend on open decisions. Implementation statements are source verified (build 16); no step was observed in build 19.\n\nMain strengths: All five steps exist in the source in English and Arabic, with coverage circles and a locker preview, drop-off and return windows, server validation of zones, slots and turnaround, return days computed from turnaround and working days, and prices fixed on each request.\n\nMaterial gaps: The capacity limit is stated in two units on the settings page and in DR-039 (rejected). The design does not show where included quantities and extra-item prices are entered (DR-151). In the build the summary omits the locker statement (DF-005-F002), completion is a snackbar with no notification (DF-004-F004), and the setup help is missing.\n\nBlocking decisions: Q-010 and CF-012 (capacity unit, custom return bounds, reservation model, effect of edits); CF-021 (who selects the return time, and the differing Arabic and English instructions); Q-009 and CF-001 (dry-clean plans); Q-016 (required fields, price basis, extra-item pricing); Q-021 and the vendor banking decisions for the help.\n\nRemaining implementation risks: A store that is not active or not approved keeps its dry-clean service listed and bookable (DF-005-F001, SYS-F017). Acceptance does not re-check capacity, so accepted orders can exceed the limit (DF-006 context). Turnaround and working-day edits change return days for requests awaiting acceptance and for resumed subscriptions. Every page-1 pass overwrites the payout account at once (SYS-F007).\n\nRecommendation: The product owner should decide Q-010 with CF-012 and CF-021 first, then the plans and field rules. Engineering should correct DF-005-F001 regardless, align the summary, completion and help with the design once decided, and retest every branch in both languages with a fictional vendor on an isolated environment. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, Q-009, Q-016, CF-001, CF-012, CF-021.",
+      "updatedAt": "2026-12-26T16:15:54.864Z"
+    },
+    {
+      "key": "DF-005/DS-044/UI-037",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Reaching the dry-clean \"Create Package\" form once the settings are stored is the correct next state and is clear. Only the arrival is assessed here; the package fields are assessed at DS-045. In the source the package page opens after page 1 is saved and \"Previous\" returns to the settings. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E002, DF-005-E004.",
+      "updatedAt": "2026-12-26T16:15:50.730Z"
+    },
+    {
+      "key": "DF-005/DS-043",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Continue on the dry-clean introduction leads to the dry-clean service settings, as designed, and the step is clear enough to implement. Implementation gap: the vendor setup help the design links from this point (UI-151) does not exist in either language. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E001, DF-005-E015.",
+      "updatedAt": "2026-12-26T16:15:49.914Z"
+    },
+    {
+      "key": "DF-005/DS-045/UI-038",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the summary must present the service and return details for review. Its statement that a locker is reserved from pickup through the return slot depends on the reservation model still open under Q-010, and the capacity label follows the unit chosen there (DR-039). Implementation gap: the build's summary has no locker statement and holds compartments per window (DF-005-F002), labels capacity \"Capacity per Day\" with the value \"orders per slot\", and omits the plans and included items. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010. Ref: DF-005-E005, DF-005-E013.",
+      "updatedAt": "2026-12-26T16:15:51.264Z"
+    },
+    {
+      "key": "DF-005/DS-045/UI-037",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dry-clean package form asks for service type, an estimated return time of 24, 48 or 72 hours or a custom value, and a return time slot. The bounds of a custom duration and who selects the return time are open under Q-010 and CF-021 (the Arabic and English instructions disagree), and required fields and the price basis under Q-016. Implementation gap: the build adds a 96-hour preset and a custom 1 to 720 hours, makes the care level optional, places the return windows on the settings page and shows no price basis although the price is charged per pickup. Evidence: source verified (build 16); runtime pending; business decision pending: Q-010, CF-021, Q-016. Ref: DF-005-E004, DF-005-E009.",
+      "updatedAt": "2026-12-26T16:15:51.131Z"
+    },
+    {
+      "key": "DF-005/DS-042/UI-035",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The dry-clean introduction, \"Offer Laundry & Dry Cleaning Services 3lababee\", with benefits and a four-step \"How It Works\" (drop off, collect, clean and process, return to locker), is an appropriate explanation of the service before setup. Implementation gap: the build also shows \"What You Can Offer\" chips reading Daily, Weekly and Monthly Plans, taken from the breakfast variant, which do not match the dry-clean plans and should follow CF-001; the dry-clean help points defined in the translations are not used. Evidence: source verified (build 16); runtime pending. Ref: DF-005-E001.",
+      "updatedAt": "2026-12-26T16:15:49.780Z"
+    },
+    {
+      "key": "DF-005/DR-045",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Returning to the dashboard with a success banner and a success notification after \"Create Package\" is explicit and appropriate for the dry-clean branch; Q-018 does not remove the confirmation. Implementation gap: the build shows a snackbar, sends no notification and has no creation push event, the same root cause as in the breakfast flow (DF-004-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-005-E005, DF-005-E016.",
+      "updatedAt": "2026-12-26T16:15:53.530Z"
+    },
+    {
+      "key": "CF-012",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: capacity is per time slot, as the server counts it. The heading becomes \"Capacity per slot\", the helper \"Orders you can deliver in each time slot\", and the summary label \"Capacity per slot\", in both languages, for breakfast (DF-004) and for dry cleaning (DF-005, per drop-off slot). For dry cleaning, capacity is also checked again at acceptance (Q-010). A daily cap is added only if the business asks for it.\nWhy: The heading contradicts its own helper and the summary. Source verified (build 16), runtime pending: setup shows \"Capacity per Day\" over \"Per individual time slot\", the summary pairs a per-day label with a per-slot value, and the server counts per slot with no daily cap (DF-004-E008, DF-005-E012).\nBusiness impact: Vendors understand what they are capping and are not overbooked.\nDecision owner: The authorized company decision-maker (product), together with Q-010. Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-010.",
+      "updatedAt": "2026-12-26T16:15:48.947Z"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:34:02.155Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-026"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-026/DS-207/UI-164",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "From the store page, a product tile opens the product page, or the reels feed when the product has a video. The screen role as the origin of this step is clear. No implementation gap specific to this transition was found in the source. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E003.",
+      "updatedAt": "2026-12-26T16:17:57.892Z"
+    },
+    {
+      "key": "DF-026",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: In the build 16 source, customers browse stores, open a product, choose a colour and size and add it to one server cart that feeds locker, address and gift checkout. Build 19 was observed only at the signed-out product-link entry, so every step assessment is source-derived and runtime pending. Browsing, variant choice and add to cart are clear and implementable; the cart warning, Fast Delivery and the reel caption colour remain open.\n\nMain strengths: Store search with busy and closed badges, store pages with categories and filters, variant-driven price and stock, out-of-stock disabling the action, a sign-in prompt for signed-out customers and one server cart.\n\nMaterial gaps: Cart lines show the current price while totals and the order use the price stored at add time (DF-026-F001, High). The customer store search returns commission, contact e-mails, review status and reviewer notes to any account (DF-026-F002, instance of SYS-F012). Smart Shops lists active stores that are not approved, and their pages are empty (DF-026-F004).\n\nBlocking decisions: Q-006 and CF-018 decide delivery eligibility, whether the cart warns or blocks without a locker (DR-194) and Fast Delivery (DR-195). Q-018 holds the reel caption colour question (DR-196).\n\nRemaining implementation risks: The single-store rule is enforced only in the app and skipped when the cart cannot be read (DF-026-F003). Load failures show blank or empty states without retry (DF-026-F005). A product link opened while signed out is lost after sign-in (DF-026-F006). The reel sheet can dial a compiled placeholder number (DF-026-F007). Repeated taps on the product page add the item again (DF-026-F008).\n\nRecommendation: Keep browsing and add to cart as designed. Decide Q-006, CF-018 and the DR-196 colour rule. Restrict the provider search response and price the cart from one source. Observe the flow in build 19 with a non-production backend and fictional accounts before closing it.\n\nEvidence: partially observed in build 19 (signed-out entry only); source verified (build 16); runtime pending; business decision pending: Q-006, CF-018, Q-018.",
+      "updatedAt": "2026-12-26T16:18:00.024Z"
+    },
+    {
+      "key": "DF-026/UI-194",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Without an available locker the customer reaches the no-locker gate from the delivery sheet and can still choose address delivery. The screen has no mapped step in this flow, and whether address delivery is a valid fallback or the purchase must wait is open under Q-006 and CF-018 (DR-194). Evidence: source verified (build 16); runtime pending; business decision pending: Q-006, CF-018. Ref: DF-026-E008.",
+      "updatedAt": "2026-12-26T16:17:58.957Z"
+    },
+    {
+      "key": "DF-026/DS-208/UI-197",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The product page action bar adds the selection and confirms with a snackbar, as the step requires. Implementation gap: the loading state is declared but never emitted on the product page, so repeated taps add the item again (DF-026-F008); the reels feed does show a blocking loader during its add. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E005.",
+      "updatedAt": "2026-12-26T16:17:58.292Z"
+    },
+    {
+      "key": "DF-026/DS-208",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Add to cart adds the selected variant with quantity 1 to the server cart, and My Cart opens from the cart icon, which meets the step and DR-187. Implementation gap: cart line prices and totals use different prices (DF-026-F001); the single-store rule is checked only in the app and skipped when the cart cannot be read (DF-026-F003); a failed cart load shows an empty cart (DF-026-F005). Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E005, DF-026-E006, DF-026-E007, DF-026-E008.",
+      "updatedAt": "2026-12-26T16:17:58.159Z"
+    },
+    {
+      "key": "CF-018",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Shop orders (DF-026, DF-007, DF-008): the delivery-method sheet is the single design. A customer without an available locker may choose address delivery when the shop serves the address, or buy a locker; the no-locker screen and the scheduling step offer both; the cart never blocks purchase; Fast Delivery is not offered in this release; gifts stay locker-only. Breakfast (DF-001): no switch, because breakfast is a locker-only service (DR-030); Locker Required offers Buy a Locker and Not Now.\nWhy: One consistent behaviour is already built, with no unsupported delivery-speed promise. Source verified (build 16), runtime pending: the cart never blocks and the sheet always offers address delivery, the no-locker gate offers only the purchase (DF-007-E004), and Fast Delivery was removed in code (DF-007-E024).\nBusiness impact: Customers without a locker can still buy instead of reaching a dead end, and no delivery time is promised that operations cannot meet.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-006; the current copy of the no-locker gate still needs confirming in DF-027.",
+      "updatedAt": "2026-12-26T16:15:09.932Z"
+    },
+    {
+      "key": "DF-026/DS-206/UI-164",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The store page is clear as the destination of the store search, with categories, product search and filters. Implementation gap: when the store page fails to load, its error event is ignored and the category area and grid render nothing, with no retry (DF-026-F005). Not observed in build 19. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E003.",
+      "updatedAt": "2026-12-26T16:17:57.625Z"
+    },
+    {
+      "key": "DF-026/DS-206/UI-174",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Smart Shops is clear as the store entry point: store list, search and busy or closed badges, with an error message and Retry on a failed load in the source. Implementation gap: active stores that are not approved are listed and lead to empty store pages (DF-026-F004). The screen was not observed in build 19. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E002.",
+      "updatedAt": "2026-12-26T16:17:57.491Z"
+    },
+    {
+      "key": "DF-026/DR-195",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule advertises Fast Delivery for this variant to customers without a locker. The source has no Fast Delivery method, and the chip was removed from the reel sheet on purpose. Whether Fast Delivery exists and who may see it is open under CF-018 and Q-006, so the rule cannot be approved yet. Evidence: source verified (build 16); runtime pending; business decision pending: CF-018, Q-006. Ref: DF-026-E008.",
+      "updatedAt": "2026-12-26T16:17:59.625Z"
+    },
+    {
+      "key": "DF-026/UI-159",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Locker checkout belongs to DF-007. In this flow it is reached from the cart delivery sheet when the customer has an available locker location, and it has no mapped step here. The screen is assessed in DF-007, so this flow records notes only. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E008.",
+      "updatedAt": "2026-12-26T16:17:58.824Z"
+    },
+    {
+      "key": "DF-026/DS-212",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Reel copy uses white text on fixed dark backings and navy on a light sheet; nothing switches with the brightness of the video. DR-196 asks for a colour chosen by background, and the handoff lists the caption colour question under Q-018. The Fast Delivery variant on the same reel is open under CF-018. The step stays notes only until the design owner confirms the colour rule (DF-026-R03). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018, CF-018. Ref: DF-026-E008, DF-026-E010.",
+      "updatedAt": "2026-12-26T16:17:58.558Z"
+    },
+    {
+      "key": "DF-026/UI-216",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Store search on Smart Shops and product search on the store page both exist in the source. The handoff assigns no step to this label, so which search it anchors is unverified and no design decision can be attached. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E002, DF-026-E003.",
+      "updatedAt": "2026-12-26T16:17:59.358Z"
+    },
+    {
+      "key": "DF-026/DS-207",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening a product and choosing a size or colour is clear: the choices come from the available variants, price and stock follow the selection, and out-of-stock disables the action. Products with a video open the reels feed instead of the product page. The step is approved as designed; the build 19 rendering is runtime pending. Implementation gap: a failed product load shows the empty-shop message (DF-026-F005). Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E003, DF-026-E004, DF-026-E010.",
+      "updatedAt": "2026-12-26T16:17:57.758Z"
+    },
+    {
+      "key": "DF-026/DS-208/UI-158",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "My Cart shows the lines, totals, store availability, Go to checkout and Send as gift. DR-194 places a warning in the cart to wait until a locker is available; the build has no such warning, and the locker check runs in the delivery sheet after Go to checkout. Whether the cart warns or blocks purchase without a locker is open under Q-006 and CF-018, so the screen stays notes only. Implementation gap whatever the decision: lines show the live price while totals use the stored price (DF-026-F001). Evidence: source verified (build 16); runtime pending; business decision pending: Q-006, CF-018. Ref: DF-026-E006, DF-026-E008.",
+      "updatedAt": "2026-12-26T16:17:58.424Z"
+    },
+    {
+      "key": "Q-006",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. Shop checkout (DF-026, DF-007, DF-008): the cart stays route-neutral and the route is chosen at checkout. Locker delivery needs a live owned or shared subscription, within its term, at a location the shop serves; address delivery is open to any signed-in customer whose pin lies in the shop's delivery area, and a shop with no zone or radius should not offer it (product to confirm). Required fields: pin, address line, and building or landmark. Without an available locker the app says why and offers address delivery and the locker purchase; no blocked cart, and no Fast Delivery until a service level is defined. Dispatch (DF-015, DF-017): a registered recipient with a locker receives at a locker or an address, one without a locker at an address; an unregistered recipient sees the stop message with Back; a failed recipient check asks the sender to retry. Who fulfils the dispatch address branch is not yet proposed; as built, it is the delivery person the sender invites. Gifts (DF-020): locker-only for both origins (CF-020); the lookup stays neutral, and a recipient without an active locker cannot receive a gift yet; a per-gift decline and the end state of an uncollected gift are proposed for decision. Breakfast (DF-001): locker-only, with an active locker subscription at a served location enforced on the server; Locker Required offers Buy a Locker, or Not Now back to the package.\nWhy: Source verified (build 16), runtime pending: the no-locker gate offers only the purchase (DF-007-E004), unregistered dispatch recipients are not stopped (DF-017-F001), and the breakfast locker rule exists only in the app (DF-001-F005).\nBusiness impact: Customers without a locker can still buy, recipients' privacy is protected, and no delivery speed is promised that operations cannot meet.\nDecision owner: The authorized company decision-maker (product and commercial: routes, fallback, Fast Delivery). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. DF-017 is blocked by it. Outstanding: dispatch address fulfilment, sends to non-users, shops without zones, gift decline. The DF-017 and DF-020 segments follow a correction proposed to the shared record.",
+      "updatedAt": "2026-12-26T16:15:09.798Z"
+    },
+    {
+      "key": "DF-026/DR-196",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The reel annotation asks for white text on dark backgrounds and navy (hex 24255F) on light backgrounds. The build uses both colours, but on fixed backings rather than switching with the brightness of the video. The handoff lists the caption colour question under Q-018, and the design owner should confirm whether fixed backings satisfy the rule (DF-026-R03). Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-026-E010.",
+      "updatedAt": "2026-12-26T16:17:59.757Z"
+    },
+    {
+      "key": "DF-026/DS-207/UI-197",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The product page offers colour and size selectors and a size guide, which matches the step. The handoff frame for this node is named My Orders - Ongoing - Empty, which does not match its title, so no visual claim is made and the approval rests on the step text and the screen title; Figma is unavailable. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E004.",
+      "updatedAt": "2026-12-26T16:17:58.025Z"
+    },
+    {
+      "key": "DF-026/UI-199",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A reel visual reference with no mapped step and an unverified navigation endpoint. The handoff gives it no behaviour to assess, so notes only; the decision rests on the absence of a step, not on the unavailability of Figma. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E010.",
+      "updatedAt": "2026-12-26T16:17:59.225Z"
+    },
+    {
+      "key": "DF-026/DR-194",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule places a warning in the cart to wait until the smart locker becomes available. The build shows no warning in the cart; the locker check runs in the delivery sheet after Go to checkout, and address delivery remains available. Whether the purchase is warned, blocked or redirected is open under Q-006 and CF-018, and the handoff lists the rule as flow-level context only. Evidence: source verified (build 16); runtime pending; business decision pending: Q-006, CF-018. Ref: DF-026-E006, DF-026-E008.",
+      "updatedAt": "2026-12-26T16:17:59.491Z"
+    },
+    {
+      "key": "DF-026/DS-206",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Searching for or opening a store is clear: Smart Shops lists and searches stores with busy or closed badges, and a tap opens the store page with categories, search and filters. Implementation gap: the list includes active stores that are not approved, whose pages then show no products (DF-026-F004), and the search response carries internal store data (DF-026-F002). Not observed in build 19, because the app has no guest entry and no backend was available. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E002, DF-026-E003, DF-026-E009.",
+      "updatedAt": "2026-12-26T16:17:57.358Z"
+    },
+    {
+      "key": "DF-026/DR-187",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Add to Cart adds the selected item, as the rule states: the selected variant is added, out of stock disables the action, and a signed-out customer is asked to sign in. The rule is clear and implemented. Implementation gap: repeated taps on the product page add the item again (DF-026-F008), and the add-time price stored on the line later drives the totals (DF-026-F001). Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E005.",
+      "updatedAt": "2026-12-26T16:17:59.891Z"
+    },
+    {
+      "key": "DF-026/UI-177",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Implemented as the reels tab and as the destination for products with a video. The handoff assigns no step to this screen, and its navigation endpoint is unverified, so no design decision can be attached in this flow. Evidence: source verified (build 16); runtime pending for build 19. Ref: DF-026-E010.",
+      "updatedAt": "2026-12-26T16:17:59.092Z"
+    },
+    {
+      "key": "DF-026/DS-212/UI-198",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The reel details sheet shows the product, its variants and the store contact, but no Fast Delivery label, and no Fast Delivery method exists in the source. DR-195 advertises Fast Delivery on this variant, which depends on CF-018 and Q-006. Implementation gap: the sheet shows and dials a compiled placeholder number when the store has no phone (DF-026-F007). Evidence: source verified (build 16); runtime pending; business decision pending: CF-018, Q-006. Ref: DF-026-E008, DF-026-E010.",
+      "updatedAt": "2026-12-26T16:17:58.691Z"
+    }
+  ]
+}

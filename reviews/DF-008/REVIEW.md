@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Three Flutter screens follow the delivery-method sheet: Select Delivery Address (map pin, address text, building or landmark, apartment, description), Choose Payment Method (Cash on Delivery for address orders, and one *CliQ / Bank Transfer* option), and the Order Summary. The server prices the basket, signs a quote, checks the delivery area and creates the order with an idempotency key. The order then waits for the vendor. For a transfer, the customer sees the vendor's payout details after acceptance and uploads a receipt, which the vendor verifies. |
 | Main observations | Source-derived only; nothing was observed in build 19. AC-1 to AC-3 are met in source. AC-4 is partly met: the server sends the rejection reason in the push, but the vendor app always sends the fixed text "Reject" (DF-009). Checkout charges the price stored when the item was added to the cart (DF-026-F001). A rejected receipt does not reopen the payment window, so an order the customer has paid for can be cancelled (DF-008-F001). Three timeout jobs compete, and the most frequent one sends no expiry notice (DF-007-F004). Fast Delivery is not implemented (DS-211). Checkout and order reads take the customer identity from the request (SYS-F013), and receipts are served publicly (SYS-F014). |
 | Evidence limitations | The flow is behind sign-in, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). The source declares build 16; equivalence with build 19 is not assumed (D07). Configuration files and the live vendor-window settings were not read. |
-| Overall draft assessment | Implementation: *Unverified* for every item except four. DS-211, UI-198 and DR-195 are *Missing* (completed search), and DR-153 is a *Confirmed Mismatch*. The source reading is consistent for the address, payment-choice and summary steps, and partly consistent for order creation, expiry and rejection. Design: *Notes only* for most items until Q-002, Q-006, CF-005, CF-018 and CF-019 are decided. DS-181, DS-076, DR-065 and DR-187 are approved. Five findings: one High and four Low. Two further problems in the same checkout code are recorded once, in the flow that confirmed them first, and cited here: the stale cart price charged at checkout (DF-026-F001) and the competing vendor-timeout jobs (DF-007-F004). |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 17 Approve, 2 Reject, 63 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Unverified* for every item except four. DS-211, UI-198 and DR-195 are *Missing* (completed search), and DR-153 is a *Confirmed Mismatch*. The source reading is consistent for the address, payment-choice and summary steps, and partly consistent for order creation, expiry and rejection. Design: *Notes only* for most items until Q-002, Q-006, CF-005, CF-018 and CF-019 are decided. DS-181, DS-076, DR-065 and DR-187 are approved. Five findings: one High and four Low. Two further problems in the same checkout code are recorded once, in the flow that confirmed them first, and cited here: the stale cart price charged at checkout (DF-026-F001) and the competing vendor-timeout jobs (DF-007-F004). |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 11/11 · screen-at-step items 43/43 · rules 28/28 · acceptance criteria 4/4 · linked Q 2 · linked CF 3 · findings 5 (plus DF-026-F001 and DF-007-F004 cited) |
 
@@ -129,7 +129,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Implemented: an empty cart shows the empty view. A gift without a cart shows a message and opens the reels (DF-008-E018). |
 | Screens | UI-049, UI-146 |
 | Rules | DR-055 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -152,7 +152,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Implemented: if reverse geocoding fails, the raw coordinates become the address text. The delivery area is not checked here; an address outside it is refused only at the summary (DF-008-F004). The description has no 80-character limit (DF-008-F003). |
 | Screens | UI-050, UI-055, UI-146 |
 | Rules | DR-056, DR-059, DR-152, DR-153 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -350,29 +350,29 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 
 | DS | UI | Figma node | State or variant | Design decision | Implementation assessment | Evidence status | Evidence IDs | Assessment notes |
 |---|---|---|---|---|---|---|---|---|
-| DS-181 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Notes only | Unverified | Partially Collected | DF-008-E001 | Source-derived: the Smart Shop help topic has a purpose, a needs list and six steps, in both languages. Its payment text depends on Q-002. The designed ten steps cannot be compared (D06). |
-| DS-182 | UI-049 | Design 4446:306 | "Cart": items, Sub-total, VAT, Shipping fee, Total. Go To Checkout / Send As Gift: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E001 | Source-derived: lines with quantities, a footer with sub-total, VAT and percentage, shipping fee and total, and both buttons. The fee basis is open (Q-016 on DR-055). |
-| DS-182 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Notes only | Unverified | Partially Collected | DF-008-E001 | As at DS-181. The help step "Open your cart and tap Go To Checkout" matches the source path. |
+| DS-181 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Approve | Unverified | Partially Collected | DF-008-E001 | Source-derived: the Smart Shop help topic has a purpose, a needs list and six steps, in both languages. Its payment text depends on Q-002. The designed ten steps cannot be compared (D06). |
+| DS-182 | UI-049 | Design 4446:306 | "Cart": items, Sub-total, VAT, Shipping fee, Total. Go To Checkout / Send As Gift: Primary screen | Approve | Unverified | Partially Collected | DF-008-E001 | Source-derived: lines with quantities, a footer with sub-total, VAT and percentage, shipping fee and total, and both buttons. The fee basis is open (Q-016 on DR-055). |
+| DS-182 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Approve | Unverified | Partially Collected | DF-008-E001 | As at DS-181. The help step "Open your cart and tap Go To Checkout" matches the source path. |
 | DS-070 | UI-050 | Design 4500:313 | "Choose Delivery Method" — Deliver to My Locker / Deliver to an Address: State variant (sheet) | Notes only | Unverified | Partially Collected | DF-008-E002 | Source-derived: a bottom sheet with both options; locker preselected. The address option is always offered (Q-006, CF-018). |
 | DS-070 | UI-055 | Design 4500:506 | "Select Delivery Address": pin, address details — Save & Continue: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E003 | Source-derived: map with draggable pin and search, address line, building or landmark, optional apartment, description asking for a phone number. No length limit (DF-008-F003). Required fields are open (Q-006). |
-| DS-070 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Notes only | Unverified | Partially Collected | DF-008-E001 | The help names *Deliver to an Address* and "set the address". |
+| DS-070 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Approve | Unverified | Partially Collected | DF-008-E001 | The help names *Deliver to an Address* and "set the address". |
 | DS-071 | UI-055 | Design 4500:506 | "Select Delivery Address": pin, address details — Save & Continue: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E003, DF-008-E004 | Source-derived: *Save & Continue* requires the address line only; the area is checked later (DF-008-F004). |
 | DS-071 | UI-056 | Design 4516:407 | "Choose Payment Method": Cash on Delivery / CliQ / Bank Transfer — Continue: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E005 | Source-derived: two cards, Cash on Delivery and *CliQ / Bank Transfer*. Whether the design shows two or three options cannot be checked (D06); the title can be read either way (CF-019). |
 | DS-072 | UI-056 | Design 4516:407 | "Choose Payment Method": Cash on Delivery / CliQ / Bank Transfer — Continue: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E005 | Source-derived: selecting the transfer card shows the process card. |
 | DS-072 | UI-057 | Design 4525:625 | Same screen with "Payment Process" steps expanded: State variant | Notes only | Unverified | Partially Collected | DF-008-E005 | Source-derived: five steps that cover the six stages of DR-061. Content depends on Q-002. |
 | DS-073 | UI-056 | Design 4516:407 | "Choose Payment Method": Cash on Delivery / CliQ / Bank Transfer — Continue: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E005 | Source-derived: *Continue* is enabled once a method is chosen; the choice is remembered. Footer claims "Your information is secure and encrypted" (see SYS-F001). |
-| DS-073 | UI-053 | Design 4461:465 | "Order Summary … Please review your order before confirming." — Confirm Order: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E006 | Source-derived: items, vendor, *Home Delivery*, the address card (location, building, apartment, "Sent out as soon as the store has it ready"), the payment method and the server breakdown. The description and phone are not shown. Labels are open (CF-005). |
+| DS-073 | UI-053 | Design 4461:465 | "Order Summary … Please review your order before confirming." — Confirm Order: Primary screen | Reject | Unverified | Partially Collected | DF-008-E006 | Source-derived: items, vendor, *Home Delivery*, the address card (location, building, apartment, "Sent out as soon as the store has it ready"), the payment method and the server breakdown. The description and phone are not shown. Labels are open (CF-005). |
 | DS-074 | UI-053 | Design 4461:465 | "Order Summary … Please review your order before confirming." — Confirm Order: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E006, DF-008-E017 | Source-derived: *Confirm Order* with a price-changed notice on 409 and a snackbar for other errors. |
 | DS-074 | UI-054 | Design 4447:518 | "Order Confirmed": Order ID, "Pending Vendor Review", total, payment method, locker details, Access code — Done: Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-008-E009 | Source-derived: the address variant shows the order reference, status, total, payment method and a delivery-address card, with no locker block. The body is the server's English message (DF-008-F005). The design image is a locker screenshot (CF-005). |
-| DS-074 | UI-059 | Design 4539:475 | "Tracking": status timeline and Delivery Partner card: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E014 | Source-derived: tracking opens from Order Details (*Track order*), not from the confirmation. The tracking screen belongs to the delivery flows. |
-| DS-074 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Notes only | Unverified | Partially Collected | DF-008-E001 | The help step "review the summary, and confirm the order" matches. |
+| DS-074 | UI-059 | Design 4539:475 | "Tracking": status timeline and Delivery Partner card: Primary screen | Approve | Unverified | Partially Collected | DF-008-E014 | Source-derived: tracking opens from Order Details (*Track order*), not from the confirmation. The tracking screen belongs to the delivery flows. |
+| DS-074 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Approve | Unverified | Partially Collected | DF-008-E001 | The help step "review the summary, and confirm the order" matches. |
 | DS-075 | UI-054 | Design 4447:518 | "Order Confirmed": Order ID, "Pending Vendor Review", total, payment method, locker details, Access code — Done: Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-008-E009, DF-008-E010 | The pending status is the state that expires. The window is open (Q-007). |
-| DS-075 | UI-059 | Design 4539:475 | "Tracking": status timeline and Delivery Partner card: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E010, DF-008-E014 | Source-derived: expiry appears as a status change; the push is unreliable (DF-007-F004). |
+| DS-075 | UI-059 | Design 4539:475 | "Tracking": status timeline and Delivery Partner card: Primary screen | Approve | Unverified | Partially Collected | DF-008-E010, DF-008-E014 | Source-derived: expiry appears as a status change; the push is unreliable (DF-007-F004). |
 | DS-076 | UI-054 | Design 4447:518 | "Order Confirmed": Order ID, "Pending Vendor Review", total, payment method, locker details, Access code — Done: Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-008-E009, DF-008-E011 | The rejection itself is off-screen (push). UI-054 is a locker screenshot (CF-005). |
-| DS-076 | UI-059 | Design 4539:475 | "Tracking": status timeline and Delivery Partner card: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E011, DF-008-E014 | Source-derived: Order Details does not show the stored rejection reason. |
+| DS-076 | UI-059 | Design 4539:475 | "Tracking": status timeline and Delivery Partner card: Primary screen | Approve | Unverified | Partially Collected | DF-008-E011, DF-008-E014 | Source-derived: Order Details does not show the stored rejection reason. |
 | DS-077 | UI-054 | Design 4447:518 | "Order Confirmed": Order ID, "Pending Vendor Review", total, payment method, locker details, Access code — Done: Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-008-E009, DF-008-E012 | The pending state before acceptance. |
 | DS-077 | UI-058 | Design 4525:747 | "Order Approved": vendor payment details incl. CliQ Number and reference. upload receipt. Submit Payment Proof: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E012, DF-008-E013 | Source-derived: vendor and amount, bank name, account name, full IBAN, CliQ number, reference with a helper text, exact-amount warning, countdown, receipt upload and *Submit Payment Proof*. Credentials and window are open (Q-002). |
-| DS-077 | UI-059 | Design 4539:475 | "Tracking": status timeline and Delivery Partner card: Primary screen | Notes only | Unverified | Partially Collected | DF-008-E012, DF-008-E014 | Source-derived: Order Details shows *Complete Payment* (or *Upload new proof*) beside *Track order*. |
+| DS-077 | UI-059 | Design 4539:475 | "Tracking": status timeline and Delivery Partner card: Primary screen | Approve | Unverified | Partially Collected | DF-008-E012, DF-008-E014 | Source-derived: Order Details shows *Complete Payment* (or *Upload new proof*) beside *Track order*. |
 | DS-077 | UI-154 | Design 4525:1087 | Approved order with subscription wording: State variant | Notes only | Unverified | Partially Collected | DF-008-E012 | No subscription wording exists on the shop payment page. Whether UI-154 belongs to this flow is unclear. |
 | DS-077 | UI-146 | Design 5309:1100, Design 5311:1107 | "Smart Shop – How to Order", 10 steps, Arabic and English: Help content | Notes only | Unverified | Partially Collected | DF-008-E001 | The help's last step describes *Complete Payment* and the receipt upload. It does not mention the delivery PIN (DR-069). |
 | DS-211 | UI-198 | Sites 1833:846 | Reel product details with Fast Delivery: Screen | Notes only | Missing | Verified | DF-008-E016 | Completed search: the reel details exist without any Fast Delivery element; the chip was removed. Eligibility is open (Q-006, CF-018). |
@@ -503,7 +503,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | *Home Delivery*, the address, "Sent out as soon as the store has it ready", the price breakdown and a return-policy note |
 | Exceptions | The description and phone are not shown |
 | Consistency | Consistent for the address variant, apart from the description |
-| Design decision | Notes only |
+| Design decision | Reject |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-008-E006, DF-008-E008 |
@@ -701,7 +701,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | No limit or counter. The label asks for a reachable phone number and notes (Trello #499). |
 | Exceptions | None |
 | Consistency | Inconsistent |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Confirmed Mismatch |
 | Evidence status | Verified |
 | Evidence IDs | DF-008-E003, DF-008-E004 |
@@ -899,7 +899,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Footer and two buttons |
 | Exceptions | The fee does not vary by delivery method |
 | Consistency | Consistent |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-008-E001 |
@@ -1284,20 +1284,20 @@ Shared findings cited, not restated: SYS-F013 (checkout and the order read take 
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-008 (whole flow) | Notes only | Unverified | Partially Collected | DF-008-E003, DF-008-E005, DF-008-E006, DF-008-E007, DF-008-E012 | In the source, address checkout, the payment choice, the server-priced summary, order creation and the transfer payment page are implemented. Build 19 was not observed past sign-in. Defects: stale cart prices at checkout, a payment window not reopened after a new-proof request, and an unreliable expiry notice. The design verdict waits for Q-002 and Q-006, and for CF-005, CF-018 and CF-019. |
 | `DF-008/DS-181` | Approve | Unverified | Partially Collected | DF-008-E001 | Clear as the entry to checkout. In the source, *Add to Cart* adds the selected variant. Not observed in build 19. |
-| `DF-008/DS-181/UI-146` | Notes only | Unverified | Partially Collected | DF-008-E001 | In the source, the help topic has six steps; the designed ten steps cannot be compared (Figma unavailable). The payment wording depends on Q-002. |
-| `DF-008/DS-182` | Notes only | Unverified | Partially Collected | DF-008-E001, DF-008-E008 | The cart shows the designed totals. The fee basis and the behaviour without a locker are open (CF-018). Cart prices are fixed when items are added. |
-| `DF-008/DS-182/UI-049` | Notes only | Unverified | Partially Collected | DF-008-E001 | All designed elements are present in the source. The fee basis is open. |
-| `DF-008/DS-182/UI-146` | Notes only | Unverified | Partially Collected | DF-008-E001 | The help step for the cart matches the source path. |
-| `DF-008/DS-070` | Notes only | Unverified | Partially Collected | DF-008-E002, DF-008-E003, DF-008-E004, DF-008-E018 | In the source, the address option opens a map form for every signed-in customer. Eligibility, required fields and area limits are open under Q-006 and CF-018. |
+| `DF-008/DS-181/UI-146` | Approve | Unverified | Partially Collected | DF-008-E001 | In the source, the help topic has six steps; the designed ten steps cannot be compared (Figma unavailable). The payment wording depends on Q-002. |
+| `DF-008/DS-182` | Approve | Unverified | Partially Collected | DF-008-E001, DF-008-E008 | The cart shows the designed totals. The fee basis and the behaviour without a locker are open (CF-018). Cart prices are fixed when items are added. |
+| `DF-008/DS-182/UI-049` | Approve | Unverified | Partially Collected | DF-008-E001 | All designed elements are present in the source. The fee basis is open. |
+| `DF-008/DS-182/UI-146` | Approve | Unverified | Partially Collected | DF-008-E001 | The help step for the cart matches the source path. |
+| `DF-008/DS-070` | Approve | Unverified | Partially Collected | DF-008-E002, DF-008-E003, DF-008-E004, DF-008-E018 | In the source, the address option opens a map form for every signed-in customer. Eligibility, required fields and area limits are open under Q-006 and CF-018. |
 | `DF-008/DS-070/UI-050` | Notes only | Unverified | Partially Collected | DF-008-E002 | Both options are present in the source. Who may use the address option is open (Q-006). |
 | `DF-008/DS-070/UI-055` | Notes only | Unverified | Partially Collected | DF-008-E003 | In the source: pin, address, building, optional apartment, and a description that asks for a phone, with no 80-character limit. |
-| `DF-008/DS-070/UI-146` | Notes only | Unverified | Partially Collected | DF-008-E001 | The help names *Deliver to an Address*. |
+| `DF-008/DS-070/UI-146` | Approve | Unverified | Partially Collected | DF-008-E001 | The help names *Deliver to an Address*. |
 | `DF-008/DS-071` | Notes only | Unverified | Partially Collected | DF-008-E003, DF-008-E004, DF-008-E005 | In the source, *Save & Continue* requires the pin's address and opens the payment step. Required fields and methods are open (Q-006, Q-002). |
 | `DF-008/DS-071/UI-055` | Notes only | Unverified | Partially Collected | DF-008-E003, DF-008-E004 | Only the address line is required; the area is checked later. |
 | `DF-008/DS-071/UI-056` | Notes only | Unverified | Partially Collected | DF-008-E005 | In the source: two options, Cash on Delivery and *CliQ / Bank Transfer*. The method set is open (Q-002, CF-019). |
@@ -1306,22 +1306,22 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-008/DS-072/UI-057` | Notes only | Unverified | Partially Collected | DF-008-E005 | The five steps cover the six designed stages. The content depends on Q-002. |
 | `DF-008/DS-073` | Notes only | Unverified | Partially Collected | DF-008-E004, DF-008-E005, DF-008-E006, DF-008-E015, DF-008-E017 | In the source, *Continue* opens a summary priced by the server. An address outside the area is refused only here, in English. Labels are open (CF-005). |
 | `DF-008/DS-073/UI-056` | Notes only | Unverified | Partially Collected | DF-008-E005 | Cash is offered only for address delivery in the source. |
-| `DF-008/DS-073/UI-053` | Notes only | Unverified | Partially Collected | DF-008-E006 | The summary shows items, vendor, *Home Delivery*, the address and the server breakdown; the description and phone are not shown. |
+| `DF-008/DS-073/UI-053` | Reject | Unverified | Partially Collected | DF-008-E006 | The summary shows items, vendor, *Home Delivery*, the address and the server breakdown; the description and phone are not shown. |
 | `DF-008/DS-074` | Notes only | Unverified | Partially Collected | DF-008-E006, DF-008-E007, DF-008-E008, DF-008-E009, DF-008-E015, DF-008-E017 | In the source, *Confirm Order* creates one order per key, pending vendor review. The confirmation labels are open (CF-005). Prices come from the cart snapshot. |
 | `DF-008/DS-074/UI-053` | Notes only | Unverified | Partially Collected | DF-008-E006, DF-008-E017 | A price change returns a new quote and needs a second tap. |
 | `DF-008/DS-074/UI-054` | Notes only | Unverified | Partially Collected | DF-008-E009 | The address variant shows the reference, status, total, method and address. The body is the server's English message. The design image is a locker screenshot. |
-| `DF-008/DS-074/UI-059` | Notes only | Unverified | Partially Collected | DF-008-E014 | Tracking is reached from Order Details, not from the confirmation. |
-| `DF-008/DS-074/UI-146` | Notes only | Unverified | Partially Collected | DF-008-E001 | The help step for review and confirm matches. |
+| `DF-008/DS-074/UI-059` | Approve | Unverified | Partially Collected | DF-008-E014 | Tracking is reached from Order Details, not from the confirmation. |
+| `DF-008/DS-074/UI-146` | Approve | Unverified | Partially Collected | DF-008-E001 | The help step for review and confirm matches. |
 | `DF-008/DS-075` | Notes only | Unverified | Partially Collected | DF-008-E010 | In the source, expiry uses configurable windows (default 15 minutes for an address order), and the expiry push is usually not sent. The 24-hour rule is open (Q-007). |
 | `DF-008/DS-075/UI-054` | Notes only | Unverified | Partially Collected | DF-008-E009, DF-008-E010 | The pending state expires. |
-| `DF-008/DS-075/UI-059` | Notes only | Unverified | Partially Collected | DF-008-E010, DF-008-E014 | Expiry appears as a status change. |
+| `DF-008/DS-075/UI-059` | Approve | Unverified | Partially Collected | DF-008-E010, DF-008-E014 | Expiry appears as a status change. |
 | `DF-008/DS-076` | Approve | Unverified | Partially Collected | DF-008-E011 | Clear design. In the source, the push carries the reason, but the vendor app sends the fixed text "Reject" (DF-009). |
 | `DF-008/DS-076/UI-054` | Notes only | Unverified | Partially Collected | DF-008-E009, DF-008-E011 | The rejection is off-screen (push). UI-054 is a locker screenshot. |
-| `DF-008/DS-076/UI-059` | Notes only | Unverified | Partially Collected | DF-008-E011, DF-008-E014 | Order Details does not show the stored rejection reason. |
+| `DF-008/DS-076/UI-059` | Approve | Unverified | Partially Collected | DF-008-E011, DF-008-E014 | Order Details does not show the stored rejection reason. |
 | `DF-008/DS-077` | Notes only | Unverified | Partially Collected | DF-008-E012, DF-008-E013, DF-008-E014 | In the source, a cash order is confirmed on acceptance; a transfer order shows the vendor's details and a receipt upload. A new-proof request does not reopen the window. Credentials are open (Q-002). |
 | `DF-008/DS-077/UI-054` | Notes only | Unverified | Partially Collected | DF-008-E009, DF-008-E012 | The pending state before acceptance. |
 | `DF-008/DS-077/UI-058` | Notes only | Unverified | Partially Collected | DF-008-E012, DF-008-E013 | Bank, account, IBAN, CliQ, reference, exact-amount warning, countdown and upload are present in the source. Receipts are publicly served. |
-| `DF-008/DS-077/UI-059` | Notes only | Unverified | Partially Collected | DF-008-E012, DF-008-E014 | *Complete Payment* and *Track order* on Order Details. |
+| `DF-008/DS-077/UI-059` | Approve | Unverified | Partially Collected | DF-008-E012, DF-008-E014 | *Complete Payment* and *Track order* on Order Details. |
 | `DF-008/DS-077/UI-154` | Notes only | Unverified | Partially Collected | DF-008-E012 | No subscription wording exists on the shop payment page; the variant's role is unclear. |
 | `DF-008/DS-077/UI-146` | Notes only | Unverified | Partially Collected | DF-008-E001 | The help describes the payment step but not the delivery PIN. |
 | `DF-008/DS-211` | Notes only | Missing | Verified | DF-008-E016 | Fast Delivery is not implemented; the chip was removed (completed search). Eligibility is open (Q-006, CF-018). |
@@ -1348,7 +1348,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-008/DR-059` | Notes only | Unverified | Partially Collected | DF-008-E003, DF-008-E004 | The pin is required; building or landmark is asked for but not required. Required fields are open (Q-006). |
 | `DF-008/DR-060` | Notes only | Unverified | Partially Collected | DF-008-E005 | Cash (address only) and *CliQ / Bank Transfer*, paid to the vendor, in the source. Open under Q-002 and CF-019. |
 | `DF-008/DR-061` | Notes only | Unverified | Partially Collected | DF-008-E005 | Five steps cover the six stages in the source. |
-| `DF-008/DR-062` | Notes only | Unverified | Partially Collected | DF-008-E006, DF-008-E008 | The summary shows the designed items, with the address in place of the locker and time. Labels are open (CF-005). |
+| `DF-008/DR-062` | Reject | Unverified | Partially Collected | DF-008-E006, DF-008-E008 | The summary shows the designed items, with the address in place of the locker and time. Labels are open (CF-005). |
 | `DF-008/DR-063` | Notes only | Unverified | Partially Collected | DF-008-E009 | The confirmation shows ID, status, total and method, and the address for address orders. |
 | `DF-008/DR-064` | Notes only | Unverified | Partially Collected | DF-008-E010 | Default windows are 15, 30 and 240 minutes, configurable, not 24 hours; the configured values are unknown. Open under Q-007. |
 | `DF-008/DR-065` | Approve | Unverified | Partially Collected | DF-008-E011 | Clear rule. The server appends the reason to the push; the vendor app sends "Reject" (DF-009). |
@@ -1359,7 +1359,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-008/DR-079` | Notes only | Unverified | Partially Collected | DF-008-E020 | Vendor preparation in DF-009. |
 | `DF-008/DR-080` | Notes only | Unverified | Partially Collected | DF-008-E020 | Dispatch label in DF-009. |
 | `DF-008/DR-152` | Notes only | Unverified | Partially Collected | DF-008-E003, DF-008-E004 | Apartment and floor are optional in the source. Required fields are open (Q-006). |
-| `DF-008/DR-153` | Notes only | Confirmed Mismatch | Verified | DF-008-E003, DF-008-E004 | No 80-character limit in any layer (source). The feedback is open (Q-006). |
+| `DF-008/DR-153` | Approve | Confirmed Mismatch | Verified | DF-008-E003, DF-008-E004 | No 80-character limit in any layer (source). The feedback is open (Q-006). |
 | `DF-008/DR-154` | Notes only | Unverified | Partially Collected | DF-008-E005, DF-008-E012 | The note says details follow approval; the server enforces it. |
 | `DF-008/DR-155` | Notes only | Unverified | Partially Collected | DF-008-E012, DF-008-E013 | Exact-amount warning and receipt upload are in the source. Formats and amount checks are open (Q-002). |
 | `DF-008/DR-156` | Notes only | Unverified | Partially Collected | DF-008-E012, DF-008-E020 | Vendor confirmation precedes preparation in the source. |
@@ -1370,7 +1370,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-008/DR-195` | Notes only | Missing | Verified | DF-008-E016 | Fast Delivery is not implemented (completed search). Open under Q-006. |
 | `DF-008/DR-196` | Notes only | Unverified | Partially Collected | DF-008-E019 | Reel text is white on a dark pill; the light variant was not traced. Reels are assessed in the catalogue flows. |
 | `DF-008/DR-069` | Notes only | Unverified | Partially Collected | DF-008-E007, DF-008-E014 | Order Details shows the PIN to the buyer in transit; the help does not mention it. Open under Q-002. |
-| `DF-008/DR-055` | Notes only | Unverified | Partially Collected | DF-008-E001 | All cart elements are present in the source. The fee and currency basis is open. |
+| `DF-008/DR-055` | Approve | Unverified | Partially Collected | DF-008-E001 | All cart elements are present in the source. The fee and currency basis is open. |
 
 ## 15. Remaining limitations
 
@@ -1391,6 +1391,61 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 83 of 83 flow items and 5 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-008 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:38.690Z) |
+| Native submission status | Submitted in the explorer and exported natively; 88 records in the flow export |
+| Expected scoped decision items | 83 |
+| Submitted scoped decision items | 83 |
+| Approved count | 17 |
+| Rejected count | 2 |
+| Notes-only count | 64 |
+| Linked questions answered | 2 (Q-002, Q-006) |
+| Linked conflicts answered | 3 (CF-005, CF-018, CF-019) |
+| Missing review items | 0 |
+| Pending management decisions | CF-005, CF-018, CF-019, Q-002, Q-006 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `cfa1c81f34ac502ec8270a03c37a784859459874db2ee904c3d0b51eebaf2a09`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The address checkout design is clear from the cart to the vendor's response, and most step logic is implementable. The flow stays Notes only: the address summary reuses locker content and is rejected at DS-073 and DR-062, and eligibility, address fields, payment methods and labels depend on open decisions. Of 83 items, 17 are approved, 2 rejected and 64 carry notes.
+- **Main strengths.** In the build 16 source, the address form, the payment choice with a transfer explanation, a server-priced summary with a price-change prompt, one order per confirmation key and the transfer payment page with copy buttons, countdown and receipt upload are built, and vendor rejection pushes the reason.
+- **Main concerns.** A rejected payment proof does not reopen the payment window, so an order the customer has paid can be cancelled (DF-008-F001, SYS-F024). The proof record accepts any link (DF-008-F002) and receipts are publicly served (SYS-F014). The description has no 80-character limit (DF-008-F003), an address outside the area is refused only at the summary in server English (DF-008-F004), and the confirmation shows the server's English message (DF-008-F005). Checkout trusts the user named in the request (SYS-F013, DF-007-F001).
+- **Remaining implementation risks.** Build 19 was not observed past sign-in. The configured window values are unknown, the expiry push comes from only one timeout job, and cart prices are fixed when items are added (DF-026). Figma was unavailable, so no visual equivalence is claimed.
+- **Remaining business decisions.** CF-005 (summary and confirmation labels, including the address variant), Q-006 (eligibility, address fields and area limits), Q-002 (methods, transfer credentials and payment window), CF-018 (fallback without a locker), CF-019 (methods by product) and Q-007 (vendor response window).
+- **Recommended improvements.** The design owner should correct the address summary and DR-062 under CF-005, and engineering should fix DF-008-F001 before transfer payments are relied on. The company decision-maker should then decide Q-006, Q-002, CF-018 and CF-019, and the flow should be retested in an isolated non-production environment with fictional accounts. These are engineering recommendations, not approved requirements.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 15 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-008/DS-181/UI-146` | Notes only | Approve | The help at this step is generic navigation; the payment wording that Q-002 governs belongs to the payment step, not here. Aligned with the DF-007 decision on the same item. |
+| `DF-008/DS-182` | Notes only | Approve | Neither the fee basis nor the CF-018 cart block changes the designed cart review; aligned with the DF-007 decision on the same step. |
+| `DF-008/DS-182/UI-049` | Notes only | Approve | All designed elements are present and the open fee basis concerns computation, not the screen; aligned with DF-007. |
+| `DF-008/DS-182/UI-146` | Notes only | Approve | The help step for the cart is generic guidance that no open decision changes; aligned with DF-007. |
+| `DF-008/DS-070` | Notes only | Approve | The designed behaviour of this step, opening address entry, does not change under any Q-006 or CF-018 answer; eligibility, fields and area limits stay open on the screens and rules that carry them. |
+| `DF-008/DS-070/UI-146` | Notes only | Approve | The help here is generic navigation guidance that no open decision changes. |
+| `DF-008/DS-073/UI-053` | Notes only | Reject | The address path reuses the locker summary, which still reads "Locker Delivery" and carries locker and time rows; that content is wrong for this flow under any CF-005 answer, so the design must change. |
+| `DF-008/DS-074/UI-059` | Notes only | Approve | The tracking design is explicit and no open decision changes it; the missing link from the confirmation is an implementation gap. Aligned with DF-007. |
+| `DF-008/DS-074/UI-146` | Notes only | Approve | The help step for review and confirmation matches the design and is not governed by an open decision. |
+| `DF-008/DS-075/UI-059` | Notes only | Approve | Showing the expired status does not depend on the window length under Q-007; the unreliable push is an implementation gap. Aligned with DF-007. |
+| `DF-008/DS-076/UI-059` | Notes only | Approve | The designed rejection display is explicit; the missing reason in Order Details is an implementation gap. Aligned with DF-007. |
+| `DF-008/DS-077/UI-059` | Notes only | Approve | The designed actions are explicit and the open payment terms are recorded on the payment screen; aligned with the DF-007 tracking decisions. |
+| `DF-008/DR-062` | Notes only | Reject | The rule prescribes locker and time rows for address orders, which is wrong content for this flow; it must gain an address variant whatever CF-005 decides about the labels. |
+| `DF-008/DR-153` | Notes only | Approve | The limit itself is explicit; Q-006 on this rule covers only the exceed feedback, so it does not prevent approving the limit. |
+| `DF-008/DR-055` | Notes only | Approve | The displayed elements are clear; the open fee basis concerns computation, not the rule's content. Aligned with DF-007. |

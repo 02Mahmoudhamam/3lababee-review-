@@ -1,0 +1,54 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:34:06.289Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-029"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "Q-018",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision, set per context. First run (DF-025): keep the built entry: the introduction shows once, and Skip and Done both open phone sign-in with a link to registration; the language choice is made explicit first; guest browsing is a separate product question. Support and account (DF-031): keep phone and WhatsApp, each with a named owner and one stated service level; locker reports carry the location and locker and are recorded for locker support, at minimum by prefilling WhatsApp; the vendor shell gets the same support entry; keep the built switch routing (Become a vendor, Under review or vendor home, by shop status) with one approved-and-active test at the switch and at start-up; add the Gift preferences entry. AI Reels (DF-029): a named administration team reviews from a CMS page; the vendor learns the outcome by push and in-app notice, and the card shows Declined with the note; only active, approved shops may apply; terms are shown and accepted before Apply if management sets a charge. Captain (DF-013): keep \"Switch to user account\" opening the customer home of the same account; add Contact support to the captain profile, routed to the DF-031 owner; correct the earnings labels and tag shared orders now, and decide the settlement model before captains rely on the figures.\nWhy: DF-025 runtime observed in build 19 offline: both exits open sign-in (DF-025-E010). The other contexts are source verified (build 16) and runtime pending: support contacts record nothing and lose the locker context (DF-031-F001), and the captain earnings detail shows the order total as earnings (DF-013-F001).\nBusiness impact: Customers, vendors and captains reach a named support owner, locker faults become countable, and captains are not misled about pay.\nDecision owner: The authorized company decision-maker (product; operations for support and role switching; commercial for AI Reels and captain earnings). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It holds DF-013, DF-025, DF-029 and DF-031. Outstanding: channel owners and hours, the shell reopened at next sign-in, any AI Reels charge, and the captain earnings model.",
+      "updatedAt": "2026-12-26T16:17:04.627Z"
+    },
+    {
+      "key": "DF-029",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The application journey is designed clearly and the supplied source implements it end to end in English and Arabic; nothing was observed in build 19 because the flow sits behind sign-in and no isolated test backend exists. Four of the five items are approved; the whole flow stays Notes only because the process after submission is undefined.\n\nMain strengths: one tap from the promotion to the application, duplicate applications refused by the server, a pending record with an administrator alert, and a confirmation that states the request is under review (DR-202).\n\nMaterial gaps: reviewers have no CMS page, so applications can be decided only through the administrator API (SYS-F004); the server accepts applications from shops that are not active (DF-029-F001); the approved card asks vendors to add a promo video the app does not let them upload (DF-029-F002); leaving the confirmation does not return the vendor to the starting screen, and from the product form it discards unsaved data (DF-029-F003). After a rejection the card offers Apply Now again without the reviewer's note.\n\nBlocking decisions: Q-018, which must name the reviewing team, how and when the vendor learns the outcome, which shops may apply, and whether any charge or terms apply.\n\nRemaining implementation risks: push delivery, the card refresh after a decision, the Arabic layout and accessibility are unverified; build 19 equivalence with the build 16 source is unproven.\n\nRecommendation: decide Q-018, then give reviewers a CMS queue over the existing administrator API, enforce eligibility on the server, correct the approved-card copy and the confirmation exits, and retest on an isolated backend with fictional accounts. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018.",
+      "updatedAt": "2026-12-26T16:18:09.641Z"
+    },
+    {
+      "key": "DF-029/DS-249/UI-213",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The confirmation shows Application Submitted and states that the request is under review and that the team will be in touch, which fits the designed acknowledgement and DR-202 in English and Arabic. Q-018 does not change this acknowledgement. Implementation gap: the confirmation is pushed above the apply screen, so system Back returns to an active Apply button that then fails as a duplicate, and Got It returns to the vendor home, discarding an unsaved product when the flow started from the product form (DF-029-F003). Evidence: source verified (build 16); runtime pending. Ref: DF-029-E004, DF-029-E003.",
+      "updatedAt": "2026-12-26T16:18:09.374Z"
+    },
+    {
+      "key": "DF-029/DS-249/UI-212",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The Apply for AI Reels screen presents the promotion and one apply action, the designed entry to the application. The source shows a headline, a before-and-after image pair, four benefits and one Apply for AI Reels button with a loading label, and no form field. Neither the design nor the code shows a charge or commercial terms; if Q-018 introduces any, they should appear on this screen before Apply, which would add content without changing the screen's role. Implementation gap: the server does not check that the shop is active before accepting the application (DF-029-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-029-E003, DF-029-E015.",
+      "updatedAt": "2026-12-26T16:18:09.241Z"
+    },
+    {
+      "key": "DF-029/DR-202",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "A confirmation that states the application is under review is a clear rule that sets the vendor's expectation correctly. The source opens the confirmation only after the server stores the application as pending, and the dashboard card then shows Under review. The product decision attached to this rule, who reviews and how the result is communicated, sits under Q-018 and governs what follows the confirmation, not the under-review wording. Implementation gaps: after a rejection the card offers Apply Now again without the reviewer's note (DF-029-R02), and the approved card asks for a promo video the vendor cannot upload (DF-029-F002). Evidence: source verified (build 16); runtime pending. Ref: DF-029-E004, DF-029-E007, DF-029-E001.",
+      "updatedAt": "2026-12-26T16:18:09.507Z"
+    },
+    {
+      "key": "DF-029/DS-249",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Applying for AI Reels from the promotion and reaching the under-review confirmation is clear and implementable. The ticket states that the application and acknowledgement can be assigned now and limits Q-018 to what happens after submission (the reviewer, how the vendor learns the outcome, eligibility and any terms). The source opens the information screen from the dashboard card, posts the application with no form data, refuses a duplicate and opens the confirmation on success. Implementation gaps: the server accepts applications from inactive shops (DF-029-F001), the confirmation exits are wrong (DF-029-F003), and reviewers have no CMS page (SYS-F004). Evidence: source verified (build 16); runtime pending. Ref: DF-029-E001, DF-029-E003, DF-029-E004.",
+      "updatedAt": "2026-12-26T16:18:09.108Z"
+    }
+  ]
+}

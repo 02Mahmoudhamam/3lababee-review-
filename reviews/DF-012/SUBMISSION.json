@@ -1,0 +1,551 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:44.222Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-012"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "DF-012/DR-078",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule keeps a cash order at \"Not Paid\" until the captain confirms delivery, and the source does so. The rule's own product decision, who reconciles the cash when a delivery fails, is open under Q-002, and the source keeps no cash record for either outcome (DF-012-F007). The product owner should decide the reconciliation owner before the rule can be approved. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-012-E005, DF-012-E015.",
+      "updatedAt": "2026-12-26T16:16:59.077Z"
+    },
+    {
+      "key": "DF-012/DS-118/UI-098",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step Verify Pickup must let the captain scan the package QR or enter the package PIN. The source shows the title, subtitle, pickup photo card, scanner and \"Enter package PIN\". What the package PIN is, who issues it and whether the captain's app may know it are open under Q-004, and the build currently sends the code to the captain's app (DF-012-F001), so the screen's credential cannot be approved yet. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E004.",
+      "updatedAt": "2026-12-26T16:16:52.995Z"
+    },
+    {
+      "key": "DF-012/DS-128/UI-110",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "In the comparison, the revised Arabic form, titled \"فشل التسليم\" (English translation: \"Delivery failure\"), lists seven reasons. The source has Arabic and English strings for all seven. This version is the closest to the build, but it can only become the reference once CF-008 settles one reason set for both languages; no visual claim is made for this generated mock. Evidence: source verified (build 16); runtime pending; business decision pending: CF-008. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:58.411Z"
+    },
+    {
+      "key": "DF-012/DS-360",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Selecting a failure reason should record why the delivery could not be completed. The source offers a single choice among seven reasons in both languages, and \"Other\" requires notes. The reason set is open under CF-008 and Q-013, so the selection step cannot be approved until one set is adopted. Evidence: source verified (build 16); runtime pending; business decision pending: CF-008, Q-013. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:58.545Z"
+    },
+    {
+      "key": "DF-012/DS-121/UI-102",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the \"Out for Delivery\" list must show the job once the trip starts. The source moves the job to the Out for Delivery chip after the server accepts the change. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001.",
+      "updatedAt": "2026-12-26T16:16:54.894Z"
+    },
+    {
+      "key": "DF-012/DS-125",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A correct PIN should complete the delivery, and for cash orders the captain must already hold the cash. In the source delivery completes after the PIN or the locker door check, and a cash order becomes paid on confirmation with no collection prompt, amount or cash record (DF-012-F007). The product owner should decide the PIN rules under Q-004 and the cash record under Q-002 before the step can be approved. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004, Q-002. Ref: DF-012-E006, DF-012-E008, DF-012-E015.",
+      "updatedAt": "2026-12-26T16:16:56.527Z"
+    },
+    {
+      "key": "DF-012/DR-167",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule specifies a four-digit customer PIN, and the source uses four digits. The rule's own product decision, who issues the PIN, how long it lives and how many attempts are allowed, is open under Q-004, and the server enforces no attempt limit today (DF-012-F003). The reviewer proposes a per-assignment limit with lock-out. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E006, DF-012-E014.",
+      "updatedAt": "2026-12-26T16:17:00.710Z"
+    },
+    {
+      "key": "CF-023",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision (DF-012): show the inline message after both a failed pickup scan and a wrong customer PIN, with the transaction kept open. Each trigger has its own wording in both languages, taken from the app's translations rather than server text, for example \"The package code did not match\" and \"The customer PIN did not match\". After repeated failures, support and failure-report actions appear, aligned with the attempt limit proposed under Q-004. Connection errors are shown separately and are not counted as wrong PINs.\nWhy: Source verified (build 16), runtime pending: both triggers already show an inline message, the two wordings differ only by the support clause, and network errors on delivery are counted as PIN failures (DF-012-E004, DF-012-E006). Whether server English text appears in Arabic sessions is unverified.\nBusiness impact: Captains learn what failed and what to do next, and a connection problem is not reported as a wrong PIN against the customer.\nDecision owner: The authorized company decision-maker (copy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-004.",
+      "updatedAt": "2026-12-26T16:17:01.327Z"
+    },
+    {
+      "key": "DF-012/DS-124",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Choosing the verification PIN should lead to \"Enter Customer PIN\". The source provides four-digit entry for home deliveries, but the same PIN is also returned by an order read that any token holder can call (DF-012-F002), and the server has no attempt limit (DF-012-F003). Who issues the PIN, who may see it and the retry limit are open under Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E006, DF-012-E007, DF-012-E014.",
+      "updatedAt": "2026-12-26T16:16:56.128Z"
+    },
+    {
+      "key": "DF-012/DS-122/UI-103",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the out-for-delivery details must present \"Deliver Order\" and \"Failed to Deliver\" for the opened order. The source shows the same details and actions as after the transition at DS-121. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E005.",
+      "updatedAt": "2026-12-26T16:16:55.427Z"
+    },
+    {
+      "key": "DF-012/DS-124/UI-104",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the method screen should let the captain pick the PIN instead of the QR. In the source the PIN is imposed rather than chosen, because the method screen does not exist for home delivery (DF-012-F004). This item follows the Q-004 decision on the QR option. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E006.",
+      "updatedAt": "2026-12-26T16:16:56.260Z"
+    },
+    {
+      "key": "DF-012/DS-361/UI-109",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the revised form must show the three troubleshooting steps and the acknowledgement. The source shows contact the recipient, coordinate with the sender or vendor, and contact support, with call shortcuts and one acknowledgement in the app only. The required steps and their recording depend on Q-013. Evidence: source verified (build 16); runtime pending; business decision pending: Q-013. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:58.944Z"
+    },
+    {
+      "key": "DF-012/DR-104",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "In this flow the rule makes delivered and failed jobs findable in history through the All, Delivered and Failed filters, and the source provides them. The rule is clear; the history view itself is reviewed in DF-013. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001.",
+      "updatedAt": "2026-12-26T16:17:00.561Z"
+    },
+    {
+      "key": "DF-012/DS-116",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "When a matching order exists, the system should add it to the captain's trip and notify the captain. In the source a scheduled job matches one order from any nearby store with shared delivery enabled and pushes a notification; there is no notion of a contracted vendor relationship and no decline option. The product owner should define the matching scope and the decline right under Q-012 before this step can be approved. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-012-E003.",
+      "updatedAt": "2026-12-26T16:16:51.911Z"
+    },
+    {
+      "key": "DF-012/DS-116/UI-095",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the waiting screen should hand over to the new-order notice when a match is added. In the source the screen does not react to a match and keeps counting to its original end, so the push notification is the only signal to the captain. The reviewer recommends refreshing the waiting screen on a match; whether matches may be declined from it depends on Q-012. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-012-E003.",
+      "updatedAt": "2026-12-26T16:16:52.044Z"
+    },
+    {
+      "key": "DF-012/DS-118/UI-099",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This reference image shows Verify Pickup from a running build with an info icon, torch and gallery buttons. The source scanner has torch and gallery buttons; the info icon was not traced. As a reference image without a stated requirement, it informs the Verify Pickup design but carries no separate verdict; the reviewer recommends that the product team state whether the info icon and gallery import are intended, since gallery import lets a code be submitted from a photo rather than from the parcel. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E004.",
+      "updatedAt": "2026-12-26T16:16:53.128Z"
+    },
+    {
+      "key": "DF-012/DS-123/UI-104",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step \"Choose a delivery verification method\" should offer a QR scan or the verification PIN. The source has no such screen, and its own documentation states that a home customer is never given a QR (DF-012-F004). Whether the design's QR option should be built or removed depends on Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E006.",
+      "updatedAt": "2026-12-26T16:16:55.995Z"
+    },
+    {
+      "key": "DF-012/DS-129/UI-108",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the form's Submit must record the failure. The source records it from the revised form, not from this original layout, and the server stores the reason and notes but not the acknowledgement. The required content of the submission depends on Q-013 and CF-008. Evidence: source verified (build 16); runtime pending; business decision pending: Q-013, CF-008. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:57.877Z"
+    },
+    {
+      "key": "DF-012/DS-123",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Choosing \"Deliver Order\" should open the delivery verification method choice between a QR scan and the customer PIN. In the source a home order goes straight to the PIN and a locker order to the locker scan, with no choice screen (DF-012-F004). Which QR, if any, is valid for an address delivery is open under Q-004 (DR-099); the reviewer proposes no customer QR and a design update. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E005, DF-012-E006, DF-012-E008.",
+      "updatedAt": "2026-12-26T16:16:55.695Z"
+    },
+    {
+      "key": "DF-012/DS-121/UI-103",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the out-for-delivery details must offer \"Deliver Order\" and \"Failed to Deliver\". The source reloads the details with both actions after the change. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E005.",
+      "updatedAt": "2026-12-26T16:16:55.028Z"
+    },
+    {
+      "key": "DF-012/DS-125/UI-107",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the dashboard must show \"Order successfully delivered\" after a successful delivery, and the design is clear. The source shows an intermediate \"Delivery Completed!\" screen and then the dashboard with that banner when the order was opened from the captain shell. The intermediate screen is an addition the product team may keep. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001, DF-012-E006.",
+      "updatedAt": "2026-12-26T16:16:56.811Z"
+    },
+    {
+      "key": "DF-012/DS-127",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Choosing \"Failed to Deliver\" should open the failure form. The source opens the revised form with seven reasons, notes, a three-step checklist and an acknowledgement, not the original five-reason form. Which reasons and checks both languages require is open under CF-008 and Q-013, so the destination form cannot be approved yet. Evidence: source verified (build 16); runtime pending; business decision pending: CF-008, Q-013. Ref: DF-012-E005, DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:57.344Z"
+    },
+    {
+      "key": "DF-012/DS-122",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening an order from the out-for-delivery list should show its details with the delivery actions, and the step is clear. The source opens the details for the selected job, scoped to the signed-in captain. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001, DF-012-E005.",
+      "updatedAt": "2026-12-26T16:16:55.161Z"
+    },
+    {
+      "key": "DF-012/DR-169",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule asks the captain to contact the recipient, coordinate with the sender or vendor, and contact support if unresolved, then acknowledge before confirming failure. The source implements the checklist and acknowledgement in the app, but the server does not record the acknowledgement. The rule's own product decision, which checks must be acknowledged and whether the acknowledgement is recorded, is open under Q-013. Evidence: source verified (build 16); runtime pending; business decision pending: Q-013. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:17:00.995Z"
+    },
+    {
+      "key": "DF-012/DS-127/UI-103",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the out-for-delivery details must offer \"Failed to Deliver\" and open the failure form. The source opens the failure screen from that action. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E005.",
+      "updatedAt": "2026-12-26T16:16:57.477Z"
+    },
+    {
+      "key": "DF-012/DS-361",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Before confirming a failure, the captain should acknowledge the troubleshooting steps. The source gates \"Confirm Delivery Failure\" on the checklist acknowledgement, but the server does not record that acknowledgement, so it cannot later be shown. Whether it must be recorded is open under Q-013; the reviewer proposes recording it with the failure. Evidence: source verified (build 16); runtime pending; business decision pending: Q-013. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:58.811Z"
+    },
+    {
+      "key": "DF-012/DR-101",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The rule returns the captain to the dashboard with \"Order successfully delivered\" after a successful delivery, and it is clear and appropriate. The source shows an intermediate \"Delivery Completed!\" screen first and then the dashboard banner. The actor question for earlier transitions under Q-007 does not affect this outcome. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001, DF-012-E006.",
+      "updatedAt": "2026-12-26T16:17:00.161Z"
+    },
+    {
+      "key": "DF-012/DS-118/UI-097",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the assigned order card must offer \"Scan to Pick Up\" and open Verify Pickup. The source card action opens the verification screen and passes the order's package reference along. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001, DF-012-E004.",
+      "updatedAt": "2026-12-26T16:16:52.861Z"
+    },
+    {
+      "key": "DF-012/DR-092",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule describes an inline failure message with the transaction kept open, and the source leaves the step open after a refused pickup code or delivery PIN. The rule's own product decision, which attempts use the inline message and what retry limits apply, is open under CF-023 and Q-004; there is no server attempt limit today (DF-012-F003). Evidence: source verified (build 16); runtime pending; business decision pending: CF-023, Q-004. Ref: DF-012-E004, DF-012-E006.",
+      "updatedAt": "2026-12-26T16:16:59.211Z"
+    },
+    {
+      "key": "DF-012/DS-183/UI-098",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step Verify Pickup must show a failed verification inline and stay open. The source displays the server's message, or the fallback \"Failed to Verify please try again\", under the scanner, and the captain can retry. Whether this screen is a designed trigger of the pictured message is the open CF-023 decision. Evidence: source verified (build 16); runtime pending; business decision pending: CF-023. Ref: DF-012-E004.",
+      "updatedAt": "2026-12-26T16:16:53.795Z"
+    },
+    {
+      "key": "DF-012/DS-119/UI-098",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step Verify Pickup must accept a valid credential and confirm the pickup. The source shows \"Pickup verified\" when the server accepts the code; the acceptance rule is the one described at DS-119 (DF-012-F001). The confirmation behaviour itself is clear, but which credential should be accepted depends on Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E004.",
+      "updatedAt": "2026-12-26T16:16:53.395Z"
+    },
+    {
+      "key": "DF-012/DR-069",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule tells an address-delivery customer to give the captain the PIN shown in Order Details. The source shows the buyer the PIN while the order is in transit, but the same PIN is returned by an order read that any token holder can call (DF-012-F002). The rule's own product decision, where the customer obtains the PIN and its retry and expiry rules, is open under Q-002 and Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, Q-004. Ref: DF-012-E006, DF-012-E007.",
+      "updatedAt": "2026-12-26T16:17:01.146Z"
+    },
+    {
+      "key": "DF-012/DS-115/UI-094",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the dashboard is where the captain receives the assignment, and its designed content is clear: online status, today's counts, earnings in JOD, today's orders with \"Scan to Pick Up\" and the four tabs. The source provides these elements and adds dispatch-request and service-job cards that the design does not show; this approval covers the designed content only. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001.",
+      "updatedAt": "2026-12-26T16:16:51.645Z"
+    },
+    {
+      "key": "DF-012/DR-100",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule records the pictured message \"Failed to verify please try again or contact Support\" and notes that its trigger is disputed. In the source the sentence is used for the delivery-PIN failure, and the pickup failure uses a shorter text. The rule's own product decision, whether it applies to pickup, delivery or both, is open under CF-023 and Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: CF-023, Q-004. Ref: DF-012-E004, DF-012-E006.",
+      "updatedAt": "2026-12-26T16:17:00.027Z"
+    },
+    {
+      "key": "DF-012/DS-127/UI-108",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The original form, \"Faild to Deliver\" with five reasons, notes and Submit, is the designed destination of this step, but the design itself points to revised English and Arabic versions, and the source uses the revised form. The title also contains a spelling error. Whether the original form is superseded is the open CF-008 decision; the reviewer proposes that it be retired in favour of the revised layout. Evidence: source verified (build 16); runtime pending; business decision pending: CF-008. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:57.611Z"
+    },
+    {
+      "key": "DF-012/DS-117/UI-095",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the waiting screen must end its countdown and close. The source re-reads the status when the ring reaches zero and leaves the screen, so the captain is not left on a stale wait. Implementation gap: the screen keeps counting after a match has already been added. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E003.",
+      "updatedAt": "2026-12-26T16:16:52.461Z"
+    },
+    {
+      "key": "DF-012/DR-099",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule offers a QR scan or the customer PIN for delivery verification. The source offers the PIN only for home delivery and states that a home customer is never given a QR (DF-012-F004). The rule's own product decision, which QR would be valid for an address delivery, is open under Q-004; the reviewer proposes removing the QR option from the design. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E006, DF-012-E008.",
+      "updatedAt": "2026-12-26T16:16:59.893Z"
+    },
+    {
+      "key": "DF-012/DS-126/UI-106",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the inline message must explain the failed PIN. In the source the server's text equals the pictured sentence, \"Failed to verify please try again or contact Support\", but it comes from the server in English rather than from the app's translations, and no support action accompanies it before two failures. The wording and trigger scope depend on CF-023. Evidence: source verified (build 16); runtime pending; business decision pending: CF-023. Ref: DF-012-E006.",
+      "updatedAt": "2026-12-26T16:16:57.211Z"
+    },
+    {
+      "key": "DF-012/DS-129",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Submitting the failure should record it, and the design leaves the destination unverified. In the source the failure is recorded with the reason and notes, and the job waits as \"Delivery issue\" until the captain hands the parcel over in person, returns it to the store or escalates to support. What follows a failure and whether the acknowledgement is recorded are open under Q-013; the built resolution step is a reasonable candidate. Evidence: source verified (build 16); runtime pending; business decision pending: Q-013. Ref: DF-012-E001, DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:57.745Z"
+    },
+    {
+      "key": "DF-012",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: the designed captain journey, from assignment through pickup verification, transit, PIN or locker delivery and failure reporting, is clear in most steps and is built in the source, with each step bound to the signed-in captain. The flow as a whole stays at Notes only because the hand-over credentials (Q-004), the failure reasons and pre-submission checks (Q-013, CF-008), the inline verification message (CF-023), cash handling (Q-002) and the shared-matching scope (Q-012) remain open. Nothing was observed in build 19.\n\nMain strengths: the order lists and details follow the designed Assigned, Picked Up and Out for Delivery states; transit is refused until the pickup photo exists and all shared parcels are collected; delivery leads to a completion screen and the designed \"Order successfully delivered\" banner; the revised failure form with checklist and acknowledgement is built in both languages.\n\nMaterial gaps: the customer's delivery PIN is returned by an order read that any token holder can call (DF-012-F002, Critical); the server has no attempt limit on the four-digit PIN (DF-012-F003); older delivery endpoints take the captain's identity from the request and skip the PIN, door and assignment checks (DF-012-F005); a locker delivery is accepted without a door-opening record (DF-012-F006); cancelling during delivery leaves the captain's job open (DF-012-F008); captain steps are not serialized with other changes (DF-012-F009).\n\nBlocking decisions: Q-004 (package and delivery credentials, retry limits, QR option), Q-013 and CF-008 (one reason set in both languages and whether the acknowledgement is recorded), CF-023 (where the inline message appears), Q-002 (cash collection record), Q-007 (actor per transition) and Q-012 (matching scope and decline).\n\nRemaining implementation risks: the pickup code is held by the captain's app (DF-012-F001); cash becomes paid with no collection record (DF-012-F007); home delivery has no QR option (DF-012-F004); the waiting screen does not react to a match.\n\nRecommendation: the PIN exposure, attempt limit, older endpoints, door-record gap and cancellation handling should be corrected before release regardless of the open decisions. The product owner should decide Q-004, Q-013, CF-008, CF-023 and Q-002; the team should then align the affected screens and retest the full journey with test captain and customer accounts in a non-production environment.\n\nEvidence: source verified (build 16); runtime pending; business decision pending: Q-004, Q-013, CF-008, CF-023, Q-002, Q-007, Q-012.",
+      "updatedAt": "2026-12-26T16:32:59.340Z"
+    },
+    {
+      "key": "DF-012/DS-120/UI-101",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step \"Order Details\" for a picked-up order must show the order and offer \"Out For Delivery\". The source shows the customer, location with a maps link, items, total in JOD, payment method, \"Paid\" or \"Not Paid\", and the action. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E005.",
+      "updatedAt": "2026-12-26T16:16:54.477Z"
+    },
+    {
+      "key": "DF-012/DS-122/UI-101",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The design gives the picked-up details as alternate evidence for this step, representing the order before the trip starts. The source keeps that screen for picked-up jobs, consistent with the designed sequence. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E005.",
+      "updatedAt": "2026-12-26T16:16:55.562Z"
+    },
+    {
+      "key": "DF-012/DS-120",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening a picked-up order should show its details, and the step is clear. The source opens the details for the selected job and loads only a job assigned to the signed-in captain. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001, DF-012-E002, DF-012-E005.",
+      "updatedAt": "2026-12-26T16:16:54.194Z"
+    },
+    {
+      "key": "DF-012/DR-095",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule defines the captain dashboard: online status, today's counts, earnings in JOD, today's orders, \"Scan to Pick Up\" and the tab bar. The source provides these and adds two cards the design does not show. The rule's own product decision, how a captain changes online status, is open under Q-018, and in this flow the status decides whether the triggering assignment can reach the captain, so the rule cannot be approved yet. The same rule is held at Notes only in DF-013. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018. Ref: DF-012-E001.",
+      "updatedAt": "2026-12-26T16:16:59.361Z"
+    },
+    {
+      "key": "DF-012/DS-120/UI-100",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the \"Picked Up\" list must let the captain open an order. A tap on a card in the source opens the picked-up details. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001.",
+      "updatedAt": "2026-12-26T16:16:54.344Z"
+    },
+    {
+      "key": "DF-012/DS-125/UI-105",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step \"Confirm\" on the PIN screen must lead to completion. The source leads to the delivery photo and then the server check, with no prompt to confirm cash collection for cash orders. Whether a collection step is required is open under Q-002, and the PIN rules under Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002, Q-004. Ref: DF-012-E006, DF-012-E015.",
+      "updatedAt": "2026-12-26T16:16:56.661Z"
+    },
+    {
+      "key": "DF-012/DR-168",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "rejected",
+      "notes": "The rule lists five failure reasons for the English form and seven for the Arabic form, adding absent customer and invalid verification code. One form recording one reason code cannot offer different choices by language, so reports would mix incompatible categories. One reason set should be adopted for both languages under CF-008 and Q-013; the build already uses the seven reasons in both languages, which the reviewer recommends. Evidence: source verified (build 16); runtime pending; business decision pending: CF-008, Q-013. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:17:00.846Z"
+    },
+    {
+      "key": "DF-012/DS-122/UI-102",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the \"Out for Delivery\" list must let the captain open an order in transit. The source does so; the list also holds failed jobs awaiting resolution, labelled \"Delivery issue\", which keeps them visible to the captain. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001.",
+      "updatedAt": "2026-12-26T16:16:55.295Z"
+    },
+    {
+      "key": "DF-012/DS-360/UI-109",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the revised form must present the reasons as a single choice. The source does so with seven reasons rather than the five on this English mock, and requires notes for \"Other\". The screen follows the CF-008 decision on the reason set. Evidence: source verified (build 16); runtime pending; business decision pending: CF-008. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:58.677Z"
+    },
+    {
+      "key": "DF-012/DS-183/UI-105",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step \"Enter Customer PIN\" must show a failed PIN inline and keep the delivery open. The source shows the error under the PIN boxes and offers escalation actions after two failures on the client only, with no server limit (DF-012-F003). Whether this screen is a designed trigger is open under CF-023, and the retry limit under Q-004. Evidence: source verified (build 16); runtime pending; business decision pending: CF-023, Q-004. Ref: DF-012-E006, DF-012-E014.",
+      "updatedAt": "2026-12-26T16:16:54.062Z"
+    },
+    {
+      "key": "DF-012/DR-103",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule requires a reason and a notes field on the delivery-failure form, and the source provides both. The rule's own product decision, which reasons apply and what follow-up a failure triggers, is open under Q-013, together with the reason-set conflict CF-008. Evidence: source verified (build 16); runtime pending; business decision pending: Q-013, CF-008. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:17:00.427Z"
+    },
+    {
+      "key": "DF-012/DS-117",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "When the countdown reaches zero, the captain should leave the waiting state and see the assigned orders, and the step is clear under any answer on matching scope. The source re-reads the job status at zero and returns to the dashboard. Implementation gap: the design leads to the Assigned list, while the build returns to the dashboard, where today's orders are shown. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001, DF-012-E003.",
+      "updatedAt": "2026-12-26T16:16:52.312Z"
+    },
+    {
+      "key": "DF-012/DR-096",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule describes a countdown while other contracted vendors are checked for a matching order, with a match assigned to the same captain and notified. The source matches any nearby store with shared delivery enabled, and \"contracted\" has no definition in the data. The rule's own product decision, which vendor relationships allow matching and whether the captain may decline, is open under Q-012. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-012-E003.",
+      "updatedAt": "2026-12-26T16:16:59.494Z"
+    },
+    {
+      "key": "DF-012/DS-118",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"Scan to Pick Up\" on an assigned order should open Verify Pickup, and the step is clear. The source opens the verification screen with the order context and requires a pickup photo before the code can be submitted, which strengthens the custody record. What the package credential is remains open under Q-004 and is judged at DS-119 and on the Verify Pickup screen. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001, DF-012-E004, DF-012-E011.",
+      "updatedAt": "2026-12-26T16:16:52.728Z"
+    },
+    {
+      "key": "DF-012/DS-121",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Choosing \"Out For Delivery\" on a picked-up order should move the job into transit, and the step is clear. The source refuses the change until the pickup photo exists and every other parcel in a shared trip has been picked up, which protects the custody record. Who else may advance the order is decided at DR-098. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E005, DF-012-E011.",
+      "updatedAt": "2026-12-26T16:16:54.612Z"
+    },
+    {
+      "key": "DF-012/DS-119",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Scanning the package QR or entering the package PIN should verify pickup and move the job to Picked Up. In the source the server accepts a code that equals or merely contains the package code, which follows a predictable pattern and is already in the captain's job data, so the check does not prove custody (DF-012-F001). The product owner should define the pickup credential under Q-004; the reviewer proposes a random per-label code that the captain's app never receives. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E004, DF-012-E009, DF-012-E014.",
+      "updatedAt": "2026-12-26T16:16:53.261Z"
+    },
+    {
+      "key": "DF-012/DR-102",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule instructs the captain to collect cash before confirming and states that confirmation changes the payment status to paid. The source marks a cash order as paid on confirmation, with no collection prompt, amount or cash record (DF-012-F007). The rule's own product decision, how cash collection is recorded, is open under Q-002; the reviewer proposes that the order counts as paid only when the captain records collection. Evidence: source verified (build 16); runtime pending; business decision pending: Q-002. Ref: DF-012-E006, DF-012-E015.",
+      "updatedAt": "2026-12-26T16:17:00.294Z"
+    },
+    {
+      "key": "DF-012/DR-098",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule depicts the Delivery Assigned, Picked Up and Out for Delivery states and their actions, and the source provides them as designed. The rule's own product decision, which actor advances an order from Picked Up to Out for Delivery, is open under Q-007. Implementation gap: cancellation is allowed in transit without closing the captain's job (DF-012-F008), and captain steps are not serialized with other changes (DF-012-F009). Evidence: source verified (build 16); runtime pending; business decision pending: Q-007. Ref: DF-012-E001, DF-012-E005, DF-012-E012.",
+      "updatedAt": "2026-12-26T16:16:59.761Z"
+    },
+    {
+      "key": "DF-012/DS-126/UI-105",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the PIN screen must report the failure and allow a limited retry. The source shows the error under the boxes and allows unlimited retries on the server (DF-012-F003). A retry limit should be set under Q-004 and enforced by the server. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E006, DF-012-E014.",
+      "updatedAt": "2026-12-26T16:16:57.078Z"
+    },
+    {
+      "key": "Q-004",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: each code proves one thing, and locker access codes stay on the server. Captain delivery (DF-012): pickup is proven by a random per-label code that the server verifies and never sends to the captain's app, renewed when the label is reprinted; the four-digit delivery PIN is shown only to the buyer (the recipient for gifts) while the order is in transit, returned by no other endpoint, invalidated at delivery or return, and limited to a number of attempts per assignment set by product, followed by lock-out and support; home delivery has no customer QR; older courier endpoints are retired. Receive booking (DF-014): the SMS code sent to the owner-named phone is the only courier credential, valid inside the booked window for one opening; an owner \"replace courier\" action rotates the link and voids pending codes; the unchecked security number is removed unless the decision-maker keeps it as a second check. Relay (DF-016): the link only identifies the job; every custody action and door opening needs a live verification by a six-digit code sent to the invited phone, with limited attempts and a resend timer; the link ends with the job, a replacement courier gets a new link, and release is allowed only before pickup or with a recorded hand-over. Shared lockers (DF-021): on removal or expiry, bookings without a parcel are cancelled and their codes invalidated; a booking with a parcel stays collectable until collection or the end of the grace period.\nWhy: Source verified (build 16): the package code is known to the captain and accepted with no attempt limit (DF-012-F001), the security code is never checked (DF-014-F003), and the relay link alone can record custody (DF-016-F002). Partially observed: only the DF-016 courier entry was reached in build 19; the rest is runtime pending.\nBusiness impact: Parcels and lockers can be handled only by the person entrusted with them, owners can revoke a courier, and a removed household member keeps no working code.\nDecision owner: The authorized company decision-maker (verification methods, attempt numbers, customer experience). Mahmoud Hamam approves only the engineering reading and the security controls.\nStatus: Open. Outstanding: attempt limits, verification windows, whether the access code is still needed at the locker screen, and whether registered couriers also need a door code.",
+      "updatedAt": "2026-12-26T16:17:01.211Z"
+    },
+    {
+      "key": "DF-012/DS-121/UI-101",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the picked-up details must offer \"Out For Delivery\" and report a refusal. The source calls the server when the action is chosen and reports the server's refusal when the pickup photo or another shared parcel is still missing. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E005.",
+      "updatedAt": "2026-12-26T16:16:54.762Z"
+    },
+    {
+      "key": "DF-012/DS-119/UI-100",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the \"Picked Up\" list must show the job after a successful verification. The source moves the job to the Picked Up chip once the server confirms the pickup, as designed. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001.",
+      "updatedAt": "2026-12-26T16:16:53.529Z"
+    },
+    {
+      "key": "DF-012/DS-117/UI-097",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the \"Assigned\" list must show the captain's jobs awaiting pickup, each with \"Scan to Pick Up\". The source's Assigned chip lists the \"Delivery Assigned\" jobs with that action, as designed. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E001.",
+      "updatedAt": "2026-12-26T16:16:52.594Z"
+    },
+    {
+      "key": "DF-012/DS-183",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The design pictures an inline verification failure but disputes whether it follows a failed pickup scan, a failed delivery PIN or both (CF-023). The source shows inline errors on both screens with different wording, and the transaction stays open. The product owner should settle CF-023; the reviewer proposes inline errors on both screens with trigger-specific wording from the app's translations and escalation aligned with the Q-004 attempt limit. Evidence: source verified (build 16); runtime pending; business decision pending: CF-023, Q-004. Ref: DF-012-E004, DF-012-E006.",
+      "updatedAt": "2026-12-26T16:16:53.661Z"
+    },
+    {
+      "key": "Q-013",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: keep the seven failure reasons in both languages (customer unavailable, customer refused, wrong address, wrong PIN, locker not working, package damaged, and Other with a required note), as CF-008 proposes. Before submitting, the captain completes the three checklist steps (contact the recipient, coordinate with the sender or vendor, contact support if unresolved) and one acknowledgement; the acknowledgement and the steps tried (time, calls made) are recorded with the failure. After a failure, the built resolution step remains: hand-over in person with the PIN, return to the store, or support. A failure before pickup should not be recorded as a delivery failure; it should become a release of the job back to the vendor for reassignment under Q-012. The Q-012 proposal gives captains no right to decline in this release, so whether captains may release or decline a job is settled with Q-012.\nWhy: The revised checklist is designed text in the handoff (DR-169). Source verified (build 16): the build ships the checklist with the seven reasons, but the acknowledgement stays in the app and is not stored, and a failure before pickup leaves the order failed as an administrator exception (DF-012-E010). Runtime pending.\nBusiness impact: Support and operations gain an audit trail when a failed delivery is disputed, and captains follow one procedure in both languages.\nDecision owner: The authorized company decision-maker (operations policy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the reason list (CF-008), whether an in-app call attempt is enforced, and the pre-pickup exit with Q-012. This answer follows a correction proposed to the shared record that removes the conflict with Q-012.",
+      "updatedAt": "2026-12-26T16:17:01.260Z"
+    },
+    {
+      "key": "DF-012/DS-128",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This design record compares the original failure form with the revised English and Arabic versions. The source combines the Arabic version's seven reasons with the English version's checklist and acknowledgement. Which combination is authoritative is the open CF-008 decision; the reviewer proposes the seven reasons in both languages with the checklist and acknowledgement, retiring the original form. Evidence: source verified (build 16); runtime pending; business decision pending: CF-008. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:58.010Z"
+    },
+    {
+      "key": "DF-012/DS-183/UI-106",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The pictured message \"Failed to verify please try again or contact Support\" is, in the source, the delivery-PIN failure text returned by the server; the pickup failure uses a shorter sentence without the support reference. Which failures should show this message, and whether a support action should accompany it, depends on CF-023. The reviewer recommends app-side, trigger-specific wording in both languages. Evidence: source verified (build 16); runtime pending; business decision pending: CF-023. Ref: DF-012-E004, DF-012-E006.",
+      "updatedAt": "2026-12-26T16:16:53.928Z"
+    },
+    {
+      "key": "DF-012/DS-124/UI-105",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step \"Enter Customer PIN\" must collect the four-digit PIN the customer provides. The source shows four boxes, a keypad and \"Confirm\", which becomes active at four digits. The entry design is clear, but the PIN's issuer, visibility and retry rules are open under Q-004, and without a server attempt limit (DF-012-F003) the screen's protection cannot be judged. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E006.",
+      "updatedAt": "2026-12-26T16:16:56.394Z"
+    },
+    {
+      "key": "DF-012/DS-123/UI-103",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the out-for-delivery details must offer \"Deliver Order\" and open verification. The source opens the delivery verification path for the order type when the action is chosen. Evidence: source verified (build 16); runtime pending. Ref: DF-012-E005.",
+      "updatedAt": "2026-12-26T16:16:55.845Z"
+    },
+    {
+      "key": "DF-012/DS-115/UI-095",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step \"Waiting for shared orders\" must show a countdown while the system checks for matching orders. The source shows a countdown ring opened from the waiting status pill. The screen's purpose depends on which vendors' orders may be matched and whether the captain may decline a match, both open under Q-012, so the waiting state cannot be approved in isolation. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-012-E003.",
+      "updatedAt": "2026-12-26T16:16:51.779Z"
+    },
+    {
+      "key": "DF-012/DS-128/UI-109",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "In the comparison, the revised English form adds the \"Before proceeding\" checklist and the acknowledgement before \"Confirm Delivery Failure\", but lists five reasons. The source implements its checklist and acknowledgement with the Arabic version's seven reasons. The reason set should be settled under CF-008 before this version can be approved. Evidence: source verified (build 16); runtime pending; business decision pending: CF-008. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:58.278Z"
+    },
+    {
+      "key": "CF-008",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision (DF-012): both languages show the same seven reasons: customer unavailable, customer refused, wrong address, wrong PIN, locker not working, package damaged, and Other with a required note. Both require the \"Before proceeding\" checklist and its acknowledgement (UI-109, UI-110), and the original single form (UI-108) is retired. A separate \"customer asked to reschedule\" reason is not added, because no reschedule process exists.\nWhy: The two extra reasons in the Arabic revision are used by the flow: the delivery screen preselects wrong PIN after repeated PIN errors, and an absent customer is a common case. Source verified (build 16), runtime pending: the server and both languages already carry the seven reasons with the revised checklist (DF-012-E010, DF-012-E006).\nBusiness impact: Operations receive the same failure categories from every captain, whatever the app language.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-013.",
+      "updatedAt": "2026-12-26T16:17:01.293Z"
+    },
+    {
+      "key": "DF-012/DS-128/UI-108",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "In the comparison, the original form is the starting point the design revises. The source does not use it. Whether it is formally superseded should be confirmed under CF-008, so the design set no longer shows three competing forms. Evidence: source verified (build 16); runtime pending; business decision pending: CF-008. Ref: DF-012-E010.",
+      "updatedAt": "2026-12-26T16:16:58.144Z"
+    },
+    {
+      "key": "DF-012/DR-097",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The rule verifies pickup by scanning the package QR or entering the package PIN, and the source implements both entry paths. The rule's own product decision, who issues the package PIN, is open under Q-004, and the build sends the code to the captain's app and accepts a code that merely contains it (DF-012-F001). The reviewer proposes a random per-label code verified only by the server. Evidence: source verified (build 16); runtime pending; business decision pending: Q-004. Ref: DF-012-E004.",
+      "updatedAt": "2026-12-26T16:16:59.627Z"
+    },
+    {
+      "key": "DF-012/DS-115",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A vendor assignment should reach the captain's dashboard and, per the design, start a wait while the system looks for matching orders from other contracted vendors. In the source the assignment either opens the shared-order waiting window or makes the captain busy, depending on the store's shared-delivery setting. What \"contracted vendors\" means and whether a captain may decline are open under Q-012 (DR-096), so the step cannot be approved yet. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-012-E001, DF-012-E002, DF-012-E003.",
+      "updatedAt": "2026-12-26T16:16:51.512Z"
+    },
+    {
+      "key": "DF-012/DS-126",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "A failed PIN should show the inline verification failure and keep the delivery open. The source does so, but the server allows unlimited attempts at the four-digit PIN (DF-012-F003), and escalation appears only on the client after two failures. Where the inline message appears is open under CF-023, and the attempt limit under Q-004; the reviewer proposes a per-assignment limit followed by lock-out and routing to support. Evidence: source verified (build 16); runtime pending; business decision pending: CF-023, Q-004. Ref: DF-012-E006, DF-012-E014.",
+      "updatedAt": "2026-12-26T16:16:56.945Z"
+    },
+    {
+      "key": "DF-012/DS-116/UI-096",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the notice must tell the captain which order was added to the trip. The source push reads \"New shared order added!\" with \"An order has been added to your trip.\" and has no order number by default, unlike the mock; whether a server template adds it was not verified. Whether the notice should offer a decline action is open under Q-012. The order number should be included so the captain can identify the parcel. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-012-E003.",
+      "updatedAt": "2026-12-26T16:16:52.178Z"
+    }
+  ]
+}

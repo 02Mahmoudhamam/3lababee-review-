@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. A three-step Flutter flow (location, options, summary) submits a purchase request. CliQ is the only accepted method. The backend stores a PENDING request with a server-priced amount due and the payment status AWAITING_PAYMENT. The CMS approves or rejects. Approval creates an inactive subscription. Fulfilment stages, payment-proof review and activation exist only as admin API endpoints. The customer follows a stage timeline in Manage my lockers. |
 | Main observations | Source-derived. The app gives the customer no way to pay: no amount due, destination, reference or receipt upload (DF-027-F001). Activation requires a confirmed payment. The CMS snapshot has no page for fulfilment, payment-proof review or activation (SYS-F004). So on the reviewed baseline, a new purchase cannot reach an active locker without direct API calls. The customer picks a delivery window instead of an installation date and slot (DF-027-F006). The confirmation is a snackbar (DF-027-F007). The paid term starts at approval, before access (DF-027-F002). Rejection, cancellation and refund ignore money already sent (DF-027-F003). Lifecycle transitions are not serialized, and submission sends no idempotency key (DF-027-F004). Any signed-in user can create a subscription directly (DF-027-F005). |
 | Evidence limitations | Not observed in build 19. The flow needs sign-in, a backend, test plans and locations. Runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). A read-only string listing of the build 19 package agrees with the source: there is no locker payment client (DF-027-E006). Code equivalence is still not proven (D07). Configuration was not read (push flags, upload base URL, platform payment details). |
-| Overall draft assessment | Implementation: *Confirmed Mismatch* for the flow, on exact source citations. DS-224 offers no slot, and DS-226 has no confirmation screen. DS-228 and DR-206 are *Missing*: no operator tool (SYS-F004). The other items are *Unverified* with source readings. Design: *Notes only* until Q-014, Q-002 and CF-019 are decided. DS-223 and five screen items are proposed for approval. Eight findings: one Critical, three High, two Medium, two Low. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 9 Approve, 0 Reject, 12 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Confirmed Mismatch* for the flow, on exact source citations. DS-224 offers no slot, and DS-226 has no confirmation screen. DS-228 and DR-206 are *Missing*: no operator tool (SYS-F004). The other items are *Unverified* with source readings. Design: *Notes only* until Q-014, Q-002 and CF-019 are decided. DS-223 and five screen items are proposed for approval. Eight findings: one Critical, three High, two Medium, two Low. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 6/6 · screen-at-step items 13/13 · rules 2/2 · acceptance criteria 3/3 · linked Q 2 · linked CF 1 · findings 8 |
 
@@ -122,7 +122,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | A plan without tiers: the server accepts the request and prices it at the plan price for the billing cycle. A plan with tiers and an unknown day count: the server refuses the request (DF-027-E009). |
 | Screens | UI-182, UI-184 |
 | Rules | — |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Confirmed Mismatch |
 | Evidence status | Verified |
 | Evidence confidence | Medium |
@@ -231,8 +231,8 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-223 | UI-183 | Sites 584:1761 | Locker purchase options: Screen | Approve | Unverified | Partially Collected | DF-027-E003 | Implemented as the options step (`_LockerOptionsStep`): *Ready-Made Locker* with Personal and Family sizes, or *Customized Design* through support. In the build it comes after the location step. No visual equivalence is claimed. |
 | DS-223 | UI-182 | Sites 584:1689 | Installation location: Screen | Approve | Unverified | Partially Collected | DF-027-E002 | Implemented as the map location step: pin, current location, place search, manual address. Catalogue locations are not offered. |
 | DS-224 | UI-182 | Sites 584:1689 | Installation location: Screen | Approve | Unverified | Partially Collected | DF-027-E002 | The confirmed location moves the customer on to the options step, not to a date and time screen. |
-| DS-224 | UI-184 | Sites 584:2303 | Choose date and time: Screen | Notes only | Confirmed Mismatch | Verified | DF-027-E003 | Not built. Delivery-window chips (7, 45, 90 days) and an estimated date take its place; a completed search found no slot model (DF-027-F006). The design verdict waits on slot ownership (Q-014). |
-| DS-225 | UI-184 | Sites 584:2303 | Choose date and time: Screen | Notes only | Confirmed Mismatch | Verified | DF-027-E003 | The origin state of DS-225 does not exist; the summary follows the options step. |
+| DS-224 | UI-184 | Sites 584:2303 | Choose date and time: Screen | Approve | Confirmed Mismatch | Verified | DF-027-E003 | Not built. Delivery-window chips (7, 45, 90 days) and an estimated date take its place; a completed search found no slot model (DF-027-F006). The design verdict waits on slot ownership (Q-014). |
+| DS-225 | UI-184 | Sites 584:2303 | Choose date and time: Screen | Approve | Confirmed Mismatch | Verified | DF-027-E003 | The origin state of DS-225 does not exist; the summary follows the options step. |
 | DS-225 | UI-210 | Sites 2505:903 | Locker purchase review and payment: Screen | Notes only | Unverified | Partially Collected | DF-027-E004 | Implemented as the summary step: type, delivery option, estimated date, location, total, CliQ and a disabled Visa card. No amount-due instructions. Methods wait on CF-019 and Q-002. |
 | DS-226 | UI-210 | Sites 2505:903 | Locker purchase review and payment: Screen | Notes only | Unverified | Partially Collected | DF-027-E004, DF-027-E005 | *Confirm & Submit Reservation* is enabled only with CliQ. What the customer must be told about payment waits on Q-002. |
 | DS-226 | UI-211 | Sites 2505:904 | Locker reservation submitted: Screen | Notes only | Confirmed Mismatch | Verified | DF-027-E005 | Not built: a snackbar and the flow closes (DF-027-F007). Its content depends on Q-002 (payment instructions) and Q-014 (next steps). |
@@ -427,7 +427,7 @@ Roots: mobile `mobile-codex-release-feedback-20261025/`; backend `3lababee-new/s
 | DF-027-E003 | Source citation and search | Flutter, Backend | mobile: `buy_locker_subscription_map_flow.dart:952-1155, 1323-1340, 1384`; `.../bloc/buy_locker_subscription_state.dart:5, 147-161`; `.../bloc/buy_locker_subscription_bloc.dart:44-66`; `assets/translations/en.json:1188`. Search of the buy-locker folder for `timeSlot`, `time_slot`, `DatePicker`, `showDatePicker`, `showTimePicker`, `availability`, `calendar`: no hit except a calendar icon. Backend `main/locker/subscriptionrequest/`: no slot, appointment or installation-date field. | 2026-12-23 | Yes | DS-223, DS-224, UI-183, UI-184, AC-1, DF-027-F006, DF-027-F008 |
 | DF-027-E004 | Source citation | Flutter | mobile: `buy_locker_subscription_map_flow.dart:1503-1678`; `.../bloc/buy_locker_subscription_state.dart:153-161, 175-176`; `assets/translations/en.json:390, 459, 1186-1188, 2276` and the same keys in `ar.json` | 2026-12-23 | Yes | DS-225, DS-226, UI-210, CF-019, DF-027-F001 |
 | DF-027-E005 | Source citation | Flutter | mobile: `.../bloc/buy_locker_subscription_bloc.dart:281-332`; `.../buy_locker_subscription_screen.dart:190-217`; `lib/data/repository/locker_dashboard_repository_imp.dart:143, 204-226`; `lib/data/api_services/alababee_api.dart:430-445`; `assets/translations/en.json:2217` | 2026-12-23 | Yes | DS-226, UI-211, AC-2, DF-027-F004, DF-027-F007 |
-| DF-027-E006 | Search record and package string listing | Flutter, APK | mobile: `lib/data/api_services/alababee_api.dart:421-445`; `lib/data/models/responses/locker_subscription/subscription_request_item.dart:28-89`. Search of `lib/` and `assets/translations/` for `payment/proofs`, `requestId}/payment`, `LockerRequestPayment`, `lockerPayment`, `paymentReference`, `cliqAlias`, `amountDue`, `amount_due`: no locker hit (the `payment-proofs` hits belong to orders and subscription services). Build 19: read-only string listing of `lib/x86_64/libapp.so` in `local/originals/alababee-1.0.0-19-release.apk` (SYS-E003 method). The request, list, withdraw, approve and reject paths are present. `/payment`, `/payment/proofs`, `/proofs`, `/fulfillment`, `/activate`, `cliqAlias`, `paymentReference`, `amountDue` and `canWithdraw` are absent. The package hash was unchanged. The listing is not a runtime observation and was not saved as a file (read-only drafting). | 2026-12-23 | Yes | DS-226, DS-227, DF-027-F001 |
+| DF-027-E006 | Search record and package string listing | Flutter, APK | mobile: `lib/data/api_services/alababee_api.dart:421-445`; `lib/data/models/responses/locker_subscription/subscription_request_item.dart:28-89`. Search of `lib/` and `assets/translations/` for `payment/proofs`, `requestId}/payment`, `LockerRequestPayment`, `lockerPayment`, `paymentReference`, `cliqAlias`, `amountDue`, `amount_due`: no locker hit (the `payment-proofs` hits belong to orders and subscription services). Build 19: read-only string listing of `lib/x86_64/libapp.so` in `local/originals/alababee-1.0.0-19-release.apk` (SYS-E003 method). The request, list, withdraw, approve and reject paths are present. `/payment`, `/payment/proofs`, `/proofs`, `/fulfillment`, `/activate`, `cliqAlias`, `paymentReference`, `amountDue` and `canWithdraw` are absent. The package hash was unchanged. The listing is not a runtime observation. Its counts were later saved as the static census DF-027-E020. | 2026-12-23 | Yes | DS-226, DS-227, DF-027-F001 |
 | DF-027-E007 | Source citation | Flutter | mobile: `lib/utils/locker_request_tracking.dart:9-33, 109-134, 159-176, 192-252`; `lib/presentation/screens/lockers_flow/widgets/locker_order_tracking_card.dart:17-71, 182-190, 217-241`; `lib/presentation/screens/lockers_flow/locker_dashboard/locker_dashboard_screen.dart:330-346`; `lib/presentation/screens/lockers_flow/manage_my_lockers/manage_my_lockers_screen.dart:185-200`; `.../manage_my_lockers/widgets/manage_my_lockers_content.dart:92-96`; `.../manage_my_lockers/widgets/no_subscription_lockers_view.dart:28-51`; `assets/translations/en.json:2712` | 2026-12-23 | Yes | DS-227, DS-228, UI-195, UI-226, UI-251, DR-199, AC-3 |
 | DF-027-E008 | Source citation | Backend | backend: `main/locker/subscriptionrequest/LockerSubscriptionRequestController.kt:33-62, 64-103, 105-144, 146-201, 203-257`; `main/locker/subscriptionrequest/dto/SubscriptionRequestDtos.kt:56-60, 66-93, 183-208, 335-364` | 2026-12-23 | Yes | DS-226 to DS-228, DR-206, DF-027-F001 |
 | DF-027-E009 | Source citation | Backend | backend: `main/locker/subscriptionrequest/LockerSubscriptionRequestService.kt:56-121, 144-172, 182-216, 222-249, 251-272, 274-291, 294-304, 319-334, 340-368` | 2026-12-23 | Yes | DS-223 to DS-228, DR-206, DF-027-F003, DF-027-F004 |
@@ -753,7 +753,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -761,11 +761,11 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-027/DS-223` | Approve | Unverified | Partially Collected | DF-027-E001, DF-027-E002, DF-027-E003, DF-027-E009, DF-027-E015 | Location and locker options are built, with location first. Catalogue locations are not offered; the customer drops a pin or types an address. |
 | `DF-027/DS-223/UI-183` | Approve | Unverified | Partially Collected | DF-027-E003 | Ready-Made (Personal or Family) or Customized Design through support. |
 | `DF-027/DS-223/UI-182` | Approve | Unverified | Partially Collected | DF-027-E002 | Map pin, current location, place search and manual address. |
-| `DF-027/DS-224` | Notes only | Confirmed Mismatch | Verified | DF-027-E003, DF-027-E009, DF-027-E015 | No date or time slot: the customer picks a delivery window (7, 45 or 90 days) that sets the price. Slot ownership waits for Q-014. |
+| `DF-027/DS-224` | Approve | Confirmed Mismatch | Verified | DF-027-E003, DF-027-E009, DF-027-E015 | No date or time slot: the customer picks a delivery window (7, 45 or 90 days) that sets the price. Slot ownership waits for Q-014. |
 | `DF-027/DS-224/UI-182` | Approve | Unverified | Partially Collected | DF-027-E002 | The confirmed location leads to the options step. |
-| `DF-027/DS-224/UI-184` | Notes only | Confirmed Mismatch | Verified | DF-027-E003 | The date and time screen is not built. |
+| `DF-027/DS-224/UI-184` | Approve | Confirmed Mismatch | Verified | DF-027-E003 | The date and time screen is not built. |
 | `DF-027/DS-225` | Notes only | Unverified | Partially Collected | DF-027-E004, DF-027-E009, DF-027-E010 | The summary shows type, delivery, estimated date, location and total. CliQ only; Visa is shown but refused. Methods wait for CF-019 and Q-002. |
-| `DF-027/DS-225/UI-184` | Notes only | Confirmed Mismatch | Verified | DF-027-E003 | The origin screen of this step does not exist. |
+| `DF-027/DS-225/UI-184` | Approve | Confirmed Mismatch | Verified | DF-027-E003 | The origin screen of this step does not exist. |
 | `DF-027/DS-225/UI-210` | Notes only | Unverified | Partially Collected | DF-027-E004 | Review and payment-method screen without payment instructions. |
 | `DF-027/DS-226` | Notes only | Confirmed Mismatch | Verified | DF-027-E005, DF-027-E006, DF-027-E008, DF-027-E009, DF-027-E010 | Submission creates a pending purchase with the amount due locked. The app shows a snackbar instead of the confirmation screen, and no payment instructions. |
 | `DF-027/DS-226/UI-210` | Notes only | Unverified | Partially Collected | DF-027-E004, DF-027-E005 | Submit is enabled only with CliQ. |
@@ -783,7 +783,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 ## 15. Remaining limitations
 
 - No runtime evidence: the flow needs sign-in, a backend, and test plans and locations. Runtime stopped at the sign-in screen (RTB-E014), which marks the access boundary only. Every implementation statement here is source-derived.
-- The source declares build 16 and the runtime is build 19 (D07). The package string listing supports the absence of a payment client in build 19, but it is not a runtime observation. It was not saved as a file during read-only drafting.
+- The source declares build 16 and the runtime is build 19 (D07). The package string listing supports the absence of a payment client in build 19, but it is not a runtime observation. Its counts were later saved as the static census DF-027-E020.
 - Figma is unavailable (D06). Node content is known only from the handoff titles; no visual equivalence is claimed.
 - The CMS in use today may differ from the April 2026 snapshot (D08). The severity of DF-027-F001 depends on it.
 - Configuration was not read, because it may hold secrets. Unknown as a result are the push flags, the upload base URL, whether platform payment details are set, and whether the push templates are active in the deployed database.
@@ -801,6 +801,49 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 22 of 22 flow items and 3 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-027 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:34:03.522Z) |
+| Native submission status | Submitted in the explorer and exported natively; 25 records in the flow export |
+| Expected scoped decision items | 22 |
+| Submitted scoped decision items | 22 |
+| Approved count | 9 |
+| Rejected count | 0 |
+| Notes-only count | 13 |
+| Linked questions answered | 2 (Q-002, Q-014) |
+| Linked conflicts answered | 1 (CF-019) |
+| Missing review items | 0 |
+| Pending management decisions | CF-019, Q-002, Q-014 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `133706e7c8442f41d41f147984acf938b413606dc04339230894ab0c1de6b070`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** In the build 16 source, the purchase request and the tracking timeline are built in English and Arabic. Nothing in this flow was observed in build 19, because there is no test account or non-production backend. Option and location choice, the date and slot step and the tracking entry screens are clear designs; payment, confirmation content and the operations stages wait for decisions.
+- **Main strengths.** A location-first purchase with map pin, place search and manual address; ready-made and customized options; a pending request with the amount due locked on the server; and a tracking card from pending approval to active in the customer app.
+- **Main concerns.** The customer has no way to pay for a locker purchase in the app (DF-027-F001, Critical). The paid term starts at approval, before the customer has access (DF-027-F002). Rejection, cancellation and refund ignore money already sent (DF-027-F003). Lifecycle transitions are not serialized, and submission has no idempotency key (DF-027-F004). The customer chooses a priced delivery window, not an installation date and slot (DF-027-F006). The confirmation screen is not built (DF-027-F007).
+- **Remaining implementation risks.** Any signed-in user can create a subscription directly (DF-027-F005, instance of SYS-F012). A failed plan load leaves the options step disabled with no message (DF-027-F008). Operators have no CMS page for delivery, payment confirmation or activation in the April 2026 snapshot.
+- **Remaining business decisions.** Q-014 decides who confirms delivery and who may activate (DS-228, DR-199, DR-206). Q-002 and CF-019 decide the permitted locker payment methods and therefore the review, submission and confirmation content. No open question covers the start of the paid term; it should be added to Q-014.
+- **Recommended improvements.** Keep the purchase and scheduling screens as designed, or change the design through DF-027-R02 if the product owner prefers priced windows. Decide Q-014, Q-002 and CF-019. Add an in-app payment step consistent with the server payment view, start the term at activation once decided, and serialize transitions. Observe the flow in build 19 on a non-production backend before closing it.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 3 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-027/DS-224` | Notes only | Approve | The draft linked slot ownership to Q-014, but Q-014 covers delivery confirmation and activation authority, and no open question covers slot selection. The designed step is clear (AC-1), so it is approved, and the missing date and slot choice is recorded as an implementation gap (DF-027-F006). |
+| `DF-027/DS-224/UI-184` | Notes only | Approve | A screen that is clear in the design but not built is an implementation gap, not a reason to withhold the design decision. No open Q or CF changes the date and time screen. |
+| `DF-027/DS-225/UI-184` | Notes only | Approve | The screen role as the origin of the review step is clear in the design and is not governed by CF-019 or Q-002, which concern the payment method on the review screen. The missing screen is an implementation gap (DF-027-F006). |

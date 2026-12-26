@@ -1,0 +1,313 @@
+{
+  "format": "3lababee-flow-reviews",
+  "version": 1,
+  "exportedAt": "2026-12-26T16:33:41.456Z",
+  "scope": {
+    "type": "flow",
+    "flowId": "DF-010"
+  },
+  "reviewer": "Mahmoud Hamam",
+  "reviews": [
+    {
+      "key": "CF-016",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: one vocabulary in the team list (DF-010), the assignment list (DF-009) and the replacement list (DF-018): Available, Busy, Waiting for shared order and Offline. Available and Waiting for shared order are assignable; Busy and Offline are not, enforced by the server (Q-012). The store's own trading availability, which reuses the same words today, takes different words such as Open, Busy and Closed. Prerequisite: availability is held per person, so a captain busy for one store is not shown as available to another.\nWhy: One word per state avoids assignment mistakes. Source verified (build 16), runtime pending: the same state reads \"online\" in the team list and \"Available\" in the assignment list (DF-009-E012), and availability is written per team row (DF-010-F007).\nBusiness impact: Vendors assign captains who can actually take the order, and no captain is double-booked across stores.\nDecision owner: The authorized company decision-maker (product). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is decided together with Q-012.",
+      "updatedAt": "2026-12-26T16:16:40.178Z"
+    },
+    {
+      "key": "DF-010/DR-085",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The roster is listed under Active and Pending with vehicle and status, as the rule states. How roster status maps to assignable availability is open under Q-012, Q-022 and CF-016, and the build can show \"online\" for a captain carrying another store's order (DF-010-F007). Evidence: source verified (build 16); runtime pending; business decision pending: Q-012, CF-016. Ref: DF-010-E007, DF-010-E016, DF-010-F007.",
+      "updatedAt": "2026-12-26T16:16:44.444Z"
+    },
+    {
+      "key": "DF-010/DS-103",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Delivery Team should open the store's roster under \"Active\" and \"Pending\"; the build lists only the signed-in vendor's captains, hides removed ones and refreshes every 10 seconds while visible. The step is clear; the availability words are judged on UI-082 and DR-085. Implementation gaps: removal does not check orders the captain carries (DF-010-F003), and availability is written per team, so a captain busy for another store can read as \"online\" (DF-010-F007). Evidence: source verified (build 16); runtime pending. Ref: DF-010-E007, DF-010-E008, DF-010-E015.",
+      "updatedAt": "2026-12-26T16:16:41.779Z"
+    },
+    {
+      "key": "DF-010/DR-034",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The dashboard rule's main context is DF-009, where its verdict is recorded. In this flow it matters only because the delivery entry sits on that dashboard as a card rather than a tab; the summary lacks \"Returned\", and the tab set is open under CF-011 and Q-018. Evidence: source verified (build 16); runtime pending; business decision pending: CF-011. Ref: DF-010-E001, DF-010-E002.",
+      "updatedAt": "2026-12-26T16:16:44.044Z"
+    },
+    {
+      "key": "Q-012",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Assignment (DF-009): for shop orders, the vendor or an administrator assigns one of the vendor's captains who is Available or Waiting for shared order; Busy and Offline captains are not assignable; buyer choice remains only for relay orders the buyer ships. Shared delivery (DF-010): the store owner opts in and both stores must opt in; radius and window come from presets within one server limit for vendors and administrators (defaults 5 km and 5 minutes, values for product to confirm); the radius is measured between shop addresses using the smaller value; \"Save Settings\" keeps the vendor on the screen with a confirmation; captains accept before joining a team; removal is refused while the captain carries the store's orders; availability is held per person, not per team. Replacement (DF-018): the vendor or an administrator may replace or remove the captain until delivery, choosing only Available or waiting captains; after pickup the new captain collects the parcel from the previous one; every change records a reason; the vendor is told of an administrator's change, and the customer when a captain already shown to them changes; captains cannot decline in this release; pay for a partial leg is a separate commercial decision.\nWhy: Source verified (build 16), runtime pending: a buyer can list the store's captains with their phone numbers and assign one (DF-009-F001), vendor removal ignores live orders (DF-010-F003), and the buyer can also replace the captain (DF-018-F001).\nBusiness impact: Vendors keep control of their dispatch, captain phone numbers stay private, and customers are told when their captain changes.\nDecision owner: The authorized company decision-maker (product and operations). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. DF-018 is held by it. Outstanding: preset values, pay for a partial leg, and whether captains may decline or release a job.",
+      "updatedAt": "2026-12-26T16:16:40.044Z"
+    },
+    {
+      "key": "Q-023",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Delivery team (DF-010): \"Delivery Settings\" as the title everywhere; captain statuses Available, Busy, Waiting for shared order and Offline, in title case, in both lists (CF-016); a gender-neutral SMS note; the invitation, reminder and \"added\" SMS in Arabic and English, or in the recipient's language once the server knows it. Breakfast setup (DF-004): \"Capacity per slot\" everywhere (CF-012); plan names per CF-001; \"Service updated\" after an edit instead of the creation message; localized service status labels with a colour per status instead of the raw value; \"Deactivate\" in place of \"Delete\" for package deactivation. Any deliberate language-specific variant should be listed by the copy owner.\nWhy: The labels should describe what the system does. Source verified (build 16), runtime pending: the captain SMS texts are hard-coded in English on the server (DF-010-E011), and the edit flow reuses the creation message while the service badge shows the raw status value (DF-004-E021).\nBusiness impact: Vendors and captains are not led to read two words as two states, and captains who do not read English understand their invitation.\nDecision owner: The authorized company decision-maker (product and copy). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the SMS language policy and the language signal the app sends to the server (DF-031-F007).",
+      "updatedAt": "2026-12-26T16:15:48.897Z"
+    },
+    {
+      "key": "DF-010/DS-101/UI-080",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the menu's \"Delivery Settings\" tile must open the settings screen, which it does. The tile leads into the shared-delivery branch whose authority is open under Q-012, and the menu's two extra tiles still need product confirmation, so this use of the screen keeps no verdict. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-010-E001.",
+      "updatedAt": "2026-12-26T16:16:41.244Z"
+    },
+    {
+      "key": "DF-010/DS-103/UI-080",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the menu's \"Delivery Team\" tile must open the roster, which is a clear and appropriate path and is built. The open question about the menu's two added tiles is carried at DS-100 and DR-083 and does not affect reaching the roster. Evidence: source verified (build 16); runtime pending. Ref: DF-010-E001.",
+      "updatedAt": "2026-12-26T16:16:41.912Z"
+    },
+    {
+      "key": "DF-010/UI-093",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Step 3, \"Complete Your Profile\", with vehicle, plate and three required documents, is decided in DF-011. Relevant here: the vendor's roster entry turns Active as soon as the captain submits this screen, the server does not require the documents the app requires (DF-011-F004), and who reviews them is open under Q-011 (DF-011-F005). Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-010-E019.",
+      "updatedAt": "2026-12-26T16:16:43.910Z"
+    },
+    {
+      "key": "DF-010/DR-084",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Shared delivery is stored per store and enforced on the server at assignment and in the matcher, and both stores must opt in. Who may enable it, and which radius, time window and eligibility rules govern matching, are open under Q-012, so the rule cannot be approved yet. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-010-E003, DF-010-E004, DF-010-E005.",
+      "updatedAt": "2026-12-26T16:16:44.310Z"
+    },
+    {
+      "key": "DF-010/DR-163",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Showing \"Pending Activation\" on the roster after an invitation until the captain completes onboarding is clear and built. Who moves the entry out of Pending Activation is open under Q-011, which affects the later transition, not this display. Implementation gap: a number already activated elsewhere skips Pending Activation and is listed as Active at once (DF-010-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-010-E007, DF-010-E013, DF-010-F001.",
+      "updatedAt": "2026-12-26T16:16:45.111Z"
+    },
+    {
+      "key": "DF-010",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Overall assessment: The designed delivery-team flow, from the dashboard Delivery entry to the shared-delivery settings and to inviting a captain who then appears as Pending Activation, is clear and is built in the supplied source in English and Arabic. It was not observed in build 19, because runtime inspection stopped at sign-in. The flow stays Notes only because shared-delivery authority and limits, roster status meanings and the dashboard entry depend on open decisions.\n\nMain strengths: The server scopes the roster to the signed-in vendor's store; the settings screen, the Add Captain form, \"Invitation Sent!\" and the Pending roster entry match the design; inputs are validated in the app and on the server; and the roster refreshes while visible.\n\nMaterial gaps: A vendor can add a captain already activated on another team as Active without the captain's acceptance (DF-010-F001, High), and a vendor's re-invitation reverses an administrator suspension (DF-010-F002, High). Removing a captain ignores orders on board (DF-010-F003). \"Invitation Sent!\" appears even when no SMS is sent (DF-010-F004). Invitation SMS have no eligibility check or rate limit (DF-010-F005), links never expire (DF-010-F006), and availability is tracked per team row (DF-010-F007).\n\nBlocking decisions: Q-012 (who may enable shared delivery, radius and window limits, status meanings, who may invite), Q-011 (invitation and activation policy), Q-007 (orders on board when a captain is removed), CF-011 (dashboard entry), CF-014 (sample country prefix) and CF-016 (availability words).\n\nRemaining implementation risks: no CMS page for captain or settings operations, English-only SMS text, and no runtime evidence for any step.\n\nRecommendation: Require the captain's consent before joining another team, keep suspension separate from vendor removal, add a trip check to removal, record SMS outcomes, add expiry and rate limits to invitations, and track availability per person. The product owner should decide Q-012 and CF-016. Retest the flow on build 19 with test accounts in an isolated environment. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012, Q-007, CF-016.",
+      "updatedAt": "2026-12-26T16:16:45.512Z"
+    },
+    {
+      "key": "DF-010/DS-106/UI-084",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step \"Done\" closes the confirmation and returns to the roster, which reloads. Back from the confirmation also returns to the roster rather than to the filled form, which avoids accidental duplicate invitations. Evidence: source verified (build 16); runtime pending. Ref: DF-010-E011, DF-010-E007.",
+      "updatedAt": "2026-12-26T16:16:43.111Z"
+    },
+    {
+      "key": "DF-010/DR-091",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "This step 1 rule (last four digits of the registered number, masked, with a resend timer) belongs to DF-011 and is decided there. Whether the captain enters registered digits or a newly sent code is the open conflict CF-013 under Q-011 and Q-024. Evidence: source verified (build 16); runtime pending; business decision pending: CF-013, Q-024. Ref: DF-010-E019.",
+      "updatedAt": "2026-12-26T16:16:44.712Z"
+    },
+    {
+      "key": "DF-010/DS-104",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The pinned \"+ Add Captain\" control opening the Add Captain form is clear and built, and the roster reloads on return. No open decision affects this transition; CF-014 and CF-016 concern screen content only. Evidence: source verified (build 16); runtime pending. Ref: DF-010-E007, DF-010-E009.",
+      "updatedAt": "2026-12-26T16:16:42.179Z"
+    },
+    {
+      "key": "DF-010/DS-100/UI-080",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The \"Delivery\" menu is designed with two parts, Delivery Settings and Delivery Team; the build adds Delivery Areas and Payment Details. Both additions lead to screens outside this flow, and whether they belong in this menu needs product confirmation under DR-083 and Q-012 before the screen is approved. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-010-E001.",
+      "updatedAt": "2026-12-26T16:16:40.979Z"
+    },
+    {
+      "key": "DF-010/DS-105/UI-083",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "On submission the form posts the name, number and vehicle, validates them in the app and on the server, and on a duplicate offers \"Resend Invitation\" for a pending captain or \"View team\" for an active one, which are sensible conflict paths. Implementation gaps: two concurrent sends get a generic conflict message, and a store that is not active is not refused (DF-010-F005). Evidence: source verified (build 16); runtime pending. Ref: DF-010-E009, DF-010-E010, DF-010-F005.",
+      "updatedAt": "2026-12-26T16:16:42.711Z"
+    },
+    {
+      "key": "DF-010/DS-106",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Done returning to the roster, where the captain appears under \"Pending\" as \"Pending Activation\" with the invitation time, is clear and meets AC-3 in the source. The roster opens on the Active tab, so the vendor must switch tabs to see the new entry, and an activated captain is listed as Active instead (DF-010-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-010-E007, DF-010-E008, DF-010-E011.",
+      "updatedAt": "2026-12-26T16:16:42.978Z"
+    },
+    {
+      "key": "DF-010/DR-093",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The password rule belongs to DF-011, where it is decided. Its content is explicit and the source enforces it in the app and on the server, so this flow adds no further comment. Evidence: source verified (build 16); runtime pending. Ref: DF-010-E019.",
+      "updatedAt": "2026-12-26T16:16:44.846Z"
+    },
+    {
+      "key": "Q-007",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: the app's stricter rules become the server's contract, with one guarded server path per transition. An order is overdue once its vendor response deadline has passed. Rejection requires a reason from a short list, plus optional text. The customer cancels freely before payment; after payment, cancellation records the refund owed (Q-008). After acceptance the vendor may cancel with a reason, which records any refund owed and informs the customer. Captain removal (DF-010): removal and suspension are refused while the captain carries the store's assigned or picked-up orders, with a message giving the count and the way to reassign; the store owner and operations may reassign, and the captain is told when removed. Cash collection, failed hand-over and returns follow the Q-002, Q-013 and CF-017 answers.\nWhy: Source verified (build 16), runtime pending: the server lets the customer cancel up to in-transit with no ownership check and no refund record (DF-007-F003); order transitions are not serialised (DF-009-F003); vendor removal hides live orders from the captain while the order still shows that captain (DF-010-F003).\nBusiness impact: Paying customers are protected, vendors gain a legitimate way to cancel an order they cannot fulfil, and every change is attributable for support.\nDecision owner: The authorized company decision-maker (product and commercial). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the rejection and cancellation reason lists, the timeout windows, and the refund rules under Q-008.",
+      "updatedAt": "2026-12-26T16:16:40.011Z"
+    },
+    {
+      "key": "DF-010/DS-101",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Delivery Settings should open the shared-delivery settings with the switch, radius and matching window; the build loads them from the store's settings, defaulting to off, 5 km and 5 minutes. Who may enable shared delivery, and whether the pictured radius and window are defaults or limits, are open under Q-012 (DR-162). The dropdowns stay enabled while the switch is off, and leaving without saving discards changes without a prompt. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-010-E003, DF-010-E004, DF-010-E005.",
+      "updatedAt": "2026-12-26T16:16:41.111Z"
+    },
+    {
+      "key": "DF-010/DS-104/UI-082",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "At this step the roster only needs its pinned \"+ Add Captain\" button to open the form, which is clear and built. The open availability wording under CF-016 concerns the active rows and does not affect this control. Evidence: source verified (build 16); runtime pending. Ref: DF-010-E007.",
+      "updatedAt": "2026-12-26T16:16:42.312Z"
+    },
+    {
+      "key": "CF-011",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision: one vendor shell for every vendor role, as built: three bottom tabs (Dashboard, My Products, My Shop) with the Delivery card on the dashboard; the counter reads \"Preparing Orders\", and the shorter \"Preparing\" is acceptable if used consistently; task screens such as Assign Captain have no bottom bar. A fourth Deliveries tab only if product prefers it, decided with the Q-018 navigation entries.\nWhy: It matches the build and the state names vendors see elsewhere. Source verified (build 16), runtime pending: counters Pending, Preparing, Confirmed and Out for Delivery, three tabs, and no tab bar on Assign Captain (DF-009-E001, DF-010-E001).\nBusiness impact: Vendors meet one navigation model, and design and build stop diverging.\nDecision owner: The authorized company decision-maker (product, with Q-018). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. It is linked to Q-018.",
+      "updatedAt": "2026-12-26T16:16:40.144Z"
+    },
+    {
+      "key": "DF-010/UI-092",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Step 2, \"Create Password\", has no step in this flow and is decided in DF-011. The source checks the designed password rules (8 characters, an upper-case letter, a number and a special character) in the app and on the server. Evidence: source verified (build 16); runtime pending. Ref: DF-010-E019.",
+      "updatedAt": "2026-12-26T16:16:43.778Z"
+    },
+    {
+      "key": "DF-010/DS-101/UI-081",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The settings screen has the designed switch with its description, a \"Shared Delivery Radius\" dropdown (1 to 20 km), a \"Matching Time Window\" dropdown (3 to 15 minutes) and \"Save Settings\", meeting AC-1 in the source. The title reads \"Delivery Setting\" while the menu tile says \"Delivery Settings\". Whether the preset values are defaults or limits is open under Q-012 and should be decided before approval. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-010-E003.",
+      "updatedAt": "2026-12-26T16:16:41.378Z"
+    },
+    {
+      "key": "DF-010/UI-089",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The state with four digits entered and a resend countdown belongs to DF-011. In the build the countdown only restarts a timer and sends nothing, which matters to this flow because the vendor's invitation SMS is the captain's only message; the verdict is recorded in DF-011 under CF-013. Evidence: source verified (build 16); runtime pending; business decision pending: CF-013. Ref: DF-010-E019.",
+      "updatedAt": "2026-12-26T16:16:43.645Z"
+    },
+    {
+      "key": "DF-010/DR-083",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The Delivery area is designed with two parts, Delivery Settings and Delivery Team; the build has both and adds Delivery Areas and Payment Details. The additions may be sensible, but the rule as designed does not include them, and Q-012 should confirm the menu's scope before the rule is approved. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-010-E001.",
+      "updatedAt": "2026-12-26T16:16:44.177Z"
+    },
+    {
+      "key": "CF-014",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "answered",
+      "notes": "Recommendation: Engineering recommendation, not an approved decision. Captain invitations (DF-010) accept Jordanian mobile numbers only, on the client, the server and the SMS route, and design samples use the Jordanian prefix. Breakfast package (DF-004): the dry-clean sample in the breakfast design is replaced; the currency is one platform value (JOD) that vendors cannot change, displayed as \"JOD\" in English and as the localized currency name in Arabic, and the server accepts only JOD. The other leftovers named in the card (mixed currency codes in the cart and a mismatched sample shop and account name) should follow the same principle, but no flow record has drafted them yet.\nWhy: The build already restricts captain numbers to Jordan on both layers (DF-010-E010) and fixes JOD in the app, while the server accepts any currency code (DF-004-F003). Source verified (build 16); runtime pending.\nBusiness impact: Customers never see mixed currencies in one quote, and captain invitations reach numbers the SMS route supports.\nDecision owner: The authorized company decision-maker (market scope). Mahmoud Hamam approves only the engineering reading.\nStatus: Open. Outstanding: the cart and order-detail sample values, which remain undrafted.",
+      "updatedAt": "2026-12-26T16:15:48.980Z"
+    },
+    {
+      "key": "DF-010/DS-100",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Opening the delivery area from the vendor dashboard is a clear entry to this flow and leads to the Delivery menu, as designed. Whether the entry is a fourth bottom tab or a dashboard card is the open conflict CF-011, judged on UI-060, and does not change this step. Implementation gap: the build uses a \"Delivery\" card, opens vendor view only for an active shop, and adds two menu tiles beyond the design (DR-083). Evidence: source verified (build 16); runtime pending. Ref: DF-010-E001, DF-010-E002.",
+      "updatedAt": "2026-12-26T16:16:40.711Z"
+    },
+    {
+      "key": "DF-010/UI-088",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Step 1, \"Verify your Number\", belongs to DF-011 and is decided there. Its link to this flow is that the four digits requested are the end of the number the vendor entered on Add Captain, not a code sent by SMS, which is the open conflict CF-013 under Q-011. Evidence: source verified (build 16); runtime pending; business decision pending: CF-013. Ref: DF-010-E019.",
+      "updatedAt": "2026-12-26T16:16:43.510Z"
+    },
+    {
+      "key": "DF-010/DS-102/UI-081",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "On saving, the settings screen shows a loading state, ignores repeat taps and confirms with \"Delivery settings saved\" while staying open. Whether the vendor should stay on the screen or return to the menu is the open destination under Q-012; staying with a confirmation is a reasonable default the product owner could adopt. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-010-E003, DF-010-E004.",
+      "updatedAt": "2026-12-26T16:16:41.645Z"
+    },
+    {
+      "key": "DF-010/DS-105/UI-084",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "\"Invitation Sent!\" shows the title, the number entered, the SMS note and \"Done\" as designed, in English and Arabic, meeting AC-2 for a new number; CF-014 concerns only the design's sample number. Implementation gaps: the screen appears before the SMS is attempted, even when SMS is unconfigured (DF-010-F004), and it is not shown when an already activated captain is added directly (DF-010-F001). Evidence: source verified (build 16); runtime pending. Ref: DF-010-E011, DF-010-F004.",
+      "updatedAt": "2026-12-26T16:16:42.845Z"
+    },
+    {
+      "key": "DF-010/DS-105",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Send Invitation should create a pending invitation, send the captain an SMS link and show \"Invitation Sent!\", which is clear and appropriate. Implementation gaps: a number already activated on any team is added as Active without the captain's acceptance (DF-010-F001, High) and suspended captains are revived (DF-010-F002); the confirmation appears whether or not the SMS is sent (DF-010-F004); any store record can send invitations without a rate limit (DF-010-F005); and links never expire (DF-010-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-010-E010, DF-010-E012, DF-010-E014.",
+      "updatedAt": "2026-12-26T16:16:42.578Z"
+    },
+    {
+      "key": "DF-010/DS-106/UI-085",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The Pending entry shows name, phone, a \"Pending Activation\" chip and \"Invitation sent\" with the time, as designed. Implementation gaps: the vehicle chosen on the form is not shown, the time does not change after a reminder, and the roster opens on the Active tab. CF-016 concerns active rows, not this entry. Evidence: source verified (build 16); runtime pending. Ref: DF-010-E007.",
+      "updatedAt": "2026-12-26T16:16:43.245Z"
+    },
+    {
+      "key": "DF-010/DS-100/UI-060",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "At this step the dashboard must expose the delivery entry. The design shows a fourth bottom tab \"Deliveries\"; the build keeps three tabs (Dashboard, My Products, My Shop) and offers a \"Delivery\" card instead. The product owner should settle the tab set under CF-011; the rest of the dashboard is assessed under DR-034 in DF-009. Evidence: source verified (build 16); runtime pending; business decision pending: CF-011. Ref: DF-010-E001, DF-010-E002.",
+      "updatedAt": "2026-12-26T16:16:40.845Z"
+    },
+    {
+      "key": "DF-010/DR-165",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The licence-upload rule belongs to DF-011, where its verdict is recorded. In the source the app requires the driver and vehicle licence uploads while the server activates without them; who reviews the licences is open under Q-011. Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-010-E019.",
+      "updatedAt": "2026-12-26T16:16:45.244Z"
+    },
+    {
+      "key": "DF-010/DS-102",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "Save Settings stores the switch, radius and window and keeps the vendor on the screen with \"Delivery settings saved\"; the server accepts 1 to 100 km and 1 to 60 minutes. The designed destination after saving is unverified in the handoff, and the meaning of the values is open under Q-012. A window above 60 minutes set by an administrator would make every later save from the app fail. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-010-E003, DF-010-E004, DF-010-E006.",
+      "updatedAt": "2026-12-26T16:16:41.511Z"
+    },
+    {
+      "key": "DF-010/DS-103/UI-082",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The roster shows \"Active (n)\" and \"Pending (n)\" tabs, rows with name, phone, vehicle and an availability chip, and a pinned \"+ Add Captain\". Its words \"online\", \"Busy\", \"waiting for shared order\" and \"Offline\" differ from the assign list's \"Available\" for the same state, and how each status affects assignment is open under CF-016 and Q-012. The chip can also show \"online\" for a captain carrying another store's order (DF-010-F007). Evidence: source verified (build 16); runtime pending; business decision pending: CF-016. Ref: DF-010-E007, DF-010-F007.",
+      "updatedAt": "2026-12-26T16:16:42.046Z"
+    },
+    {
+      "key": "DF-010/DS-104/UI-083",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "The Add Captain form with \"Captain Name\", \"Mobile Number\" and \"Send Invitation\" is clear enough to implement, and the build keeps the button disabled until the name has letters only and the number is a Jordanian mobile. The design's \"+971\" sample is listed as a mock leftover under CF-014; if numbers from other countries must be accepted, Q-023 should say so. The build adds a required vehicle choice (Scooter, Car, Van) that the design does not show, which the product owner should confirm. Evidence: source verified (build 16); runtime pending. Ref: DF-010-E009.",
+      "updatedAt": "2026-12-26T16:16:42.444Z"
+    },
+    {
+      "key": "DF-010/UI-087",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The captain welcome screen (\"Welcome to 3lababee!\", \"Get Started\") has no step in this flow; it opens from the SMS link and is assessed in DF-011, where its verdict is recorded. From this flow, the link it opens never expires and a reminder resends the same link (DF-010-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-010-E019, DF-010-F006.",
+      "updatedAt": "2026-12-26T16:16:43.378Z"
+    },
+    {
+      "key": "DF-010/DR-162",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The settings expose a radius and a matching window, and the rule itself says the sample values are not established limits. The build offers presets of 1 to 20 km and 3 to 15 minutes, while the server allows 1 to 100 km and 1 to 60 minutes (administrators up to 120). Defaults and limits must be decided under Q-012. Evidence: source verified (build 16); runtime pending; business decision pending: Q-012. Ref: DF-010-E003, DF-010-E004, DF-010-E006.",
+      "updatedAt": "2026-12-26T16:16:44.978Z"
+    },
+    {
+      "key": "DF-010/DR-086",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "approved",
+      "notes": "Inviting a captain by name and mobile number, with a confirmation that describes an SMS link, is explicit design and clear enough to implement. Who reviews and activates invited captains is open under Q-011, but that governs the activation stage in DF-011, not this invitation rule. Implementation gaps: activated captains are added without an invitation or consent (DF-010-F001), the confirmation does not reflect SMS failure (DF-010-F004), and links never expire (DF-010-F006). Evidence: source verified (build 16); runtime pending. Ref: DF-010-E010, DF-010-E011, DF-010-E012.",
+      "updatedAt": "2026-12-26T16:16:44.578Z"
+    },
+    {
+      "key": "DF-010/DR-166",
+      "reviewer": "Mahmoud Hamam",
+      "decision": "notes",
+      "notes": "The non-criminal certificate rule belongs to DF-011 and is decided there. In the source the three-month validity is only a caption, no issue date is captured and nothing checks it; who checks and accepts the document is open under Q-011. Evidence: source verified (build 16); runtime pending; business decision pending: Q-011. Ref: DF-010-E019.",
+      "updatedAt": "2026-12-26T16:16:45.379Z"
+    }
+  ]
+}

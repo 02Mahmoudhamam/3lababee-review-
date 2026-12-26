@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Flutter screens on the Kotlin API. Smart Shops lists and searches active stores. The store page shows categories, search, filters and products. The product page offers colour and size choices. *Add to cart +* posts the selected variant, quantity 1, to one server cart per account. The reels feed (Scroll & Shop) has a details sheet that adds products without choices and sends products with choices to the product page. My Cart shows the lines and the server's totals. It hands off to a delivery method sheet (locker or address) or to the gift flow. Checkout re-checks the store, the stock and the price quote. |
 | Main observations | Source-derived, except the product-link entry, which was observed in build 19 while signed out (introduction screen). AC-1 and AC-2 are met in source; AC-3 is not met as worded. Cart lines show the live variant price, while the totals, the quote and the order use the price stored when the item was added (DF-026-F001). The customer store search returns each store's commission, review notes and contact e-mail (DF-026-F002). The one-store rule is checked only in the app, and the check is skipped when the cart cannot be read (DF-026-F003). Stores that are not approved are listed (DF-026-F004). Load failures look like empty states (DF-026-F005). A product link opened before sign-in is not reopened after it (DF-026-F006). The reel sheet can dial a placeholder number (DF-026-F007). Repeated taps add the item again (DF-026-F008). There is no Fast Delivery; the delivery route is chosen after the cart. |
 | Evidence limitations | Every step sits behind sign-in. Build 19 has no guest entry and there is no backend or test account. Only the entry, with a placeholder link, was observed (OBS-1); RTB-E014 marks the access boundary only. Figma is unavailable (D06). The source declares build 16; equivalence with build 19 is not proven (D07). |
-| Overall draft assessment | Implementation: *Unverified* for every item. The source reading is consistent for browsing and variant choice, and partly consistent for the cart and the reel captions. Design: *Approve* for DS-206 to DS-208, their store and product screens, and DR-187. *Notes only* for DS-212, the cart screen, UI-198, the screens without a step, DR-194 to DR-196 and the whole flow. They stay *Notes only* until Q-006 and CF-018 settle delivery eligibility and Fast Delivery, and the DR-196 colour rule is confirmed. Eight findings: two High, five Medium, one Low. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 9 Approve, 0 Reject, 11 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Unverified* for every item. The source reading is consistent for browsing and variant choice, and partly consistent for the cart and the reel captions. Design: *Approve* for DS-206 to DS-208, their store and product screens, and DR-187. *Notes only* for DS-212, the cart screen, UI-198, the screens without a step, DR-194 to DR-196 and the whole flow. They stay *Notes only* until Q-006 and CF-018 settle delivery eligibility and Fast Delivery, and the DR-196 colour rule is confirmed. Eight findings: two High, five Medium, one Low. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 4/4 · screen-at-step items 12/12 · rules 4/4 · acceptance criteria 3/3 · linked Q 1 · linked CF 1 · findings 8 |
 
@@ -554,7 +554,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | Evidence confidence | Medium |
 | Implementation effort (estimate) | Small |
 | Customer impact | None directly. |
-| Business impact | Any account, including a competitor's, can read every active store's commission rate and internal review notes, and can rank stores by revenue. Contact e-mails may belong to individual owners. Rated High because store phone numbers are already shown to customers on the reel sheet. If the exposed e-mails and notes are treated as personal data, Mahmoud may align the rating with DF-028-F001 (Critical). |
+| Business impact | Any account, including a competitor's, can read every active store's commission rate and internal review notes, and can rank stores by revenue. Contact e-mails may belong to individual owners. Rated High as the floor for a confirmed exposure of possible personal data (README 29.2). The visibility of store phone numbers on the reel sheet does not contain the exposure of commission rates, contact e-mails and reviewer notes. If the e-mails and notes are treated as personal data readable by another account, README 29.2 Critical (c) applies and the rating should align with DF-028-F001 and SYS-F012 (Critical); the reviewer of record decides. |
 | Operational impact | Reviewers cannot write candid notes without exposing them. |
 | Recommendation type | Correct |
 | Recommended correction | Return a customer DTO from the customer search, as `GET /api/v1/providers` does. Restrict commission, revenue sorting and review filters to administrators, through a separate administrative search under the admin path. Update the CMS if it uses the same endpoint. |
@@ -730,7 +730,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | Reproduction steps | Not reproducible at runtime. Source path: tap *Add to cart +* twice in quick succession. |
 | Expected behaviour | Implemented (declared in the code): the listener shows a blocking loader for the "adding" state. The favourite button on the same bar ignores a second tap while its request is in flight, "so a double-tap cannot leave the button and the server disagreeing" (DF-026-E005). Proposed: one add per intent. |
 | Observed behaviour | Not observed |
-| Source-derived behaviour | Implemented: no code emits the "adding" state, so the loader never shows ([`AddItemToCartState` product_screen.dart:238-278](../../local/source/mobile-codex-release-feedback-20261025/lib/presentation/screens/product/product_screen.dart#L238-L278), [`_performAddToCart` product_bloc.dart:623-638](../../local/source/mobile-codex-release-feedback-20261025/lib/presentation/screens/product/bloc/product_bloc.dart#L623-L638)). The button has no loading flag ([`AddItemToCartEvent` product_screen.dart:562-569](../../local/source/mobile-codex-release-feedback-20261025/lib/presentation/screens/product/product_screen.dart#L562-L569)). Each tap runs a new add, and the server merges each one into the same line, giving quantity 2, 3 and so on (DF-026-E005). The reels feed behaves the same way. |
+| Source-derived behaviour | Implemented: no code emits the "adding" state, so the loader never shows ([`AddItemToCartState` product_screen.dart:238-278](../../local/source/mobile-codex-release-feedback-20261025/lib/presentation/screens/product/product_screen.dart#L238-L278), [`_performAddToCart` product_bloc.dart:623-638](../../local/source/mobile-codex-release-feedback-20261025/lib/presentation/screens/product/bloc/product_bloc.dart#L623-L638)). The button has no loading flag ([`AddItemToCartEvent` product_screen.dart:562-569](../../local/source/mobile-codex-release-feedback-20261025/lib/presentation/screens/product/product_screen.dart#L562-L569)). Each tap runs a new add, and the server merges each one into the same line, giving quantity 2, 3 and so on (DF-026-E005). The reels feed differs: its add emits the loading state, and its listener shows a blocking loader until the request ends, so this finding applies to the product page only. |
 | Evidence IDs | DF-026-E005 |
 | Evidence status | Verified |
 | Implementation assessment | Confirmed Mismatch |
@@ -795,7 +795,7 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
@@ -841,6 +841,43 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 21 of 21 flow items and 2 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-026 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:34:02.155Z) |
+| Native submission status | Submitted in the explorer and exported natively; 23 records in the flow export |
+| Expected scoped decision items | 21 |
+| Submitted scoped decision items | 21 |
+| Approved count | 9 |
+| Rejected count | 0 |
+| Notes-only count | 12 |
+| Linked questions answered | 1 (Q-006) |
+| Linked conflicts answered | 1 (CF-018) |
+| Missing review items | 0 |
+| Pending management decisions | CF-018, Q-006 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified; runtime pending. Only the signed-out product link was observed |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `58cf0cf944280ad01f23e2ec5b76032811dabfd8b4966f49c6cb182c6bce20ca`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** In the build 16 source, customers browse stores, open a product, choose a colour and size and add it to one server cart that feeds locker, address and gift checkout. Build 19 was observed only at the signed-out product-link entry, so every step assessment is source-derived and runtime pending. Browsing, variant choice and add to cart are clear and implementable; the cart warning, Fast Delivery and the reel caption colour remain open.
+- **Main strengths.** Store search with busy and closed badges, store pages with categories and filters, variant-driven price and stock, out-of-stock disabling the action, a sign-in prompt for signed-out customers and one server cart.
+- **Main concerns.** Cart lines show the current price while totals and the order use the price stored at add time (DF-026-F001, High). The customer store search returns commission, contact e-mails, review status and reviewer notes to any account (DF-026-F002, instance of SYS-F012). Smart Shops lists active stores that are not approved, and their pages are empty (DF-026-F004).
+- **Remaining implementation risks.** The single-store rule is enforced only in the app and skipped when the cart cannot be read (DF-026-F003). Load failures show blank or empty states without retry (DF-026-F005). A product link opened while signed out is lost after sign-in (DF-026-F006). The reel sheet can dial a compiled placeholder number (DF-026-F007). Repeated taps on the product page add the item again (DF-026-F008).
+- **Remaining business decisions.** Q-006 and CF-018 decide delivery eligibility, whether the cart warns or blocks without a locker (DR-194) and Fast Delivery (DR-195). Q-018 holds the reel caption colour question (DR-196).
+- **Recommended improvements.** Keep browsing and add to cart as designed. Decide Q-006, CF-018 and the DR-196 colour rule. Restrict the provider search response and price the cart from one source. Observe the flow in build 19 with a non-production backend and fictional accounts before closing it.
+- **Outstanding evidence limitations.** Source verified; runtime pending. Only the signed-out product link was observed. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+None: every submitted decision equals the draft decision.

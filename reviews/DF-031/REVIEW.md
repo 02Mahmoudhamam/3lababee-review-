@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | For support, the work is in the Flutter app only. A *Status & issues* bottom sheet on Manage my lockers and a Contact support screen hand off to the phone dialler, WhatsApp or the mail app. They use contacts compiled into the app. An e-mail ticket form posts to the backend, which e-mails the ticket and stores nothing. Account settings load the profile from the API. The role view and the language are stored on the device. |
 | Main observations | Source-derived only; nothing was observed in build 19. Phone and WhatsApp are offered on both support surfaces (AC-1, source). Gift preferences cannot be opened from Account, although the screen exists (AC-2 not met in source). An issue report creates no record and drops the locker context shown on screen. The vendor shell has no support entry. Sign-out does not end the server session. There is no account deletion. The language choice never reaches the server. The Contact support screen promises both *Available 24/7* and a reply *within one business day*. |
 | Evidence limitations | The flow is behind sign-in, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). Figma is unavailable (D06). A read-only inspection of the build 19 package found the same translations and support constants as the source. Code equivalence is still not proven (D07). |
-| Overall draft assessment | Implementation: *Unverified* for every item, because there is no runtime evidence. The source reading is consistent for customer support and partly consistent for account settings. Design: *Notes only* until Q-018 settles support ownership and role-switch routing; UI-246 is approved. Eight findings: one High (sign-out), four Medium, three Low. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 4 Approve, 0 Reject, 7 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Unverified* for every item, because there is no runtime evidence. The source reading is consistent for customer support and partly consistent for account settings. Design: *Notes only* until Q-018 settles support ownership and role-switch routing; UI-246 is approved. Eight findings: one High (sign-out), four Medium, three Low. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 3/3 · screen-at-step items 6/6 · rules 2/2 · acceptance criteria 2/2 · linked Q 1 · linked CF 0 · findings 8 |
 
@@ -97,7 +97,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | Implemented: a failed load shows an error with *Retry*. A failed silent refresh keeps the data and shows a stale-data banner. If the screen is opened from a notification without a cached user ID, it shows the untranslated text "Invalid user" with no retry (DF-031-E001). |
 | Screens | UI-246, UI-247 |
 | Rules | — |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -159,7 +159,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 |---|---|---|---|---|---|---|---|---|
 | DS-362 | UI-246 | Sites 252:684 | Manage lockers location overview: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-031-E001 | Source-derived: for a subscriber, Manage my lockers shows an overview strip, location cards with door status chips, and the *Status & issues* control. The approval covers the screen's role as the entry to the sheet. The node is an embedded screenshot that could not be viewed (D06). |
 | DS-362 | UI-247 | Sites 252:685 | Locker status and issues sheet: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-031-E002 | Source-derived: a bottom sheet titled *Status & issues*, with an optional location and locker line, *Call support* and *WhatsApp support*. It holds no status list. What the designed sheet shows as status is unverified, and whether an issue is recorded is open under Q-018. |
-| DS-363 | UI-247 | Sites 252:685 | Locker status and issues sheet: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-031-E002, DF-031-E004 | Source-derived: the sheet is itself the contact surface. Both rows hand off directly with the compiled number, so the inferred transition to UI-196 does not occur. The context shown in the sheet is not passed on (DF-031-F001). |
+| DS-363 | UI-247 | Sites 252:685 | Locker status and issues sheet: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-031-E002, DF-031-E004 | Source-derived: the sheet is itself the contact surface. Both rows hand off directly with the compiled number, so the inferred transition to UI-196 does not occur. The context shown in the sheet is not passed on (DF-031-F001). |
 | DS-363 | UI-196 | Sites 1813:879 | Contact support: Screen | Notes only | Unverified | Partially Collected | DF-031-E003, DF-031-E004, DF-031-E007 | Source-derived: an availability line, a hero card, phone and copyable e-mail cards, then *Compose email*, *Call support* and *WhatsApp support*, and a footer note. A code comment says the screen was rebuilt to an approved design (ticket 15/8-05-FA), which cannot be verified here. The availability copy contradicts itself (DF-031-F003). |
 | DS-364 | UI-252 | Sites 496:1051 | Account settings and gift preferences: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-031-E010, DF-031-E012 | Source-derived: Account has *Switch to vendor account* but no Gift preferences row (DF-031-F004) and no account deletion (DF-031-F008). The switch destinations are open under Q-018. |
 | — | UI-235 | Sites 205:526 | Vendor settings: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-031-E011, DF-031-E016 | No step or rule, and the handoff marks the navigation endpoint unverified. Source-derived: the vendor Settings tab has a shop profile header, *Switch to user*, *Switch to delivery account* (captains only), FAQs, Logout and legal links. Unlike Account, Logout asks no confirmation. There is no Contact support (DF-031-F006) and no language control. The screen is also linked to DF-028. |
@@ -189,7 +189,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified at runtime. Implemented: the customer taps *Call support* or *WhatsApp support* and leaves the app for the dialler or WhatsApp. |
 | Exceptions | When no app can open the link, a snackbar is shown. The vendor shell has no entry (DF-031-F006). |
 | Consistency | The server holds its own phone and WhatsApp settings for the courier web page, and their defaults equal the app constant today. The app cannot change its contacts without a release (DF-031-E005, DF-031-F002). |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-031-E002, DF-031-E003, DF-031-E004, DF-031-E016 |
@@ -673,21 +673,21 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-031 (whole flow) | Notes only | Unverified | Partially Collected | DF-031-E002, DF-031-E003, DF-031-E010, DF-031-E012, DF-031-E014 | The source offers phone and WhatsApp support to customers and the account role switch. Gift preferences are not reachable from Account, vendors have no support entry, and issue reports are not recorded. Build 19 was not observed past sign-in. The design verdict waits for Q-018 (support ownership and role-switch routing). |
-| `DF-031/DS-362` | Notes only | Unverified | Partially Collected | DF-031-E001, DF-031-E002, DF-031-E009 | In the source, *Status & issues* on Manage my lockers opens a contact sheet. What the sheet should show as status, and whether an issue is recorded, is open under Q-018. |
+| `DF-031/DS-362` | Approve | Unverified | Partially Collected | DF-031-E001, DF-031-E002, DF-031-E009 | In the source, *Status & issues* on Manage my lockers opens a contact sheet. What the sheet should show as status, and whether an issue is recorded, is open under Q-018. |
 | `DF-031/DS-362/UI-246` | Approve | Unverified | Partially Collected | DF-031-E001 | Clear as the entry to Status & issues for a locker subscriber. Not observed in build 19. |
 | `DF-031/DS-362/UI-247` | Notes only | Unverified | Partially Collected | DF-031-E002 | In the source, the sheet shows contacts only, with no status list. Its designed content is unverified (Figma unavailable), and issue handling is open under Q-018. |
 | `DF-031/DS-363` | Notes only | Unverified | Partially Collected | DF-031-E002, DF-031-E003, DF-031-E004, DF-031-E006, DF-031-E008, DF-031-E016 | Phone and WhatsApp are offered in the source, from compiled contacts. Who owns each channel is open under Q-018. Vendors have no entry in their shell. |
-| `DF-031/DS-363/UI-247` | Notes only | Unverified | Partially Collected | DF-031-E002, DF-031-E004 | In the source, the sheet hands off directly to the dialler or WhatsApp and does not open the Contact support screen. The locker context is not passed on. |
+| `DF-031/DS-363/UI-247` | Approve | Unverified | Partially Collected | DF-031-E002, DF-031-E004 | In the source, the sheet hands off directly to the dialler or WhatsApp and does not open the Contact support screen. The locker context is not passed on. |
 | `DF-031/DS-363/UI-196` | Notes only | Unverified | Partially Collected | DF-031-E003, DF-031-E004, DF-031-E007 | In the source, the screen offers e-mail, phone and WhatsApp. The service-level copy (24/7 and one business day) needs a decision. |
 | `DF-031/DS-364` | Notes only | Unverified | Partially Collected | DF-031-E010, DF-031-E011, DF-031-E012, DF-031-E013, DF-031-E014, DF-031-E015 | In the source, Account has *Switch to vendor account* but no Gift preferences. Switch destinations are open under Q-018. Sign-out does not end the server session. |
 | `DF-031/DS-364/UI-252` | Notes only | Unverified | Partially Collected | DF-031-E010, DF-031-E012 | Gift preferences is missing from Account in the source, although the screen exists. There is no account deletion. |
 | `DF-031/UI-235` | Notes only | Unverified | Partially Collected | DF-031-E011, DF-031-E016 | Vendor settings has *Switch to user* but no Contact support. Its place in the flow is unassigned in the handoff. |
-| `DF-031/DR-203` | Notes only | Unverified | Partially Collected | DF-031-E002, DF-031-E003, DF-031-E004, DF-031-E016 | Implemented in the source for customers on two surfaces. Request ownership per channel is open under Q-018. |
+| `DF-031/DR-203` | Approve | Unverified | Partially Collected | DF-031-E002, DF-031-E003, DF-031-E004, DF-031-E016 | Implemented in the source for customers on two surfaces. Request ownership per channel is open under Q-018. |
 | `DF-031/DR-204` | Notes only | Unverified | Partially Collected | DF-031-E010, DF-031-E011, DF-031-E012 | Switch to vendor account is present in the source; Gift preferences is not. Switch routing is open under Q-018. |
 
 ## 15. Remaining limitations
@@ -708,6 +708,49 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 12 of 12 flow items and 1 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-031 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:34:07.672Z) |
+| Native submission status | Submitted in the explorer and exported natively; 13 records in the flow export |
+| Expected scoped decision items | 12 |
+| Submitted scoped decision items | 12 |
+| Approved count | 4 |
+| Rejected count | 0 |
+| Notes-only count | 8 |
+| Linked questions answered | 1 (Q-018) |
+| Linked conflicts answered | 0 |
+| Missing review items | 0 |
+| Pending management decisions | Q-018 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `7a74df9ef7157d170c3e903fc6ad94a85de778e4c6a07e410042da03e30edeb0`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The support and account journeys are partly designed. The support hand-over and the account entries are clear, while what the locker sheet shows as status, the support hours and the account-switch destinations remain open. The source implements most of the journey for customers; nothing was observed in build 19 beyond sign-in, although the build 19 package carries the same support strings and contact constants as the source. Four of the twelve items are approved and eight wait for Q-018.
+- **Main strengths.** phone and WhatsApp support on both the locker sheet and the Contact support screen (AC-1, DR-203); a role switch that routes by shop status; expired sessions handled centrally.
+- **Main concerns.** sign-out does not end the server session (DF-031-F005, High); Gift preferences cannot be opened from Account although its screen exists, so AC-2 is not met in source (DF-031-F004); locker issue reports create no record and drop the locker context (DF-031-F001); the vendor shell has no route to support (DF-031-F006); there is no account deletion (DF-031-F008); the contacts are compiled into the app (DF-031-F002); the screen states two service levels (DF-031-F003); the language choice stays on the device (DF-031-F007).
+- **Remaining implementation risks.** runtime behaviour, the hand-offs to the dialler and WhatsApp, the Arabic layout and accessibility are unverified; code equivalence between build 19 and the build 16 source is unproven beyond the strings and constants compared.
+- **Remaining business decisions.** Q-018, which must settle who owns each support channel, the support hours, whether issue reports are recorded, which roles may switch and where each switch leads.
+- **Recommended improvements.** call the server sign-out and add the Gift preferences entry before release, add support to the vendor shell, decide Q-018 and the deletion scope, then retest on an isolated backend with fictional accounts. Evidence: source verified (build 16); runtime pending; business decision pending: Q-018.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 3 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-031/DS-362` | Notes only | Approve | The navigation from the overview to the sheet is clear under every Q-018 option; the open questions concern the sheet's status content and issue recording, which stay Notes only on the sheet at this step. |
+| `DF-031/DS-363/UI-247` | Notes only | Approve | The sheet's hand-over to phone and WhatsApp is clear and required by AC-1 whoever owns the requests; the direct hand-off and the dropped context are implementation gaps, not design ambiguity. |
+| `DF-031/DR-203` | Notes only | Approve | Request ownership under Q-018 does not change the phone and WhatsApp presentation that the rule and AC-1 require, so the rule can be approved; ownership is carried in the whole-flow note. |

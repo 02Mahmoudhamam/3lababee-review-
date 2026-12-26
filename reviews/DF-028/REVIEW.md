@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Flutter app. A two-page registration wizard requires every shop document type the CMS publishes. An under-review screen refreshes on resume and on push. My Shop offers a single-page product form (information, variants, media) and category management. Backend: provider creation checks documents on the server. A review endpoint sends a push and an e-mail. Category and product changes check ownership. CMS: pages for pending, rejected and accepted providers and for document types. |
 | Main observations | All observations are source-derived; none was observed at runtime. The journey is implemented end to end. The provider review and administration endpoints accept any signed-in caller, including a guest-token caller (Critical). Registration documents sit in the publicly served uploads folder. Any caller can overwrite another shop's product attribute values. The server stores the review status the client sends. The CMS always sends an empty rejection reason. There is no product photo guidance and no vendor rotation upload. The media section tells vendors to upload a video they cannot upload. |
 | Evidence limitations | No runtime evidence exists. The entry is behind sign-in, and the isolated environment has no backend (RTB-E014, access boundary only). Figma is unavailable (D06). The source declares build 16; equivalence with build 19 is not assumed (D07). Configuration files were not read, so upload limits and hosts are unknown. |
-| Overall draft assessment | Implementation: Unverified, from source reading only. Two items are Missing, each backed by a completed search. Design: Notes only until Q-011 (application review) and Q-016 (catalogue rules) are decided. Ten draft findings: one Critical, two High, three Medium and four Low. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 22 Approve, 0 Reject, 15 Notes only; whole flow Notes only. Draft before revalidation: Implementation: Unverified, from source reading only. Two items are Missing, each backed by a completed search. Design: Notes only until Q-011 (application review) and Q-016 (catalogue rules) are decided. Ten draft findings: one Critical, two High, three Medium and four Low. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 10/10 · screen-at-step items 22/22 · rules 5/5 · acceptance criteria 3/3 · linked Q 2 · linked CF 0 · findings 10 |
 
@@ -101,7 +101,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | None specific to page 1. The vendor view is stored before the store check, and the landing rule uses `isActive` only while the switch also accepts `APPROVED`. Both belong to DF-031 and are noted there (DF-028-E001). |
 | Screens | UI-180, UI-209 |
 | Rules | — |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -124,7 +124,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | A missing document makes the client refuse submission and name the missing documents. The server also refuses with `VendorDocumentsMissingException` when the caller registers their own store. The file picker accepts images and PDF only and gives a hard-coded English message. The client does not check document size; the server checks size and extension at submission (configured limits not read). |
 | Screens | UI-209, UI-253 |
 | Rules | — |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -193,7 +193,7 @@ One block per DS, in ticket order. *Expected* is the designed behaviour. *Observ
 | Error scenarios | An incomplete required field makes *Create* scroll to its section. |
 | Screens | UI-244, UI-229, UI-189 |
 | Rules | DR-208 |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence confidence | Medium |
@@ -326,10 +326,10 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-239 | UI-209 | Sites 2420:1858 | Vendor profile contact channels: Screen | Approve | Unverified | Partially Collected | DF-028-E002 | Wizard page 1 collects contact e-mail and phone with the shop identity fields. Every Q-011 outcome needs contact channels. |
 | DS-240 | UI-209 | Sites 2420:1858 | Vendor profile contact channels: Screen | Approve | Unverified | Partially Collected | DF-028-E002 | *Next* is enabled only when page 1 is complete. |
 | DS-240 | UI-253 | Sites 547:648 | Vendor physical address and shop documents: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-028-E003, DF-028-E004, DF-028-E010 | The address fields and CMS-published document slots are implemented. The section can wrongly show *No documents required* (DF-028-F005). Which documents are required is open under Q-011. |
-| DS-241 | UI-253 | Sites 547:648 | Vendor physical address and shop documents: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-028-E004, DF-028-E005 | *Complete info* submits. After a refused submission the documents disappear and the button is disabled (DF-028-F005). |
+| DS-241 | UI-253 | Sites 547:648 | Vendor physical address and shop documents: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-028-E004, DF-028-E005 | *Complete info* submits. After a refused submission the documents disappear and the button is disabled (DF-028-F005). |
 | DS-241 | UI-181 | Sites 546:573 | Vendor registration under review: Status or form state | Notes only | Unverified | Partially Collected | DF-028-E007, DF-028-E011 | The pending copy matches DR-200. How rejection is communicated is open under Q-011. The rejection reason is always empty (DF-028-F010). |
 | DS-242 | UI-232 | Sites 196:2004 | My Shop add menu: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-028-E013 | *Add product* and *Add category*; *Add product* needs an existing category. |
-| DS-242 | UI-244 | Sites 2403:1468 | New product basic fields: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-028-E013, DF-028-E014 | Reached from *Add product*. The field set depends on Q-016 and DR-208. |
+| DS-242 | UI-244 | Sites 2403:1468 | New product basic fields: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-028-E013, DF-028-E014 | Reached from *Add product*. The field set depends on Q-016 and DR-208. |
 | DS-243 | UI-244 | Sites 2403:1468 | New product basic fields: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-028-E014 | Category attribute fields are loaded from the category template. The section is followed by variants on the same page, with no *Continue*. |
 | DS-243 | UI-229 | Sites 166:871 | Product variants empty state: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-028-E015 | The empty state is implemented, and creation needs at least one variant. |
 | DS-243 | UI-189 | Sites 650:771 | Create product: Screen | Approve | Unverified | Partially Collected | DF-028-E013 | Implemented as one scrolling form with three sections and one *Create* button. |
@@ -340,7 +340,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-245 | UI-230 | Sites 166:874 | Product image and rotation upload: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-028-E018 | *Create* creates the product first and uploads photos afterwards (DF-028-F009). |
 | DS-246 | UI-233 | Sites 196:2018 | Manage categories: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-028-E020 | The category list has a row menu with *Edit* and *Delete*. |
 | DS-246 | UI-227 | Sites 162:850 | Edit category: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-028-E020 | Reached from the row menu. |
-| DS-247 | UI-227 | Sites 162:850 | Edit category: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-028-E020 | Edit category has no delete action; deletion starts from the list. The handoff infers that the design places deletion on Edit category, and Figma is unavailable to confirm it. |
+| DS-247 | UI-227 | Sites 162:850 | Edit category: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-028-E020 | Edit category has no delete action; deletion starts from the list. The handoff infers that the design places deletion on Edit category, and Figma is unavailable to confirm it. |
 | DS-247 | UI-228 | Sites 162:853 | Category deletion blocked: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-028-E020 | *Delete* is disabled, with the reason, when the category has products or subcategories. |
 | — | UI-231 | Sites 191:1982 | My Products catalog: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-028-E013 | My Shop's product grid offers edit, duplicate, QR and delete, but no hide or publish control (Q-016). The handoff marks the navigation endpoint unverified. |
 | — | UI-235 | Sites 205:526 | Vendor settings: Embedded screenshot / state | Notes only | Unverified | Partially Collected | DF-028-E021 | Shared with DF-031. Its profile header is a candidate for DR-207, whose note content is unavailable. |
@@ -1020,24 +1020,24 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-028 (whole flow) | Notes only | Unverified | Partially Collected | DF-028-E001, DF-028-E005, DF-028-E007, DF-028-E008, DF-028-E013, DF-028-E016, DF-028-E020 | Implemented end to end in source; not observed (sign-in boundary, no backend). Provider review endpoints accept any caller, documents are publicly served, and the CMS sends no rejection reason. Design waits for Q-011 and Q-016. |
-| `DF-028/DS-239` | Notes only | Unverified | Partially Collected | DF-028-E001, DF-028-E002 | *Switch to vendor* routes by store state, and *Become a vendor* opens the wizard. Whether open self-registration stays depends on Q-011. |
+| `DF-028/DS-239` | Approve | Unverified | Partially Collected | DF-028-E001, DF-028-E002 | *Switch to vendor* routes by store state, and *Become a vendor* opens the wizard. Whether open self-registration stays depends on Q-011. |
 | `DF-028/DS-239/UI-180` | Notes only | Unverified | Partially Collected | DF-028-E001, DF-028-E002 | The landing screen is implemented. Its role depends on Q-011 eligibility and invitation. |
 | `DF-028/DS-239/UI-209` | Approve | Unverified | Partially Collected | DF-028-E002 | Contact channels and shop identity fields are required before *Next*. |
-| `DF-028/DS-240` | Notes only | Unverified | Partially Collected | DF-028-E002, DF-028-E003, DF-028-E004, DF-028-E008, DF-028-E010 | The address and CMS-published mandatory documents are implemented. Which documents and who verifies them is open under Q-011. Documents are publicly served, and the section can show *No documents required*. |
+| `DF-028/DS-240` | Approve | Unverified | Partially Collected | DF-028-E002, DF-028-E003, DF-028-E004, DF-028-E008, DF-028-E010 | The address and CMS-published mandatory documents are implemented. Which documents and who verifies them is open under Q-011. Documents are publicly served, and the section can show *No documents required*. |
 | `DF-028/DS-240/UI-209` | Approve | Unverified | Partially Collected | DF-028-E002 | Page 1 leads to page 2 once complete. |
 | `DF-028/DS-240/UI-253` | Notes only | Unverified | Partially Collected | DF-028-E003, DF-028-E004, DF-028-E010 | Document slots follow the CMS list. The empty-state defect needs a fix. The required documents are open under Q-011. |
 | `DF-028/DS-241` | Notes only | Unverified | Partially Collected | DF-028-E004, DF-028-E005, DF-028-E006, DF-028-E007, DF-028-E008, DF-028-E009, DF-028-E011, DF-028-E012 | Submission opens the under-review state, and the decision sends a push and an e-mail. The review endpoints need an administrator check, the server must set the review status, and the CMS must send a reason. Q-011 is open. |
-| `DF-028/DS-241/UI-253` | Notes only | Unverified | Partially Collected | DF-028-E004, DF-028-E005 | After a refused submission the documents disappear and the button is disabled. |
+| `DF-028/DS-241/UI-253` | Approve | Unverified | Partially Collected | DF-028-E004, DF-028-E005 | After a refused submission the documents disappear and the button is disabled. |
 | `DF-028/DS-241/UI-181` | Notes only | Unverified | Partially Collected | DF-028-E007, DF-028-E011 | The pending copy matches DR-200. How rejection is communicated is open under Q-011, and the reason is always empty today. |
 | `DF-028/DS-242` | Approve | Unverified | Partially Collected | DF-028-E013 | *Add product* opens Create product once a category exists. |
 | `DF-028/DS-242/UI-232` | Approve | Unverified | Partially Collected | DF-028-E013 | The *+* menu offers *Add product* and *Add category*. |
-| `DF-028/DS-242/UI-244` | Notes only | Unverified | Partially Collected | DF-028-E013, DF-028-E014 | The basic fields are implemented. Which fields apply by category is open under Q-016. |
-| `DF-028/DS-243` | Notes only | Unverified | Partially Collected | DF-028-E013, DF-028-E014, DF-028-E015 | One form with sections replaces *Continue*. Category fields come from templates. Q-016 is open. |
+| `DF-028/DS-242/UI-244` | Approve | Unverified | Partially Collected | DF-028-E013, DF-028-E014 | The basic fields are implemented. Which fields apply by category is open under Q-016. |
+| `DF-028/DS-243` | Approve | Unverified | Partially Collected | DF-028-E013, DF-028-E014, DF-028-E015 | One form with sections replaces *Continue*. Category fields come from templates. Q-016 is open. |
 | `DF-028/DS-243/UI-244` | Notes only | Unverified | Partially Collected | DF-028-E014 | Dynamic category fields with retry. The field set depends on Q-016. |
 | `DF-028/DS-243/UI-229` | Approve | Unverified | Partially Collected | DF-028-E015 | The variants empty state is implemented, and at least one variant is required. |
 | `DF-028/DS-243/UI-189` | Approve | Unverified | Partially Collected | DF-028-E013 | Create product is one scrolling form with three sections. |
@@ -1053,7 +1053,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-028/DS-246/UI-233` | Approve | Unverified | Partially Collected | DF-028-E020 | The category list has *Edit* and *Delete*. |
 | `DF-028/DS-246/UI-227` | Approve | Unverified | Partially Collected | DF-028-E020 | Reached as designed. |
 | `DF-028/DS-247` | Approve | Unverified | Partially Collected | DF-028-E020 | A blocked deletion disables *Delete*, and the server refuses under a lock. Deletion starts from the list, not from Edit category. |
-| `DF-028/DS-247/UI-227` | Notes only | Unverified | Partially Collected | DF-028-E020 | Edit category has no delete action. Whether the design puts it there is inferred and unconfirmed. |
+| `DF-028/DS-247/UI-227` | Approve | Unverified | Partially Collected | DF-028-E020 | Edit category has no delete action. Whether the design puts it there is inferred and unconfirmed. |
 | `DF-028/DS-247/UI-228` | Approve | Unverified | Partially Collected | DF-028-E020 | *Delete* is disabled, with the reason, for a non-empty category. |
 | `DF-028/UI-231` | Notes only | Unverified | Partially Collected | DF-028-E013 | The product grid has edit, duplicate, QR and delete, but no hide or publish control (Q-016). |
 | `DF-028/UI-235` | Notes only | Unverified | Partially Collected | DF-028-E021 | Vendor settings is shared with DF-031. Its profile header is a DR-207 candidate. |
@@ -1083,6 +1083,52 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 38 of 38 flow items and 2 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-028 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:34:04.906Z) |
+| Native submission status | Submitted in the explorer and exported natively; 40 records in the flow export |
+| Expected scoped decision items | 38 |
+| Submitted scoped decision items | 38 |
+| Approved count | 22 |
+| Rejected count | 0 |
+| Notes-only count | 16 |
+| Linked questions answered | 2 (Q-011, Q-016) |
+| Linked conflicts answered | 0 |
+| Missing review items | 0 |
+| Pending management decisions | Q-011, Q-016 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `a229ac5111f68a43d13ec36c576146ee03f775584a7caf67ffa29fe0d4a6ba63`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The registration and catalogue journeys are designed clearly enough to build most steps, and the supplied source implements them end to end; nothing was observed in build 19 because the flow sits behind sign-in and no isolated test backend exists. Twenty-two of the 37 components are approved; fifteen wait for open decisions or for clearer design content.
+- **Main strengths.** a two-page registration with documents enforced on client and server; an under-review screen that refreshes itself; a product form driven by category templates with variant and photo validation; category deletion blocked on client and server, including a product added during deletion.
+- **Main concerns.** the provider review and administration endpoints accept any caller, including guest tokens (DF-028-F001, Critical); registration documents are publicly served (DF-028-F002) and product attributes can be overwritten by any caller (DF-028-F004), both High; the server stores a client-sent review status (DF-028-F003); the CMS cannot record a rejection reason (DF-028-F010); photo guidance is missing and vendors cannot add rotation imagery (DF-028-F006, DF-028-F007).
+- **Remaining implementation risks.** runtime behaviour, push and e-mail delivery, upload limits and the customer visibility of incomplete or unapproved products are unverified; build 19 equivalence with the build 16 source is unproven.
+- **Remaining business decisions.** Q-011 (who may register, which documents, who approves, how a rejection is communicated) and Q-016 (category fields, vendor rotation imagery, whether new products go live at once, and a hide control).
+- **Recommended improvements.** restrict the provider and document-type endpoints to administrators and move registration documents to private storage before release; then decide Q-011 and Q-016 and retest on an isolated backend with fictional accounts. Evidence: source verified (build 16); runtime pending; business decision pending: Q-011, Q-016.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 6 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-028/DS-239` | Notes only | Approve | The draft held the step for Q-011, but the profile and contact-channel collection stands under every Q-011 option; the eligibility and invitation question belongs to the entry screen UI-180, which stays Notes only. |
+| `DF-028/DS-240` | Notes only | Approve | The step's structure stands under every Q-011 option because the document list is configurable data; the draft's other concerns are implementation defects, and the document content is judged on the screen at this step, which stays Notes only. |
+| `DF-028/DS-241/UI-253` | Notes only | Approve | The draft held this item for an implementation defect (DF-028-F005); a defect does not make a valid design unclear, and the document-content question is decided at DS-240. |
+| `DF-028/DS-242/UI-244` | Notes only | Approve | At DS-242 the screen is judged as the destination of Add product, which no open decision changes; the category field set that Q-016 governs is assessed where it applies, at DS-243. |
+| `DF-028/DS-243` | Notes only | Approve | The step's sequence is clear under every Q-016 option; the open field-set question belongs to DR-208 and to the information screen at this step, which stay Notes only. |
+| `DF-028/DS-247/UI-227` | Notes only | Approve | The draft withheld a verdict because the transition is inferred and Figma is unavailable; every transition in this flow carries the same qualifier and Figma alone must not downgrade an item, so the designed placement is approved and the different entry in the build is recorded as an implementation gap. |

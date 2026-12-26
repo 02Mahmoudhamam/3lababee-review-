@@ -11,7 +11,7 @@ Internal draft for Mahmoud Hamam under decision D12. Every decision, finding and
 | Current implementation | Source-derived only. *Receive New Order* on the locker dashboard opens a form: order description, size, location, date and time, and the courier's phone. *Check availability* preselects a door through the shared best-match service. A disclaimer must be accepted. The server then creates an ACTIVE hold with a six-digit access code and an opaque link, plus a zero-amount LOCKER_QR order, and sends the courier an SMS with the link. The owner sees a QR, the access code and a *Share* action. The courier's page has three steps: send an SMS code to the phone on the booking, verify it, and open the door once. The order becomes DELIVERED and the owner is notified at that moment. *Finish* ends the link. The owner collects with *Open locker to collect*, which completes the order. |
 | Main observations | The owner side matches the design in the source, but the server books any door the request names, including doors at other locations (DF-014-F001). Any signed-in caller can cancel the booking, which can strand a deposited parcel (DF-014-F002). The owner's *One-Time Security Number* is never checked, so regenerating it does not lock out the previous courier, although the app says it does (DF-014-F003). The courier can open the door before the booked window starts (DF-014-F004). The receive API lists every active driver's name and phone number to any registered account (DF-014-F005). The owner is told the parcel was delivered when the door opens, before the deposit (DF-014-F006). The courier page has none of the designed driver, order and navigation steps, and the SMS does not say where the locker is (DF-014-F007). The page reports an SMS code as sent even when sending failed (DF-014-F008). There is no CMS view (SYS-F004). |
 | Evidence limitations | Not observed in build 19. The owner side needs sign-in, a locker subscription and a backend, and runtime stopped at the sign-in screen (RTB-E014, access boundary only). The courier page is served by the backend, which the isolated runtime does not reach. No locker, board or gateway was contacted. Figma is unavailable (D06). Configuration was not read: public base URL, OTP settings, push, device gateway. |
-| Overall draft assessment | Implementation: *Unverified* with *Partially Collected* evidence for most items. *Missing* for the courier's driver, order and navigation steps (DS-142 to DS-144; UI-121 to UI-123 at six steps; DR-114, DR-115), the resend timer (DR-173) and the status change on scan (DR-111). *Confirmed Mismatch* for the security-code entry (UI-119 at four steps; DR-113) and its single-use state (DR-170). Design: *Approve* for the owner's form, availability and disclaimer steps (DS-187, DS-188, DS-229, DS-230; UI-249; UI-255 at two steps; DR-119, DR-174, DR-175). *Notes only* elsewhere until Q-004, Q-005, Q-020, CF-010 and CF-015 are decided. Eight findings: one Critical, four High, two Medium and one Low. SYS-F004, SYS-F012 and SYS-F013 apply. |
+| Overall draft assessment | Submitted to the explorer after the Phase 7 revalidation (2026-12-26): 16 Approve, 0 Reject, 74 Notes only; whole flow Notes only. Draft before revalidation: Implementation: *Unverified* with *Partially Collected* evidence for most items. *Missing* for the courier's driver, order and navigation steps (DS-142 to DS-144; UI-121 to UI-123 at six steps; DR-114, DR-115), the resend timer (DR-173) and the status change on scan (DR-111). *Confirmed Mismatch* for the security-code entry (UI-119 at four steps; DR-113) and its single-use state (DR-170). Design: *Approve* for the owner's form, availability and disclaimer steps (DS-187, DS-188, DS-229, DS-230; UI-249; UI-255 at two steps; DR-119, DR-174, DR-175). *Notes only* elsewhere until Q-004, Q-005, Q-020, CF-010 and CF-015 are decided. Eight findings: one Critical, four High, two Medium and one Low. SYS-F004, SYS-F012 and SYS-F013 apply. |
 | Draft status | Review Draft Complete, Static Assessment Complete, Evidence Blocked, Awaiting Mahmoud Approval |
 | Coverage | Steps 19/19 · screen-at-step items 48/48 · rules 23/23 · acceptance criteria 4/4 · linked Q 3 · linked CF 2 · findings 8 |
 
@@ -527,9 +527,9 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 
 | DS | UI | Figma node | State or variant | Design decision | Implementation assessment | Evidence status | Evidence IDs | Assessment notes |
 |---|---|---|---|---|---|---|---|---|
-| DS-187 | UI-148 | Design 5338:1096, Design 5338:1097 | "Receive New Order", 10 steps, Arabic and English: Help content | Notes only | Unverified | Partially Collected | DF-014-E001 | Implemented as the receive help behind the help button on the form. It has seven steps in English and Arabic; the design has ten. It says the courier gets a link by text message and does not mention a security code. Its wording on the courier's code is part of CF-010. Visual equivalence is not claimed. |
-| DS-188 | UI-148 | Design 5338:1096, Design 5338:1097 | "Receive New Order", 10 steps, Arabic and English: Help content | Notes only | Unverified | Partially Collected | DF-014-E001 | The help lists the courier's mobile number as required, as DS-188 describes. The code wording waits for CF-010. |
-| DS-136 | UI-148 | Design 5338:1096, Design 5338:1097 | "Receive New Order", 10 steps, Arabic and English: Help content | Notes only | Unverified | Partially Collected | DF-014-E001 | The help describes the form fields, *Check availability* and the disclaimer before booking. CF-010. |
+| DS-187 | UI-148 | Design 5338:1096, Design 5338:1097 | "Receive New Order", 10 steps, Arabic and English: Help content | Approve | Unverified | Partially Collected | DF-014-E001 | Implemented as the receive help behind the help button on the form. It has seven steps in English and Arabic; the design has ten. It says the courier gets a link by text message and does not mention a security code. Its wording on the courier's code is part of CF-010. Visual equivalence is not claimed. |
+| DS-188 | UI-148 | Design 5338:1096, Design 5338:1097 | "Receive New Order", 10 steps, Arabic and English: Help content | Approve | Unverified | Partially Collected | DF-014-E001 | The help lists the courier's mobile number as required, as DS-188 describes. The code wording waits for CF-010. |
+| DS-136 | UI-148 | Design 5338:1096, Design 5338:1097 | "Receive New Order", 10 steps, Arabic and English: Help content | Approve | Unverified | Partially Collected | DF-014-E001 | The help describes the form fields, *Check availability* and the disclaimer before booking. CF-010. |
 | DS-136 | UI-115 | Design 4597:608, Sites 2404:1029 | "Receive New Order": QR code, "Access code 944911", Copy: Reference image (pasted screenshot) | Notes only | Unverified | Partially Collected | DF-014-E003, DF-014-E004 | Implemented as the QR card and the access-code card: a QR, *Access code* with the six-digit value, and *Copy*. The QR holds the courier link when it matches the app's configured origin; otherwise it holds a locker payload (configuration not read). The label is disputed by CF-010 (*Access code* against *One-Time Security Number*). |
 | DS-229 | UI-249 | Sites 2872:927 | QR generator availability form: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-014-E001, DF-014-E002 | The QR Code Generator form: order description, size with a size guide, location, date and time, required courier phone, and *Check availability*. Availability uses best-match for a two-hour window. It fits the designed role; no open Q or CF changes this form. |
 | DS-229 | UI-255 | Sites 597:630 | Reservation disclaimer: Embedded screenshot / state | Approve | Unverified | Partially Collected | DF-014-E001, DF-014-E007 | A dialog with the disclaimer text, *Decline* and *Continue*. Tapping outside does not dismiss it. The server refuses a booking without acceptance. |
@@ -564,7 +564,7 @@ One row per screen at each step; screens linked to the flow but not to a step ha
 | DS-147 | UI-126 | Design 4773:1960, Design 4773:2031 | "Locker is open — Please place the package inside the locker." — Done: Primary screen | Notes only | Unverified | Partially Collected | DF-014-E010, DF-014-E011 | After the open the page says *Put the package inside and close the door, then tap Finish*. The deposit proof is Q-005. |
 | DS-148 | UI-126 | Design 4773:1960, Design 4773:2031 | "Locker is open — Please place the package inside the locker." — Done: Primary screen | Notes only | Unverified | Partially Collected | DF-014-E010, DF-014-E011 | As above. |
 | DS-148 | UI-127 | Design 4646:980 | "Delivery Completed! … Recipient has been notified." — Finish: Primary screen (disputed by a note) | Notes only | Unverified | Partially Collected | DF-014-E010, DF-014-E011 | After *Finish* the page shows *Delivery completed* and *The parcel is in the locker and the customer has been told.* The owner's push was sent when the door opened (DF-014-F006). CF-015 disputes whether this is a screen. |
-| DS-189 | UI-148 | Design 5338:1096, Design 5338:1097 | "Receive New Order", 10 steps, Arabic and English: Help content | Notes only | Unverified | Partially Collected | DF-014-E001 | Help step 7: find the order in *My Orders And Lockers* and tap *Open locker*. CF-010. |
+| DS-189 | UI-148 | Design 5338:1096, Design 5338:1097 | "Receive New Order", 10 steps, Arabic and English: Help content | Approve | Unverified | Partially Collected | DF-014-E001 | Help step 7: find the order in *My Orders And Lockers* and tap *Open locker*. CF-010. |
 | — | UI-116 | Design 4523:418 | "Your order QR code is ready … One-Time Security Number … Share this number only with the authorized vendor.": Reference image (example mock) | Notes only | Unverified | Partially Collected | DF-014-E003, DF-014-E013 | The security code card: *One-Time Security Number*, *Share this number only with the authorized vendor.*, copy and regenerate. It is hidden right after booking, and the number is never checked (DF-014-F003). CF-010 and Q-004. |
 | — | UI-185 | Sites 584:2491 | Parcel recipient lookup: Screen | Notes only | Unverified | Partially Collected | DF-014-E021 | A dispatch screen. The screen index links it to DF-015 (DS-232). It is implemented in the dispatch wizard, and no DF-014 step uses it. To be assessed in DF-015. |
 | — | UI-186 | Sites 584:2687 | Verified parcel recipient: State / layout variant | Notes only | Unverified | Partially Collected | DF-014-E021 | A dispatch screen (DF-015, DS-232 and DS-233). No DF-014 step uses it. |
@@ -889,7 +889,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified. |
 | Exceptions | — |
 | Consistency | A retry message exists, for a different code. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Unverified |
 | Evidence status | Partially Collected |
 | Evidence IDs | DF-014-E010 |
@@ -907,7 +907,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | User-facing behaviour | Unverified. |
 | Exceptions | — |
 | Consistency | The design example (45 seconds) and the server default (90 seconds) differ. |
-| Design decision | Notes only |
+| Design decision | Approve |
 | Implementation assessment | Missing |
 | Evidence status | Verified |
 | Evidence IDs | DF-014-E010, DF-014-E019 |
@@ -1532,17 +1532,17 @@ flowchart LR
 
 ## 14. Proposed decisions
 
-Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer.
+Every explorer item of the flow, once; values equal those in sections 3 to 5. *Draft explorer note* is the text proposed for the explorer. Design decisions show the decision submitted to the explorer after the Phase 7 revalidation (2026-12-26); the *Draft explorer note* column keeps the Phase 3 to 6 draft text. The submitted notes are in [SUBMISSION.json](SUBMISSION.json), and the decisions changed at revalidation are listed under *Flow Explorer Submission*.
 
 | Item | Proposed design decision | Proposed implementation assessment | Evidence status | Evidence IDs | Draft explorer note |
 |---|---|---|---|---|---|
 | DF-014 (whole flow) | Notes only | Unverified | Partially Collected | DF-014-E001, DF-014-E003, DF-014-E007, DF-014-E008, DF-014-E010, DF-014-E011, DF-014-E013, DF-014-E014, DF-014-E016 | In the source, the owner's booking form, disclaimer and QR view are built. The courier uses a three-step web page (SMS code, open, finish). Not yet observed in build 19. Server-side door binding, cancellation rights, the courier's window and the security code need correction. The credential model, courier steps and completion notice wait for Q-004, Q-005, Q-020, CF-010 and CF-015. |
 | `DF-014/DS-187` | Approve | Unverified | Partially Collected | DF-014-E001, DF-014-E002, DF-014-E006, DF-014-E007, DF-014-E008 | The owner picks type, size and location; the door is preselected. The server must check that a named door belongs to the owner's location. |
-| `DF-014/DS-187/UI-148` | Notes only | Unverified | Partially Collected | DF-014-E001 | Receive help with seven steps in both languages. Wording on the courier's code waits for CF-010. |
+| `DF-014/DS-187/UI-148` | Approve | Unverified | Partially Collected | DF-014-E001 | Receive help with seven steps in both languages. Wording on the courier's code waits for CF-010. |
 | `DF-014/DS-188` | Approve | Unverified | Partially Collected | DF-014-E001, DF-014-E002, DF-014-E007, DF-014-E012 | Date, time and a required courier phone, as designed. The courier's open does not yet respect the window start. |
-| `DF-014/DS-188/UI-148` | Notes only | Unverified | Partially Collected | DF-014-E001 | The help lists the courier's number as required. CF-010 decides the code wording. |
+| `DF-014/DS-188/UI-148` | Approve | Unverified | Partially Collected | DF-014-E001 | The help lists the courier's number as required. CF-010 decides the code wording. |
 | `DF-014/DS-136` | Notes only | Unverified | Partially Collected | DF-014-E001, DF-014-E002, DF-014-E006, DF-014-E007, DF-014-E008, DF-014-E009 | The booking creates the hold, access code, link and SMS. Which credentials a booking issues waits for Q-004 and CF-010. |
-| `DF-014/DS-136/UI-148` | Notes only | Unverified | Partially Collected | DF-014-E001 | The help describes the form and disclaimer. CF-010. |
+| `DF-014/DS-136/UI-148` | Approve | Unverified | Partially Collected | DF-014-E001 | The help describes the form and disclaimer. CF-010. |
 | `DF-014/DS-136/UI-115` | Notes only | Unverified | Partially Collected | DF-014-E003, DF-014-E004 | QR and *Access code* with *Copy*. The label is disputed by CF-010. |
 | `DF-014/DS-229` | Approve | Unverified | Partially Collected | DF-014-E001, DF-014-E002, DF-014-E006, DF-014-E007, DF-014-E008 | *Check availability* preselects a door, then the disclaimer is shown, as designed. |
 | `DF-014/DS-229/UI-249` | Approve | Unverified | Partially Collected | DF-014-E001, DF-014-E002 | The availability form matches the designed role. Not yet observed in build 19. |
@@ -1593,7 +1593,7 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-014/DS-148/UI-126` | Notes only | Unverified | Partially Collected | DF-014-E010, DF-014-E011 | As at DS-147. |
 | `DF-014/DS-148/UI-127` | Notes only | Unverified | Partially Collected | DF-014-E010, DF-014-E011 | A *Delivery completed* state on the page. Whether it is a screen is CF-015. |
 | `DF-014/DS-189` | Notes only | Unverified | Partially Collected | DF-014-E005, DF-014-E011, DF-014-E014, DF-014-E015 | Collection is bound to the owner and completes the order. The notice arrives at the door opening. Q-005, Q-020. |
-| `DF-014/DS-189/UI-148` | Notes only | Unverified | Partially Collected | DF-014-E001 | Help step 7: tap *Open locker* to collect. CF-010. |
+| `DF-014/DS-189/UI-148` | Approve | Unverified | Partially Collected | DF-014-E001 | Help step 7: tap *Open locker* to collect. CF-010. |
 | `DF-014/UI-116` | Notes only | Unverified | Partially Collected | DF-014-E003, DF-014-E013 | *One-Time Security Number* card with copy and regenerate; hidden right after booking and never checked. CF-010, Q-004. |
 | `DF-014/UI-185` | Notes only | Unverified | Partially Collected | DF-014-E021 | Dispatch screen (DF-015); no DF-014 step uses it. Assessed in DF-015. |
 | `DF-014/UI-186` | Notes only | Unverified | Partially Collected | DF-014-E021 | Dispatch screen (DF-015); no DF-014 step uses it. |
@@ -1620,8 +1620,8 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | `DF-014/DR-125` | Notes only | Unverified | Partially Collected | DF-014-E010, DF-014-E021 | A dispatch rule (DF-015). The receive courier gives no photo; deposit proof is Q-005. |
 | `DF-014/DR-170` | Notes only | Confirmed Mismatch | Verified | DF-014-E013 | The security code never moves to Used because it is never checked. Q-004. |
 | `DF-014/DR-171` | Notes only | Unverified | Partially Collected | DF-014-E013, DF-014-E017 | The data model holds the order, reservation, driver, time and four states; the lifecycle does not run. Q-004. |
-| `DF-014/DR-172` | Notes only | Unverified | Partially Collected | DF-014-E010 | A wrong SMS code gives a retry message. CF-010. |
-| `DF-014/DR-173` | Notes only | Missing | Verified | DF-014-E010, DF-014-E019 | No resend timer; the server enforces a 90-second cooldown by default. Q-004. |
+| `DF-014/DR-172` | Approve | Unverified | Partially Collected | DF-014-E010 | A wrong SMS code gives a retry message. CF-010. |
+| `DF-014/DR-173` | Approve | Missing | Verified | DF-014-E010, DF-014-E019 | No resend timer; the server enforces a 90-second cooldown by default. Q-004. |
 | `DF-014/DR-174` | Approve | Unverified | Partially Collected | DF-014-E001, DF-014-E002, DF-014-E007, DF-014-E008 | The owner chooses location, type, size and time and enters the courier's phone. |
 | `DF-014/DR-175` | Approve | Unverified | Partially Collected | DF-014-E001, DF-014-E002, DF-014-E007 | The disclaimer must be accepted before booking, in client and server. |
 | `DF-014/DR-176` | Notes only | Unverified | Partially Collected | DF-014-E003, DF-014-E004, DF-014-E011 | Sharing is available; the notice is sent at the door opening, not after the deposit. Q-020, CF-015. |
@@ -1648,6 +1648,52 @@ Every explorer item of the flow, once; values equal those in sections 3 to 5. *D
 | Approved by | Mahmoud Hamam |
 | Approval date | |
 | Items returned, with reasons | |
-| Explorer submission | Not submitted |
-| Export file | — |
-| Export check (exported count equals approved items) | — |
+| Explorer submission | Submitted in the local explorer under the Mahmoud Hamam profile, 2026-12-26, on Mahmoud's Phase 7 authorization |
+| Export file | [SUBMISSION.json](SUBMISSION.json) |
+| Export check (exported count equals approved items) | 91 of 91 flow items and 5 linked answers exported; native import validation passed |
+
+## Flow Explorer Submission
+
+Engineering review decisions recorded in the original explorer under the Mahmoud Hamam profile and exported with its native Export reviews function (Export scope: this flow; Include: My reviews). This is an engineering submission: it is not a management approval, a product decision or a release certification.
+
+| Field | Value |
+|---|---|
+| Flow ID | DF-014 |
+| Reviewer | Mahmoud Hamam |
+| Submission date | 2026-12-26 (export 2026-12-26T16:33:46.973Z) |
+| Native submission status | Submitted in the explorer and exported natively; 96 records in the flow export |
+| Expected scoped decision items | 91 |
+| Submitted scoped decision items | 91 |
+| Approved count | 16 |
+| Rejected count | 0 |
+| Notes-only count | 75 |
+| Linked questions answered | 3 (Q-004, Q-005, Q-020) |
+| Linked conflicts answered | 2 (CF-010, CF-015) |
+| Missing review items | 0 |
+| Pending management decisions | CF-010, CF-015, Q-004, Q-005, Q-020 (answered with engineering recommendations; each decision remains with its owner) |
+| Runtime limitations | Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts |
+| Native import validation status | Passed. Imported into a clean browser profile with the native importer; all records identical after reload; native re-export semantically equal |
+| Submission file | [SUBMISSION.json](SUBMISSION.json) (SHA-256 `5fb9d56ef6038c1392762bb9f04058d97f4ff1eade4d304465f8adee5c321572`) |
+
+### Submission summary
+
+- **Overall engineering assessment.** The owner's booking half of the receive-an-external-delivery design is coherent and implementable, but the courier half cannot be approved until the company decides who issues the courier credential, who may open the door and what the courier page must show. In the build 16 source the booking form, availability check, disclaimer and QR view are built, and the courier uses a three-step web page (SMS code, open, finish) instead of the designed eight-step sequence. Nothing was observed in build 19, because runtime inspection stopped at the sign-in boundary.
+- **Main strengths.** The booking form, availability check, non-dismissible disclaimer and smart-locker eligibility rule are clear and enforced by both the app and the server. The courier link is unguessable, time-bound and limited to one door opening, and the locker code has expiry, attempt and cooldown limits.
+- **Main concerns.** The server books any door the request names (DF-014-F001); any signed-in caller can cancel a booking, even after deposit (DF-014-F002); the owner's "One-Time Security Number" is never checked, so regenerating it does not lock out the previous courier (DF-014-F003); the courier can open the door before the booked window starts (DF-014-F004); and any registered account can list every active driver's name and phone number (DF-014-F005, Critical). The owner is told the parcel was delivered when the door opens (DF-014-F006), and the courier page omits the designed driver, order and navigation steps (DF-014-F007).
+- **Remaining implementation risks.** Build 19 equivalence with the build 16 source is unproven. SMS delivery, the locker board's open and closed readings and the owner's push notification were not exercised. The driver-list exposure affects every registered account until it is removed.
+- **Remaining business decisions.** Q-004 (credential issuer and the phone that receives the locker code), Q-005 (door authority and proof of deposit and collection), Q-020 (courier steps and the owner's notice), CF-010 (one owner-facing code and label) and CF-015 (completion screen against notification).
+- **Recommended improvements.** Keep the owner's booking steps as designed and treat the door binding, cancellation ownership, window start, driver-list exposure and false SMS confirmation as engineering corrections. The product owner must decide Q-004, Q-005, Q-020, CF-010 and CF-015 before the courier sequence can be approved; the flow should then be re-reviewed in an isolated build 19 test environment.
+- **Outstanding evidence limitations.** Source verified (build 16); runtime pending: behind sign-in, no approved test backend or accounts. Figma was unavailable, and build 19 equivalence with the build 16 source is not established.
+
+### Decisions changed at revalidation
+
+The Phase 7 revalidation (2026-12-26) changed 6 draft design decisions. Sections 3 to 5 and 14 show the submitted decision; the draft is kept here for the record.
+
+| Item | Draft decision | Submitted decision | Reason |
+|---|---|---|---|
+| `DF-014/DS-187/UI-148` | Notes only | Approve | This help step covers choosing the locker, order type and size, which CF-010 does not touch; CF-010 concerns only the courier-code wording assessed at the sharing step. |
+| `DF-014/DS-188/UI-148` | Notes only | Approve | Every option considered under Q-004 and CF-010 keeps the owner-entered phone as the courier's destination, so the help's statement that the number is required is not affected by those decisions. |
+| `DF-014/DS-136/UI-148` | Notes only | Approve | This help step describes the form fields, the availability check and the disclaimer, none of which CF-010 or Q-004 changes; the courier-code wording is assessed at the sharing step. |
+| `DF-014/DS-189/UI-148` | Notes only | Approve | The collection guidance is unaffected by CF-010, which concerns only the courier's code, and it is consistent with every option considered under Q-005. |
+| `DF-014/DR-172` | Notes only | Approve | Aligned with DF-016 at revalidation: the retry behaviour is clear whichever credential CF-010 settles; the open decisions set only the code and its attempt limits. |
+| `DF-014/DR-173` | Notes only | Approve | The resend timer is depicted on both code entry screens and its presence does not depend on any open decision; Q-004 affects only its duration, which can follow the server cooldown. |
