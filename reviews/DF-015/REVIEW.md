@@ -973,7 +973,7 @@ Roots: mobile `mobile-codex-release-feedback-20261025/`; backend `3lababee-new/s
 | Alternatives | Return a masked name until the sender confirms the number. |
 | Acceptance criteria | A lookup with a user ID, e-mail or name returns *not registered*. The responses contain no stored phone, user ID or mapping ID. Lookups beyond the limit are refused. |
 | Retest requirements | Non-production backend with fictional accounts, including an unverified one. |
-| Shared reference | SYS-F012. First confirmed in DF-015; the routing lookup in DF-017 is the same endpoint, and the courier lookup (DF-016) and the gift lookups (DF-020) use the same resolver; they cite this finding; sprint 9 decides whether a shared record replaces it (reviews README) |
+| Shared reference | SYS-F016 (identifier lookups) and SYS-F012 (any authenticated caller). Flow-specific impact: the dispatch lookups return phone numbers and locker locations, which sets Critical here. DF-016 and DF-017 cite this finding |
 | Status | Draft |
 
 ### DF-015-F002 · Each dispatch hold is auto-assigned a platform captain, who can then open the compartment
@@ -1221,7 +1221,7 @@ Roots: mobile `mobile-codex-release-feedback-20261025/`; backend `3lababee-new/s
 | Alternatives | Exclude unmapped compartments from the availability check. |
 | Acceptance criteria | The response carries `LOCKER_MAPPING_NOT_CONFIGURED`. The app shows the localized text in English and Arabic, with advice that the sender can follow. |
 | Retest requirements | Non-production backend with an unmapped test compartment; no live hardware. |
-| Shared reference | None. The dropped error code affects every door-open path; a shared record is considered in sprint 9 (reviews README) |
+| Shared reference | SYS-F022. Flow-specific impact: the dispatch deposit shows the English sentence and suggests another locker |
 | Status | Draft |
 
 ## 13. Recommendations

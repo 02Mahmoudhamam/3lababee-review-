@@ -1256,7 +1256,7 @@ Session evidence RTB-E014 (session 1, the sign-in screen) is registered in [RUNT
 | Alternatives | Keep `null` for a fixed transition period, with an alert for each occurrence. |
 | Acceptance criteria | A delivery without a recorded opening is refused. A missing statement on an unknown door is refused. |
 | Retest requirements | Non-production backend with a simulated board: deliver without opening; with an opening and an unknown state; with an explicit statement. |
-| Shared reference | None (door boundary IL-10) |
+| Shared reference | SYS-F018. Flow-specific impact: captain locker deliveries of shop orders (door boundary IL-10) |
 | Status | Draft |
 
 ### DF-012-F007 · Cash on delivery becomes paid on the captain's confirmation, with no collection step, amount or cash record

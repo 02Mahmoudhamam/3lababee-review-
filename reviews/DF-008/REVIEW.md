@@ -1126,7 +1126,7 @@ Session evidence RTB-E014 (session 1, the sign-in screen) is registered in [RUNT
 | Alternatives | Refuse a new-proof request after the deadline and route the case to operations. |
 | Acceptance criteria | After a new-proof request, the customer can upload within a stated window, and the order is not cancelled during it. |
 | Retest requirements | On the non-production backend with a short window: upload, wait past the deadline, request a new proof, then confirm that the upload succeeds and the order stays open. |
-| Shared reference | None. The same payment gate serves locker and gift orders paid by transfer (DF-007, DF-020). |
+| Shared reference | SYS-F024. Flow-specific impact: address checkout, where expiry pauses during review but a new-proof request does not reopen the window; the same payment gate serves locker and gift orders paid by transfer (DF-007, DF-020) |
 | Status | Draft |
 
 ### DF-008-F002 · The payment proof record accepts any URL

@@ -850,7 +850,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 | Alternatives | Keep the endpoints open but use a fixed SMS template without the free-text store name until the store is approved. |
 | Acceptance criteria | Invite and resend from an inactive store are refused with a stable error; repeated sends beyond the limit are refused with a clear message. |
 | Retest requirements | Non-production backend: active store, store under review, deactivated store; repeated resend. |
-| Shared reference | None. Proposed for a shared finding with DF-029-F001. |
+| Shared reference | SYS-F017 for the store eligibility part. Flow-specific impact: invitation and reminder SMS, which also lack a rate limit (a root cause specific to this flow) |
 | Status | Draft |
 
 ### DF-010-F006 · Invitation links never expire, and a reminder resends the same link

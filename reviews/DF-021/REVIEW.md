@@ -602,7 +602,7 @@ RTB-E014 (session 1, the sign-in screen) is registered in [RUNTIME.md](../RUNTIM
 | Alternatives | Structured log shipping with a set retention. |
 | Acceptance criteria | Every successful or refused self-service open has a record, and the holder sees their cabinet's history. |
 | Retest requirements | Simulated cabinet: opens by the holder and a Full member, then the history check. |
-| Shared reference | None. Unrestricted door openings on other paths are not recorded either; sprint 9 decides whether a shared record replaces this finding (reviews README) |
+| Shared reference | SYS-F021. Flow-specific impact: self-service openings by holders and members of shared lockers |
 | Status | Draft |
 
 ### DF-021-F009 · *Share Lockers* opens only the first owned locker

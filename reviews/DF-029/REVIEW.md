@@ -306,7 +306,7 @@ Session evidence RTB-E014 (session 1, the sign-in screen) is registered in [RUNT
 | Alternatives | Keep the server open and show the shop status on the reviewer page built under SYS-F004, so reviewers reject such applications. |
 | Acceptance criteria | The server refuses an application for an inactive or unapproved shop with a clear message; the admin list shows each shop's status. |
 | Retest requirements | On the non-production backend: apply with an active shop (201), a deactivated shop and a shop under review through a direct call (both refused). |
-| Shared reference | None |
+| Shared reference | SYS-F017. Flow-specific impact: AI Reels applications from inactive shops |
 | Status | Draft |
 
 ### DF-029-F002 · The approved state tells the vendor to add a promo video, which the app does not allow

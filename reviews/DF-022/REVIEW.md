@@ -447,7 +447,7 @@ RTB-E014 (session 1, the sign-in screen) is registered in [RUNTIME.md](../RUNTIM
 | Alternatives | Keep the job but limit it to hand-over orders by type and destination. |
 | Acceptance criteria | A locker order left uncollected stays DELIVERED, remains collectable and stays in the uncollected queue. No return window starts before collection. |
 | Retest requirements | On the non-production backend with test data, age a delivered locker order past three days, run the job, and check status, collection and the card. |
-| Shared reference | None. First confirmed in DF-022; the locker collection flows cite this finding, which records the stranded-parcel impact so that the root cause is counted once |
+| Shared reference | None. First confirmed in DF-022; the locker collection flows cite this finding, which records the stranded-parcel impact so that the root cause is counted once. Sprint 9: the same job also completes uncollected locker gifts after three days, after which the recipient is told the gift was already collected (DF-020 review notes) |
 | Status | Draft |
 
 ### DF-022-F005 · Customers agree at checkout to a vendor return and refund policy that is never shown
@@ -478,7 +478,7 @@ RTB-E014 (session 1, the sign-in screen) is registered in [RUNTIME.md](../RUNTIM
 | Alternatives | Publish one platform-wide minimum policy that stores may extend. |
 | Acceptance criteria | Checkout and the card show the store's published policy, and the *Refund policy* page shows approved text in both languages. |
 | Retest requirements | On the non-production backend, set a test store policy, place a test order and check checkout, the card and the page. |
-| Shared reference | None. The filler *Refund policy* page shares the root cause of DF-024-F007; the extension of that finding is held for sprint 9 (reviews README). |
+| Shared reference | SYS-F020. Flow-specific impact: checkout of shop orders. The filler *Refund policy* page shares the root cause of DF-024-F007 |
 | Status | Draft |
 
 ### DF-022-F006 · Any signed-in or guest caller can read another customer's order list, with delivery addresses and recipient phone numbers

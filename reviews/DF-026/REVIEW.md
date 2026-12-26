@@ -685,7 +685,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 | Alternatives | Allow product viewing before sign-in (product decision, DF-026-R04). |
 | Acceptance criteria | A valid link opened while signed out leads to the product after sign-in or registration. A second tap while signed out does not open a broken product page. |
 | Retest requirements | A valid product link: signed out (first run and returning user) followed by sign-in; signed in; app in the background. |
-| Shared reference | None |
+| Shared reference | SYS-F019. Flow-specific impact: product links |
 | Status | Draft |
 
 ### DF-026-F007 · The reel details sheet shows and dials a compiled placeholder number when the store has no phone

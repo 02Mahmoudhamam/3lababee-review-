@@ -65,12 +65,12 @@ One row per confirmed flow. Counts read *done / total* and are never percentages
 
 | Flow ID | Review status | Dependencies | Blocking decision | Steps reviewed / total | Design decisions completed | Implementation assessments completed | Evidence coverage | Open Q | Unresolved findings | Mahmoud approval | Explorer submission | Export status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DF-001 | Not started | Upstream DF-004 · Downstream DF-003, DF-006 | Q-009 (Branch) | 0 / 14 | 0 / 83 | 0 / 82 | None | 9 | 0 | Pending | Not submitted | Not exported |
-| DF-002 | Not started | Upstream DF-005 · Downstream DF-003, DF-006 | Q-010 (Branch) | 0 / 12 | 0 / 79 | 0 / 78 | None | 6 | 0 | Pending | Not submitted | Not exported |
-| DF-003 | Not started | Upstream DF-001, DF-002 · Downstream DF-006 | Q-008 (Branch) | 0 / 11 | 0 / 41 | 0 / 40 | None | 5 | 0 | Pending | Not submitted | Not exported |
-| DF-004 | Not started | Downstream DF-001 | Q-010 (Branch) | 0 / 6 | 0 / 45 | 0 / 44 | None | 6 | 0 | Pending | Not submitted | Not exported |
-| DF-005 | Not started | Downstream DF-002 | Q-010 (Branch) | 0 / 5 | 0 / 41 | 0 / 40 | None | 5 | 0 | Pending | Not submitted | Not exported |
-| DF-006 | Not started | Upstream DF-001, DF-002, DF-003 | Q-003 (Branch) | 0 / 12 | 0 / 46 | 0 / 45 | None | 6 | 0 | Pending | Not submitted | Not exported |
+| DF-001 | Awaiting approval | Upstream DF-004 · Downstream DF-003, DF-006 | Q-009 (Branch) | 3 / 14 | 83 / 83 | 9 / 82 | Flutter, API, Backend, DB, CMS | 9 | 8 | Pending | Not submitted | Not exported |
+| DF-002 | Awaiting approval | Upstream DF-005 · Downstream DF-003, DF-006 | Q-010 (Branch) | 1 / 12 | 79 / 79 | 12 / 78 | Flutter, API, Backend, DB, CMS, External | 6 | 8 | Pending | Not submitted | Not exported |
+| DF-003 | Awaiting approval | Upstream DF-001, DF-002 · Downstream DF-006 | Q-008 (Branch) | 3 / 11 | 41 / 41 | 17 / 40 | Flutter, API, Backend, DB, CMS, External | 5 | 7 | Pending | Not submitted | Not exported |
+| DF-004 | Awaiting approval | Downstream DF-001 | Q-010 (Branch) | 1 / 6 | 45 / 45 | 5 / 44 | Flutter, API, Backend, DB, CMS, External | 6 | 9 | Pending | Not submitted | Not exported |
+| DF-005 | Awaiting approval | Downstream DF-002 | Q-010 (Branch) | 0 / 5 | 41 / 41 | 5 / 40 | Flutter, API, Backend, DB, CMS, External | 5 | 2 | Pending | Not submitted | Not exported |
+| DF-006 | Awaiting approval | Upstream DF-001, DF-002, DF-003 | Q-003 (Branch) | 0 / 12 | 46 / 46 | 3 / 45 | Flutter, API, Backend, DB, CMS, External | 6 | 6 | Pending | Not submitted | Not exported |
 | DF-007 | Awaiting approval | Upstream DF-026 · Downstream DF-009 | Q-006 (Branch) | 1 / 15 | 93 / 93 | 2 / 92 | Flutter, API, Backend, DB, CMS | 4 | 6 | Pending | Not submitted | Not exported |
 | DF-008 | Awaiting approval | Upstream DF-026 · Downstream DF-009 | Q-002 (Branch) | 1 / 11 | 83 / 83 | 4 / 82 | Flutter, API, Backend, DB, CMS | 5 | 5 | Pending | Not submitted | Not exported |
 | DF-009 | Awaiting approval | Upstream DF-007, DF-008 · Downstream DF-012, DF-018 | Q-003 (Branch) | 5 / 22 | 102 / 102 | 16 / 101 | Flutter, API, Backend, DB, CMS | 8 | 10 | Pending | Not submitted | Not exported |
@@ -84,7 +84,7 @@ One row per confirmed flow. Counts read *done / total* and are never percentages
 | DF-017 | Awaiting approval | — | Q-006 (Whole flow) | 1 / 5 | 24 / 24 | 4 / 23 | Flutter, API, Backend, DB | 3 | 5 | Pending | Not submitted | Not exported |
 | DF-018 | Awaiting approval | Upstream DF-009 | Q-012 (Branch) | 0 / 5 | 26 / 26 | 0 / 25 | Flutter, API, Backend, DB, CMS | 2 | 3 | Pending | Not submitted | Not exported |
 | DF-019 | Awaiting approval | — | Q-014 (Branch) | 0 / 2 | 8 / 8 | 0 / 7 | Flutter, API, Backend, DB, CMS | 1 | 1 | Pending | Not submitted | Not exported |
-| DF-020 | Not started | — | Q-006 (Branch) | 0 / 15 | 0 / 55 | 0 / 54 | None | 3 | 0 | Pending | Not submitted | Not exported |
+| DF-020 | Awaiting approval | — | Q-006 (Branch) | 0 / 15 | 55 / 55 | 0 / 54 | APK, Flutter, API, Backend, DB, CMS | 3 | 10 | Pending | Not submitted | Not exported |
 | DF-021 | Awaiting approval | — | Q-005 (Whole flow) | 0 / 2 | 8 / 8 | 0 / 7 | Flutter, API, Backend, DB, CMS, External | 3 | 10 | Pending | Not submitted | Not exported |
 | DF-022 | Awaiting approval | — | Q-008 (Branch) | 0 / 2 | 8 / 8 | 0 / 7 | Flutter, API, Backend, DB, CMS | 2 | 6 | Pending | Not submitted | Not exported |
 | DF-024 | Awaiting approval | — | Q-011 (Branch) | 1 / 4 | 16 / 16 | 5 / 15 | APK, Flutter, API, Backend, DB, CMS | 1 | 15 | Pending | Not submitted | Not exported |

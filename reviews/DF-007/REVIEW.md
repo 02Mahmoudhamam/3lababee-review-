@@ -1251,7 +1251,7 @@ Session evidence is cited, not registered: RTB-E014 marks the sign-in access bou
 | Alternatives | Short-lived, per-leg codes issued at the moment of use. |
 | Acceptance criteria | No order response carries the code except the owner's details. Logs contain no codes. A courier open with another driver's ID is refused. Codes come from a cryptographic generator. |
 | Retest requirements | Non-production backend: a fictional order in transit; attempt list and open with a guest, another customer and another driver. No hardware operation. |
-| Shared reference | SYS-F013, SYS-F012 |
+| Shared reference | SYS-F013, SYS-F012. Sprint 9: dispatch orders copy the sender reservation's access code into the order (SYS-F013 addition), and a store gift's order stores the recipient's collection code (DF-020 review notes); whether the same order list returns them was not traced separately |
 | Status | Draft |
 
 ### DF-007-F003 · Any token holder can cancel any order by its number, including a paid one, which releases the locker hold

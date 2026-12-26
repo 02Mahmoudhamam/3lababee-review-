@@ -828,7 +828,7 @@ Each screenshot has a UI hierarchy file with the same base name under `local/evi
 | Alternatives | As a minimum, translate the existing server messages. |
 | Acceptance criteria | Each defined case shows its agreed message in English and Arabic. |
 | Retest requirements | Each case on the non-production backend, in both languages. |
-| Shared reference | None |
+| Shared reference | SYS-F025. Flow-specific impact: sign-in and recovery, where no error states were designed to compare with |
 | Status | Draft |
 
 ### DF-024-F009 · Phone-code verification reactivates an account that an administrator deactivated or locked
@@ -859,7 +859,7 @@ Each screenshot has a UI hierarchy file with the same base name under `local/evi
 | Alternatives | Separate status values for *pending verification* and *deactivated*. |
 | Acceptance criteria | A deactivated or locked account stays so after a phone code is verified, and no tokens are issued. |
 | Retest requirements | Non-production backend: deactivate and lock a fictional account in the CMS, request and verify a phone code. |
-| Shared reference | None |
+| Shared reference | SYS-F023. Flow-specific impact: phone-code verification at sign-in, which also ignores the lock |
 | Status | Draft |
 
 ### DF-024-F010 · Icon-only controls on sign-in and sign-up have no accessible names

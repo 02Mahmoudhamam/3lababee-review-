@@ -870,7 +870,7 @@ Session evidence RTB-E014 (session 1, the sign-in screen) is cited as the access
 | Alternatives | Merge open and confirm into one action, with a *Could not take the parcel* branch. |
 | Acceptance criteria | Confirming before opening is refused on both legs. After a successful opening, confirmation succeeds. The recipient is told only after a deposit with a successful opening. |
 | Retest requirements | Non-production backend with a simulated board, for a registered and a guest courier. Runs: confirm before opening; open then confirm; failed unlock then confirm. |
-| Shared reference | None. The same pattern as DF-012-F006, on a separate code path (door boundary IL-10); gift relays to a personal locker (DF-020) use the same service. Sprint 9 decides whether a shared record replaces both (reviews README) |
+| Shared reference | SYS-F018. Flow-specific impact: courier relays of dispatches and gifts, where confirming pickup also locks the courier out |
 | Status | Draft |
 
 ### DF-016-F002 · A guest courier's link alone records collection, delivery, failure and return, and shows the parties' contact details
@@ -932,7 +932,7 @@ Session evidence RTB-E014 (session 1, the sign-in screen) is cited as the access
 | Alternatives | Stop claiming the https paths in the manifest, so the SMS link always opens in the browser. |
 | Acceptance criteria | A guest link opened on a phone with the app reaches the guest page. A registered courier who signs in after opening the link lands on that invitation. |
 | Retest requirements | Android 11 and Android 16 with the app installed: open a test guest link and a test registered link, signed in and signed out. |
-| Shared reference | None. The same link-after-sign-in pattern as DF-026-F006. |
+| Shared reference | SYS-F019. Flow-specific impact: courier invitations, including guest invitations that never appear in the app |
 | Status | Draft |
 
 ### DF-016-F004 · A stalled or failed relay has no deadline, escalation or operator tool, and a failure before pickup is a dead end

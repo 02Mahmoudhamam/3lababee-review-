@@ -851,7 +851,7 @@ Session evidence RTB-E026 (isolation) and RTB-E027 (the view intent, and the app
 | Alternatives | Separate status values for pending verification and deactivated, shared with DF-024-F009 |
 | Acceptance criteria | A deactivated account stays inactive after an invitation to its number, and step 2 is refused |
 | Retest requirements | Non-production backend: deactivate a fictional account, invite its number, run step 2 |
-| Shared reference | None. Related: DF-024-F009 (same model gap, different code path); proposed for a shared finding in the notes. |
+| Shared reference | SYS-F023. Flow-specific impact: captain activation, which also sets the wizard's password |
 | Status | Draft |
 
 ### DF-011-F007 · The activation error state offers only Retry, even for a used, withdrawn or invalid link
