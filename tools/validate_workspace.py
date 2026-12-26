@@ -44,8 +44,9 @@ PINNED = {
     # Phase 2 (2026-12-23): instructions updated for the confirmed scope (D01, D11). Old hash 983f0410…315b.
     # Phases 3-6 (2026-12-23): drafting authorization and review layout (D12). Old hash 01fdfe68…610c.
     # Language policy (2026-12-26): English only for every deliverable and message. Old hash 69b0e685…89481d.
-    'AGENTS.md': '5b719ffabf59e7c903ebaf28fe09abbd691f1092ebdbd968d2cc03383fd5f5b6',
-    'CLAUDE.md': '5b719ffabf59e7c903ebaf28fe09abbd691f1092ebdbd968d2cc03383fd5f5b6',
+    # Screenshot publication rule (2026-12-26): sanitized review screenshots only. Old hash 5b719ffa…5f5b6.
+    'AGENTS.md': '94a3cdfc1a3abacafe16bace3cde0f3839ea3f86451c943ba766c723525dbf34',
+    'CLAUDE.md': '94a3cdfc1a3abacafe16bace3cde0f3839ea3f86451c943ba766c723525dbf34',
     'references.json': 'fc65db6aec8bc63064b2ea6a8091d2a4de7a5d8fd632114580ed5b1ac1a1a4a4',
     'tools/verify.py': '5581841421ea8aee341a9c26a24cd63e67b3a8480e0af20c632e9d593845abd8',
     # Phase 2 (2026-12-23): validation tasks added (D11). Old hash 9c4568d1…bc4d.

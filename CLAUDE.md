@@ -52,4 +52,15 @@
 - contact live services;
 - publish data, send reports to anyone, or commit and push.
 
-**Evidence and secrets.** Keep raw evidence and exports under local, sanitized with tools/redact.py. Never commit secrets, customer data or binaries.
+**Evidence and secrets.**
+
+- Keep raw evidence and exports under local, sanitized with tools/redact.py.
+- Never commit any of the following: secrets, credentials, customer data, original application binaries, archives, APK files, raw evidence, logs, private screenshots, or generated build outputs.
+- One exception (approved by Mahmoud, 2026-12-26): reviewed and sanitized PNG screenshots may be tracked under reviews/DF-xxx/screenshots/. Each screenshot must:
+  - be genuine runtime evidence;
+  - be embedded by its flow review and registered there under an evidence ID;
+  - pass a visual confidentiality inspection;
+  - contain no credentials or sensitive personal data;
+  - carry no unnecessary metadata (image chunks only);
+  - pass the validator's screenshot checks.
+- The raw capture stays under local/evidence/. No other binary file is authorized.

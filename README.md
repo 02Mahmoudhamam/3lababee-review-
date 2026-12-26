@@ -360,6 +360,15 @@ No phase modified source, handoff, explorer or manifest files; instruction files
 
 The commits of this change are listed by `git log`.
 
+#### Screenshot publication rule (2026-12-26)
+
+| File | Change | Basis |
+|---|---|---|
+| `CLAUDE.md`, `AGENTS.md` | In the section on evidence and secrets, the rule against committing binaries is now explicit. No secrets, credentials, customer data, original application binaries, archives, APK files, raw evidence, logs, private screenshots or generated build outputs. One exception: reviewed and sanitized PNG screenshots under `reviews/DF-xxx/screenshots/`. Each must be genuine runtime evidence, be embedded by its flow review and registered there under an evidence ID, pass a visual confidentiality inspection, contain no credentials or sensitive personal data, hold image chunks only, and pass the validator's screenshot checks. This resolves the conflict noted at the 2026-12-26 publication. SHA-256 `5b719ffa…5f5b6` → `94a3cdfc…dbf34` | Mahmoud's directive (2026-12-26), section 3 |
+| `tools/validate_workspace.py` | Pinned instruction-file hashes updated, with the old value in a comment. No check changed | Same directive |
+| `README.md` | Section 32 rules and this record | Same directive |
+| `reviews/DF-xxx/screenshots/` | Unchanged. All 43 published screenshots meet the conditions. The validator enforces naming, embedding, PNG validity, image-only chunks and the match with the raw capture. Evidence-ID registration (43 of 43) and the visual inspection were checked at publication | Same directive |
+
 ## 10. Technology Stack
 
 | Layer | Mobile app | Backend | CMS |
@@ -2218,7 +2227,7 @@ No repository existed in Phases 0 to 2 (verified 2026-12-21 and 2026-12-23). On 
 | Internal infrastructure address | APK manifest deep links (raw IPv4 host and port) |
 | Personal browser data | `local/originals/image.webp` shows a personal bookmarks bar |
 
-Rules: never copy these values into `reviews/`, README or exports. Do not commit customer data, screenshots containing personal data, binaries or archives. The one authorized exception is the checked publication copies of review screenshots in `reviews/DF-xxx/screenshots/` (Mahmoud's publication directive, 2026-12-26), which `tools/validate_workspace.py` checks. Explorer exports contain reviewer names and free-text notes; keep them under `local/exports/`.
+Rules: never copy these values into `reviews/`, README or exports. Do not commit customer data, screenshots containing personal data, binaries or archives. The one authorized exception is the checked publication copies of review screenshots in `reviews/DF-xxx/screenshots/` (Mahmoud's publication directive, 2026-12-26), which `tools/validate_workspace.py` checks. `CLAUDE.md` and `AGENTS.md` (Evidence and secrets) state this exception and its conditions. Explorer exports contain reviewer names and free-text notes; keep them under `local/exports/`.
 
 **Redaction of inspection output.** Every inspection that may touch sensitive material passes its output through [tools/redact.py](tools/redact.py) before it is displayed or saved. The filter replaces private keys, JWTs, API keys, provider tokens, authorization header values (Bearer, Basic), secret-looking `key=value` pairs, password literals, credentials in URLs, connection strings, e-mail addresses, phone numbers and non-local IPv4 addresses with a category marker such as `[REDACTED:secret]`. It keeps hashes, paths and line numbers, so the location and category stay visible. Run `python3 tools/redact.py --self-test` to check it with fictional values. It is a safety net, not a scanner: prefer commands that print only paths and line numbers, and record sensitive configuration by location and category only. `tools/validate_workspace.py` applies the same patterns to tracked files, so a sensitive value that reaches `reviews/`, the root documents or the workbooks fails validation.
 
