@@ -51,7 +51,7 @@ CASES = [
  ('missing DS block', (R, '### DS-204 · Read shopping introduction', '### Read shopping introduction'), 'one block per step'),
  ('missing screen-at-step row', (R, '| DS-204 | UI-167 |', '| DS-204 | UI-170 |'), 'screen-at-step item once'),
  ('missing image file', (R, '_05_Slide1-Locker-Access-EN.png" width="200"', '_05_Slide1-Locker-Access-XX.png" width="200"'), 'missing image'),
- ('image outside workspace', (R, 'src="../../local/evidence/DF-025/screenshots/DF-025_PRE_UNMAPPED_01', 'src="https://example.invalid/DF-025_PRE_UNMAPPED_01'), 'relative path inside the workspace'),
+ ('image outside workspace', (R, 'src="screenshots/DF-025_PRE_UNMAPPED_01', 'src="https://example.invalid/DF-025_PRE_UNMAPPED_01'), 'relative path inside the workspace'),
  ('line anchor beyond file', (R, 'intro_screen.dart#L24-L27', 'intro_screen.dart#L24-L9999'), 'outside'),
  ('label lines differ from anchor', (R, '[`addPostFrameCallback` intro_screen.dart:24-27]', '[`addPostFrameCallback` intro_screen.dart:24-28]'), 'link text lines differ'),
  ('symbol not in cited lines', (R, '[`_goToLogin` onboarding_screen.dart:44-52]', '[`_goToSignUp` onboarding_screen.dart:44-52]'), 'symbol _goToSignUp not found'),
@@ -92,19 +92,65 @@ CASES = [
  ('index: whole-flow assessment differs from review', ('reviews/README.md', '| 1 | DF-025 · Explore the introductory slides | [REVIEW.md](DF-025/REVIEW.md) | Review Draft Complete, Static Assessment Complete, Runtime Fully Verified, Awaiting Mahmoud Approval | Partial Match |', '| 1 | DF-025 · Explore the introductory slides | [REVIEW.md](DF-025/REVIEW.md) | Review Draft Complete, Static Assessment Complete, Runtime Fully Verified, Awaiting Mahmoud Approval | Verified Match |'), 'whole-flow implementation / design in the index read Verified Match'),
  ('index: title differs from explorer', ('reviews/README.md', '| 1 | DF-025 · Explore the introductory slides |', '| 1 | DF-025 · Explore the slides |'), 'index title differs from the explorer title'),
  ('index: review without index row', ('reviews/README.md', '| 1 | DF-025 · Explore the introductory slides |', '| 1 | Explore the introductory slides |'), 'DF-025 needs exactly one flow index row'),
+ ('image under local/ does not render', (R, 'src="screenshots/DF-025_PRE_UNMAPPED_01', 'src="../../local/evidence/DF-025/screenshots/DF-025_PRE_UNMAPPED_01'), 'does not render in the repository'),
+ ('screenshot copy not embedded in the review', (R, 'src="screenshots/DF-025_PRE_UNMAPPED_01_Notification-Prompt-Over-Splash.png"', 'src="screenshots/DF-025_PRE_UNMAPPED_02_Language-Picker-First-Launch.png"'), 'not embedded in reviews/DF-025/REVIEW.md'),
  ('register: affected flows must start with own flow', (G, 'reviews/DF-025/REVIEW.md,DF-025,UX Friction', 'reviews/DF-025/REVIEW.md,DF-024,UX Friction'), 'must start with its own flow'),
 ]
 
+# Screenshot publication copies (reviews/DF-xxx/screenshots/): byte-level cases call
+# check_screenshot_folder directly with altered in-memory copies of the DF-025 folder.
+import struct, zlib
+SHOTS = ROOT / 'reviews' / 'DF-025' / 'screenshots'
+RAW = ROOT / 'local' / 'evidence' / 'DF-025' / 'screenshots'
+def chunk(kind, data):
+    return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
+def with_text(b):
+    return b[:33] + chunk(b'tEXt', b'Comment\x00added') + b[33:]
+def flip_pixel(b):
+    i = b.index(b'IDAT') - 4
+    n, = struct.unpack('>I', b[i:i + 4])
+    data = bytearray(b[i + 8:i + 8 + n]); data[-1] ^= 1
+    return b[:i] + chunk(b'IDAT', bytes(data)) + b[i + 12 + n:]
+def run_shots(mut=None):
+    entries = [(x.name, x.read_bytes()) for x in sorted(SHOTS.iterdir())]
+    originals = {x.name: x.read_bytes() for x in RAW.glob('*.png')} if RAW.is_dir() else None
+    if mut:
+        entries = mut(entries)
+    c = v.Check('screenshots')
+    v.check_screenshot_folder(c, 'DF-025', entries, REAL_READ(ROOT / R), originals)
+    return ['%s: %s' % f for f in c.fails]
+first = lambda e: e[0]
+SHOT_CASES = [
+ ('screenshot: non-PNG file', lambda e: e + [('DF-025_notes.txt', b'note')], 'must start with DF-025_ and end in .png'),
+ ('screenshot: another flow\'s name', lambda e: e + [('DF-024_X_01_Other-Flow.png', first(e)[1])], 'must start with DF-025_'),
+ ('screenshot: nested folder', lambda e: e + [('raw', None)], 'nested folder'),
+ ('screenshot: truncated PNG', lambda e: [(first(e)[0], first(e)[1][:500])] + e[1:], 'not a valid PNG'),
+ ('screenshot: metadata chunk kept', lambda e: [(first(e)[0], with_text(first(e)[1]))] + e[1:], 'metadata chunk(s) tEXt'),
+ ('screenshot: pixels differ from raw capture', lambda e: [(first(e)[0], flip_pixel(first(e)[1]))] + e[1:], 'image data differs'),
+ ('screenshot: no raw capture of that name', lambda e: e + [('DF-025_PRE_UNMAPPED_99_Not-Captured.png', first(e)[1])], 'no raw capture'),
+]
+
 base = run()
-print('baseline failures:', len(base))
-for m in base: print('  ', m)
-ok, caught = not base, 0
+shot_base = run_shots()
+print('baseline failures:', len(base) + len(shot_base))
+for m in base + shot_base: print('  ', m)
+ok, caught = not base and not shot_base, 0
 for name, mut, expect in CASES:
     got = run(mut)
     hit = bool(got) if expect is None else any(expect in m for m in got)
     ok &= hit
     caught += hit
     print('%-4s %-48s %s' % ('PASS' if hit else 'MISS', name, (got[0] if got else 'no failure')[:150]))
-print('%d of %d mutations caught; baseline %s' % (caught, len(CASES), 'clean' if not base else 'FAILING'))
+for name, mut, expect in SHOT_CASES:
+    if not RAW.is_dir() and 'raw capture' in name:
+        print('SKIP %-48s local/ absent' % name)
+        continue
+    got = run_shots(mut)
+    hit = any(expect in m for m in got)
+    ok &= hit
+    caught += hit
+    print('%-4s %-48s %s' % ('PASS' if hit else 'MISS', name, (got[0] if got else 'no failure')[:150]))
+total = len(CASES) + len(SHOT_CASES)
+print('%d of %d mutations caught; baseline %s' % (caught, total, 'clean' if not base and not shot_base else 'FAILING'))
 print('ALL CAUGHT' if ok else 'SOME MUTATIONS NOT CAUGHT')
 raise SystemExit(0 if ok else 1)

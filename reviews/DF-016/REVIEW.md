@@ -658,7 +658,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 
 #### OBS-1 · Dispatch link opened while signed out shows the sign-in screen
 
-<img src="../../local/evidence/DF-016/screenshots/DF-016_ENTRY_UNMAPPED_01_Dispatch-Invitation-Link-Signed-Out-Opens-Sign-In.png" width="200" alt="Sign-in screen with a back control, shown after opening a dispatch invitation link while signed out">
+<img src="screenshots/DF-016_ENTRY_UNMAPPED_01_Dispatch-Invitation-Link-Signed-Out-Opens-Sign-In.png" width="200" alt="Sign-in screen with a back control, shown after opening a dispatch invitation link while signed out">
 
 - **Evidence** DF-016-E001 · entry before DS-158 (no mapped screen) · English
 - **Action** A dispatch invitation link in the app's custom scheme (`alababee://dispatch/invitation/` with a placeholder token, not a real invitation) was started on the app while signed out, network isolated. The sanitized log RTB-E027 (lines 968-990) records the view intent.

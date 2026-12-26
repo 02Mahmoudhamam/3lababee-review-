@@ -281,7 +281,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-1 · Phone step on first display, English and Arabic
 
-<img src="../../local/evidence/DF-024/screenshots/DF-024_DS-198_UI-163_01_Sign-In-Phone-Step-Initial-EN.png" width="200" alt="Sign-in phone step in English with +962, Continue, Register here and Google"> <img src="../../local/evidence/DF-024/screenshots/DF-024_DS-198_UI-163_15_Sign-In-Phone-Step-Initial-AR.png" width="200" alt="Sign-in phone step in Arabic with the dialling code shown as 962+">
+<img src="screenshots/DF-024_DS-198_UI-163_01_Sign-In-Phone-Step-Initial-EN.png" width="200" alt="Sign-in phone step in English with +962, Continue, Register here and Google"> <img src="screenshots/DF-024_DS-198_UI-163_15_Sign-In-Phone-Step-Initial-AR.png" width="200" alt="Sign-in phone step in Arabic with the dialling code shown as 962+">
 
 - **Evidence** DF-024-E001 (English), DF-024-E015 (Arabic) · DS-198, DS-201 · UI-163
 - **Action** Cold start, signed out, after onboarding was completed.
@@ -292,7 +292,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-2 · Client validation of the number
 
-<img src="../../local/evidence/DF-024/screenshots/DF-024_DS-198_UI-163_02_Continue-With-Empty-Phone-EN.png" width="200" alt="This field is required under the empty phone field"> <img src="../../local/evidence/DF-024/screenshots/DF-024_DS-198_UI-163_03_Continue-With-Five-Digits-EN.png" width="200" alt="Please enter valid phone number after five digits"> <img src="../../local/evidence/DF-024/screenshots/DF-024_DS-198_UI-163_16_Continue-With-Empty-Phone-AR.png" width="200" alt="Arabic required-field message under the empty phone field">
+<img src="screenshots/DF-024_DS-198_UI-163_02_Continue-With-Empty-Phone-EN.png" width="200" alt="This field is required under the empty phone field"> <img src="screenshots/DF-024_DS-198_UI-163_03_Continue-With-Five-Digits-EN.png" width="200" alt="Please enter valid phone number after five digits"> <img src="screenshots/DF-024_DS-198_UI-163_16_Continue-With-Empty-Phone-AR.png" width="200" alt="Arabic required-field message under the empty phone field">
 
 - **Evidence** DF-024-E002 (empty, English), DF-024-E003 (five digits), DF-024-E016 (empty, Arabic) · DS-198 · UI-163
 - **Action** *Continue* with an empty field; then with 12345.
@@ -303,7 +303,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-3 · Continue without a network
 
-<img src="../../local/evidence/DF-024/screenshots/DF-024_DS-198_UI-163_04_Offline-Error-Banner-After-Continue-EN.png" width="200" alt="Red banner: No internet connection after Continue"> <img src="../../local/evidence/DF-024/screenshots/DF-024_DS-198_UI-163_05_After-Banner-Number-Retained-EN.png" width="200" alt="Phone step after the banner with the number kept">
+<img src="screenshots/DF-024_DS-198_UI-163_04_Offline-Error-Banner-After-Continue-EN.png" width="200" alt="Red banner: No internet connection after Continue"> <img src="screenshots/DF-024_DS-198_UI-163_05_After-Banner-Number-Retained-EN.png" width="200" alt="Phone step after the banner with the number kept">
 
 - **Evidence** DF-024-E004 (banner), DF-024-E005 (after the banner) · DS-198 · UI-163
 - **Action** *Continue* with a fictional nine-digit number while the device is network-isolated.
@@ -314,7 +314,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-4 · Country code picker
 
-<img src="../../local/evidence/DF-024/screenshots/DF-024_DS-198_UI-163_06_Country-Code-Picker-EN.png" width="200" alt="Select Country list with Arab favourites in Arabic script">
+<img src="screenshots/DF-024_DS-198_UI-163_06_Country-Code-Picker-EN.png" width="200" alt="Select Country list with Arab favourites in Arabic script">
 
 - **Evidence** DF-024-E006 · DS-198 · UI-163 · English
 - **Action** Tap the +962 code.
@@ -325,7 +325,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-5 · Google button without a Google account and offline
 
-<img src="../../local/evidence/DF-024/screenshots/DF-024_DS-198_UNMAPPED_14_Google-Button-Opens-System-Add-Account-Offline-Error.png" width="200" alt="Google Play services add-account error: no network connection">
+<img src="screenshots/DF-024_DS-198_UNMAPPED_14_Google-Button-Opens-System-Add-Account-Offline-Error.png" width="200" alt="Google Play services add-account error: no network connection">
 
 - **Evidence** DF-024-E014 · DS-198 (alternative branch) · system screen · English
 - **Action** Tap the Google button.
@@ -336,7 +336,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-6 · Sign-up form, English and Arabic
 
-<img src="../../local/evidence/DF-024/screenshots/DF-024_DS-201_UI-187_07_Sign-Up-Form-Initial-EN.png" width="200" alt="Sign Up form with five required fields and the terms agreement"> <img src="../../local/evidence/DF-024/screenshots/DF-024_DS-201_UI-187_17_Sign-Up-Form-Initial-AR.png" width="200" alt="Sign-up form in Arabic">
+<img src="screenshots/DF-024_DS-201_UI-187_07_Sign-Up-Form-Initial-EN.png" width="200" alt="Sign Up form with five required fields and the terms agreement"> <img src="screenshots/DF-024_DS-201_UI-187_17_Sign-Up-Form-Initial-AR.png" width="200" alt="Sign-up form in Arabic">
 
 - **Evidence** DF-024-E007 (English), DF-024-E017 (Arabic) · DS-201 · UI-187 · DR-193
 - **Action** *Register here* on the phone step.
@@ -347,7 +347,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-7 · Sign-up validation
 
-<img src="../../local/evidence/DF-024/screenshots/DF-024_DS-201_UI-187_08_Sign-Up-Invalid-Placeholder-Values-EN.png" width="200" alt="Full name must be at least 10 characters and invalid e-mail messages"> <img src="../../local/evidence/DF-024/screenshots/DF-024_DS-201_UI-187_09_Sign-Up-Password-Rule-EN.png" width="200" alt="Password must be at least 8 characters and confirmation required">
+<img src="screenshots/DF-024_DS-201_UI-187_08_Sign-Up-Invalid-Placeholder-Values-EN.png" width="200" alt="Full name must be at least 10 characters and invalid e-mail messages"> <img src="screenshots/DF-024_DS-201_UI-187_09_Sign-Up-Password-Rule-EN.png" width="200" alt="Password must be at least 8 characters and confirmation required">
 
 - **Evidence** DF-024-E008 (name and e-mail), DF-024-E009 (password) · DS-201 · UI-187 · DR-193
 - **Action** Fictional invalid values typed into the fields.
@@ -358,7 +358,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-8 · Terms of use and Privacy policy pages
 
-<img src="../../local/evidence/DF-024/screenshots/DF-024_DS-201_UNMAPPED_10_Terms-Of-Use-Placeholder-Text-EN.png" width="200" alt="Terms of use page with Lorem Ipsum filler text"> <img src="../../local/evidence/DF-024/screenshots/DF-024_DS-201_UNMAPPED_11_Privacy-Policy-Placeholder-Text-EN.png" width="200" alt="Privacy policy page with filler text">
+<img src="screenshots/DF-024_DS-201_UNMAPPED_10_Terms-Of-Use-Placeholder-Text-EN.png" width="200" alt="Terms of use page with Lorem Ipsum filler text"> <img src="screenshots/DF-024_DS-201_UNMAPPED_11_Privacy-Policy-Placeholder-Text-EN.png" width="200" alt="Privacy policy page with filler text">
 
 - **Evidence** DF-024-E010 (Terms of use), DF-024-E011 (Privacy policy) · DS-201 · screens not in the handoff
 - **Action** Tap *Terms of use*, return, then tap *Privacy policy*.
@@ -369,7 +369,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-9 · Leaving sign-up
 
-<img src="../../local/evidence/DF-024/screenshots/DF-024_DS-201_UNMAPPED_12_Leave-Sign-Up-Confirmation-EN.png" width="200" alt="Leave sign up? confirmation with Cancel and Leave"> <img src="../../local/evidence/DF-024/screenshots/DF-024_DS-201_UNMAPPED_18_Leave-Sign-Up-Confirmation-AR.png" width="200" alt="Arabic leave confirmation"> <img src="../../local/evidence/DF-024/screenshots/DF-024_DS-198_UI-163_13_After-Leave-Sign-In-Keeps-Phone-EN.png" width="200" alt="Sign-in after Leave with the number kept">
+<img src="screenshots/DF-024_DS-201_UNMAPPED_12_Leave-Sign-Up-Confirmation-EN.png" width="200" alt="Leave sign up? confirmation with Cancel and Leave"> <img src="screenshots/DF-024_DS-201_UNMAPPED_18_Leave-Sign-Up-Confirmation-AR.png" width="200" alt="Arabic leave confirmation"> <img src="screenshots/DF-024_DS-198_UI-163_13_After-Leave-Sign-In-Keeps-Phone-EN.png" width="200" alt="Sign-in after Leave with the number kept">
 
 - **Evidence** DF-024-E012 (English dialog), DF-024-E018 (Arabic dialog), DF-024-E013 (after *Leave*) · DS-201, DS-198 · UI-163
 - **Action** System Back on the sign-up form, then *Leave*.
@@ -380,7 +380,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-10 · Arabic at 130 % font size
 
-<img src="../../local/evidence/DF-024/screenshots/DF-024_DS-198_UI-163_19_Sign-In-Font-Scale-130-AR.png" width="200" alt="Arabic sign-in at 130 percent font size with the required-field message">
+<img src="screenshots/DF-024_DS-198_UI-163_19_Sign-In-Font-Scale-130-AR.png" width="200" alt="Arabic sign-in at 130 percent font size with the required-field message">
 
 - **Evidence** DF-024-E019 · DS-198 · UI-163 · Arabic
 - **Action** System font scale 1.3, then *Continue* with an empty field.

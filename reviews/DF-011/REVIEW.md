@@ -508,7 +508,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-1 · Activation link opened offline: network error with Retry only
 
-<img src="../../local/evidence/DF-011/screenshots/DF-011_ENTRY_UNMAPPED_01_Captain-Activation-Link-Offline-Error.png" width="200" alt="Activation screen with an error icon, the message Can't reach the server. Check your connection and try again., and a Retry button">
+<img src="screenshots/DF-011_ENTRY_UNMAPPED_01_Captain-Activation-Link-Offline-Error.png" width="200" alt="Activation screen with an error icon, the message Can't reach the server. Check your connection and try again., and a Retry button">
 
 - **Evidence** DF-011-E001 (screenshot and UI hierarchy), DF-011-E002 (capture log) · entry before DS-107 (UI-087 not reached; no UI record exists for the error state) · English
 - **Action** Cold start through the custom-scheme captain activation link with a placeholder token, network isolated (RTB-E026). RTB-E027 records the view intent and the link handed to the app-links plugin.

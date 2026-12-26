@@ -221,7 +221,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-1 · Notification permission dialog over the splash (first launch)
 
-<img src="../../local/evidence/DF-025/screenshots/DF-025_PRE_UNMAPPED_01_Notification-Prompt-Over-Splash.png" width="240" alt="System dialog asking to allow notifications, over the splash">
+<img src="screenshots/DF-025_PRE_UNMAPPED_01_Notification-Prompt-Over-Splash.png" width="240" alt="System dialog asking to allow notifications, over the splash">
 
 - **Evidence** DF-025-E001 · before DS-202 · system dialog, no UI record · English
 - **Action** Cold start after clearing the app's data.
@@ -232,7 +232,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-2 · Language sheet on first launch
 
-<img src="../../local/evidence/DF-025/screenshots/DF-025_PRE_UNMAPPED_02_Language-Picker-First-Launch.png" width="240" alt="Change Language bottom sheet with English and Arabic over the introduction">
+<img src="screenshots/DF-025_PRE_UNMAPPED_02_Language-Picker-First-Launch.png" width="240" alt="Change Language bottom sheet with English and Arabic over the introduction">
 
 - **Evidence** DF-025-E002 · DS-202 · UI-168 with a sheet not in the handoff · English
 - **Action** Permission dialog answered.
@@ -243,7 +243,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-3 · System Back closes the language sheet
 
-<img src="../../local/evidence/DF-025/screenshots/DF-025_DS-202_UI-168_03_Intro-After-Back-Dismissed-Picker.png" width="240" alt="Introduction screen after the language sheet was closed with Back">
+<img src="screenshots/DF-025_DS-202_UI-168_03_Intro-After-Back-Dismissed-Picker.png" width="240" alt="Introduction screen after the language sheet was closed with Back">
 
 - **Evidence** DF-025-E003 · DS-202 · UI-168 · English (device language)
 - **Action** System Back while the language sheet is open.
@@ -254,7 +254,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-4 · Get Started asks for the language again
 
-<img src="../../local/evidence/DF-025/screenshots/DF-025_DS-202_UI-168_04_Get-Started-Reprompts-Language.png" width="240" alt="Language sheet shown again after Get Started">
+<img src="screenshots/DF-025_DS-202_UI-168_04_Get-Started-Reprompts-Language.png" width="240" alt="Language sheet shown again after Get Started">
 
 - **Evidence** DF-025-E004 · DS-202 · UI-168 · English
 - **Action** *Get Started* after the sheet was closed without a choice.
@@ -265,7 +265,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-5 · The three slides in English
 
-<img src="../../local/evidence/DF-025/screenshots/DF-025_DS-203_UI-191_05_Slide1-Locker-Access-EN.png" width="200" alt="Slide 1: Always open, Always ready"> <img src="../../local/evidence/DF-025/screenshots/DF-025_DS-203_UI-167_06_Slide2-Gift-EN.png" width="200" alt="Slide 2: Make every surprise special"> <img src="../../local/evidence/DF-025/screenshots/DF-025_DS-204_UI-170_07_Slide3-Shopping-With-Done-EN.png" width="200" alt="Slide 3: Shop from one place, with Done">
+<img src="screenshots/DF-025_DS-203_UI-191_05_Slide1-Locker-Access-EN.png" width="200" alt="Slide 1: Always open, Always ready"> <img src="screenshots/DF-025_DS-203_UI-167_06_Slide2-Gift-EN.png" width="200" alt="Slide 2: Make every surprise special"> <img src="screenshots/DF-025_DS-204_UI-170_07_Slide3-Shopping-With-Done-EN.png" width="200" alt="Slide 3: Shop from one place, with Done">
 
 - **Evidence** DF-025-E005 (slide 1, UI-191), DF-025-E006 (slide 2, UI-167), DF-025-E007 (slide 3, UI-170) · DS-202 to DS-205 · English
 - **Action** *Get Started*, then forward swipes.
@@ -276,7 +276,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-6 · Backward swipe and system Back on the carousel
 
-<img src="../../local/evidence/DF-025/screenshots/DF-025_DS-203_UI-167_08_Backward-Swipe-Returns-To-Slide2-EN.png" width="200" alt="Slide 2 after a backward swipe from slide 3"> <img src="../../local/evidence/DF-025/screenshots/DF-025_DS-203_UNMAPPED_09_System-Back-On-Carousel-Returns-To-Intro-EN.png" width="200" alt="Introduction after system Back on the carousel">
+<img src="screenshots/DF-025_DS-203_UI-167_08_Backward-Swipe-Returns-To-Slide2-EN.png" width="200" alt="Slide 2 after a backward swipe from slide 3"> <img src="screenshots/DF-025_DS-203_UNMAPPED_09_System-Back-On-Carousel-Returns-To-Intro-EN.png" width="200" alt="Introduction after system Back on the carousel">
 
 - **Evidence** DF-025-E008 (backward swipe, UI-167), DF-025-E009 (system Back) · DS-203 · English
 - **Action** Backward swipe from slide 3, then system Back on slide 2.
@@ -287,7 +287,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-7 · Done and Skip both open phone sign-in
 
-<img src="../../local/evidence/DF-025/screenshots/DF-025_DS-205_UNMAPPED_10_After-Done-Sign-In-EN.png" width="200" alt="Sign-in screen after Done"> <img src="../../local/evidence/DF-025/screenshots/DF-025_DS-202_UI-168_12_Intro-Language-Already-Chosen-EN.png" width="200" alt="Introduction with the language already chosen"> <img src="../../local/evidence/DF-025/screenshots/DF-025_DS-202_UNMAPPED_13_Skip-Opens-Sign-In-EN.png" width="200" alt="Sign-in screen after Skip">
+<img src="screenshots/DF-025_DS-205_UNMAPPED_10_After-Done-Sign-In-EN.png" width="200" alt="Sign-in screen after Done"> <img src="screenshots/DF-025_DS-202_UI-168_12_Intro-Language-Already-Chosen-EN.png" width="200" alt="Introduction with the language already chosen"> <img src="screenshots/DF-025_DS-202_UNMAPPED_13_Skip-Opens-Sign-In-EN.png" width="200" alt="Sign-in screen after Skip">
 
 - **Evidence** DF-025-E010 (after *Done*), DF-025-E012 (introduction, language chosen), DF-025-E013 (after *Skip*) · DS-205, DS-202 · English
 - **Action** *Done* on slide 3. Then, after clearing data and choosing a language, *Skip* on the introduction.
@@ -298,7 +298,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-8 · Second launch and relaunch after completion
 
-<img src="../../local/evidence/DF-025/screenshots/DF-025_PRE_UNMAPPED_11_Second-Launch-Notification-Prompt-Again.png" width="200" alt="Notification permission dialog again on the second launch"> <img src="../../local/evidence/DF-025/screenshots/DF-025_DS-205_UNMAPPED_14_Relaunch-After-Onboarding-Opens-Sign-In-EN.png" width="200" alt="Sign-in opens directly on relaunch after onboarding">
+<img src="screenshots/DF-025_PRE_UNMAPPED_11_Second-Launch-Notification-Prompt-Again.png" width="200" alt="Notification permission dialog again on the second launch"> <img src="screenshots/DF-025_DS-205_UNMAPPED_14_Relaunch-After-Onboarding-Opens-Sign-In-EN.png" width="200" alt="Sign-in opens directly on relaunch after onboarding">
 
 - **Evidence** DF-025-E011 (second-launch dialog), DF-025-E014 (relaunch) · before DS-202, DS-205 · English
 - **Action** Cold starts after the first denial, and after completing onboarding.
@@ -309,7 +309,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-9 · Arabic run
 
-<img src="../../local/evidence/DF-025/screenshots/DF-025_DS-202_UI-168_15_Intro-AR.png" width="160" alt="Introduction in Arabic"> <img src="../../local/evidence/DF-025/screenshots/DF-025_DS-203_UI-191_16_Slide1-Locker-Access-AR.png" width="160" alt="Slide 1 in Arabic"> <img src="../../local/evidence/DF-025/screenshots/DF-025_DS-203_UI-167_17_Slide2-Gift-AR.png" width="160" alt="Slide 2 in Arabic"> <img src="../../local/evidence/DF-025/screenshots/DF-025_DS-204_UI-170_18_Slide3-Shopping-With-Done-AR.png" width="160" alt="Slide 3 in Arabic with Done"> <img src="../../local/evidence/DF-025/screenshots/DF-025_DS-205_UNMAPPED_19_After-Done-Sign-In-AR.png" width="160" alt="Sign-in in Arabic after Done">
+<img src="screenshots/DF-025_DS-202_UI-168_15_Intro-AR.png" width="160" alt="Introduction in Arabic"> <img src="screenshots/DF-025_DS-203_UI-191_16_Slide1-Locker-Access-AR.png" width="160" alt="Slide 1 in Arabic"> <img src="screenshots/DF-025_DS-203_UI-167_17_Slide2-Gift-AR.png" width="160" alt="Slide 2 in Arabic"> <img src="screenshots/DF-025_DS-204_UI-170_18_Slide3-Shopping-With-Done-AR.png" width="160" alt="Slide 3 in Arabic with Done"> <img src="screenshots/DF-025_DS-205_UNMAPPED_19_After-Done-Sign-In-AR.png" width="160" alt="Sign-in in Arabic after Done">
 
 - **Evidence** DF-025-E015 (introduction), DF-025-E016 (slide 1), DF-025-E017 (slide 2), DF-025-E018 (slide 3), DF-025-E019 (sign-in) · DS-202 to DS-205 · Arabic
 - **Action** Cleared data, chose العربية, then went through the same path.
@@ -320,7 +320,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](../
 
 #### OBS-10 · 130 % font size
 
-<img src="../../local/evidence/DF-025/screenshots/DF-025_DS-202_UI-168_20_Intro-Font-Scale-130-EN.png" width="200" alt="Introduction at 130 percent font size"> <img src="../../local/evidence/DF-025/screenshots/DF-025_DS-204_UI-170_21_Slide3-Font-Scale-130-EN.png" width="200" alt="Slide 3 at 130 percent font size">
+<img src="screenshots/DF-025_DS-202_UI-168_20_Intro-Font-Scale-130-EN.png" width="200" alt="Introduction at 130 percent font size"> <img src="screenshots/DF-025_DS-204_UI-170_21_Slide3-Font-Scale-130-EN.png" width="200" alt="Slide 3 at 130 percent font size">
 
 - **Evidence** DF-025-E020 (introduction), DF-025-E021 (slide 3) · DS-202, DS-204 · English
 - **Action** System font scale 1.3, then the introduction and slide 3.

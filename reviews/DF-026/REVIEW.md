@@ -307,7 +307,7 @@ One block per DR linked to this flow; the decision applies to the rule within th
 
 #### OBS-1 · Product link opened while signed out shows the introduction
 
-<img src="../../local/evidence/DF-026/screenshots/DF-026_ENTRY_UNMAPPED_01_Product-Link-Signed-Out-Opens-Intro.png" width="200" alt="Introduction screen with Skip and Get Started, shown after opening a product link while signed out">
+<img src="screenshots/DF-026_ENTRY_UNMAPPED_01_Product-Link-Signed-Out-Opens-Intro.png" width="200" alt="Introduction screen with Skip and Get Started, shown after opening a product link while signed out">
 
 - **Evidence** DF-026-E001 · entry before DS-206 (no mapped screen) · English
 - **Action** Cold start through a product share link (`alababee://product/` with a placeholder ID, not a real product); signed out, onboarding not complete, network isolated. The sanitized log RTB-E027 records the view intent and the link handed to the app-links plugin.

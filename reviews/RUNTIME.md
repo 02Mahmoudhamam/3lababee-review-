@@ -12,7 +12,7 @@ This record holds the runtime part of the review: how build 19 is run, what each
 | Device | AVD `3lababee_Review_API36`, serial `emulator-5584`, Android 16 (API 36), x86_64, 1080 × 2400 at 420 dpi, no Google account |
 | Backend | None. The emulator is network-isolated: airplane mode on, Wi-Fi and mobile data off, DNS disabled on the host side. |
 | Actor | Unauthenticated visitor. No account, credential, OTP, order, payment or locker action was used or attempted. |
-| Capture | `adb exec-out screencap` for screenshots, `uiautomator dump` for the accessibility tree of the same moment, both under `local/evidence/DF-xxx/` (`screenshots/` and `runtime/`), with a capture log (`runtime/capture-log.csv`) giving file name, time and focused window |
+| Capture | `adb exec-out screencap` for screenshots, `uiautomator dump` for the accessibility tree of the same moment, both under `local/evidence/DF-xxx/` (`screenshots/` and `runtime/`), with a capture log (`runtime/capture-log.csv`) giving file name, time and focused window. Since 2026-12-26 each screenshot a review embeds also has a publication copy in `reviews/DF-xxx/screenshots/`: same name and image data, metadata removed, checked for personal data, codes and infrastructure details before publication |
 
 ## Sessions
 

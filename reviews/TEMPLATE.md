@@ -164,7 +164,7 @@ Build 19 only, on an authorized device and environment ([reviews/RUNTIME.md](RUN
 
 #### OBS-1 · Caption
 
-Embed the screenshot with `<img src="../../local/evidence/DF-xxx/screenshots/FILE.png" width="240" alt="caption">`. Below it, state the evidence ID, step and screen, language, action, expected behaviour, observed behaviour, what the screenshot establishes and its limitations. One OBS may group the screenshots of one observation (for example the same screens in English and Arabic): give each image its own alt text and list each evidence ID with what it shows. A sign-in screenshot shows the access boundary only.
+Embed the screenshot with `<img src="screenshots/FILE.png" width="240" alt="caption">`. `reviews/DF-xxx/screenshots/FILE.png` is the publication copy of the raw capture `local/evidence/DF-xxx/screenshots/FILE.png`: same name and image data, metadata chunks removed, published only after a check for personal data, codes and infrastructure details. Below it, state the evidence ID, step and screen, language, action, expected behaviour, observed behaviour, what the screenshot establishes and its limitations. One OBS may group the screenshots of one observation (for example the same screens in English and Arabic): give each image its own alt text and list each evidence ID with what it shows. A sign-in screenshot shows the access boundary only.
 
 ## 8. Source traceability
 

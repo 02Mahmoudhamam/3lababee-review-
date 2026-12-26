@@ -20,8 +20,10 @@ import importlib.util
 import io
 import json
 import re
+import struct
 import sys
 import unicodedata
+import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import unquote
@@ -32,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HANDOFF = ROOT / 'local' / 'handoff'
 WORKBOOKS = ROOT / 'local' / 'workbooks'
 REVIEWS = ROOT / 'reviews'
+LOCAL = ROOT / 'local'
 PROTECTED_DIRS = ('local/originals', 'local/handoff', 'local/source')
 
 # Control files that references.json does not cover. A deliberate change to one
@@ -122,6 +125,11 @@ TEMPLATE_SECTIONS = ['Summary', '1. Flow identity and assignment', '2. Flow defi
 REVIEW_FILES = {'REVIEW.md', 'EVIDENCE.md', 'FINDINGS.md', 'RECOMMENDATIONS.md', 'DECISIONS.md'}
 SHARED_REVIEW_FILES = {'TEMPLATE.md', 'README.md', 'RUNTIME.md', 'QUESTIONS_AND_CONFLICTS.md',
                        'SHARED_FINDINGS.md', 'VENDOR_BANKING.md'}
+# GitHub publication (2026-12-26): a flow folder may hold screenshots/, the sanitized
+# publication copies of its review screenshots. Raw captures stay in local/evidence/.
+SCREENSHOT_DIR = 'screenshots'
+PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
+PNG_PUBLIC_CHUNKS = {'IHDR', 'PLTE', 'IDAT', 'IEND', 'tRNS', 'sRGB', 'gAMA', 'cHRM', 'sBIT', 'pHYs'}
 # Vendor banking review (D10): a supplementary area without a DF ticket. Its findings are SYS-Fnnn.
 VB_SECTIONS = ['Summary', '1. Scope and record sets', '2. Business definition', '3. Rule assessment',
                '4. Screen assessment', '5. Technical traceability', '6. Six-perspective analysis',
@@ -528,6 +536,9 @@ def check_links(files):
                 c.fail(where, 'image must be a relative path inside the workspace')
             elif not dest.is_file():
                 c.fail(where, 'missing image %s' % src)
+            elif LOCAL in dest.parents and LOCAL not in path.resolve().parents:
+                c.fail(where, 'image under local/ does not render in the repository; embed the '
+                              'tracked publication copy (reviews/DF-xxx/screenshots/)')
         for m in LINK.finditer(text):
             label, target = m.groups()
             label = raw[m.start(1):m.end(1)]
@@ -1019,6 +1030,65 @@ def check_vendor_banking_review(c, inv, path):
         c.fail(where, 'Vendor banking findings are defined in SHARED_FINDINGS.md as SYS-Fnnn')
 
 
+def png_chunks(data):
+    """(type, payload) for each chunk; raises ValueError when the bytes are not a valid PNG."""
+    if data[:8] != PNG_SIGNATURE:
+        raise ValueError('no PNG signature')
+    out, i = [], 8
+    while i < len(data):
+        if i + 12 > len(data):
+            raise ValueError('truncated chunk')
+        n, = struct.unpack('>I', data[i:i + 4])
+        kind, payload = data[i + 4:i + 8], data[i + 8:i + 8 + n]
+        crc = data[i + 8 + n:i + 12 + n]
+        if len(payload) != n or len(crc) != 4 or struct.unpack('>I', crc)[0] != zlib.crc32(kind + payload):
+            raise ValueError('bad chunk %r' % kind)
+        out.append((kind.decode('latin-1'), payload))
+        i += 12 + n
+    if not out or out[0][0] != 'IHDR' or out[-1][0] != 'IEND':
+        raise ValueError('IHDR or IEND missing')
+    return out
+
+
+def check_screenshot_folder(c, fid, entries, review, originals):
+    """Publication copies in reviews/DF-xxx/screenshots/. entries: (name, bytes or None for a
+    folder). originals: raw captures by name from local/evidence/DF-xxx/screenshots/, or None
+    when local/ is absent (a clone), in which case the comparison is skipped."""
+    where = 'reviews/%s/%s' % (fid, SCREENSHOT_DIR)
+    if not entries:
+        c.fail(where, 'empty screenshot folder')
+    for name, data in entries:
+        at = '%s/%s' % (where, name)
+        if data is None:
+            c.fail(at, 'nested folder; the screenshot folder holds PNG files only')
+            continue
+        if not re.fullmatch(re.escape(fid) + r'_[A-Za-z0-9-]+(?:_[A-Za-z0-9-]+)*\.png', name):
+            c.fail(at, 'screenshot name must start with %s_ and end in .png (RUNTIME.md naming)' % fid)
+            continue
+        try:
+            chunks = png_chunks(data)
+        except ValueError as e:
+            c.fail(at, 'not a valid PNG (%s)' % e)
+            continue
+        extra = sorted({k for k, _ in chunks} - PNG_PUBLIC_CHUNKS)
+        if extra:
+            c.fail(at, 'metadata chunk(s) %s must be removed from the publication copy' % ', '.join(extra))
+        if 'src="%s/%s"' % (SCREENSHOT_DIR, name) not in strip_code(review):
+            c.fail(at, 'not embedded in reviews/%s/REVIEW.md; publish only screenshots the review shows' % fid)
+        if originals is not None:
+            raw = originals.get(name)
+            if raw is None:
+                c.fail(at, 'no raw capture with this name in local/evidence/%s/%s/' % (fid, SCREENSHOT_DIR))
+            else:
+                image = lambda b: [(k, d) for k, d in png_chunks(b) if k in ('IHDR', 'IDAT')]
+                try:
+                    same = image(raw) == [(k, d) for k, d in chunks if k in ('IHDR', 'IDAT')]
+                except ValueError:
+                    same = False
+                if not same:
+                    c.fail(at, 'image data differs from the raw capture; a publication copy may only drop metadata')
+
+
 def check_reviews(inv, confirmed):
     c = Check('reviews')
     if not REVIEWS.is_dir():
@@ -1033,8 +1103,16 @@ def check_reviews(inv, confirmed):
             if not (p / 'REVIEW.md').is_file():
                 c.fail(rel(p), 'REVIEW.md missing')
             for q in sorted(p.iterdir()):
-                if q.name not in REVIEW_FILES:
-                    c.fail(rel(q), 'unexpected file; a flow folder holds %s' % ', '.join(sorted(REVIEW_FILES)))
+                if q.name == SCREENSHOT_DIR and q.is_dir():
+                    entries = [(x.name, x.read_bytes() if x.is_file() else None) for x in sorted(q.iterdir())]
+                    raw_dir = LOCAL / 'evidence' / p.name / SCREENSHOT_DIR
+                    originals = ({x.name: x.read_bytes() for x in raw_dir.glob('*.png')}
+                                 if LOCAL.is_dir() else None)
+                    review = read(p / 'REVIEW.md') if (p / 'REVIEW.md').is_file() else ''
+                    check_screenshot_folder(c, p.name, entries, review, originals)
+                elif q.name not in REVIEW_FILES:
+                    c.fail(rel(q), 'unexpected file; a flow folder holds %s and %s/' % (
+                        ', '.join(sorted(REVIEW_FILES)), SCREENSHOT_DIR))
                 else:
                     files.append(q)
         elif p.is_file() and p.name in SHARED_REVIEW_FILES:
