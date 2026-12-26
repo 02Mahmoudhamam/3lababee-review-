@@ -5,14 +5,40 @@ Engineering review workspace for assessing the 3lababee application ecosystem ag
 | | |
 |---|---|
 | **Review owner** | Mahmoud Hamam |
-| **Current phase** | Phases 3 to 6 drafted under D12: flow assessments, cross-flow analysis and internal reports (Phase 2 accepted 2026-12-23); Phase 7 awaits Mahmoud's approval |
-| **Phase status** | W0 runtime walkthrough done · 29 of 29 flows drafted in the PLAN.md order (sprints S1 to S9) · Vendor banking, 25 shared findings and 56 Q/CF answers drafted · cross-flow analysis and internal reports drafted in [reports/](reports/) · progress and the continuation record are in [reviews/README.md](reviews/README.md) · nothing approved or submitted |
+| **Current phase** | Phases 3 to 6 drafted under D12 (Phase 2 accepted 2026-12-23); Phase 7 completed 2026-12-26 under Mahmoud's authorization: revalidation, native explorer submission, exports and import validation ([Official Flow Explorer Review Submissions](#official-flow-explorer-review-submissions)) |
+| **Phase status** | W0 runtime walkthrough done · 29 of 29 flows drafted in the PLAN.md order (sprints S1 to S9) · Vendor banking, 25 shared findings and 56 Q/CF answers drafted · cross-flow analysis and internal reports drafted in [reports/](reports/) · progress and the continuation record are in [reviews/README.md](reviews/README.md) · engineering decisions and answers submitted in the explorer and exported natively (2026-12-26); findings await Mahmoud's approval |
 | **Runtime reference** | Android APK `alababee.app` 1.0.0 (versionCode 19), SHA-256 `2e09d6a8…7f81`, approved as the runtime baseline (D07) and installed on the dedicated emulator `3lababee_Review_API36` |
 | **Implementation reference** | Source snapshots in `local/source/`: Flutter app (`1.0.0+16`), Kotlin/Spring Boot backend, Next.js CMS; approved as review baselines (D07, D08), equivalence with build 19 not established |
 | **Version control** | Git, branch `main`, initialized 2026-12-24 and published to the private GitHub repository `02Mahmoudhamam/3lababee-review-` as authorized by Mahmoud; the completed Phases 3 to 6 drafts, reports and review screenshots followed on 2026-12-26. `local/` and every original stay untracked ([Section 32](#32-git-and-confidentiality-guidelines)) |
-| **Last verified** | 2026-12-24 (Phases 3 to 6 changes and validation); source statistics recomputed 2026-12-21 |
+| **Last verified** | 2026-12-26 (Phase 7 revalidation, explorer submission, native exports and import validation); source statistics recomputed 2026-12-21 |
 
 > **Reading this document.** Links into `local/` resolve only in a local copy of the workspace, because `local/` is excluded from Git. Statements are labelled *verified* (checked against files or by execution), *inferred* (reasoned from verified facts) or *unverified*. Implementation assessments exist only as drafts in `reviews/` and `reports/`; none is approved.
+
+## Official Flow Explorer Review Submissions
+
+Mahmoud Hamam's engineering review decisions and answers were submitted in the original Flow Explorer on 2026-12-26 and exported with its native **Export reviews** function. The exports are published unmodified. They are engineering decisions, not management approvals or product decisions.
+
+| Measure | Value |
+|---|---|
+| Flows submitted | 29 of 29, each exported to `reviews/DF-xxx/SUBMISSION.json` (for example [DF-001](reviews/DF-001/SUBMISSION.json)); all 29 files are linked in [submissions/README.md](submissions/README.md#files) |
+| Flow-bound items decided | 1,244 of 1,244: 516 Approve, 9 Reject, 719 Notes only |
+| Vendor banking rule-library rules | 11 of 11: 3 Approve, 0 Reject, 8 Notes only |
+| Questions and conflicts answered | 56 of 56 (31 Q, 25 CF); every decision remains with its owner |
+| Consolidated export | [submissions/Mahmoud-Hamam-Final-Reviews.json](submissions/Mahmoud-Hamam-Final-Reviews.json), 1,311 records, SHA-256 `3d2cf4a63e40546505b3ce90f0df0278164b082520fbc50dd0f4c944368a3317` |
+| Native import validation | All 30 files passed ([submissions/VALIDATION_REPORT.md](submissions/VALIDATION_REPORT.md)) |
+| Register and checksums | [SUBMISSION_REGISTER.csv](submissions/SUBMISSION_REGISTER.csv), [CHECKSUMS.sha256](submissions/CHECKSUMS.sha256) |
+| Full description | [submissions/README.md](submissions/README.md) |
+
+**Import guide** (recommended file: `submissions/Mahmoud-Hamam-Final-Reviews.json`):
+
+1. Verify the file before importing it: from the repository root, run `sha256sum -c submissions/CHECKSUMS.sha256`; every line must end in `OK`.
+2. Open the original `FLOW_EXPLORER.html` from the CEO handoff in a current desktop browser (Google Chrome was used for validation). The file works offline; nothing is sent anywhere.
+3. Expand **Team reviews** at the top of the page. Before an import, a new browser shows "Choose a reviewer · 0 saved reviews".
+4. Select **Import reviews** and choose `submissions/Mahmoud-Hamam-Final-Reviews.json` (recommended: all 1,311 records in one file) or one flow file, `reviews/DF-xxx/SUBMISSION.json`.
+5. Check the status line. In a browser with no earlier copy it reads "Imported 1311 reviews for the whole system. 0 already current or newer. Select a reviewer to read their submissions." Under the explorer's import rule, which keeps the newest record per reviewer and item, importing the same file again adds nothing.
+6. Open any flow from the flow directory and select **Compare** on an item. The dialog lists each reviewer's decision and notes; for the whole flow of DF-001 it reads "1 reviewer submitted · 0 approved · 0 rejected · 1 notes only". Until a reviewer profile is chosen, the labels on the page read "Awaiting review", because they show the selected profile's own decisions.
+7. To read Mahmoud Hamam's decision on every item in place, choose **Mahmoud Hamam** under **Reviewer profile**. Each item then shows the decision (DF-001 whole flow: "Notes submitted"), and **Submitted reviews** shows (1311). Do not submit or edit reviews under this profile unless you are Mahmoud Hamam; to record your own review, choose your own profile.
+8. To share a review set further, use **Export reviews** in the same panel. Never edit an exported file: the explorer validates every record on import and rejects a file that does not match its format.
 
 ## Table of Contents
 
@@ -111,7 +137,7 @@ Every rule and flow in the package is marked **approval pending**. The package t
 | Workspace inventory and integrity | **Complete** | 4,121 files after Phase 2; `tools/verify.py` → 3,992 references, 0 missing or changed |
 | Review framework (Phase 1) | **Accepted 2026-12-23**; severity refined per D02 | Perspectives and phases ([Section 25](#25-proposed-review-methodology)); decision dimensions and severity ([Section 29](#29-findings-classification)); [reviews/TEMPLATE.md](reviews/TEMPLATE.md) |
 | Workbook links | **Repaired** | 1,434 link paths rebased; all 2,024 internal links resolve ([Section 9.5](#95-change-record)) |
-| Derived-artifact validation | **In place** | `python3 tools/validate_workspace.py`: 12 checks, none failing; one warning on version numbers in private evidence ([Section 9.3](#93-integrity-verification)). `python3 tools/test_validate_workspace.py`: 55 of 55 seeded defects caught |
+| Derived-artifact validation | **In place** | `python3 tools/validate_workspace.py`: 13 checks, including the Phase 7 submissions check, none failing; one warning on version numbers in private evidence ([Section 9.3](#93-integrity-verification)). `python3 tools/test_validate_workspace.py`: 71 of 71 seeded defects caught |
 | Original archives vs. extracted copies | **Complete** | Handoff identical; 3,969 source files byte-identical to the archive |
 | Handoff analysis and count reconciliation | **Complete** | [Section 14](#14-ceo-handoff-methodology) |
 | Explorer profile and assignment verification | **Complete:** profile verified in Chrome; tickets still *Unassigned* | [Section 16](#16-reviewer-profile-and-assignment-verification); SCP-E001–E005 |
@@ -124,7 +150,7 @@ Every rule and flow in the package is marked **approval pending**. The package t
 | Figma verification | **Unavailable (D06):** recorded as a limitation; node references kept | [Section 33](#33-decision-register-and-open-items) |
 | Flow assessments and findings | **Drafts complete:** 29 of 29 flows (sprints S1 to S9) and Vendor banking; 233 findings (208 flow, 25 shared); 31 Q and 25 CF answers drafted; nothing approved | [reviews/README.md](reviews/README.md), [reports/FINDINGS_REGISTER.csv](reports/FINDINGS_REGISTER.csv) |
 | Cross-flow analysis and internal reports | **Drafted (Phases 5 and 6):** seven reports and the findings register, awaiting Mahmoud's review; not sent to anyone | [reports/EXECUTIVE_SUMMARY.md](reports/EXECUTIVE_SUMMARY.md), [reports/REVIEW_COVERAGE.md](reports/REVIEW_COVERAGE.md) |
-| Explorer submissions (Phase 7) | **Not started:** needs Mahmoud's separate approval | 0 submissions under *Mahmoud Hamam* |
+| Explorer submissions (Phase 7) | **Submitted and exported 2026-12-26:** 29 of 29 flows, Vendor banking and 56 answers; native import validation passed for all 30 files | 1,311 records under *Mahmoud Hamam* (516 Approve, 9 Reject, 719 Notes only on the 1,244 flow-bound items); [submissions/](submissions/README.md) |
 
 ## 7. Available Reference Materials
 
@@ -163,8 +189,8 @@ Every rule and flow in the package is marked **approval pending**. The package t
 ├── references.json           SHA-256 manifest of 3,992 reference files
 ├── tools/
 │   ├── verify.py             Integrity check against references.json (original)
-│   ├── validate_workspace.py Derived-artifact validation (Phase 1; review checks rewritten in Phase 3)
-│   ├── test_validate_workspace.py  Mutation tests for the review checks (Phase 3)
+│   ├── validate_workspace.py Derived-artifact validation (Phase 1; review checks rewritten in Phase 3; submissions check in Phase 7)
+│   ├── test_validate_workspace.py  Mutation tests for the review and submission checks (Phases 3 and 7)
 │   ├── findings_register.py  Builds reports/FINDINGS_REGISTER.csv from the reviews (Phase 6)
 │   └── redact.py             Redaction filter for inspection output (Phase 1)
 ├── reviews/
@@ -172,12 +198,14 @@ Every rule and flow in the package is marked **approval pending**. The package t
 │   ├── TEMPLATE.md           Flow review template and shared answer record
 │   ├── DF-xxx/REVIEW.md      One review per flow (optional EVIDENCE, FINDINGS, RECOMMENDATIONS, DECISIONS files)
 │   ├── DF-xxx/screenshots/   Publication copies of the screenshots the review embeds (DF-011, DF-016, DF-024, DF-025, DF-026)
+│   ├── DF-xxx/SUBMISSION.json  The flow's native explorer export, unmodified (Phase 7)
 │   ├── QUESTIONS_AND_CONFLICTS.md  One answer record per Q and CF
 │   ├── SHARED_FINDINGS.md    Shared findings (SYS-Fnnn) and their evidence
 │   ├── VENDOR_BANKING.md     Supplementary Vendor banking review (D10)
 │   └── RUNTIME.md            Emulator sessions, evidence naming, reachability per flow
 ├── reports/                  Internal management reports (Phases 5 and 6, drafts): EXECUTIVE_SUMMARY, PRODUCT_AND_BUSINESS_REVIEW,
 │                             TECHNICAL_REVIEW, CROSS_FLOW_ANALYSIS, MANAGEMENT_DECISIONS, IMPROVEMENT_ROADMAP, REVIEW_COVERAGE (.md), FINDINGS_REGISTER.csv
+├── submissions/              Mahmoud Hamam's consolidated native explorer export, its README, register, validation report and checksums (Phase 7)
 ├── .vscode/tasks.json        VS Code tasks: verify references, validate derived workspace, both in sequence
 ├── .gitignore                Excludes local/, handoff and source copies, packages, archives, logs, keys, secrets and local state
 └── local/                    Git-ignored private material
@@ -190,7 +218,8 @@ Every rule and flow in the package is marked **approval pending**. The package t
     │   └── README.md                                 Snapshot note from the archive
     ├── workbooks/            DF-xxx.md: one workbook per flow (29), derived; links repaired in Phase 1
     ├── evidence/             Sanitized raw evidence: scope-verification/, runtime-baseline/, traceability/, integrity/, shared/, DF-xxx/ per flow
-    └── exports/              Explorer JSON exports (empty except README)
+    ├── exports/              Explorer JSON exports (empty except README)
+    └── phase-7/              Phase 7 working area: harness, checkpoints, native exports, validation results and browser profiles (never published)
 ```
 
 ## 9. Verified Repository Inventory
@@ -368,6 +397,17 @@ The commits of this change are listed by `git log`.
 | `tools/validate_workspace.py` | Pinned instruction-file hashes updated, with the old value in a comment. No check changed | Same directive |
 | `README.md` | Section 32 rules and this record | Same directive |
 | `reviews/DF-xxx/screenshots/` | Unchanged. All 43 published screenshots meet the conditions. The validator enforces naming, embedding, PNG validity, image-only chunks and the match with the raw capture. Evidence-ID registration (43 of 43) and the visual inspection were checked at publication | Same directive |
+
+#### Phase 7 (2026-12-26): revalidation, explorer submission and native exports
+
+Authorized by Mahmoud Hamam on 2026-12-26 (CLAUDE.md and AGENTS.md, *Phase 7 authorization*).
+
+- **Revalidation.** All 233 findings were checked against twelve questions and classified; 1,255 review items were re-decided under the decision policy; 184 decisions changed from the drafts; 75 text corrections were applied with an audit trail ([reports/REVIEW_COVERAGE.md](reports/REVIEW_COVERAGE.md#9-phase-7-revalidation)). The executive summary now separates source-derived findings from build 19 observations and defines the evidence terms.
+- **Submission.** Every item of the 29 flows, the 11 Vendor banking rule-library rules and all 56 questions and conflicts were submitted in the original explorer under the Mahmoud Hamam profile, using only its review dialog, answer forms and Submit buttons, in a dedicated network-isolated browser profile. Each flow was verified after a reload and exported natively as a checkpoint.
+- **Exports.** 29 native flow exports, published unmodified as `reviews/DF-xxx/SUBMISSION.json`, and the native whole-system export, published as `submissions/Mahmoud-Hamam-Final-Reviews.json` (1,311 records). Each flow review gained a *Flow Explorer Submission* section; `submissions/` holds the README, register, validation report and checksums.
+- **Validation.** Each of the 30 files was imported natively into a clean browser profile, compared record for record after reload, checked on the flow pages and re-exported; all were semantically identical. The flow files together equal the consolidated export.
+- **Tooling.** `tools/validate_workspace.py`: `submissions` joined the root layout and `SUBMISSION.json` the review-folder files; a new `submissions` check reproduces the explorer's import validation and reconciles the exports with section 14, the *Flow Explorer Submission* sections, the register and the checksums; the submission files joined the strict confidentiality scan and `submissions/*.md` the link check; the pinned hashes of CLAUDE.md and AGENTS.md were updated for the authorization paragraph. `tools/test_validate_workspace.py` gained mutation cases for the submission rules. No existing check was weakened and no integrity baseline was regenerated.
+- **Unchanged.** Source snapshots, the APK, the handoff, `FLOW_EXPLORER.html`, the workbooks, `references.json` and the ticket metadata (still *Unassigned*).
 
 ## 10. Technology Stack
 

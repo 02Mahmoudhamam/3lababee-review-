@@ -41,6 +41,8 @@ The review proposes a rating and records the alternative. Decision D02 sets the 
 | DF-021-F006 | High | Critical while DF-027-F005 is open |
 | DF-020-F007 | High (physical-access rule) | Medium, if read as a consent issue only |
 | DF-020-F003 | Medium | High, if the message disclosed to the store is treated as personal data |
+| DF-020-F002 | High | Critical (README 29.2 c), recommended by the Phase 7 revalidation: a sequential user ID is enough to find a recipient, so recipients' locker addresses can be listed at scale, the basis on which DF-015-F001 is rated Critical |
+| DF-020-F001 | High | Critical (README 29.2 c), if listing account names through sequential user IDs is treated as exposure at scale; the finding records no rating basis |
 | DF-001-F001 | High | Critical, because nothing prevents the expiry and no refund record exists |
 | DF-005-F001 | High (raised from Medium) | Confirm |
 | DF-003-F005 | High (raised from Medium, physical-access rule) | Confirm |
@@ -69,7 +71,7 @@ These were seen during the review but could not be confirmed without reading con
 
 ### 1.5 Explorer submission (Phase 7)
 
-Nothing has been submitted to, imported into or exported from the Flow Explorer. Phase 7 needs Mahmoud's separate approval, after the drafts above are approved.
+Done on 2026-12-26 under Mahmoud's Phase 7 authorization. After a full revalidation, the engineering decisions on all 1,244 flow-bound items (516 Approve, 9 Reject, 719 Notes only), the 11 Vendor banking rule-library rules and the answers to all 56 questions and conflicts were submitted in the original explorer under the Mahmoud Hamam profile and exported natively ([submissions/README.md](../submissions/README.md)). The answers are engineering recommendations: each decision in section 2 remains with the authorized company decision-maker. Items that depend on an open question stay *Notes only* in the explorer until it is decided; after a decision, the affected items should be re-reviewed and re-exported.
 
 ## 2. Decisions for the authorized company decision-maker
 
